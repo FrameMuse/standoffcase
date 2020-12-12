@@ -1,0 +1,16 @@
+.icon__penis, [class*=icon] {
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: no-repeat center/contain;
+  vertical-align: middle;
+}
+
+img[class*=icon] {
+  object-fit: contain;
+}
+
+.icon__penis {
+  background-image: url("../img/icons/penis.png");
+  --icon-size: 1em;
+}

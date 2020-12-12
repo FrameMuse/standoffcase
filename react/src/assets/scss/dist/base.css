@@ -1,0 +1,19 @@
+.icon__penis {
+  background-image: url("icons.png");
+  background-repeat: no-repeat;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+}
+
+.message--extend {
+  display: flex;
+  justify-content: space-between;
+}
+
+.icon__penis {
+  background-image: url("../img/icons/penis.png");
+  --icon-size: 1em;
+}
