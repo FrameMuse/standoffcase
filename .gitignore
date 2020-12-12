@@ -21,4 +21,4 @@ Homestead.yaml
 Homestead.json
 /.vagrant
 .phpunit.result.cache
-/laravel/config/.database.php.swp
+.database.php.swp
