@@ -1,4 +1,4 @@
-@use "../utils";
+@import "../utils";
 
 .top-up {
   display: grid;
@@ -13,7 +13,7 @@
 .top-up__title {}
 
 .top-up__text {
-  @include utils.text4;
+  @include text4;
   color: var(--color-Pale-Blue);
 }
 
@@ -24,7 +24,6 @@
 
 .top-up-field {
   display: grid;
-  row-gap: 2em;
 }
 
 .top-up-field:first-child {
@@ -37,7 +36,8 @@
 }
 
 .top-up-field__label {
-  @include utils.font(1.5em, 600);
+  margin-bottom: 25px;
+  @include font(1.5em, bold);
 }
 
 .top-up-field__input {
@@ -46,11 +46,19 @@
   border: 1px solid #1d252c;
   border-radius: 6px;
 
-  @include utils.font(1.25em, 600);
+  @include font(1.25em, bold);
 
   &::placeholder {
     color: #445868;
   }
+}
+
+.top-up-field__input--activated {
+  border-color: color(Jade);
+}
+
+.top-up-field__input--error {
+  border-color: color(Red);
 }
 
 .top-up__bottom {
@@ -58,4 +66,15 @@
 
   padding-top: 30px;
   border-top: 1px solid #29333d;
+}
+
+.top-up-field__notice {
+  justify-self: center;
+  margin-top: 15px;
+  @include font(14px, 500);
+  color: color(Jade);
+}
+
+.top-up-field__notice--error {
+  color: color(Red);
 }

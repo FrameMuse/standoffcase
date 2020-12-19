@@ -45,8 +45,8 @@
 
 .button {
   padding: 14px;
-  background: utils.color("Broom");
-  box-shadow: 0 0 4px utils.color("Broom");
+  background: utils.color(Broom);
+  box-shadow: 0 0 4px utils.color(Broom);
   border-radius: 6px;
   @include utils.font(14px, 800);
   text-align: center;

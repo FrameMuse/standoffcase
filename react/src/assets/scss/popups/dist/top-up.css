@@ -22,7 +22,6 @@
 
 .top-up-field {
   display: grid;
-  row-gap: 2em;
 }
 
 .top-up-field:first-child {
@@ -35,8 +34,9 @@
 }
 
 .top-up-field__label {
+  margin-bottom: 25px;
   font-size: 1.5em;
-  font-weight: 600;
+  font-weight: bold;
 }
 
 .top-up-field__input {
@@ -45,14 +45,34 @@
   border: 1px solid #1d252c;
   border-radius: 6px;
   font-size: 1.25em;
-  font-weight: 600;
+  font-weight: bold;
 }
 .top-up-field__input::placeholder {
   color: #445868;
+}
+
+.top-up-field__input--activated {
+  border-color: var(--color-Jade);
+}
+
+.top-up-field__input--error {
+  border-color: var(--color-Red);
 }
 
 .top-up__bottom {
   display: grid;
   padding-top: 30px;
   border-top: 1px solid #29333d;
+}
+
+.top-up-field__notice {
+  justify-self: center;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-Jade);
+}
+
+.top-up-field__notice--error {
+  color: var(--color-Red);
 }
