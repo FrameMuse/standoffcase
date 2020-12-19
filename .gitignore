@@ -22,5 +22,7 @@ Homestead.json
 /.vagrant
 .phpunit.result.cache
 
+.vscode
+
 # React
 /package-lock.json
