@@ -1,0 +1,61 @@
+@use "../utils";
+
+.top-up {
+  display: grid;
+  row-gap: 2.5em;
+}
+
+.top-up__header {
+  display: grid;
+  row-gap: 1em;
+}
+
+.top-up__title {}
+
+.top-up__text {
+  @include utils.text4;
+  color: var(--color-Pale-Blue);
+}
+
+.top-up-fields {
+  display: flex;
+  align-items: baseline;
+}
+
+.top-up-field {
+  display: grid;
+  row-gap: 2em;
+}
+
+.top-up-field:first-child {
+  flex: 1;
+}
+
+.top-up-field:last-child {
+  width: 24em;
+  margin-left: 2.5em;
+}
+
+.top-up-field__label {
+  @include utils.font(1.5em, 600);
+}
+
+.top-up-field__input {
+  padding: 12px 20px;
+  background: rgba(17, 21, 25, 0.5);
+  border: 1px solid #1d252c;
+  border-radius: 6px;
+
+  @include utils.font(1.25em, 600);
+
+  &::placeholder {
+    color: #445868;
+  }
+}
+
+.top-up__bottom {
+  display: grid;
+
+  padding-top: 30px;
+  border-top: 1px solid #29333d;
+}

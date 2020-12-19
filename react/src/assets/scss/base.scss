@@ -1,64 +1,135 @@
-// @mixin icon($image) {
-//   background-image: url($image);
-// }
+@use "utils";
 
-// %link {
-//   color: white;
-//   border-bottom: 1px solid white;
-//   text-decoration: none;
-//   cursor: pointer;
-// }
-
-// @mixin link($color) {
-//   @extend %link;
-//   border-bottom-color: $color;
-// }
-
-// .box {
-//   @include icon("box.png");
-// }
-
-// .link {
-//   @include link(red)
-// }
-
-%icon {
-  background: {
-    image: url("icons.png");
-    repeat: no-repeat;
-
-  }
+*,
+::before,
+::after {
+  position: relative;
+  box-sizing: border-box;
 }
 
-// @mixin icon($x, $y) {
-//   @extend %icon;
-//   background-position: $x $y;
-// }
-
-@mixin icon($name) {
-  @extend %icon;
-  background-image: url("../img/icons/" + $name + ".png");
+:root {
+  /* Colors */
+  --color-Jade: #5ab63a;
+  --color-Licorice: #2b3641;
+  --color-Broom: #edd929;
+  --color-Persian-Red: #d33232;
+  --color-White: white;
+  --color-Pale-Blue: #bad5f2;
+  --color-Kashmir-Blue: #59718a;
+  --color-Black-Pearl: #151a1e;
+  --color-Black-Pearl-Dark: #111418;
+  --color-Black-Pearl: #1d242b;
+  --color-Black-Pearl-base: 210;
+  --color-Black-Pearl: #14181d;
+  /* rest */
+  --icon-size: 1rem;
+  --scrollbar-size: 4px;
 }
 
-%flex-align-center {
-  display: flex;
-  align-items: center;
+
+html {
+  font: 12px/1 "Manrope", "Ubuntu", "Arial", "sans-serif";
 }
 
-%flex-space-between {
-  display: flex;
-  justify-content: space-between;
+body {
+  position: static;
+  font: inherit;
+  line-height: 1;
+  color: white;
+  overflow-y: scroll;
 }
 
-.message {
-  @extend %flex-align-center;
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  z-index: inherit;
 }
 
-.message--extend {
-  @extend %flex-space-between;
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+  border-radius: 10em;
+  z-index: inherit;
 }
 
-.icon__penis {
-  @include icon("penis");
-  --icon-size: 1em;
+::-webkit-scrollbar-thumb {
+  background: var(--color-lightGray);
+  border-radius: 10em;
+  z-index: inherit;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-dark);
+}
+
+/* Default */
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+  padding: unset;
+  background: unset;
+  border: unset;
+  outline: unset;
+  appearance: unset;
+  text-align: inherit;
+}
+
+input[type="text"] {
+  cursor: text;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input::placeholder {
+  color: inherit;
+}
+
+input:focus::placeholder {
+  color: transparent;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+// Text
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+pre {
+  margin: unset;
+}
+
+h1 {
+  @include utils.font(30px, 700);
+}
+
+h2 {
+  @include utils.font(24px, 700);
+}
+
+h3 {
+  @include utils.font(18px, 600);
+}
+
+h4 {
+  @include utils.font(14px, 600);
+}
+
+pre {
+  white-space: pre-line;
 }

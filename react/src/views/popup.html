@@ -1,0 +1,118 @@
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- <link rel="stylesheet" href="../assets/fonts/Manrope/Manrope.css"> -->
+<link rel="stylesheet" href="../assets/scss/dist/popup.css">
+
+<div class="popup">
+  <div class="popup__inner">
+    <div class="popup-content">
+
+      <div class="popup-content__header">
+        <h2>Попополнение баланса</h2>
+      </div>
+
+      <div class="popup-content__body">
+        <div class="top-up">
+
+          <div class="top-up__header">
+            <h3 class="top-up__title">Выберите способ</h3>
+            <p class="top-up__text">Для пополнения баланса вы будете перемещены на сайт платёжной системы.</p>
+          </div>
+
+          <div class="pay-systems">
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">Первый способ</span>
+              <img src="../assets/img/pay_systems/cards.png" alt="První sbůsob" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system pay-systems__system--selected">
+              <span class="pay-systems__note">Второй способ</span>
+              <img src="../assets/img/pay_systems/cards.png" alt="Второй способ" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">Virtual Card</span>
+              <img src="../assets/img/pay_systems/qiwi_virtual_card.png" alt="Virtual Card" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/yandex_money.png" alt="Yande.Money" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/apple_pay.png" alt="appley pay" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/sberbank.png" alt="sberbank" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">WMZ</span>
+              <img src="../assets/img/pay_systems/webmoney.png" alt="WMZ" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">WMR</span>
+              <img src="../assets/img/pay_systems/webmoney.png" alt="WMR" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">Скины</span>
+              <img src="../assets/img/pay_systems/skinsback.png" alt="Скины" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">Скины</span>
+              <img src="../assets/img/pay_systems/skinpay.png" alt="Скины" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <span class="pay-systems__note">Моб. платежы</span>
+              <img src="../assets/img/pay_systems/mobiles.png" alt="Моб. платежы" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/samsung_pay.png" alt="samsung pay" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/ethereum.png" alt="ethereum" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/bitcoin.png" alt="bitcoin" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/psb.png" alt="psb" class="pay-systems__image">
+            </div>
+            <div class="pay-systems__system">
+              <img src="../assets/img/pay_systems/alfa_bank.png" alt="alfa bank" class="pay-systems__image">
+            </div>
+          </div>
+
+          <p class="top-up__text">
+            Баланс пополняется моментально, но если этого не произошло в течение часа напишите нам
+            <br>
+            на почту support@standoffcase.net, указав подробные данные платежа.
+          </p>
+
+          <div class="top-up-fields">
+
+            <div class="top-up-field">
+              <label class="top-up-field__label" for="promo">Промокод</label>
+              <input class="top-up-field__input top-up-field__input--activated" id="promo" type="text" placeholder="_ _ _ _ _ _ _" />
+              <div class="top-up-field__notice">Промокод активирован +25% к пополнению</div>
+            </div>
+
+            <div class="top-up-field">
+              <label class="top-up-field__label" for="sum">Сумма</label>
+              <input class="top-up-field__input" id="sum" type="text" value="100" />
+            </div>
+
+          </div>
+          <div class="top-up__bottom">
+            <button class="button button--streched">Пополнить баланс</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="popup-side">
+      <div class="popup-side__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="svg-cross">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
