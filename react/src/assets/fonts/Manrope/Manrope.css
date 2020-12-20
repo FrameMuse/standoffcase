@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200;
+  src: "Manrope-ExtraLight.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 300;
+  src: "Manrope-Light.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 400;
+  src: "Manrope-Regular.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 500;
+  src: "Manrope-Medium.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 600;
+  src: "Manrope-Bold.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 700;
+  src: "Manrope-SemiBold.ttf";
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 800;
+  src: "Manrope-ExtraBold.ttf";
+}

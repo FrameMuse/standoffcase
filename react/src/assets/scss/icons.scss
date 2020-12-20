@@ -1,0 +1,25 @@
+@mixin icon($name) {
+  @extend %icon;
+  background-image: url("../img/icons/"+ $name + ".png");
+}
+
+%icon {
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: no-repeat center/contain;
+  vertical-align: middle;
+}
+
+[class *="icon"] {
+  @extend %icon;
+}
+
+img[class *="icon"] {
+  object-fit: contain;
+}
+
+.icon__penis {
+  @include icon("penis");
+  --icon-size: 1em;
+}

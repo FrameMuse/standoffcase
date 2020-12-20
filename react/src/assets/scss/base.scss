@@ -1,0 +1,64 @@
+// @mixin icon($image) {
+//   background-image: url($image);
+// }
+
+// %link {
+//   color: white;
+//   border-bottom: 1px solid white;
+//   text-decoration: none;
+//   cursor: pointer;
+// }
+
+// @mixin link($color) {
+//   @extend %link;
+//   border-bottom-color: $color;
+// }
+
+// .box {
+//   @include icon("box.png");
+// }
+
+// .link {
+//   @include link(red)
+// }
+
+%icon {
+  background: {
+    image: url("icons.png");
+    repeat: no-repeat;
+
+  }
+}
+
+// @mixin icon($x, $y) {
+//   @extend %icon;
+//   background-position: $x $y;
+// }
+
+@mixin icon($name) {
+  @extend %icon;
+  background-image: url("../img/icons/" + $name + ".png");
+}
+
+%flex-align-center {
+  display: flex;
+  align-items: center;
+}
+
+%flex-space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.message {
+  @extend %flex-align-center;
+}
+
+.message--extend {
+  @extend %flex-space-between;
+}
+
+.icon__penis {
+  @include icon("penis");
+  --icon-size: 1em;
+}
