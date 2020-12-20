@@ -1,0 +1,17 @@
+{
+  "name": "StandoffCase",
+  "short_name": "SFCase",
+  "prefer_related_applications": false,
+  "theme_color": "#161719",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "icons": [
+    {
+      "sizes": "144x144",
+      "src": "/favicon.png",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "background_color": "#161719"
+}
