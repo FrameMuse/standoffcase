@@ -25,7 +25,6 @@
     "react-native": "^0.63.3",
     "react-number-format": "^4.4.1",
     "react-redux": "^7.2.2",
-    "react-router-dom": "^5.2.0",
     "react-scripts": "^3.4.4",
     "react-time-ago": "^6.2.1",
     "redux": "^4.0.5",
@@ -62,7 +61,9 @@
     "@testing-library/jest-dom": "^4.2.4",
     "@types/react-native": "^0.63.35",
     "@types/react-redux": "^7.1.11",
+    "@types/react-router-dom": "^5.1.6",
     "jest-webpack": "^0.5.1",
-    "node-dev": "^3.1.3"
+    "node-dev": "^3.1.3",
+    "react-router-dom": "^5.2.0"
   }
 }
