@@ -25,5 +25,9 @@ Homestead.json
 
 .vscode
 
+# Archieves
+*.zip
+*.rar
+
 # React
-/package-lock.json
+package-lock.json

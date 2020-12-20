@@ -1,0 +1,70 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@use "sass:meta";
+
+@mixin fullscreen($z-index: null) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index;
+}
+
+@mixin font($size, $weight: null) {
+  font: {
+    size: $size;
+    weight: $weight;
+  }
+}
+
+@mixin flex-centered {
+  display: flex;
+  place-content: center;
+}
+
+@mixin flex-align-centered {
+  display: flex;
+  align-items: center;
+}
+
+@mixin flex-justify-centered {
+  display: flex;
+  justify-items: center;
+}
+
+@mixin grid-centered {
+  display: grid;
+  place-content: center;
+}
+
+@mixin grid-align-centered {
+  display: grid;
+  align-items: center;
+}
+
+@mixin grid-justify-centered {
+  display: grid;
+  justify-items: center;
+}
+
+// Text
+
+@mixin text3 {
+  @include font(18px, 600);
+  line-height: 1.35;
+}
+
+@mixin text4 {
+  @include font(14px, 600);
+  line-height: 1.35;
+}
+
+// Color
+
+@function color($color) {
+  @return var(--color- + $color);
+}

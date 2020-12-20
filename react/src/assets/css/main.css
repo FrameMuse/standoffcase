@@ -155,17 +155,3 @@ hr {
 [hidden], .invisible {
     visibility: hidden;
 }
-
-/* Icons */
-
-[class *="icon"] {
-    display: inline-block;
-    width: var(--icon-size);
-    height: var(--icon-size);
-    background: no-repeat center/contain;
-    vertical-align: middle;
-}
-
-img[class *="icon"] {
-    object-fit: contain;
-}
