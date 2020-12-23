@@ -6,7 +6,7 @@
 import user from "./user"
 
 const reducers = {
-  user
+  translation,
 }
 
 export default reducers
