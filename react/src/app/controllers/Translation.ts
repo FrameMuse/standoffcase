@@ -4,11 +4,14 @@
 */
 
 import TranslationSettings from "../../assets/lang/settings.json"
+import _lang from "../../assets/lang/ru.json" // Must be used as a type
 
-type TranslationJSON = {
-  lang: string,
-  langCode: Uppercase<string>
-}
+// type TranslationJSON = {
+//   lang: string,
+//   langCode: Uppercase<string>
+// }
+
+type TranslationJSON = typeof _lang
 
 class Translation {
   private static cache = new Map()

@@ -4,8 +4,8 @@
 */
 
 import React from 'react'
-import LangSelector from '../LangSelector'
-import Logo from '../Logo'
+import LangSelector from '../../app/components/LangSelector'
+import Logo from '../../app/components/Logo'
 
 function Topbar() {  
   return (

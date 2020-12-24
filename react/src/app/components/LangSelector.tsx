@@ -5,10 +5,10 @@
 
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import Translation from '../app/controllers/Translation'
-import useTranslation from '../resources/hooks/useTranslation'
-import { RegularObject } from '../resources/interfaces/Object'
-import { updateLang } from '../resources/reducers/translation'
+import Translation from '../controllers/Translation'
+import useTranslation from '../../resources/hooks/useTranslation'
+import { RegularObject } from '../../resources/interfaces/Object'
+import { updateLang } from '../../resources/reducers/translation'
 
 function LangSelector() {
   const dispatch = useDispatch()

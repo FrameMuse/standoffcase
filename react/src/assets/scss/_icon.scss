@@ -5,7 +5,7 @@
 
 @mixin icon($name, $ext: ".png") {
   @extend %icon;
-  background-image: url("../img/icons/"+ $name + "." + $ext);
+  background-image: url("../img/icons/" + $name + "." + $ext);
 }
 
 %icon {

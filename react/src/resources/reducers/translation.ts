@@ -7,7 +7,10 @@ import Translation from "../../app/controllers/Translation"
 
 export const UPDATE_LANG = 'LANG/UPDATE'
 
-export default (state = Translation.get(), { type = "", payload = {} as { lang: string } }) => {
+type Action = { type: string, payload: { lang: string } }
+
+// eslint-disable-next-line
+export default (state = Translation.get(), { type, payload }: Action) => {
   switch (type) {
 
     case UPDATE_LANG:

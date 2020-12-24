@@ -1,4 +1,18 @@
 {
   "lang": "English",
-  "langCode": "EN"
+  "langCode": "EN",
+  "views": {
+    "home": {
+      "banners": [
+        {
+          "title": "Battle pass",
+          "desc": "Earn extra experience points opening cases from spring collection"
+        },
+        {
+          "title": "Demo-mode",
+          "desc": "Try all the fetures of our website just for free"
+        }
+      ]
+    }
+  }
 }

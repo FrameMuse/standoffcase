@@ -5,42 +5,36 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
   },
-  "dependencies": {
-    "@testing-library/react": "^9.5.0",
-    "@testing-library/user-event": "^7.2.1",
-    "fs": "0.0.1-security",
-    "glob": "^7.1.6",
-    "html-react-parser": "^0.14.1",
-    "import-modules": "^2.0.0",
-    "jest-dom": "^4.0.0",
-    "mem": "^8.0.0",
-    "mime": "^2.4.6",
-    "node-fetch": "^2.6.1",
-    "path": "^0.12.7",
-    "react": "^16.14.0",
-    "react-datepicker": "^3.3.0",
-    "react-dom": "^16.14.0",
-    "react-google-recaptcha": "^2.1.0",
-    "react-google-recaptcha-v3": "^1.7.0",
-    "react-native": "^0.63.3",
-    "react-number-format": "^4.4.1",
-    "react-redux": "^7.2.2",
-    "react-scripts": "^3.4.4",
-    "react-time-ago": "^6.2.1",
-    "redux": "^4.0.5",
-    "redux-thunk": "^2.3.0",
-    "remote-redux-devtools": "^0.5.16",
-    "socket.io-client": "^2.3.1",
-    "typescript": "^4.0.5",
-    "workbox-google-analytics": "^5.1.4",
-    "workbox-webpack-plugin": "^5.1.4",
-    "yargs-parser": "^20.2.4"
-  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "css-loader": "^5.0.1",
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1",
+    "react-google-recaptcha-v3": "^1.7.1",
+    "react-redux": "^7.2.2",
+    "react-router-dom": "^5.2.0",
+    "react-scripts": "^4.0.1",
+    "redux": "^4.0.5",
+    "redux-thunk": "^2.3.0",
+    "sass-loader": "^10.1.0",
+    "socket.io-client": "^3.0.4",
+    "style-loader": "^2.0.0",
+    "workbox-google-analytics": "^6.0.2",
+    "workbox-webpack-plugin": "^6.0.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.11.6",
+    "@types/jest": "^26.0.19",
+    "@types/node": "^14.14.16",
+    "@types/react": "^17.0.0",
+    "@types/react-dom": "^17.0.0",
+    "@types/react-redux": "^7.1.14",
+    "@types/react-router-dom": "^5.1.6"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -56,14 +50,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^4.2.4",
-    "@types/react-native": "^0.63.35",
-    "@types/react-redux": "^7.1.11",
-    "@types/react-router-dom": "^5.1.6",
-    "jest-webpack": "^0.5.1",
-    "node-dev": "^3.1.3",
-    "react-router-dom": "^5.2.0"
   }
 }

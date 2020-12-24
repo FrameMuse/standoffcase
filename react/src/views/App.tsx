@@ -1,9 +1,15 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
 import React from "react";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
 import WebStore from "../resources/stores/store";
 import Header from "./header";
+import Main from "./main";
 
 // Store
 const store = WebStore.create(combinedReducers)
@@ -18,7 +24,7 @@ export default function App() {
       <Provider store={store}>
         <BrowserRouter>
           <Header />
-          {/* <Router /> */}
+          <Main />
           {/* <Footer /> */}
         </BrowserRouter>
       </Provider>
