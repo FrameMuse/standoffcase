@@ -2,9 +2,6 @@
   "name": "standoffcase",
   "version": "0.1.0",
   "private": true,
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com/"
-  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -13,6 +10,7 @@
   },
   "dependencies": {
     "css-loader": "^5.0.1",
+    "node-sass": "^4.14.1",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
     "react-google-recaptcha-v3": "^1.7.1",
@@ -24,11 +22,14 @@
     "sass-loader": "^10.1.0",
     "socket.io-client": "^3.0.4",
     "style-loader": "^2.0.0",
+    "web-vitals": "^0.2.4",
     "workbox-google-analytics": "^6.0.2",
     "workbox-webpack-plugin": "^6.0.2"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^5.11.6",
+    "@testing-library/react": "^11.2.2",
+    "@testing-library/user-event": "^12.6.0",
     "@types/jest": "^26.0.19",
     "@types/node": "^14.14.16",
     "@types/react": "^17.0.0",
@@ -37,7 +38,10 @@
     "@types/react-router-dom": "^5.1.6"
   },
   "eslintConfig": {
-    "extends": "react-app"
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
   },
   "browserslist": {
     "production": [

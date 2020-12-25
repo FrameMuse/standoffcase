@@ -8,7 +8,6 @@ import useTranslation from '../../resources/hooks/useTranslation'
 
 function Banners() {
   const translation = useTranslation()
-  
   return (
     <div className="banners">
       {translation.views.home.banners.map((banner, index) => (

@@ -21,12 +21,12 @@ declare module "react-redux" {
 
 export default function App() {
   return (
-      <Provider store={store}>
-        <BrowserRouter>
-          <Header />
-          <Main />
-          {/* <Footer /> */}
-        </BrowserRouter>
-      </Provider>
+    <Provider store={store}>
+      <BrowserRouter>
+        <Header />
+        <Main />
+        {/* <Footer /> */}
+      </BrowserRouter>
+    </Provider>
   )
 }
