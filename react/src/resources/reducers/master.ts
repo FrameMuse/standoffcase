@@ -3,10 +3,13 @@
 ** Full License is in the root directory
 */
 
+import { combineReducers } from "redux"
+import translation from "./translation"
 import user from "./user"
 
 const reducers = {
-  user
+  user,
+  translation,
 }
 
-export default reducers
+export default combineReducers(reducers)

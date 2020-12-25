@@ -7,7 +7,10 @@ import { User } from "../interfaces/user"
 
 const USER_UPDATE = "USER/UPDATE"
 
-export default (state = {} as User, { type, payload }: { type: string, payload: User }) => {
+type Action = { type: string, payload: User }
+
+// eslint-disable-next-line
+export default (state = {} as User, { type, payload }: Action) => {
   switch (type) {
 
     case USER_UPDATE:

@@ -1,0 +1,8 @@
+{
+  "langs": {
+    "RU": "Русский",
+    "EN": "English"
+  },
+  "activeLangs": ["RU", "EN"],
+  "default": "RU"
+}

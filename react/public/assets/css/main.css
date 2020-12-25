@@ -32,6 +32,7 @@ body {
   font: inherit;
   line-height: 1;
   color: white;
+  background: #151a1f;
   overflow-y: scroll;
 }
 

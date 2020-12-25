@@ -1,0 +1,176 @@
+import { useState } from "react";
+import { IndexedArray } from "./interfaces/Array";
+
+/*
+
+* Use URL.createObjectURL()
+
+*/
+
+export function delay(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+export function isVideo(file: string): boolean {
+    const file_ext = file.split('.').pop();
+    const video_exts = ["mpg", "fl4", "mpeg", "webm", "mov", "moov", "avi", "mp4", "3gp"];
+
+    return video_exts.includes(file_ext!);
+}
+
+export function clickElementWithId(id: string) {
+    const element = document.getElementById(id)
+    element && element!.click()
+    return delay(0)
+}
+
+export function scrollIntoView(string: string, smooth: boolean = true): void {
+
+    if (typeof string === "string") {
+        let element: HTMLElement | null = document.getElementById(string)
+        if (element) {
+            element.scrollIntoView({
+                behavior: smooth ? 'smooth' : 'auto',
+                block: 'center',
+                inline: 'center'
+            })
+        }
+    }
+}
+
+export function getlast(list: Array<any> | string, getIndex: boolean = false): any {
+    const lastIndex = list.length - 1
+    const lastElement = list[lastIndex]
+
+    return getIndex ? lastIndex : lastElement
+}
+
+export function stopBubbling(event: any) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (event instanceof Event) {
+        event.cancelBubble = true;
+    }
+
+    return undefined;
+}
+
+export function areEquivalent(a: any, b: any): boolean {
+    // Create arrays of property names
+    let aProps = Object.getOwnPropertyNames(a);
+    let bProps = Object.getOwnPropertyNames(b);
+
+    // If number of properties is different,
+    // objects are not equivalent
+    if (aProps.length !== bProps.length) {
+        return false;
+    }
+
+    for (let i = 0; i < aProps.length; i++) {
+        let propName: any = aProps[i];
+
+        // If values of same property are not equal,
+        // objects are not equivalent
+        if (a[propName] !== b[propName]) {
+            return false;
+        }
+    }
+
+    // If we made it this far, objects
+    // are considered equivalent
+    return true;
+}
+
+export function FormCollection(form: any) {
+    let collection: any = {}
+
+    Array(form.elements).map(function (element: any) {
+        // console.log(element);
+
+        return {
+            [element.name]: element.value
+        }
+    })
+
+    for (const key in form.elements) {
+        const element = form.elements[key]
+        collection[element.name] = element.value
+    }
+
+    return collection
+}
+
+export function IndexArray(array: Array<object>, extra?: object): IndexedArray {
+    return array.map((item, index) => ({ ...item, ...extra, index }))
+}
+
+export function CreateQuery(QueryObject: any): string {
+    if (!QueryObject) return ""
+    const QueryKeys = Object.keys(QueryObject)
+    const QueryArray = QueryKeys.map(function (key: any) {
+        let value: any = QueryObject[key]
+        if (!value) return
+        return escape(key) + '=' + escape(value)
+    })
+
+    return QueryArray.filter(query => query).join('&')
+}
+
+export function limit(value: number, min = 0, max = 0) {
+    if (min && value < min) return min
+    if (max && value > max) return max
+
+    return value
+}
+
+export function qsort(arr: Array<number>): Array<number> {
+    if (arr.length < 2) return arr;
+
+    const left = [];
+    const right = [];
+
+    let pivot = arr[0];
+
+    for (let i = 1; i < arr.length; i++) {
+        if (pivot > arr[i]) {
+            left.push(arr[i]);
+        } else {
+            right.push(arr[i]);
+        }
+    }
+
+    return [...qsort(left), pivot, ...qsort(right)];
+}
+
+
+export const scrollDown = (element: any) => element && element.scrollBy(0, 10 ** 10);
+export const sliceTime = (created_at: any) => created_at.slice(11, 17);
+
+export const toLocaleDate = (date: string | number) => (new Date(typeof date === 'string' ? date + ' UTC' : date)).toLocaleString()
+
+export function unescapeHTMLEnteries(chars: string) {
+    let test = document.createElement("textarea")
+    test.innerHTML = chars
+    test.remove()
+    return test.value
+}
+
+/**
+ * Creates class with modifiers
+ * 
+ * Join modifiers with className and returns one
+ * @param className 
+ * @param modifiers 
+ */
+export function classWithModifiers(className: string, modifiers: Array<string>) {
+    if (modifiers.length === 0) {
+        return className
+    }
+
+    const space = " "
+    const separator = "--"
+    const mappedModifiers = modifiers.map(modifier => className + separator + modifier)
+
+    return className + space + mappedModifiers.join(space)
+}
