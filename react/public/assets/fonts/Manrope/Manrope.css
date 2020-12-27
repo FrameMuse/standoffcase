@@ -25,13 +25,13 @@
 @font-face {
   font-family: "Manrope";
   font-weight: 600;
-  src: url("Manrope-Bold.ttf");
+  src: url("Manrope-SemiBold.ttf");
 }
 
 @font-face {
   font-family: "Manrope";
   font-weight: 700;
-  src: url("Manrope-SemiBold.ttf");
+  src: url("Manrope-Bold.ttf");
 }
 
 @font-face {
