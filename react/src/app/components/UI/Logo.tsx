@@ -1,4 +1,11 @@
-import React from 'react'
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+// SCSS
+import { Link } from 'react-router-dom'
+import '../../../assets/scss/components/logo.scss'
 
 export default function Logo({ name = "standoffcase" }) {
   return (
@@ -8,12 +15,13 @@ export default function Logo({ name = "standoffcase" }) {
         alt={name + " logo"}
         className="logo__image"
       />
+      <Link className="ghost" to="/" />
     </div>
   )
 }
 
 function getLogo(name: string, ext: string) {
-  const path = "../assets/img/logos/"
+  const path = "/assets/images/logos/"
   const logo = path + name + ext
 
   return logo

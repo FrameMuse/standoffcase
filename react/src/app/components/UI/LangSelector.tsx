@@ -3,18 +3,19 @@
 ** Full License is in the root directory
 */
 
-import React from 'react'
 import { useDispatch } from 'react-redux'
-import Translation from '../controllers/Translation'
-import useTranslation from '../../resources/hooks/useTranslation'
-import { RegularObject } from '../../resources/interfaces/Object'
-import { updateLang } from '../../resources/reducers/translation'
+import Translation from '../../controllers/Translation'
+import useTranslation from '../../../resources/hooks/useTranslation'
+import { RegularObject } from '../../../resources/interfaces/Object'
+import { updateLang } from '../../../resources/reducers/translation'
+// SCCS
+import '../../../assets/scss/components/lang-selector.scss'
 
 function LangSelector() {
   const dispatch = useDispatch()
   const translation = useTranslation()
   const langs = Translation.settings.langs as RegularObject
-  const setLang = (lang: Uppercase<string>) => dispatch(updateLang(lang))  
+  const setLang = (lang: string) => dispatch(updateLang(lang))  
 
   return (
     <div className="lang-selector">
@@ -33,7 +34,7 @@ function LangSelector() {
 }
 
 function getFlag(name: string, ext = ".png") {
-  const path = "../assets/img/icons/"
+  const path = "/assets/images/icons/"
   const flag = path + name.toLowerCase() + ext
 
   return flag

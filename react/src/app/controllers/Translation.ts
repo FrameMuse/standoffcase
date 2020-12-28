@@ -24,10 +24,10 @@ class Translation {
     return localStorage.getItem("lang") || Translation.settings.default
   }
 
-  private static require(lang: string): TranslationJSON {
+  private static require(lang: Lowercase<string>): TranslationJSON {
     if (Translation.settings.activeLangs.includes(lang)) {
       try {
-        return require("../../assets/lang/" + lang.toLowerCase() + ".json")
+        return require("../../assets/lang/" + lang + ".json")
       } catch (error) {
         throw new Error("TranslationError: cannot require lang file: " + error.message)
       }
@@ -41,7 +41,7 @@ class Translation {
     return Translation.ResolveAndSave(Translation.lang)
   }
 
-  public static ResolveAndSave(lang: string): TranslationJSON {
+  public static ResolveAndSave(lang: Lowercase<string>): TranslationJSON {
     // If has not cache
     if (!Translation.cache.has(lang)) {
       // Save language

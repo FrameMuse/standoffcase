@@ -4,5 +4,5 @@
 */
 
 export interface RegularObject {
-  [key: string]: string | undefined
+  [key: string]: any
 }

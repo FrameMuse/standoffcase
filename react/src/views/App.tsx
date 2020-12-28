@@ -7,9 +7,13 @@ import React from "react";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
+import PopupModal from "./PopupModal";
 import WebStore from "../resources/stores/store";
 import Header from "./header";
 import Main from "./main";
+// SCSS
+import "../assets/scss/base.scss";
+import "../assets/scss/svg.scss";
 
 // Store
 const store = WebStore.create(combinedReducers)
@@ -26,6 +30,7 @@ export default function App() {
         <Header />
         <Main />
         {/* <Footer /> */}
+        <PopupModal />
       </BrowserRouter>
     </Provider>
   )

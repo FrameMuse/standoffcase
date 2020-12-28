@@ -3,6 +3,29 @@
 ** Full License is in the root directory
 */
 
-@mixin indent {
-  padding: 2em;
+@import "./utils";
+
+@mixin indent($paddingTopBottom: 0, $margin: null) {
+  padding: $paddingTopBottom 5em;
+  margin: $margin;
+}
+
+@mixin label {
+  padding: 1.25em 1.5em;
+  background: color(Blue-3);
+  @include border-radius-coll(0.75em);
+}
+
+@mixin label-text {
+  @include font(1.25em, 600);
+}
+
+@mixin border-radius-coll($radius) {
+  border-radius: $radius;
+  &--left-coll {
+    border-radius: 0 $radius $radius 0;
+  }
+  &--right-coll {
+    border-radius: $radius 0 0 $radius;
+  }
 }

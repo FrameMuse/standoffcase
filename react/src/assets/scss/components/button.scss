@@ -1,0 +1,28 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.button {
+  padding: 1.25em;
+  // box-shadow: 0 0 0.25em color(Broom);
+  @include border-radius-coll(0.75em);
+
+  @at-root &--green {
+    background: linear-gradient(to right, #63c93f, #52a635);
+  }
+
+  @at-root &--yellow {
+    background: color(Broom);
+    .button__text {
+      color: color(Blue-4);
+    }
+  }
+}
+
+.button__text {
+  @include font(1.25em, 800);
+  text-align: center;
+}

@@ -7,7 +7,9 @@
     /* Colors */
     /* Jade */
     --hue-Jade: 105;
-    --hsl-Jade: hsl(var(--hue-Jade), 50%, 45%);
+    --hsl-Jade: hsl(var(--hue-Jade), 50%, 60%);
+    --hsl-Jade-1: hsl(var(--hue-Jade), 50%, 45%);
+    --hsl-Jade-2: hsl(var(--hue-Jade), 30%, 30%);
     /* Licorice */
     --hue-Licorice: 210;
     --hsl-Licorice: hsl(var(--hue-Licorice), 20%, 20%);
@@ -29,7 +31,7 @@
     /* hr */
     --hsl-hr: hsl(var(--hue-Blue), 20%, 25%);
     /* rest */
-    --icon-size: 1rem;
+    --icon-size: 2rem;
     --scrollbar-size: 4px;
 }
 

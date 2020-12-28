@@ -9,7 +9,7 @@ import thunk from 'redux-thunk'
 // Compositing
 
 class WebStore {
-  private static store = {} as Store
+  public static store = {} as Store
   private static asyncReducers = {} as ReducersMapObject
 
   public static create(reducer: Reducer<any, any>) {

@@ -8,12 +8,26 @@
 
 .navigation {
   @include indent;
-}
+  @at-root &__inner {
+    @include flex-align-centered;
+  }
 
-.navigation__inner {
-  @include flex-align-centered;
-}
+  @at-root &__link {
+    padding: 1rem;
+    margin-right: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5em;
 
-.navigation__link {
-  color: color(Pale-Blue)
+    color: color(Blue-1);
+    @include font(14px, 600);
+
+    transition: 125ms linear border-color;
+
+    @at-root &--active, &:hover {
+      border-color: color(Blue-3);
+    }
+    &:last-child {
+      margin-right: unset;
+    }
+  }
 }

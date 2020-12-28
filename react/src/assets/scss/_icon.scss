@@ -16,10 +16,10 @@
   vertical-align: middle;
 }
 
-[class *="icon"] {
+[class *="icon--"] {
   @extend %icon;
 }
 
-img[class *="icon"] {
+img[class *="icon--"] {
   object-fit: contain;
 }

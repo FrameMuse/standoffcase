@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import React from "react"
-import Fetch from "../../app/controllers/Fetch"
-import { RegularObject } from "./Object"
+import Fetch from "./Fetch"
+import { PureComponent } from "react"
+import { RegularObject } from "../../resources/interfaces/Object"
 
-interface PagingModelState<DataType> extends RegularObject {
+interface PagingComponentState<DataType> extends RegularObject {
   isLoaded: boolean | null;
   current_page: number;
   data: Array<DataType>;
@@ -23,8 +23,8 @@ interface PagingModelState<DataType> extends RegularObject {
   total: number;
 }
 
-class PagingComponent<DataType, P = {}> extends React.PureComponent<P> {
-  public state: Required<PagingModelState<DataType>> = {
+abstract class PagingComponent<DataType, P = {}> extends PureComponent<P> {
+  public state: Required<PagingComponentState<DataType>> = {
     isLoaded: null,
     current_page: 0,
     data: [],
@@ -50,18 +50,6 @@ class PagingComponent<DataType, P = {}> extends React.PureComponent<P> {
         // Save data and finish loading
         .then(paging => this.setState({ paging, isLoaded: true }))
     }
-  }
-  protected firstPage() {
-    this.setPage("first")
-  }
-  protected lastPage() {
-    this.setPage("last")
-  }
-  protected nextPage() {
-    this.setPage("next")
-  }
-  protected prevPage() {
-    this.setPage("prev")
   }
 }
 

@@ -1,6 +1,15 @@
 {
   "lang": "English",
-  "langCode": "EN",
+  "langCode": "en",
+  "navigation": {
+    "home": "Home",
+    "contracts": "Contracts",
+    "bonuses": "Bonuses",
+    "top": "Top",
+    "fights": "Fights",
+    "faq": "FAQ",
+    "battle_pass": "Battle pass"
+  },
   "views": {
     "home": {
       "banners": [

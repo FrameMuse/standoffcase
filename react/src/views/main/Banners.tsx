@@ -5,6 +5,9 @@
 
 import React from 'react'
 import useTranslation from '../../resources/hooks/useTranslation'
+// SCSS
+import '../../assets/scss/views/banners.scss'
+import { Link } from 'react-router-dom'
 
 function Banners() {
   const translation = useTranslation()
@@ -25,6 +28,7 @@ function Banner(props: { title: string, img: string, desc?: string, children?: a
         <div className="banners__description">{props.desc || props.children}</div>
       </div>
       <img src={"/assets/images/banners/" + props.img} alt="banner preview" className="banners__preview" />
+      <Link className="ghost" to="/analy" />
     </div>
   )
 }

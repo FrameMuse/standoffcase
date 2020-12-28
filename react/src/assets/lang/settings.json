@@ -1,8 +1,8 @@
 {
   "langs": {
-    "RU": "Русский",
-    "EN": "English"
+    "ru": "Русский",
+    "en": "English"
   },
-  "activeLangs": ["RU", "EN"],
-  "default": "RU"
+  "activeLangs": ["ru", "en"],
+  "default": "ru"
 }

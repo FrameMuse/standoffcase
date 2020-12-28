@@ -5,8 +5,10 @@
 
 import React from 'react'
 import { NavLink as RouteLink } from 'react-router-dom'
-import NewbyMark from '../../app/components/NewbyMark'
+import NewbyMark from '../../app/components/UI/NewbyMark'
 import useTranslation from '../../resources/hooks/useTranslation'
+import Icon from '../../app/components/UI/Icon'
+// SCSS
 import '../../assets/scss/views/navigation.scss'
 
 function Navigation() {
@@ -14,7 +16,7 @@ function Navigation() {
   return (
     <nav className="navigation">
       <div className="navigation__inner">
-        <NavLink to="/">{translation.navigation.home}</NavLink>
+        <NavLink to="/" exact>{translation.navigation.home}</NavLink>
         <NavLink to="/contracts">{translation.navigation.contracts}</NavLink>
         <NavLink to="/bonuses">{translation.navigation.bonuses}</NavLink>
         <NavLink to="/top">{translation.navigation.top}</NavLink>
@@ -26,18 +28,20 @@ function Navigation() {
   )
 }
 
-function NavLink(props: { to: string, newby?: boolean, children?: any }) {
+function NavLink(props: { to: string, newby?: boolean, exact?: boolean, icon?: string, children?: any }) {
   return (
     <RouteLink
       to={{
         pathname: props.to,
         state: {
-          referrer: window.location
+          // referrer: window.location
         }
       }}
+      exact={props.exact}
       className="navigation__link"
       activeClassName="navigation__link--active"
     >
+      {props.icon && <Icon name={props.icon} />}
       {props.children}
       {props.newby && <NewbyMark />}
     </RouteLink>

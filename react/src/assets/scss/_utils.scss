@@ -14,11 +14,39 @@
   z-index: $z-index;
 }
 
-@mixin font($size, $weight: null) {
-  font: {
-    size: $size;
-    weight: $weight;
+@mixin font($size: null, $weight: null, $line-height: null) {
+  @if ($size == 1em or $size == 12px) {
+    font: {
+      weight: $weight;
+    }
+  } @else {
+    font: {
+      size: $size;
+      weight: $weight;
+    }
   }
+  line-height: $line-height;
+}
+
+@mixin display($display, $content, $align: null, $justify: null) {
+  display: $display;
+  @if ($align == $justify) {
+    #{place- + $content}: $align;
+  } @else {
+    #{align- + $content}: $align;
+    #{justify- + $content}: $justify;
+  }
+}
+
+@mixin grid($gap, $rows: null, $columns: null) {
+  display: grid;
+  grid: {
+    template: {
+      rows: $rows;
+      columns: $columns;
+    }
+  }
+  gap: $gap;
 }
 
 @mixin flex-centered {
@@ -66,5 +94,5 @@
 // Color
 
 @function color($color) {
-  @return var(--color- + $color);
+  @return var(--hsl- + $color);
 }

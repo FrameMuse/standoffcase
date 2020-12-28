@@ -3,7 +3,37 @@
 ** Full License is in the root directory
 */
 
+#svg-icon {
+  $size: var(--icon-size);
+  width: $size;
+  height: $size;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
 .svg-cross {
   stroke: #bad5f2;
   stroke-linecap: round;
+}
+
+.svg-bell {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svg-exit {
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 2;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+}
+
+.svg-triangle {
+  fill: none;
+  stroke: #3248d3;
+  stroke-width: 5;
 }

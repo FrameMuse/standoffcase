@@ -1,5 +1,10 @@
-import { useState } from "react";
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
 import { IndexedArray } from "./interfaces/Array";
+import { RegularObject } from "./interfaces/Object";
 
 /*
 
@@ -105,13 +110,15 @@ export function IndexArray(array: Array<object>, extra?: object): IndexedArray {
     return array.map((item, index) => ({ ...item, ...extra, index }))
 }
 
-export function CreateQuery(QueryObject: any): string {
-    if (!QueryObject) return ""
+export function CreateQuery(QueryObject: RegularObject): string {
+    if (!QueryObject) {
+        throw new Error("QueryObject is empty")
+    }
+
     const QueryKeys = Object.keys(QueryObject)
-    const QueryArray = QueryKeys.map(function (key: any) {
-        let value: any = QueryObject[key]
-        if (!value) return
-        return escape(key) + '=' + escape(value)
+    const QueryArray = QueryKeys.map(function (key) {
+        let value = QueryObject[key]
+        return value ? escape(key) + '=' + escape(value) : ""
     })
 
     return QueryArray.filter(query => query).join('&')
