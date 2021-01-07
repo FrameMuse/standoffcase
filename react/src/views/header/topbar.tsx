@@ -6,9 +6,9 @@
 import React from 'react'
 import LangSelector from '../../app/components/UI/LangSelector'
 import Logo from '../../app/components/UI/Logo'
+import TopbarProfile from './topbar_profile'
 // SCSS
 import '../../assets/scss/views/topbar.scss'
-import TopbarProfile from './topbar_profile'
 
 function Topbar() {  
   return (

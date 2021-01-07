@@ -1,0 +1,94 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+$weaponSize: 18em;
+$weaponPadding: 1.5em;
+// Colors
+// $weaponPurple:
+
+.weapon {
+  width: $weaponSize;
+  // height: $weaponSize * 0.75;
+
+  background: #111519 url("../../svg/weapon-bg.svg") no-repeat center/300%;
+  border-radius: 0.5em;
+
+  --rariry-color: purple;
+}
+
+.weapon__layout {
+  @include display(grid, items, center);
+  padding: $weaponPadding;
+}
+
+// Top
+
+.weapon__top {
+  display: flex;
+}
+
+.weapon__price {
+  @include font($weight: 600);
+  padding: 0.75em;
+  background: color(Green-1);
+  border-radius: 0.5em;
+}
+
+// Image
+
+.weapon-image {
+  @include display(grid, items, center, center);
+  margin-top: 1em;
+}
+
+.weapon-image__triangle {
+  --icon-size: #{$weaponSize / 3};
+  color: var(--rariry-color);
+  filter: drop-shadow(0 4px 8px)
+}
+
+.weapon-image__image {
+  position: absolute;
+  width: 90%;
+}
+
+// Bottom
+
+.weapon__bottom {
+  @include display(flex, content, null, space-between);
+  align-items: flex-end;
+}
+
+.weapon__label {
+  @include grid(0.5em);
+  
+}
+
+.weapon__name {
+  @include font(1.25em, 600);
+  color: color(Blue-2);
+}
+
+.weapon__skin {
+  @include font(1.25em, 600);
+}
+
+.weapon__rarity {
+  display: flex;
+  color: var(--rariry-color);
+
+  svg {
+    fill: currentColor;
+    margin-left: 4px;
+
+    :first-child {
+      margin-left: unset;
+    }
+  }
+
+  --icon-size: 1em;
+}

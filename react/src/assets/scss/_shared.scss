@@ -5,9 +5,12 @@
 
 @import "./utils";
 
-@mixin indent($paddingTopBottom: 0, $margin: null) {
+@mixin indent($paddingTopBottom: 0, $marginTop: null, $marginBottom: null) {
   padding: $paddingTopBottom 5em;
-  margin: $margin;
+  margin: {
+    top: $marginTop;
+    bottom: $marginBottom;
+  }
 }
 
 @mixin label {

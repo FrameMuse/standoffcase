@@ -10,19 +10,30 @@
   // box-shadow: 0 0 0.25em color(Broom);
   @include border-radius-coll(0.75em);
 
-  @at-root &--green {
-    background: linear-gradient(to right, #63c93f, #52a635);
+  &--green {
+    background: gradient(Green);
   }
 
-  @at-root &--yellow {
+  &--yellow {
     background: color(Broom);
     .button__text {
       color: color(Blue-4);
     }
   }
+
+  &--magic {
+    padding: 1.5em 5em;
+    box-shadow: 0 0 12px -2px var(--hsl-Broom);
+
+    .button__text {
+      @include font(1.25em, 800);
+    }
+  }
 }
 
 .button__text {
-  @include font(1.25em, 800);
+  // @include font(1.25em, 800);
+  @include font(14px, 600);
+  // letter-spacing: 0.5px;
   text-align: center;
 }

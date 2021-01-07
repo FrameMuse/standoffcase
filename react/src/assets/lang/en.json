@@ -17,6 +17,14 @@
   },
   "views": {
     "home": {
+      "menu": {
+        "summer_pack": "Summer pack",
+        "unique_pack": "Unique pack",
+        "custom_pack": "Custom pack",
+        "youtubers_pack": "Youtubers pack",
+        "regular_pack": "Regular pack",
+        "bonus_pack": "Bonus pack"
+      },
       "banners": [
         {
           "title": "Battle pass",
@@ -26,7 +34,11 @@
           "title": "Demo-mode",
           "desc": "Try all the fetures of our website just for free"
         }
-      ]
+      ],
+      "filters": {
+        "search": "Search for case name...",
+        "checkbox": "Only cases with bonuses"
+      }
     }
   }
 }

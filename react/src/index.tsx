@@ -5,8 +5,12 @@
 
 import React from "react";
 import ReactDOM from "react-dom";
-import App from "./views/App";
+import App from "./app/Master";
 import * as serviceWorker from "./serviceWorker.js"
+// Smooth Scroll enabling for IOS
+import smoothscroll from 'smoothscroll-polyfill';
+// kick off the polyfill!
+smoothscroll.polyfill();
 // Render App
 ReactDOM.render(<App />, document.getElementById("app"))
 // If you want your app to work offline and load faster, you can change

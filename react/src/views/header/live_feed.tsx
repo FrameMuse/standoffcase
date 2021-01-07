@@ -19,7 +19,7 @@ function LiveFeed() {
     <div className="live-feed">
       <div className="live-feed__header">
         <span className="live-feed__status" />
-        <h2 className="live-feed__title">Live-лента</h2>
+        <h3 className="live-feed__title">Live-лента</h3>
       </div>
       <div className="live-feed__container">
         {[...Array(20)].map((_, key) => (

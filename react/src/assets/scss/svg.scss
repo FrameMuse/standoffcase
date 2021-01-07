@@ -3,6 +3,8 @@
 ** Full License is in the root directory
 */
 
+@import "shared";
+
 #svg-icon {
   $size: var(--icon-size);
   width: $size;
@@ -34,6 +36,27 @@
 
 .svg-triangle {
   fill: none;
-  stroke: #3248d3;
-  stroke-width: 5;
+  // stroke: #3248d3;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.svg-search {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svg-checkmark {
+  fill: currentColor;
+}
+
+.svg-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

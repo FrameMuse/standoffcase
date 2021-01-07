@@ -150,6 +150,35 @@ export function qsort(arr: Array<number>): Array<number> {
     return [...qsort(left), pivot, ...qsort(right)];
 }
 
+export function *getStepGenerator(max: number, callback: (step: number | null) => void) {
+    while (true) {
+        for (let step = 0; step <= max; step++) {
+            if ((yield) === "rewind") {
+                step = 0
+                callback(null)
+                break
+            }
+            yield step
+            callback(step)
+        }
+    }
+
+}
+
+/**
+ * 
+ * @param t current time
+ * @param b start value
+ * @param c change in value
+ * @param d duration
+ */
+export function easeInOutQuad(t: number, b: number, c: number, d: number) {
+  t /= d/2;
+  if (t < 1) return c/2*t*t + b;
+  t--;
+  return -c/2 * (t*(t-2) - 1) + b;
+}
+
 
 export const scrollDown = (element: any) => element && element.scrollBy(0, 10 ** 10);
 export const sliceTime = (created_at: any) => created_at.slice(11, 17);
@@ -167,11 +196,11 @@ export function unescapeHTMLEnteries(chars: string) {
  * Creates class with modifiers
  * 
  * Join modifiers with className and returns one
- * @param className 
- * @param modifiers 
+ * @param className - origin class
+ * @param modifiers - class modifiers
  */
-export function classWithModifiers(className: string, modifiers: Array<string>) {
-    if (modifiers.length === 0) {
+export function classWithModifiers(className: string, modifiers: Array<string | number> | undefined) {
+    if (!modifiers || modifiers.length === 0) {
         return className
     }
 

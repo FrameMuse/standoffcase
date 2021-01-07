@@ -68,4 +68,45 @@ function Button(props: ButtonProps) {
   )
 }
 
+// class KeyDownController {
+//   private keys: RegularObject = {}
+//   private onlySingle: boolean
+//   private onlyTrusted: boolean
+//   private callback(Key: object) {}
+//   private handler(event: KeyboardEvent) {
+//     const { key, repeat, ctrlKey, shiftKey, isTrusted } = event
+//     // event.preventDefault()
+//     // Boolean either 0 or 1 and it can be compared, so...
+//     // If onlySignle is 0, will pass anyway
+//     // If onlySignle is 1, will pass only when repeat is 1
+//     if (repeat >= this.onlySingle && isTrusted >= this.onlyTrusted) {
+//       const Key = this.keys[key]
+
+//       if (ctrlKey >= Key.ctrl && shiftKey >= Key.shift) { 
+//         if (key === Key.name) {
+//           this.callback(Key)
+//         }
+//       }
+//     }
+//   }
+
+//   public addKey(name: string, ctrl?: boolean, shift?: boolean) {
+//     this.keys[name] = { name, ctrl, shift }
+//   }
+
+//   public subscribe(callback: (Key: object) => void, element) {
+//     this.callback = callback
+//     (element || window).addEventListener("keydown", event => this.handler(event))
+//   }
+
+//   public unsubscribe() {
+//     window.removeEventListener("keydown", event => this.handler(event))
+//   }
+
+//   public constructor(onlyTrusted = true, onlySingle = true) {
+//     this.onlySingle = onlySingle
+//     this.onlyTrusted = onlyTrusted
+//   }
+// }
+
 export default Button

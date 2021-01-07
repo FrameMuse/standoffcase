@@ -96,3 +96,7 @@
 @function color($color) {
   @return var(--hsl- + $color);
 }
+
+@function gradient($color) {
+  @return var(--gradient- + $color);
+}
