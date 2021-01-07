@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import Fetch from "./Fetch"
+import Fetch from "../../controllers/Fetch"
 import { PureComponent } from "react"
-import { RegularObject } from "../../resources/interfaces/Object"
+import { RegularObject } from "../../../resources/interfaces/Object"
 
 interface PagingComponentState<DataType> extends RegularObject {
   isLoaded: boolean | null;
