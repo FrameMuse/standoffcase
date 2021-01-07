@@ -6,10 +6,11 @@
 :root {
     /* Colors */
     /* Jade */
-    --hue-Jade: 105;
-    --hsl-Jade: hsl(var(--hue-Jade), 50%, 60%);
-    --hsl-Jade-1: hsl(var(--hue-Jade), 50%, 45%);
-    --hsl-Jade-2: hsl(var(--hue-Jade), 30%, 30%);
+    --hue-Green: 105;
+    --hsl-Green-1: hsl(var(--hue-Green), 60%, 55%);
+    --hsl-Green-2: hsl(var(--hue-Green), 50%, 45%);
+    --hsl-Green-3: hsl(var(--hue-Green), 30%, 30%);
+    --hsl-Green-4: hsl(var(--hue-Green), 30%, 30%);
     /* Licorice */
     --hue-Licorice: 210;
     --hsl-Licorice: hsl(var(--hue-Licorice), 20%, 20%);
@@ -28,6 +29,8 @@
     --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 45%);
     --hsl-Blue-3: hsl(var(--hue-Blue), 20%, 20%);
     --hsl-Blue-4: hsl(var(--hue-Blue), 20%, 10%);
+    /* Gradients */
+    --gradient-Green: linear-gradient(to right, var(--hsl-Green-1), var(--hsl-Green-2));
     /* hr */
     --hsl-hr: hsl(var(--hue-Blue), 20%, 25%);
     /* rest */
