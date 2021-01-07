@@ -13,7 +13,7 @@ import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 function WeaponPreview(props: WeaponPreviewProps) {
   return (
     <div className="weapon-preview">
-      <TriangleSVG className={classWithModifiers("weapon-preview__rarity", [props.rarity])} />
+      <TriangleSVG className={classWithModifiers("weapon-preview__rarity", props.rarity && [props.rarity])} />
       <img src={props.image} alt="weapon preview" className="weapon-preview__image" />
       <span className="weapon-preview__title">{props.title}</span>
     </div>
