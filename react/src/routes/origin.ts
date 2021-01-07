@@ -1,0 +1,11 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import { Route, view } from "../app/Router"
+
+Route.path("/", view("home"), ["ExactPath"])
+Route.path("/case/:caseId", view("case"), ["ExactPath"])
+Route.path("/wheel/:wheelId", view("wheel"), ["ExactPath"])
+// Route.path("/faq", view("faq"))
