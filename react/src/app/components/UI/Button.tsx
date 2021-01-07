@@ -8,9 +8,12 @@ import { classWithModifiers } from "../../../resources/utils"
 import "../../../assets/scss/components/button.scss"
 
 interface ButtonProps {
-  type?: "left-coll" | "right-coll"
-  color?: "green" | "blue"
+  type?: "magic" | "left-coll" | "right-coll"
+  color?: "green" | "blue" | "yellow"
+  keyPress?: string
   children: any
+  disabled?: boolean
+  className?: string
   onClick?: Function
 }
 
@@ -26,7 +29,9 @@ function Button(props: ButtonProps) {
   }
 
   return (
-    <button className={classWithModifiers("button", modifiers)} onClick={() => props.onClick && props.onClick()}>
+      disabled={props.disabled}
+      className={props.className ? BasicClassName + " " + props.className : BasicClassName}
+      onClick={event => props.onClick && props.onClick(event)}
       <span className="button__text">{props.children}</span>
     </button>
   )
