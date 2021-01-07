@@ -4,5 +4,10 @@
     "en": "English"
   },
   "activeLangs": ["ru", "en"],
-  "default": "ru"
+  "default": "ru",
+  "defaultCurrency": {
+    "name": "rub",
+    "symbol": "₽",
+    "convertion": 1
+  }
 }

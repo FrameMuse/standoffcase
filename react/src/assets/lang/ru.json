@@ -1,6 +1,11 @@
 {
   "lang": "Русский",
   "langCode": "ru",
+  "currency": {
+    "name": "rub",
+    "symbol": "₽",
+    "convertion": 1
+  },
   "navigation": {
     "home": "Кейсы",
     "contracts": "Контракты",

@@ -1,6 +1,11 @@
 {
   "lang": "English",
   "langCode": "en",
+  "currency": {
+    "name": "usd",
+    "symbol": "$",
+    "convertion": 0.0135
+  },
   "navigation": {
     "home": "Home",
     "contracts": "Contracts",
