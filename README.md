@@ -19,3 +19,13 @@ remember_token - токен пользователя
 created_at - дата создания пользователя
 
 updated_at - дата редактирования пользователя
+
+### LINKS
+
+/auth/vk - Авторизация через ВК
+
+/auth/twitch - Авторизация через Twitch
+
+/auth/youtube - Авторизация через Google
+
+/auth/logout - Выход с сайта
