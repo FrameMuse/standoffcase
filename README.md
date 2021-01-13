@@ -20,6 +20,13 @@ created_at - дата создания пользователя
 
 updated_at - дата редактирования пользователя
 
+
+
+
+
+
+
+
 ### Данные Items
 
 id - ID предмета 
@@ -39,6 +46,80 @@ contract_block - блокировка предмета в контрактах
 created_at - дата создания предмета
 
 updated_at - дата редактирования предмета
+
+
+
+
+
+
+
+
+### Данные CASES
+
+id - ID кейса 
+
+invisible_case - скрытие кейсы
+
+case_index - порядочный номер кейса
+
+case_theme_id	- серия кейса для группировки
+
+name - название кейса
+
+discount - скидка
+
+price	- стоимость без скидки
+
+is_boost - ???
+
+case_opened	- кол-во открытий
+
+case_get - ???
+
+case_youtubers_opened	- кол-во открытий ютубером
+
+arcane - регулировка шанса на выпадение arcane
+
+common - регулировка шанса на выпадение common
+
+epic - регулировка шанса на выпадение epic
+
+legendary - регулировка шанса на выпадение legendary
+
+rare - регулировка шанса на выпадение rare
+
+uncommon - регулировка шанса на выпадение uncommon
+
+unique_boost - ???
+
+max_count	double - ???
+
+max_price	double - ???
+
+unique_chance - ???
+
+unique_sum - ???
+
+is_free	- бесплатный или платный кейс
+
+points - ???
+
+bonus - ???
+
+bonus_desc - ???
+
+created_at - дата создания кейса
+
+updated_at - дата редактирования кейса
+
+
+
+
+
+
+
+
+
 
 ### LINKS
 
