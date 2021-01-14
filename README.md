@@ -124,6 +124,24 @@ updated_at - дата редактирования кейса
 
 
 
+### Данные СaseТhemes
+
+id
+
+invisible	- Отображение
+
+theme	- Название
+
+color	- цвет
+
+index	- порядковый номер для отображения
+
+created_at
+
+updated_at
+
+
+
 
 
 ### Данные CaseItem
