@@ -12,11 +12,15 @@
 
 ### API CASE
 
-/api/case/list - Список кейсов и тем
+GET /api/case/list - Список кейсов и тем
 
-/api/case/get/{id} - Информация о кейсе
+GET /api/case/get/{id} - Информация о кейсе
 
-/api/case/open/{id}/{multiplier} - Открыть кейс
+POST /api/case/open/{id}/{multiplier} - Открыть кейс
+
+### API ITEM
+
+POST /api/item/sell - Информация о кейсе (items)
 
 
 ### Данные Users
