@@ -20,7 +20,8 @@ POST /api/case/open/{id}/{multiplier} - Открыть кейс
 
 ### API ITEM
 
-POST /api/item/sell - Информация о кейсе (ids)
+POST /api/item/sell - Продажа предметов (ids - array, type - all(Продажа всех предметов, ids отправлять не нужно) or ids(Продажа предметов по id, ids отправлять нужно))
+
 
 
 ### Данные Users
