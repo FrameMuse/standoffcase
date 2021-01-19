@@ -1,5 +1,24 @@
 # StandoffCase
 
+### LINKS
+
+/auth/vk - Авторизация через ВК
+
+/auth/twitch - Авторизация через Twitch
+
+/auth/youtube - Авторизация через Google
+
+/auth/logout - Выход с сайта
+
+### API CASE
+
+/api/case/list - Список кейсов и тем
+
+/api/case/get/{id} - Информация о кейсе
+
+/api/case/open/{id}/{multiplier} - Открыть кейс
+
+
 ### Данные Users
 
 id - ID Пользователя 
@@ -167,12 +186,4 @@ updated_at - дата редактирования предмета в кейс�
 
 
 
-### LINKS
 
-/auth/vk - Авторизация через ВК
-
-/auth/twitch - Авторизация через Twitch
-
-/auth/youtube - Авторизация через Google
-
-/auth/logout - Выход с сайта
