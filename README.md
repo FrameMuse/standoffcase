@@ -20,7 +20,7 @@ POST /api/case/open/{id}/{multiplier} - Открыть кейс
 
 ### API ITEM
 
-POST /api/item/sell - Информация о кейсе (items)
+POST /api/item/sell - Информация о кейсе (ids)
 
 
 ### Данные Users
