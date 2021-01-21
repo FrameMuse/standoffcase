@@ -13,6 +13,7 @@ import { ClientContextProvider } from "react-fetching-library";
 // SCSS
 import "../assets/scss/base.scss";
 import "../assets/scss/svg.scss";
+import "../assets/scss/icons.scss";
 import { ClientAPI } from "./api/client";
 
 const Header = React.lazy(() => import("../views/header"))
@@ -37,8 +38,6 @@ export default function App() {
           <ClientContextProvider client={ClientAPI}>
             <Header />
             <Suspense fallback="penis">
-              <Router loginByPassword="Пенисы на дороге не валяются" /> 
-            <Router loginByPassword="Пенисы на дороге не валяются" /> 
               <Router loginByPassword="Пенисы на дороге не валяются" /> 
             </Suspense>
             <Footer />
