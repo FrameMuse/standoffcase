@@ -5,8 +5,6 @@
 
 @import "../shared";
 
-$weaponSize: 18em;
-$weaponPadding: 1.5em;
 // Colors
 // $weaponPurple:
 
@@ -14,7 +12,7 @@ $weaponPadding: 1.5em;
   width: $weaponSize;
   // height: $weaponSize * 0.75;
 
-  background: #111519 url("../../svg/weapon-bg.svg") no-repeat center/300%;
+  background: #111519 url("../../svg/shape-bg.svg") no-repeat center/300%;
   border-radius: 0.5em;
 
   --rariry-color: purple;
@@ -34,8 +32,12 @@ $weaponPadding: 1.5em;
 .weapon__price {
   @include font($weight: 600);
   padding: 0.75em;
-  background: color(Green-1);
+  background: color(Blue-3);
   border-radius: 0.5em;
+
+  &--green {
+    background: color(Green-1);
+  }
 }
 
 // Image
@@ -48,7 +50,8 @@ $weaponPadding: 1.5em;
 .weapon-image__triangle {
   --icon-size: #{$weaponSize / 3};
   color: var(--rariry-color);
-  filter: drop-shadow(0 4px 8px)
+  filter: drop-shadow(0 4px 8px);
+  will-change: filter;
 }
 
 .weapon-image__image {
