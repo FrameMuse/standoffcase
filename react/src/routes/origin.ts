@@ -8,4 +8,4 @@ import { Route, view } from "../app/Router"
 Route.path("/", view("home"), ["ExactPath"])
 Route.path("/case/:caseId", view("case"), ["ExactPath"])
 Route.path("/wheel/:wheelId", view("wheel"), ["ExactPath"])
-// Route.path("/faq", view("faq"))
+Route.path("/upgrade", view("upgrade"), ["ExactPath"])

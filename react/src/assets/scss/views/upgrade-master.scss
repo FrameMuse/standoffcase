@@ -1,0 +1,234 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.upgrade {
+  @include indent(2.5em);
+}
+
+.upgrade__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Weapon */
+
+.upgrade-weapon {
+  display: grid;
+  justify-items: center;
+}
+
+.upgrade-weapon__title {
+  @include font(1.25em, 600);
+  color: color(Blue-1);
+
+  em {
+    color: white;
+  }
+}
+
+.upgrade-weapon__container {
+  display: grid;
+  justify-items: center;
+
+  margin-top: 2.5em;
+}
+
+.upgrade-weapon__podium {
+  width: 35em;
+  height: 18em;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.upgrade-weapon__rarity {
+  position: absolute;
+  --icon-size: 10em;
+  color: #3b4b5c;
+  filter: drop-shadow(0 0 1.5em #3b4b5c)
+}
+
+.upgrade-weapon__image {
+  position: absolute;
+  top: 0.5em;
+  max-width: 75%;
+  filter: drop-shadow(0 0.5em 0.5em rgba(0, 0, 0, 0.5)) grayscale(1) opacity(0.5) brightness(0.75) sepia(1) hue-rotate(175deg) saturate(0.75);
+}
+
+.upgrade-weapon__name {
+  position: absolute;
+  bottom: 4rem;
+
+  @include font(1.5em, 700);
+  color: color(Blue-1);
+
+  &--filled {
+    color: white;
+  }
+}
+
+.upgrade-weapon__text {
+  @include font(1.25em, 600, 1.25);
+  color: color(Blue-1);
+  // margin-top: 1rem;
+  text-align: center;
+}
+
+.upgrade__actions {
+  display: grid;
+  row-gap: 2.5em;
+  justify-items: center;
+  margin-top: 2.5em;
+}
+
+.upgrade-circle {
+  $size: 25em;
+  $padding: 2.5em;
+  $border-width: 2.5em;
+
+  --circle-filled: 0;
+  --circle-border-color-1: #1e252c;
+  --circle-border-color-2: #1e252c;
+
+  $border-background: var(--circle-border-color-1);
+  $border-default-background: var(--circle-border-color-2);
+  $filled: var(--circle-filled);
+
+  width: $size + $padding * 2;
+  height: $size + $padding * 2;
+
+  padding: $padding;
+  background: #111519 url("../../svg/shape-bg.svg") no-repeat center/300%;
+  border-radius: 100%;
+  box-shadow: inset 0 0 1.5em 1.5em hsla(210, 35%, 10%, 0.4);
+
+  &--running {
+    --circle-border-color-1: #{color(Red-2)};
+    --circle-border-color-2: #{color(Green-2)};
+  }
+
+  @mixin pseudo {
+    content: "";
+    position: absolute;
+    @content;
+    width: $size;
+    height: $size;
+
+    border: $border-width solid $border-background;
+    border-radius: 100%;
+    clip: rect(0, $size / 2, $size, 0);
+    will-change: transform;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: $size;
+    height: $size;
+    border: $border-width solid $border-default-background;
+    border-radius: 100%;
+  }
+  
+  &__left {
+    position: absolute;
+    width: $size;
+    height: $size;
+    clip: rect(0, $size, $size, $size / 2);
+  }
+
+  &__left::before {
+    @include pseudo {
+      transform: rotate(calc(3.6deg * #{$filled}));
+      transition: transform 200ms;
+    }
+  }
+
+  &--half &__left::before {
+    transform: rotate(180deg);
+  }
+
+  &__right {
+    position: absolute;
+    width: $size;
+    height: $size;
+    clip: rect(0, $size / 2, $size, 0);
+    // display: none;
+    opacity: 0;
+  }
+
+  &--half &__right::before {
+    @include pseudo {
+      transform: rotate(calc(3.6deg * #{$filled}));
+      transition: transform 200ms 200ms;
+    }
+  }
+
+  &--half &__right {
+    // display: unset;
+    opacity: 1;
+    transition: opacity 0s 200ms;
+  }
+}
+
+.upgrade-circle__inner {
+  display: grid;
+  row-gap: 2em;
+  align-content: center;
+  place-items: center;
+  padding: 5em;
+  width: 100%;
+  height: 100%;
+}
+
+.upgrade-circle__arrow {
+  position: absolute;
+
+  display: grid;
+  align-content: baseline;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  &--running {
+    animation: rotate 12s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  }
+
+  &::before {
+    content: "";
+    top: 1.5em;
+
+    $size: 2em;
+    $color: color(Broom);
+
+    border-left: $size * 0.6 solid transparent;
+    border-right: $size * 0.6 solid transparent;
+    border-bottom: $size solid $color;
+
+    filter: drop-shadow(0 0 1em $color);
+  }
+}
+
+.upgrade-circle__chance {
+  @include font(4em, 800);
+}
+
+.upgrade-circle__text {
+  @include font(1.25em, 700, 1.25);
+  color: color(Blue-1);
+  text-align: center;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(2290deg);
+  }
+}
