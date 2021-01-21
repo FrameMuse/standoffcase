@@ -17,14 +17,22 @@
     /* Broom */
     --hue-Broom: 54;
     --hsl-Broom: hsl(var(--hue-Broom), 85%, 55%);
-    /* Persian Red */
-    --hue-Persian-Red: 210;
-    --hsl-Persian-Red: hsl(var(--hue-Persian-Red), 65%, 50%);
+    /* Red */
+    --hue-Red: 0;
+    --hsl-Red-1: hsl(var(--hue-Red), 65%, 50%);
+    --hsl-Red-2: hsl(var(--hue-Red), 50%, 50%);
+    --hsl-Red-3: hsl(var(--hue-Red), 35%, 35%);
     /* White */
-    --hue-White: 210;
+    --hue-White: 255;
     --hsl-White: hsl(var(--hue-White), 0%, 100%);
+    /* Dark */
+    --hue-Dark: 210;
+    --hsl-Dark: hsl(var(--hue-Dark), 18%, 8%);
+    /* Black */
+    --hue-Black: 0;
+    --hsl-Black: hsl(var(--hue-Black), 0%, 0%);
     /* Blue */
-    --hue-Blue: 210;
+    --hue-Blue: 213;
     --hsl-Blue-1: hsl(var(--hue-Blue), 70%, 85%);
     --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 45%);
     --hsl-Blue-3: hsl(var(--hue-Blue), 20%, 20%);
@@ -32,7 +40,7 @@
     /* Gradients */
     --gradient-Green: linear-gradient(to right, var(--hsl-Green-1), var(--hsl-Green-2));
     /* hr */
-    --hsl-hr: hsl(var(--hue-Blue), 20%, 25%);
+    --hsl-hr: hsl(var(--hue-Blue), 20%, 15%);
     /* rest */
     --icon-size: 2rem;
     --scrollbar-size: 4px;
@@ -55,26 +63,33 @@ body {
 ::-webkit-scrollbar {
     width: var(--scrollbar-size);
     height: var(--scrollbar-size);
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--color-dark);
+    background: transparent;
     border-radius: 10em;
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--color-lightGray);
+    background: var(--hsl-Blue-3);
     border-radius: 10em;
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-corner {
-    background: var(--color-dark);
+    background: transparent;
 }
 
 /* Default */
+
+textarea {
+    appearance: none;
+    outline: none;
+    font: inherit;
+    line-height: 1;
+}
 
 button, input {
     font: inherit;
@@ -137,7 +152,7 @@ a.ghost {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 5;
+    /* z-index: 5; */
     border-bottom-color: transparent;
 }
 
