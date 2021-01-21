@@ -43,7 +43,7 @@ POST /api/item/sell - Продажа предметов (ids - array, type - all
 
 GET /api/user/info - Получить инфорамацию пользователя
 
-GET /api/user/inventory - Получить инвентарь пользователя
+GET /api/user/inventory/{type} - Получить инвентарь пользователя (type = active или history)
 
 
 
