@@ -7,7 +7,7 @@ import { PureComponent } from "react"
 import { ViewProps } from "../../resources/interfaces/router"
 import Button from "../../app/components/UI/Button"
 import Selector, { OnSelectOption } from "../../app/components/UI/Selector"
-import Weapon from "../../app/components/UI/Weapon"
+import Weapon from "../../app/components/Standoff/Weapon"
 import Price from "../../app/helpers/Price"
 // SVG
 import "../../assets/scss/views/case-page.scss"
@@ -20,13 +20,15 @@ interface CasePagePoprs {
 
 interface CasePageState {
   status: CasePageStatus
+  indent: string
   openAmount: number
 }
 
-class CasePage extends PureComponent<ViewProps & CasePagePoprs, CasePageState> {
+class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
 
   initialState: CasePageState = {
     status: "waiting",
+    indent: "50%",
     openAmount: 1
   }
 
@@ -101,12 +103,12 @@ class CasePage extends PureComponent<ViewProps & CasePagePoprs, CasePageState> {
   }
 
   renderScrolling() {
-    const { openAmount } = this.state
+    const { openAmount, indent } = this.state
     return (
       <div className="case-page-scroll">
         {[...Array(openAmount)].map((_, key) => (
           <div className="case-page-scroll__section" key={key}>
-            <div className="case-page-scroll__inner" onTransitionEnd={() => this.onAnimationEnd()} onAnimationStart={() => this.onAnimationStart()} onAnimationEnd={() => this.onAnimationEnd()}>
+            <div className="case-page-scroll__inner" style={{ "--x-indent": indent } as any} onTransitionEnd={() => this.onAnimationEnd()} onAnimationStart={() => this.onAnimationStart()} onAnimationEnd={() => this.onAnimationEnd()}>
               {[...Array(35)].map((_, key) => (
                 <Weapon
                   key={key}

@@ -3,24 +3,26 @@
 ** Full License is in the root directory
 */
 
-import CasePreview, { CasePreviewType } from "./CasePreview";
+import useTranslation from "../../resources/hooks/useTranslation";
+import { CasesListProps } from "../../resources/interfaces/case";
+import CasePreview from "./CasePreview";
 
-export interface CasesList {
-  title: string;
-  desc: string;
-  cases: CasePreviewType[];
-}
-export default function CasesList(props: CasesList) {
+export default function CasesList(props: CasesListProps) {
+  const { themes, cases } = useTranslation()
+  const themeTranslation = (themes as any)[props.theme] || {}
   return (
     <div className="cases-list">
       <div className="cases-list__header">
-        <h2 className="cases-list__title">{props.title}</h2>
-        <p className="cases-list__desc">{props.desc}</p>
+        <h2 className="cases-list__title">{themeTranslation.title}</h2>
+        <p className="cases-list__desc">{themeTranslation.desc}</p>
       </div>
       <div className="cases-list__container">
-        {props.cases.map((caseProps, key) => (
-          <CasePreview key={"case_preview_" + key} {...caseProps} />
-        ))}
+        {props.cases.map((caseProps, key) => {
+          const caseTranslation = (cases as any)[caseProps.id]
+          return (
+            <CasePreview key={"case_preview_" + key} {...caseTranslation} {...caseProps} />
+          )
+        })}
       </div>
     </div>
   );

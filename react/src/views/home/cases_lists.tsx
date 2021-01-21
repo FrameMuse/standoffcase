@@ -4,10 +4,11 @@
 */
 
 import Price from "../../app/helpers/Price"
+import CasesList from "./CasesList"
+import { CasePreviewType, CasesListProps } from "../../resources/interfaces/case"
+// import { CasePreviewType } from "./CasePreview"
 // SCSS
 import "../../assets/scss/views/cases-lists.scss"
-import CasesList from "./CasesList"
-import { CasePreviewType } from "./CasePreview"
 
 const TestCasePreview: CasePreviewType = {
   id: "vagina",
@@ -17,10 +18,11 @@ const TestCasePreview: CasePreviewType = {
   oldPrice: new Price(590)
 }
 
-function CasesLists() {
+function CasesLists({ lists }: { lists?: CasesListProps[] }) {
   return (
     <div className="cases-lists">
-      <CasesList
+      {lists?.map(list => <CasesList key={"cases_list_id_" + list.id} {...list} />)}
+      {/* <CasesList
         title="Летняя серия"
         desc="Получай дополнительный опыт за открытие весенней коллекции"
         cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
@@ -44,7 +46,7 @@ function CasesLists() {
         title="Летняя серия"
         desc="Получай дополнительный опыт за открытие весенней коллекции"
         cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      />
+      /> */}
     </div>
   )
 }

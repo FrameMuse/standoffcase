@@ -4,16 +4,8 @@
 */
 
 import { Link } from "react-router-dom"
-import Price from "../../app/helpers/Price"
 import useTranslation from "../../resources/hooks/useTranslation"
-
-export interface CasePreviewType {
-  id: string | number
-  title: string
-  image: string
-  price: Price
-  oldPrice: Price
-}
+import { CasePreviewType } from "../../resources/interfaces/case"
 
 export default function CasePreview(props: CasePreviewType) {
   useTranslation()
@@ -23,10 +15,10 @@ export default function CasePreview(props: CasePreviewType) {
       <div className="case-preview__title">{props.title}</div>
       <div className="case-preview__bottom">
         <div className="case-preview__price">
-          <span className="case-preview__text">{props.price.toString()}</span>
+          <span className="case-preview__text">{props.price.toPrice()}</span>
         </div>
         <div className="case-preview__old-price">
-          <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toString()}</span>
+          <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toPrice()}</span>
         </div>
       </div>
       <Link className="ghost" to={"/case/" + props.id} />

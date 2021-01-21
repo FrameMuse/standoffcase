@@ -8,17 +8,17 @@
   },
   "navigation": {
     "home": "Кейсы",
-    "contracts": "Контракты",
+    "contract": "Контракт",
     "bonuses": "Бонусы",
     "top": "Топ",
     "fights": "Сражения",
-    "faq": "FAQ",
+    "support": "Поддержка",
     "battle_pass": "Сезонный пропуск"
   },
   "views": {
     "home": {
       "menu": {
-        "summer_pack": "Летняя серия",
+        "unique": "Летняя серия",
         "unique_pack": "Уникальная серия",
         "custom_pack": "Наши сборки",
         "youtubers_pack": "Кейсы ютуберов",
@@ -41,7 +41,16 @@
       }
     }
   },
-  "": {
-    
+  "themes": {
+    "unique": {
+      "title": "Летняя серия",
+      "desc": "Получай дополнительный опыт за открытие весенней коллекции"
+    }
+  },
+  "cases": {
+    "18": {
+      "title": "Спасение",
+      "image": "/assets/images/case.png"
+    }
   }
 }

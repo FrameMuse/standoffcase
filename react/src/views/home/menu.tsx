@@ -10,25 +10,33 @@ import { classWithModifiers } from "../../resources/utils"
 import "../../assets/scss/views/home-menu.scss"
 
 interface MenuProps {
-  default: string
+  themes?: string[]
+  defaultTopic: string
 }
 
-export default function Menu(props: MenuProps) {
+export default function Menu({ defaultTopic, themes }: MenuProps) {
   const translation = useTranslation()
   const menu = translation.views.home.menu
-  const menuKeys = Object.keys(menu)
   return (
     <div className="home-menu">
       <div className="home-menu__inner">
-        {menuKeys.map(key => {
+        {themes?.map(topic => {
+          const active = defaultTopic === topic ? ["active"] : []
+          return (
+            <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", active)}>
+              <span className="home-menu__text">{(menu as RegularObject)[topic]}</span>
+            </div>
+          )
+        })}
+        {/* {menuKeys.map(key => {
           const item = (menu as RegularObject)[key]
-          const active = props.default === key ? ["active"] : []
+          const active = defaultTopic === key ? ["active"] : []
           return (
             <div key={key} className={classWithModifiers("home-menu__item", active)}>
               <span className="home-menu__text">{item}</span>
             </div>
           )
-        })}
+        })} */}
       </div>
     </div>
   )
