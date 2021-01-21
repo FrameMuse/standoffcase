@@ -3,7 +3,12 @@
 ** Full License is in the root directory
 */
 
-export interface User {
+export interface UserEnhancments {
+  getFullName(): string
+  getLevelProgress(): number
+}
+
+export interface User extends UserEnhancments {
   authed: boolean
   account_type: "VK" | "TWITCH" | "FACEBOOK" | "GOOGLE"
   balance: number
@@ -13,7 +18,9 @@ export interface User {
   firstname: string
   id: number
   lastname: string
-  level: "default" | "admin" | "moderator"
+  level: number
+  access_level: "default" | "admin" | "moderator"
+  exp: number
   photo: string
   standoff_photo: string
 }
