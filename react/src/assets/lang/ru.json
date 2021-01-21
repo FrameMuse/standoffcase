@@ -1,17 +1,30 @@
 {
   "lang": "Русский",
-  "langCode": "РУ",
+  "langCode": "ru",
+  "currency": {
+    "name": "rub",
+    "symbol": "₽",
+    "convertion": 1
+  },
   "navigation": {
     "home": "Кейсы",
-    "contracts": "Контракты",
+    "contract": "Контракт",
     "bonuses": "Бонусы",
     "top": "Топ",
     "fights": "Сражения",
-    "faq": "FAQ",
+    "support": "Поддержка",
     "battle_pass": "Сезонный пропуск"
   },
   "views": {
     "home": {
+      "menu": {
+        "unique": "Летняя серия",
+        "unique_pack": "Уникальная серия",
+        "custom_pack": "Наши сборки",
+        "youtubers_pack": "Кейсы ютуберов",
+        "regular_pack": "Стандартные кейсы",
+        "bonus_pack": "Бонусные кейсы"
+      },
       "banners": [
         {
           "title": "Сезонный пропуск",
@@ -21,7 +34,23 @@
           "title": "Демо-режим",
           "desc": "Попробуй все фишки нашего сайта абсолютно бесплатно"
         }
-      ]
+      ],
+      "filters": {
+        "search": "Название кейса",
+        "checkbox": "Только с бонусами за открытие"
+      }
+    }
+  },
+  "themes": {
+    "unique": {
+      "title": "Летняя серия",
+      "desc": "Получай дополнительный опыт за открытие весенней коллекции"
+    }
+  },
+  "cases": {
+    "18": {
+      "title": "Спасение",
+      "image": "/assets/images/case.png"
     }
   }
 }

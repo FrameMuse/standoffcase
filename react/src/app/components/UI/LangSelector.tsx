@@ -1,0 +1,43 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import { useDispatch } from 'react-redux'
+import Translation from '../../controllers/Translation'
+import useTranslation from '../../../resources/hooks/useTranslation'
+import { RegularObject } from '../../../resources/interfaces/Object'
+import { updateLang } from '../../../resources/reducers/translation'
+// SCCS
+import '../../../assets/scss/components/lang-selector.scss'
+
+function LangSelector() {
+  const dispatch = useDispatch()
+  const translation = useTranslation()
+  const langs = Translation.settings.langs as RegularObject
+  const setLang = (lang: string) => dispatch(updateLang(lang))  
+
+  return (
+    <div className="lang-selector">
+      <img src={getFlag(translation.langCode)} alt={translation.langCode + " flag"} className="lang-selector__flag"/>
+      <span className="lang-selector__current">{translation.langCode}</span>
+      <div className="lang-selector__menu">
+        {Object.keys(langs).map(lang => (
+          <div className="lang-selector__option" onClick={() => setLang(lang)} key={"lang_" + lang}>
+            <span className="lang-selector__lang">{langs[lang]}</span>
+            <img src={getFlag(lang)} alt={lang + " flag"} className="lang-selector__flag"/>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function getFlag(name: string, ext = ".png") {
+  const path = "/assets/images/icons/"
+  const flag = path + name.toLowerCase() + ext
+
+  return flag
+}
+
+export default LangSelector

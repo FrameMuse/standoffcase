@@ -1,5 +1,10 @@
-import { useState } from "react";
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
 import { IndexedArray } from "./interfaces/Array";
+import { RegularObject } from "./interfaces/Object";
 
 /*
 
@@ -105,13 +110,15 @@ export function IndexArray(array: Array<object>, extra?: object): IndexedArray {
     return array.map((item, index) => ({ ...item, ...extra, index }))
 }
 
-export function CreateQuery(QueryObject: any): string {
-    if (!QueryObject) return ""
+export function CreateQuery(QueryObject: RegularObject): string {
+    if (!QueryObject) {
+        throw new Error("QueryObject is empty")
+    }
+
     const QueryKeys = Object.keys(QueryObject)
-    const QueryArray = QueryKeys.map(function (key: any) {
-        let value: any = QueryObject[key]
-        if (!value) return
-        return escape(key) + '=' + escape(value)
+    const QueryArray = QueryKeys.map(function (key) {
+        let value = QueryObject[key]
+        return value ? escape(key) + '=' + escape(value) : ""
     })
 
     return QueryArray.filter(query => query).join('&')
@@ -143,6 +150,35 @@ export function qsort(arr: Array<number>): Array<number> {
     return [...qsort(left), pivot, ...qsort(right)];
 }
 
+export function *getStepGenerator(max: number, callback: (step: number | null) => void) {
+    while (true) {
+        for (let step = 0; step <= max; step++) {
+            if ((yield) === "rewind") {
+                step = 0
+                callback(null)
+                break
+            }
+            yield step
+            callback(step)
+        }
+    }
+
+}
+
+/**
+ * 
+ * @param t current time
+ * @param b start value
+ * @param c change in value
+ * @param d duration
+ */
+export function easeInOutQuad(t: number, b: number, c: number, d: number) {
+  t /= d/2;
+  if (t < 1) return c/2*t*t + b;
+  t--;
+  return -c/2 * (t*(t-2) - 1) + b;
+}
+
 
 export const scrollDown = (element: any) => element && element.scrollBy(0, 10 ** 10);
 export const sliceTime = (created_at: any) => created_at.slice(11, 17);
@@ -160,17 +196,35 @@ export function unescapeHTMLEnteries(chars: string) {
  * Creates class with modifiers
  * 
  * Join modifiers with className and returns one
- * @param className 
- * @param modifiers 
+ * @param className - origin class
+ * @param modifiers - class modifiers
  */
-export function classWithModifiers(className: string, modifiers: Array<string>) {
-    if (modifiers.length === 0) {
+export function classWithModifiers(className: string, modifiers: Array<string | number | null | undefined> | undefined) {    
+    if (!modifiers || !modifiers.length) {
+        return className
+    }
+
+    modifiers = modifiers.filter(modifier => modifier) // Map modified classes
+
+    if (!modifiers.length) {
         return className
     }
 
     const space = " "
     const separator = "--"
-    const mappedModifiers = modifiers.map(modifier => className + separator + modifier)
 
-    return className + space + mappedModifiers.join(space)
+    modifiers = modifiers.map(modifier => className + separator + modifier) // Map modified classes
+
+    return className + space + modifiers.join(space) // Join all together
+}
+
+/**
+ * Assignes classes
+ * 
+ * @param classNames - Classes to assign
+ */
+export function classAssign(classNames: Array<string | undefined>) {
+    const space = " "
+
+    return classNames.filter(className => className).join(space)
 }

@@ -1,0 +1,139 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.wheel-page {
+  @include indent(3.5em 0, 2.5em);
+  background: #15191f url("../../images/bg/wheel.png") top/cover;
+  background-position-y: 35%;
+  border-top: 1px solid color(hr);
+}
+
+.wheel-page-header {
+  display: grid;
+  row-gap: 2em;
+  justify-items: center;
+}
+
+.wheel-page-header__title {
+  @include font(3em, 800);
+}
+
+.wheel-page-header__desc {
+  @include font(14px, 600, 1.25);
+  color: color(Blue-1);
+  text-align: center;
+}
+
+.wheel-container {
+  display: grid;
+  justify-items: center;
+  margin-top: 2.5em;
+}
+
+// Wheel Site
+
+$wheelSiteSize: 75em;
+
+.wheel-site {
+  margin: 5em auto 0;
+  width: $wheelSiteSize;
+
+  &::after {
+    $size: 50%;
+    $indent: 50% - ($size / 4);
+    content: "";
+    position: absolute;
+    top: $indent - ($size * 0.575);
+    left: $indent - 8%;
+
+    padding: $size / 4;
+
+    background: #374552;
+    border-radius: 100%;
+    filter: blur(4em);
+    // z-index: 1;
+    // box-shadow: 0 0 70px;
+  }
+}
+
+.wheel-site__podium {
+  display: block;
+  width: inherit;
+  // z-index: 2;
+}
+
+.wheel-site__inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 2.5% 2.6% 9.9% 8.7%;
+}
+
+.wheel-site__triangle {
+  position: absolute;
+  width: 39%;
+  z-index: 1;
+  
+  .color-1 {
+    fill: rgba($color: #161b21, $alpha: 0.5);
+    will-change: fill;
+  }
+
+  .color-2 {
+    fill: #101419;
+    z-index: 2;
+    will-change: fill;
+  }
+
+  &--inter {
+    .color-1 {
+      fill: #394658;
+    }
+
+    .color-2 {
+      fill: #2D3744;
+    }
+  }
+
+  &--final {
+    // Glow
+    filter: drop-shadow(0 0px 1.5em rgba(237, 217, 41, 0.25));
+
+    .color-1 {
+      fill: #eeda2b;
+    }
+
+    .color-2 {
+      fill: #b2a11b;
+    }
+  }
+
+  &--1 {
+    left: 30.5%;
+  }
+
+  &--2 {
+    right: 8.8%;
+  }
+
+  &--3 {
+    right: 8.8%;
+    bottom: 26%;
+  }
+
+  &--4 {
+    right: 30.5%;
+    bottom: 26%;
+  }
+
+  &--5 {
+    bottom: 26%;
+  }
+}

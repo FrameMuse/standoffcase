@@ -4,9 +4,12 @@
 */
 
 import { useSelector } from "react-redux"
+import Price from "../../app/helpers/Price"
 
 function useTranslation() {
   const translation = useSelector(state => state.translation)
+
+  Price.currency = translation.currency
 
   return translation
 }

@@ -3,6 +3,72 @@
 ** Full License is in the root directory
 */
 
-@mixin indent {
-  padding: 2em;
+@import "utils";
+@import "vars";
+
+@mixin indent($paddingTopBottom: 0, $marginTop: null, $marginBottom: null) {
+  padding: $paddingTopBottom 5em;
+  margin: {
+    top: $marginTop;
+    bottom: $marginBottom;
+  }
+
+  @content;
+}
+
+@mixin label {
+  padding: 1.25em 1.5em;
+  background: color(Blue-3);
+  @include border-radius-coll(0.5em);
+}
+
+@mixin label-text {
+  @include font(1.25em, 600);
+}
+
+@mixin border-radius-coll($radius) {
+  border-radius: $radius;
+  &--left-coll {
+    border-radius: 0 $radius $radius 0;
+  }
+  &--right-coll {
+    border-radius: $radius 0 0 $radius;
+  }
+}
+
+@mixin box {
+  padding: 1.5em;
+  background: hsla(210, 20%, 20%, 0.2);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.5em;
+}
+
+// Formation
+
+@mixin Article($row-gap: 1em) {
+  display: grid;
+  row-gap: $row-gap;
+
+  @content;
+
+  &__title {}
+
+  &__text {
+    @include font(1.25em, 600, 1.35);
+    color: color(Blue-2);
+
+    em {
+      color: color(Blue-1);
+    }
+  }
+}
+
+@mixin Paragraph {
+  @include font(14px, 600, 1.25);
+  color: color(Blue-2);
+
+  em {
+    @include font(16px, 600);
+    color: color(White);
+  }
 }

@@ -1,0 +1,79 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../utils";
+
+.mini-user {
+  --mini-level-size: 1em;
+
+  display: flex;
+  align-items: center;
+}
+
+.mini-user__info {
+  display: grid;
+  row-gap: 0.5em;
+  margin-left: 1.5em;
+}
+
+.mini-user__name {
+  @include font(1.75em, 700);
+}
+
+.mini-user__link {
+  @include font(1.25em, 600);
+  color: color(Blue-2);
+  @include link;
+}
+
+.mini-user__image {
+  width: 6em;
+  height: 6em;
+}
+
+.mini-user__photo {
+  width: inherit;
+  height: inherit;
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+.mini-level {
+  $size: 2.5em;
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-size: var(--mini-level-size);
+
+  width: $size;
+  height: $size;
+
+  background: color(Blue-3);
+  border: 3px solid var(--mini-level-color);
+  border-radius: 2px;
+  transform: rotate(45deg);
+
+  &--relative {
+    position: relative;
+  }
+
+  &--red  {
+    --mini-level-color: #e42f6f;
+  }
+  &--blue {
+    --mini-level-color: #2f90e3;
+  }
+}
+
+.mini-level__level {
+  position: absolute;
+  @include font(1.25em, 600);
+  transform: rotate(-45deg);
+}

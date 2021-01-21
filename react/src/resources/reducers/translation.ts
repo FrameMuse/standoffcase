@@ -14,7 +14,7 @@ export default (state = Translation.get(), { type, payload }: Action) => {
   switch (type) {
 
     case UPDATE_LANG:
-      return Translation.ResolveAndSave(payload.lang)
+      return Translation.ResolveAndSave(payload.lang.toLowerCase())
 
     default:
       return state

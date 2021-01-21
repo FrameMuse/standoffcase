@@ -1,64 +1,95 @@
 *, ::before, ::after {
-  position: relative;
-  box-sizing: border-box;
+    position: relative;
+    box-sizing: border-box;
 }
 
 :root {
-  /* Colors */
-  --color-Jade: #5ab63a;
-  --color-Licorice: #2b3641;
-  --color-Broom: #eed929;
-  --color-Persian-Red: #d33232;
-  --color-White: white;
-  --color-Pale-Blue: #bad5f2;
-  --color-Kashmir-Blue: #59718a;
-  --color-Black-Pearl: hsl(210, 18%, 10%);
-  --color-Black-Pearl-Dark: hsl(210, 19%, 8%);
-  --color-Black-Pearl: hsl(210, 20%, 14%);
-  --color-Black-Pearl-base: 210;
-  --color-Black-Pearl: #14181d;
-  /* rest */
-  --icon-size: 1rem;
-  --scrollbar-size: 4px;
+    /* Colors */
+    /* Jade */
+    --hue-Green: 105;
+    --hsl-Green-1: hsl(var(--hue-Green), 60%, 55%);
+    --hsl-Green-2: hsl(var(--hue-Green), 50%, 45%);
+    --hsl-Green-3: hsl(var(--hue-Green), 30%, 30%);
+    --hsl-Green-4: hsl(var(--hue-Green), 30%, 30%);
+    /* Licorice */
+    --hue-Licorice: 210;
+    --hsl-Licorice: hsl(var(--hue-Licorice), 20%, 20%);
+    /* Broom */
+    --hue-Broom: 54;
+    --hsl-Broom: hsl(var(--hue-Broom), 85%, 55%);
+    /* Red */
+    --hue-Red: 0;
+    --hsl-Red-1: hsl(var(--hue-Red), 65%, 50%);
+    --hsl-Red-2: hsl(var(--hue-Red), 50%, 50%);
+    --hsl-Red-3: hsl(var(--hue-Red), 35%, 35%);
+    /* White */
+    --hue-White: 255;
+    --hsl-White: hsl(var(--hue-White), 0%, 100%);
+    /* Dark */
+    --hue-Dark: 210;
+    --hsl-Dark: hsl(var(--hue-Dark), 18%, 8%);
+    /* Black */
+    --hue-Black: 0;
+    --hsl-Black: hsl(var(--hue-Black), 0%, 0%);
+    /* Blue */
+    --hue-Blue: 213;
+    --hsl-Blue-1: hsl(var(--hue-Blue), 70%, 85%);
+    --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 45%);
+    --hsl-Blue-3: hsl(var(--hue-Blue), 20%, 20%);
+    --hsl-Blue-4: hsl(var(--hue-Blue), 20%, 10%);
+    /* Gradients */
+    --gradient-Green: linear-gradient(to right, var(--hsl-Green-1), var(--hsl-Green-2));
+    /* hr */
+    --hsl-hr: hsl(var(--hue-Blue), 20%, 15%);
+    /* rest */
+    --icon-size: 2rem;
+    --scrollbar-size: 4px;
 }
 
-
 html {
-  font: 12px/1 "Manrope", "Ubuntu", "Arial", "sans-serif";
+    font: 12px/1 "Manrope", "Ubuntu", "Arial", "sans-serif";
 }
 
 body {
-  position: static;
-  font: inherit;
-  line-height: 1;
-  color: white;
-  background: #151a1f;
-  overflow-y: scroll;
+    margin: 0;
+    position: static;
+    font: inherit;
+    line-height: 1;
+    color: white;
+    background: #151a1f;
+    overflow-y: scroll;
 }
 
 ::-webkit-scrollbar {
     width: var(--scrollbar-size);
     height: var(--scrollbar-size);
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--color-dark);
+    background: transparent;
     border-radius: 10em;
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--color-lightGray);
+    background: var(--hsl-Blue-3);
     border-radius: 10em;
-    z-index: inherit;
+    /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--color-dark);
+    background: transparent;
 }
 
 /* Default */
+
+textarea {
+    appearance: none;
+    outline: none;
+    font: inherit;
+    line-height: 1;
+}
 
 button, input {
     font: inherit;
@@ -78,12 +109,11 @@ input[type="text"] {
 }
 
 input[type=number] {
-  -moz-appearance: textfield;
+    -moz-appearance: textfield;
 }
 
-input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
+input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
 }
 
 input::placeholder {
@@ -122,7 +152,7 @@ a.ghost {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 5;
+    /* z-index: 5; */
     border-bottom-color: transparent;
 }
 
@@ -130,12 +160,7 @@ b {
     font-weight: 500;
 }
 
-p {
-    margin: unset;
-    white-space: pre-line;
-}
-
-h1, h2, h3, h4, h5 {
+h1, h2, h3, h4, h5, p, pre {
     margin: unset;
 }
 
@@ -149,10 +174,10 @@ hr {
 
 /* Helpers */
 
-.hidden {
+.hidden, [hidden] {
     display: none;
 }
 
-[hidden], .invisible {
+.invisible {
     visibility: hidden;
 }

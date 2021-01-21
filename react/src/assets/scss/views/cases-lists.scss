@@ -1,0 +1,100 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+$list-indent: 2.5em;
+$case-width: 20em;
+
+.cases-lists {
+  @include grid($list-indent 0);
+
+  padding-top: $list-indent;
+  border-top: 1px solid color(hr);
+
+}
+
+.cases-list {}
+
+.cases-list__header {
+  @include grid(1em 0);
+  @include indent(4.25em);
+
+  background: url("../../svg/cases_list_header_bg.svg") no-repeat left/contain;
+  background-position-x: -3.76em;
+}
+
+.cases-list__title {
+  
+}
+
+.cases-list__desc {
+  @include font(14px, 600);
+  color: color(Blue-2);
+}
+
+.cases-list__container {
+  @include grid(2em, null, repeat(auto-fill, min($case-width)));
+  @include indent;
+}
+
+.case-preview {
+  @include display(grid, items, null, center);
+  row-gap: 2em;
+  padding: 2em 0;
+  width: $case-width;
+  border-radius: 0.75em;
+  cursor: pointer;
+  transition: 300ms background-color;
+
+  &:hover {
+    background: hsla(216, 29%, 25%, 0.2);
+    .case-preview__price {
+      background: color(Broom);
+    }
+
+    .case-preview__text {
+      color: color(Blue-4);
+
+      &--dark {
+        color: #4f6374;
+      }
+    }
+  }
+}
+
+.case-preview__image {
+  max-width: 90%;
+  object-fit: contain;
+}
+
+.case-preview__title {
+  @include font(1.25em, 600);
+  color: color(Blue-1);
+}
+
+.case-preview__bottom {
+  @include display(flex, items, center);
+}
+
+.case-preview__price {
+  padding: 1.25em 1.75em;
+  background: color(Blue-3);
+  border-radius: 0.75em;
+  transition: 300ms background-color;
+}
+
+.case-preview__old-price {
+  margin-left: 1.5em;
+}
+
+.case-preview__text {
+  @include font(16px, 600);
+  transition: 300ms color;
+
+  &--dark {
+    color: #445868;
+  }
+}

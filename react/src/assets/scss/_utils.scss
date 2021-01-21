@@ -3,8 +3,6 @@
 ** Full License is in the root directory
 */
 
-@use "sass:meta";
-
 @mixin fullscreen($z-index: null) {
   position: fixed;
   top: 0;
@@ -14,11 +12,41 @@
   z-index: $z-index;
 }
 
-@mixin font($size, $weight: null) {
-  font: {
-    size: $size;
-    weight: $weight;
+@mixin font($size: null, $weight: null, $line-height: null) {
+  @if ($size == 1em or $size == 12px) {
+    font: {
+      weight: $weight;
+    }
+  } @else {
+    font: {
+      size: $size;
+      weight: $weight;
+    }
   }
+  line-height: $line-height;
+}
+
+@mixin display($display, $content, $align: null, $justify: null) {
+  display: $display;
+  @if ($align == $justify) {
+    #{place- + $content}: $align;
+  } @else {
+    #{align- + $content}: $align;
+    #{justify- + $content}: $justify;
+  }
+
+  @content;
+}
+
+@mixin grid($gap, $rows: null, $columns: null) {
+  display: grid;
+  grid: {
+    template: {
+      rows: $rows;
+      columns: $columns;
+    }
+  }
+  gap: $gap;
 }
 
 @mixin flex-centered {
@@ -63,8 +91,20 @@
   line-height: 1.35;
 }
 
+@mixin link {
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: unset;
+  }
+}
+
 // Color
 
 @function color($color) {
-  @return var(--color- + $color);
+  @return var(--hsl- + $color);
+}
+
+@function gradient($color) {
+  @return var(--gradient- + $color);
 }

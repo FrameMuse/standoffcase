@@ -1,0 +1,32 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.upgrade-box {
+  @include box;
+  @include display(inline-flex, items, center);
+  justify-content: center;
+}
+
+.upgrade-box__weapon {
+  margin-left: 1em;
+  
+  &:first-child {
+    margin-left: unset;
+  }
+}
+
+.upgrade-box__circle {
+  position: absolute;
+
+  // padding: 0.25em;
+  background: color(Blue-3);
+  border-radius: 100%;
+}
+
+.upgrade-box__icon {
+  --icon-size: 4em;
+}

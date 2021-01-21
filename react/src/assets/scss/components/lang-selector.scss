@@ -3,3 +3,28 @@
 ** Full License is in the root directory
 */
 
+@import "../utils";
+@import "../shared";
+
+.lang-selector {
+  @include display(flex, items, center);
+  padding: 8px 10px;
+  margin-left: 12px;
+  background: color(Blue-3);
+  border-radius: 4px;
+
+  @at-root &__current {
+    @include font(12px, 600);
+    color: color(Blue-2);
+    margin-left: 6px;
+    text-transform: uppercase;
+  }
+
+  @at-root &__flag {
+    width: 1.75em;
+  }
+
+  @at-root &__menu {
+    display: none;
+  }
+}

@@ -1,8 +1,13 @@
 {
   "langs": {
-    "RU": "Русский",
-    "EN": "English"
+    "ru": "Русский",
+    "en": "English"
   },
-  "activeLangs": ["RU", "EN"],
-  "default": "RU"
+  "activeLangs": ["ru", "en"],
+  "default": "ru",
+  "defaultCurrency": {
+    "name": "rub",
+    "symbol": "₽",
+    "convertion": 1
+  }
 }

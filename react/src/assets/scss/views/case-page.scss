@@ -1,0 +1,105 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+$case-open-gap: 1.5em;
+
+.case-page {
+  @include display(grid, items, null, center);
+  row-gap: 2.5em;
+}
+
+.case-page-preview {
+  @include display(grid, items, null, center);
+  row-gap: $case-open-gap;
+  width: 60em;
+  background: url("../../svg/pieces.svg") no-repeat top/contain;
+}
+
+.case-page-preview__image {
+  width: 25em;
+}
+
+.case-page-preview__buttons {
+  display: flex;
+
+  & > * {
+    margin-left: 0.5em;
+
+    &:first-child {
+      margin-left: unset;
+    }
+  }
+}
+
+.case-page__multiple {
+  @include display(grid, items, null, center);
+  row-gap: $case-open-gap;
+  em {
+    @include font(14px, 600);
+    font-style: italic;
+    color: color(Blue-2);
+  }
+}
+
+// Scroll
+
+.case-page-scroll {
+  @include grid(2.5em 0);
+  padding: 2em 0;
+  width: 100vw;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 1px);
+    bottom: 0;
+    width: 2px;
+    height: 100%;
+    background: color(Broom);
+    box-shadow: 0 0 1em 0.1em color(Broom);
+    z-index: 1;
+  }
+}
+
+.case-page-scroll__section {
+  
+}
+
+:root {
+  --x-indent: 71em;
+}
+
+.case-page-scroll__inner {
+  display: flex;
+  animation: CaseScroll 15s 250ms cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  // transition: transform 15s 250ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  // transform: translateX(calc(50));
+  // Perfomance
+  backface-visibility: hidden;
+  will-change: transform;
+
+  > * {
+    flex-shrink: 0;
+    margin-left: 2.5em;
+
+    :first-child {
+      margin-left: unset;
+    }
+  }
+}
+
+@keyframes CaseScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% + var(--x-indent)));
+  }
+}

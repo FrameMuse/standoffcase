@@ -4,11 +4,10 @@
 */
 
 @mixin icon($name, $ext: ".png") {
-  @extend %icon;
-  background-image: url("../img/icons/" + $name + "." + $ext);
+  background-image: url("../images/icons/" + $name + $ext);
 }
 
-%icon {
+.icon {
   display: inline-block;
   width: var(--icon-size);
   height: var(--icon-size);
@@ -16,10 +15,10 @@
   vertical-align: middle;
 }
 
-[class *="icon"] {
-  @extend %icon;
-}
+// [class *="icon--"] {
+//   @extend %icon;
+// }
 
-img[class *="icon"] {
-  object-fit: contain;
-}
+// img[class *="icon--"] {
+//   object-fit: contain;
+// }

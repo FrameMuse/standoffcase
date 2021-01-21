@@ -1,12 +1,10 @@
-import * as googleAnalytics from 'workbox-google-analytics';
-googleAnalytics.initialize();
-
+import * as googleAnalytics from 'workbox-google-analytics'
+googleAnalytics.initialize()
 
 // Inside of webpack.config.js:
-const { GenerateSW } = require('workbox-webpack-plugin');
+const { GenerateSW } = require('workbox-webpack-plugin')
 
 module.exports = {
-  // Other webpack config...
   plugins: [
     // Other plugins...
     new GenerateSW({
@@ -14,4 +12,4 @@ module.exports = {
       skipWaiting: true
     })
   ]
-};
+}
