@@ -10,9 +10,15 @@
 
 }
 
-.mini-profile__avatar {
+.mini-profile__image {
   width: 3.5em;
   height: 3.5em;
+  --mini-level-size: 75%;
+}
+
+.mini-profile__avatar {
+  width: inherit;
+  height: inherit;
   border-radius: 100%;
   object-fit: cover;
 }

@@ -1,0 +1,35 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import React from 'react'
+import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+// SCSS
+import "../../../assets/scss/components/mini-user.scss"
+import { classWithModifiers } from '../../../resources/utils'
+
+export default function MiniUser() {
+  const user = useSelector(state => state.user)
+  return (
+    <div className="mini-user">
+      <div className="mini-user__image">
+        <img src={user.photo} alt="user photo" className="mini-user__photo" />
+        <MiniLevel level={user.level} color="red" />
+      </div>
+      <div className="mini-user__info">
+        <div className="mini-user__name">{user.getFullName()}</div>
+          <Link className="mini-user__link" to="//google.com">Профиль ВК</Link>
+        </div>
+    </div>
+  )
+}
+
+export function MiniLevel({ relative, color = "blue", level = 0 }: { relative?: true, level: number, color?: "red" | "blue" }) {
+  return (
+    <div className={classWithModifiers("mini-level", [relative && "relative", color])}>
+      <span className="mini-level__level">{level}</span>
+    </div>
+  )
+}
