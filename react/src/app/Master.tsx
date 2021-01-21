@@ -8,10 +8,11 @@ import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
 import WebStore from "../resources/stores/store";
-import Viewport from "./Viewport";
+import { ClientContextProvider } from "react-fetching-library";
 // SCSS
 import "../assets/scss/base.scss";
 import "../assets/scss/svg.scss";
+import { ClientAPI } from "./api/client";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -31,13 +32,17 @@ export default function App() {
     <Suspense fallback>
       <Provider store={store}>
         <BrowserRouter>
-          <Header />
-          <Suspense fallback="penis">
-            <Viewport />
+          <Enhancments />
+          <ClientContextProvider client={ClientAPI}>
+            <Header />
+            <Suspense fallback="penis">
+              <Router loginByPassword="Пенисы на дороге не валяются" /> 
             <Router loginByPassword="Пенисы на дороге не валяются" /> 
-          </Suspense>
-          <Footer />
-          <PopupModal />
+              <Router loginByPassword="Пенисы на дороге не валяются" /> 
+            </Suspense>
+            <Footer />
+            <PopupModal />
+          </ClientContextProvider>
         </BrowserRouter>
       </Provider>
     </Suspense>
