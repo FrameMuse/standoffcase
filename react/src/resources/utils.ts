@@ -199,14 +199,24 @@ export function unescapeHTMLEnteries(chars: string) {
  * @param className - origin class
  * @param modifiers - class modifiers
  */
-export function classWithModifiers(className: string, modifiers: Array<string | number> | undefined) {
-    if (!modifiers || modifiers.length === 0) {
+export function classWithModifiers(className: string, modifiers: Array<string | number | null | undefined> | undefined) {    
+    if (!modifiers || !modifiers.length) {
+        return className
+    }
+
+    modifiers = modifiers.filter(modifier => modifier) // Map modified classes
+
+    if (!modifiers.length) {
         return className
     }
 
     const space = " "
     const separator = "--"
-    const mappedModifiers = modifiers.map(modifier => className + separator + modifier)
+
+    modifiers = modifiers.map(modifier => className + separator + modifier) // Map modified classes
+
+    return className + space + modifiers.join(space) // Join all together
+}
 
     return className + space + mappedModifiers.join(space)
 }
