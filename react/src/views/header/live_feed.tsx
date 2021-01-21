@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import WeaponPreview from '../../app/components/UI/WeaponPreview'
+import WeaponPreview from '../../app/components/Standoff/WeaponPreview'
 import { WeaponPreviewProps } from '../../resources/interfaces/weapon'
 // SCSS
 import '../../assets/scss/views/live-feed.scss'

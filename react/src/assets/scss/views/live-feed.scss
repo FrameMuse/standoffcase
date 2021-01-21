@@ -39,7 +39,7 @@
 
   margin-right: 1em;
 
-  background: color(Jade-1);
+  background: color(Green-2);
   border-radius: 100%;
 
   &::before {
@@ -47,7 +47,7 @@
     position: absolute;
     width: inherit;
     height: inherit;
-    background: color(Jade-2);
+    background: color(Green-3);
     border-radius: inherit;
     animation: inflation 4s infinite;
     z-index: -1;
