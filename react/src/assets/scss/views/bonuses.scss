@@ -1,0 +1,45 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.bonuses {
+  @include indent(3.5em);
+  display: flex;
+}
+
+.bonuses__bonus {
+  @include display(grid, content, space-between);
+  justify-items: baseline;
+
+  width: 35em;
+  height: 30em;
+
+  padding: 2em;
+  margin-left: 2em;
+  background: #111519 url("../../images/bonuses/bonus-1.png") no-repeat center/contain;
+  background-position: 12.5em 7em;
+  border-radius: 0.75em;
+  overflow: hidden;
+
+  &:first-child {
+    margin-left: unset;
+  }
+}
+
+.bonuses__info {
+  margin-bottom: auto;
+}
+
+.bonuses__title {
+  @include font(1.5em, 700);
+}
+
+.bonuses__desc {
+  @include font(14px, 600, 1.25);
+  color: color(Blue-2);
+  margin-top: 1.5em;
+  margin-bottom: auto;
+}
