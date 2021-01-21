@@ -10,6 +10,9 @@
 
 /auth/logout - Выход с сайта
 
+
+
+
 ### API CASE
 
 GET /api/case/list - Список кейсов и тем
@@ -18,9 +21,24 @@ GET /api/case/get/{id} - Информация о кейсе
 
 POST /api/case/open/{id}/{multiplier} - Открыть кейс
 
+
+
+
+
 ### API ITEM
 
 POST /api/item/sell - Продажа предметов (ids - array, type - all(Продажа всех предметов, ids отправлять не нужно) or ids(Продажа предметов по id, ids отправлять нужно))
+
+
+
+
+
+### API USER
+
+GET /api/user/info - Получить инфорамацию пользователя
+
+GET /api/user/inventory - Получить инвентарь пользователя
+
 
 
 
