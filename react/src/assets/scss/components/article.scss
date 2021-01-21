@@ -6,29 +6,16 @@
 @import "../shared";
 
 .page-article {
-  display: grid;
-  row-gap: 1em;
-  padding: 3.5em 0;
-  margin: 2.5em 0;
-  border-top: 1px solid color(hr);
-  border-bottom: 1px solid color(hr);
+  @include Article {
+    @include indent(3.5em, 2.5em);
+    border-top: 1px solid color(hr);
+    // border-bottom: 1px solid color(hr);
 
-  &--center {
-    justify-items: center;
-    
-    .page-article__text {
-      text-align: center;
+    &--center {
+      justify-items: center;
+      .page-article__text {
+        text-align: center;
+      }
     }
-  }
-}
-
-.page-article__title {}
-
-.page-article__text {
-  @include font(1.25em, 600);
-  color: color(Blue-2);
-
-  em {
-    color: color(Blue-1);
   }
 }
