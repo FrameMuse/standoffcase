@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
 import WebStore from "../resources/stores/store";
+import Enhancments from "./Enhancments";
 import { ClientContextProvider } from "react-fetching-library";
 // SCSS
 import "../assets/scss/base.scss";
