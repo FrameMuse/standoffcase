@@ -12,9 +12,10 @@ export interface WeaponPreviewProps {
 
 
 export interface WeaponProps {
+  id?: number
   name: string
   skin: string
-  image: string
+  image?: string
   price: number
   // oldPrice: number
   rarity: WeaponRarity

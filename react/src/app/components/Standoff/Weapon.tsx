@@ -10,11 +10,12 @@ import { classWithModifiers } from '../../../resources/utils'
 // SCSS
 import '../../../assets/scss/components/weapon.scss'
 // SVG
-// import TriangleSVG from '../../../assets/s/vg/triangle.svg'
+import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 // import SvgUse from '../formatting/svg'
 
 function Weapon(props: WeaponProps) {
   const price = new Price(props.price)
+  const image = "http://casetestttt.api.super-guard.ru/weapon/" + props.id +".png"
   return (
     <div className={classWithModifiers("weapon", [props.rarity])}>
       <div className="weapon__layout">
@@ -23,9 +24,10 @@ function Weapon(props: WeaponProps) {
         </div>
         <div className="weapon-image">
           <div className="weapon-image__triangle">
+            <TriangleSVG />
             {/* <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}
           </div>
-          <img src="/assets/images/awp.png" alt="weapon image" className="weapon-image__image" />
+          <img src={props.id ? image : "/assets/images/awp.png"} alt="weapon image" className="weapon-image__image" />
         </div>
         <div className="weapon__bottom">
           <div className="weapon__label">
@@ -33,6 +35,9 @@ function Weapon(props: WeaponProps) {
             <span className="weapon__skin">{props.skin}</span>
           </div>
           <div className="weapon__rarity">
+            <TriangleSVG />
+            <TriangleSVG />
+            <TriangleSVG />
             {/* <SvgUse href={TriangleSVG} suffix="svg-icon" />
             <SvgUse href={TriangleSVG} suffix="svg-icon" />
             <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}

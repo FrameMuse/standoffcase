@@ -15,7 +15,7 @@ export const requestHostInterceptor = (host: string) => (client: any) => async (
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('http://casetestttt.api.super-guard.ru/api')],
+  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api')],
   responseInterceptors: [],
   cacheProvider: СacheProvider,
   // fetch() {

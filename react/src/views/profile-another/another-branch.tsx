@@ -11,7 +11,7 @@ import { WeaponProps } from "../../resources/interfaces/weapon";
 const weapon: WeaponProps = {
   name: "AWP",
   skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  
   price: 85.37,
   rarity: "legendary"
 }
