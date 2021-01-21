@@ -218,5 +218,13 @@ export function classWithModifiers(className: string, modifiers: Array<string | 
     return className + space + modifiers.join(space) // Join all together
 }
 
-    return className + space + mappedModifiers.join(space)
+/**
+ * Assignes classes
+ * 
+ * @param classNames - Classes to assign
+ */
+export function classAssign(classNames: Array<string | undefined>) {
+    const space = " "
+
+    return classNames.filter(className => className).join(space)
 }
