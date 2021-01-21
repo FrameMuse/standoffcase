@@ -9,3 +9,7 @@
 //   @include icon("penis");
 //   --icon-size: 1em;
 // }
+
+.icon--double-arrow {
+  @include icon("double-arrow");
+}

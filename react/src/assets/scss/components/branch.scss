@@ -1,0 +1,129 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+$branchIndent: 2.5em;
+
+.branch {
+  display: flex;
+  align-content: stretch;
+  justify-content: stretch;
+
+  @include indent;
+
+  border-top: 1px solid color(hr);
+  border-bottom: 1px solid color(hr);
+}
+
+.branch__sidebar {
+  padding-top: $branchIndent;
+
+  &:first-child {
+    padding-right: 3em;
+    margin-right: 3em;
+    border-right: 1px solid color(hr);
+  }
+}
+
+.branch__section {
+  flex: 1;
+  padding-top: $branchIndent;
+}
+
+.branch__container {
+  padding-top: $branchIndent;
+  margin-top: $branchIndent;
+
+  border-top: 1px solid color(hr);
+}
+
+.branch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.branch-header__content {
+  display: flex;
+  align-items: center;
+}
+
+.branch-header__column {
+  display: grid;
+  row-gap: 0.5em;
+
+  &--reverse {
+    .branch-header__desc {
+      grid-row: 1;
+    }
+  }
+
+  &--small {
+    .branch-header__title {
+      @include font(14px, 600);
+      color: color(Blue-1);
+    }
+  }
+}
+
+.branch-header__title {
+  @include font(1.75em, 700);
+}
+
+.branch-header__desc {
+  @include font(14px, 600);
+  color: color(Blue-2);
+
+  em {
+    color: color(White);
+  }
+}
+
+/* Nav */
+
+.branch-nav {
+  $indent: 2em;
+  
+  display: grid;
+  row-gap: 1em;
+
+  width: 30em;
+
+  padding-bottom: $indent;
+  margin-bottom: $indent;
+  border-bottom: 1px solid color(hr);
+
+  &:last-child {
+    // padding-bottom: unset;
+    // margin-bottom: unset;
+    border-bottom: unset;
+  }
+}
+
+.branch-nav__link {
+  @include display(flex, items, center);
+
+  &:hover, &--active {
+    .branch-nav__text {
+      color: color(Blue-1);
+    }
+  }
+}
+
+.branch-nav__text {
+  @include font(1.25em, 600);
+  color: color(Blue-2);
+}
+
+.branch-nav__status {
+  padding: 0.25em 0.5em;
+  margin-left: auto;
+  background: color(Blue-3);
+  border-radius: 4px;
+
+  @include font(14px, 600);
+  color: color(Blue-2);
+}

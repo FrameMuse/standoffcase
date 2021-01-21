@@ -1,0 +1,45 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../utils";
+
+.usual-table {
+  border-spacing: 0 0.5em;
+
+  td, th {
+    padding: 1.5rem;
+    background: #111519;
+    border-radius: 0.25em;
+    @include font(1.25em, 600);
+    white-space: nowrap;
+  }
+  td:last-child, th:last-child {
+    text-align: right;
+    width: 100%;
+  }
+
+  thead th {
+    @include font(14px, 600);
+    padding: 1.5rem;
+    color: color(Blue-2);
+    background: unset;
+  }
+}
+
+.usual-table__user {
+  @include display(flex, items, center);
+}
+
+.usual-table__avatar {
+  $size: 3.5em;
+
+  width: $size;
+  height: $size;
+
+  margin-right: 1em;
+  
+  border-radius: 100%;
+  object-fit: cover;
+}
