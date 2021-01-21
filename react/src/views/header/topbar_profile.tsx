@@ -4,15 +4,15 @@
 */
 
 import { useSelector } from "react-redux"
-import MiniAccount from "../../app/components/UI/MiniAccount"
-import MiniProfile from "../../app/components/UI/MiniProfile"
+import MiniAccount from "../../app/components/other/MiniAccount"
+import MiniProfile from "../../app/components/other/MiniProfile"
 
-function TopbarProfile(props: {  }) {
+function TopbarProfile() {
   const user = useSelector(state => state.user)
   return (
     <div className="topbar__section">
-      <MiniAccount user={user} />
-      <MiniProfile user={user} />
+      <MiniAccount {...user} />
+      <MiniProfile {...user} />
     </div>
   )
 }
