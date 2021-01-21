@@ -6,12 +6,21 @@
 @import "../shared";
 
 .button {
-  padding: 1.25em;
-  // box-shadow: 0 0 0.25em color(Broom);
-  @include border-radius-coll(0.75em);
+  --button-shadow-color: color(Broom);
+  $shadow-color: var(--button-shadow-color);
+
+  @include display(flex, items, center);
+  padding: 1.5em 2em;
+  background: color(Blue-3);
+  @include border-radius-coll(0.5em);
+
+  &--red {
+    background: color(Red-1);
+  }
 
   &--green {
     background: gradient(Green);
+    --button-shadow-color: #{color(Green-1)};
   }
 
   &--yellow {
@@ -23,7 +32,7 @@
 
   &--magic {
     padding: 1.5em 5em;
-    box-shadow: 0 0 12px -2px var(--hsl-Broom);
+    box-shadow: 0 0 12px -2px $shadow-color;
 
     .button__text {
       @include font(1.25em, 800);
@@ -33,7 +42,25 @@
 
 .button__text {
   // @include font(1.25em, 800);
-  @include font(14px, 600);
+  @include font(14px, 500);
   // letter-spacing: 0.5px;
   text-align: center;
+
+  em {
+    @include font(null, 600);
+    margin-left: 0.25em;
+  }
+}
+
+.button__icon {
+  --icon-size: 1.5em;
+  color: color(Blue-1);
+  
+  &:first-child {
+    margin-right: 1em;
+  }
+
+  &:last-child {
+    margin-left: 1em;
+  }
 }

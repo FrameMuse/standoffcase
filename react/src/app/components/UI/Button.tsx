@@ -10,7 +10,10 @@ import { useEffect, useRef } from "react"
 
 interface ButtonProps {
   type?: "magic" | "left-coll" | "right-coll"
-  color?: "green" | "blue" | "yellow"
+  color?: "green" | "blue" | "yellow" | "red"
+  iconLeft?: any
+  iconRight?: any
+  padding?: string
   keyPress?: string
   children: any
   disabled?: boolean
@@ -60,10 +63,13 @@ function Button(props: ButtonProps) {
     <button
       ref={buttonRef}
       disabled={props.disabled}
+      style={{ padding: props.padding }}
       className={props.className ? BasicClassName + " " + props.className : BasicClassName}
       onClick={event => props.onClick && props.onClick(event)}
     >
+      {props.iconLeft && <div className="button__icon">{props.iconLeft}</div>}
       <span className="button__text">{props.children}</span>
+      {props.iconRight && <div className="button__icon">{props.iconRight}</div>}
     </button>
   )
 }

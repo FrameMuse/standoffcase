@@ -6,7 +6,31 @@
 @import "../shared";
 
 .selector {
+
+}
+
+.selector__menu {
   display: inline-flex;
+  width: 100%;
+  border-radius: 0.75em;
+  overflow: hidden;
+
+  &--list {
+    position: absolute;
+
+    display: grid;
+
+    z-index: 9;
+  }
+}
+
+.selector__current {
+  @include display(flex, items, center);
+
+  padding: 1.25em;
+  background: color(Blue-3);
+  border-radius: 0.75em;
+  cursor: pointer;
 }
 
 .selector__option {
@@ -18,11 +42,6 @@
   
   &:first-child {
     margin-left: unset;
-    border-radius: 0.75em 0 0 0.75em;
-  }
-
-  &:last-child {
-    border-radius: 0 0.75em 0.75em 0;
   }
 
   @at-root &--active {
@@ -35,5 +54,30 @@
 }
 
 .selector__text {
-  @include font(14px, 700);
+  @include font(14px, 600);
+}
+
+.selector__icon {
+  --icon-size: 1.5em;
+  color: color(Blue-1);
+  margin-left: auto;
+}
+
+/* Rarity Selector */
+
+.rarity-selector {}
+
+.rarity-selector__circle {
+  $color: color(Blue-2);
+
+  display: inline-block;
+
+  vertical-align: middle;
+  margin-right: 1em;
+
+  width: 6px;
+  height: 6px;
+  background: $color;
+  border-radius: 100%;
+  box-shadow: 0 0 6px 2px $color;
 }
