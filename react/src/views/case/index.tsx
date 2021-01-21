@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { Article } from "../../app/components/formatting/page";
+import { Article } from "../../app/components/formatting/article";
 import { ViewProps } from "../../resources/interfaces/router";
 import CasePage from "./CasePage";
 
@@ -14,7 +14,7 @@ export default (props: ViewProps<{ caseId: any }>) => {
       <Article title="Крутой кейс" type="center">
         Это <em>грёбанный</em> кейс
       </Article>
-      <CasePage {...props} />
+      <CasePage />
     </main>
   );
 }
