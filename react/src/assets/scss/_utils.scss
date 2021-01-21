@@ -3,8 +3,6 @@
 ** Full License is in the root directory
 */
 
-@use "sass:meta";
-
 @mixin fullscreen($z-index: null) {
   position: fixed;
   top: 0;
@@ -36,6 +34,8 @@
     #{align- + $content}: $align;
     #{justify- + $content}: $justify;
   }
+
+  @content;
 }
 
 @mixin grid($gap, $rows: null, $columns: null) {
@@ -89,6 +89,14 @@
 @mixin text4 {
   @include font(14px, 600);
   line-height: 1.35;
+}
+
+@mixin link {
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: unset;
+  }
 }
 
 // Color

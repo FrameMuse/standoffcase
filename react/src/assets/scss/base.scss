@@ -36,3 +36,27 @@ h4 {
 header {
   padding-top: 2.5em;
 }
+
+.red-color {
+  color: color(Red-1);
+}
+
+.green-color {
+  color: color(Green-1);
+}
+
+:root {
+  --row-margin-left: 1em;
+}
+
+.row {
+  @include display(flex, items, stretch);
+  
+  & > * {
+    margin-left: var(--row-margin-left);
+  }
+
+  & > *:first-child {
+    margin-left: unset;
+  }
+}
