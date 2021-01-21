@@ -24,6 +24,12 @@ POST /api/case/open/{id}/{multiplier} - Открыть кейс
 
 
 
+### API CONTRACT
+
+POST /api/contract/create - Cделать контракт (ids - array)
+
+
+
 
 ### API ITEM
 
