@@ -10,11 +10,8 @@ export interface UserEnhancments {
 
 export interface User extends UserEnhancments {
   authed: boolean
-  account_type: "VK" | "TWITCH" | "FACEBOOK" | "GOOGLE"
   balance: number
   bonuses: number
-  created_at: string | number
-  dist_id: number
   firstname: string
   id: number
   lastname: string
