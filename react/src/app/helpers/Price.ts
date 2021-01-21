@@ -30,4 +30,8 @@ class Price extends ComplicatedString {
   }
 }
 
+Number.prototype.toPrice = function () {
+  return Price.convertAndFormat(Number(this))
+}
+
 export default Price
