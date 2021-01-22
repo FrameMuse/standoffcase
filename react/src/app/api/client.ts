@@ -9,8 +9,14 @@ import { СacheProvider } from './cache';
 export const requestHostInterceptor = (host: string) => (client: any) => async (action: Action) => {
   return {
     ...action,
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+    referrer: window.location.hostname,
+    credentials: "include",
     endpoint: `${host}${action.endpoint}`,
-  }
+  } as Action
 }
 
 export const ClientAPI = createClient({
