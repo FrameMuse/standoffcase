@@ -8,6 +8,15 @@
 // Colors
 // $weaponPurple:
 
+:root {
+  --rarity-common: #c2c2c2;
+  --rarity-uncommon: color(Green-2);
+  --rarity-rare: hsl(230, 65%, 50%);
+  --rarity-epic: hsl(10, 65%, 50%);
+  --rarity-legendary: hsl(0, 45%, 40%);
+  --rarity-arcane: hsl(300, 100%, 30%);
+}
+
 .weapon {
   width: $weaponSize;
   // height: $weaponSize * 0.75;
@@ -16,6 +25,8 @@
   border-radius: 0.5em;
 
   --rariry-color: purple;
+
+  @include Rarity("--rariry-color");
 }
 
 .weapon__layout {
@@ -52,6 +63,8 @@
   color: var(--rariry-color);
   filter: drop-shadow(0 4px 8px);
   will-change: filter;
+
+  
 }
 
 .weapon-image__image {

@@ -7,11 +7,13 @@ import { Article } from "../../app/components/formatting/article";
 import { ViewProps } from "../../resources/interfaces/router";
 import CasePage from "./CasePage";
 import Inventory from "./inventory";
-// SCSS
-import "../../assets/scss/views/case.scss"
 import { useQuery } from "react-fetching-library";
 import { getCasePage } from "../../app/api/actions";
 import useTranslation from "../../resources/hooks/useTranslation";
+// SCSS
+import "../../assets/scss/views/case.scss"
+
+
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
@@ -23,7 +25,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
       <Article title={casePageTranslation.title} type="center">
         Это <em>грёбанный</em> кейс{casePageTranslation.desc}
       </Article>
-      <CasePage caseId={caseId} />
+      <CasePage items={payload?.items} caseId={caseId} />
       <Inventory items={payload?.items} />
     </main>
   );

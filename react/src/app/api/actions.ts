@@ -34,10 +34,10 @@ export const getCasePage = (caseId: number) => ({
 
 // Open Case
 interface OpenCaseRequest {
-  
+  items: WeaponProps[]
 }
 
 export const openCase = (caseId: number, multiplier: number) => ({
   endpoint: "/case/open/" + caseId + "/" + multiplier,
-  method: "GET",
+  method: "POST",
 } as Action<OpenCaseRequest>)

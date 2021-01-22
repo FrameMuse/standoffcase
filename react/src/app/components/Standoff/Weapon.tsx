@@ -15,9 +15,10 @@ import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 
 function Weapon(props: WeaponProps) {
   const price = new Price(props.price)
-  const image = "http://casetestttt.api.super-guard.ru/weapon/" + props.id +".png"
+  const image = "https://" + "standoff-case.ru" + "/weapon/" + props.id +".png"
+  // const image = "https://" + window.location.hostname + "/weapon/" + props.id +".png"
   return (
-    <div className={classWithModifiers("weapon", [props.rarity])}>
+    <div className={classWithModifiers("weapon", [props.class_name?.toLowerCase()])}>
       <div className="weapon__layout">
         <div className="weapon__top">
           <div className="weapon__price weapon__price--green1">{price.toString()}</div>
@@ -32,7 +33,7 @@ function Weapon(props: WeaponProps) {
         <div className="weapon__bottom">
           <div className="weapon__label">
             <span className="weapon__name">{props.name}</span>
-            <span className="weapon__skin">{props.skin}</span>
+            <span className="weapon__skin">{props.subname}</span>
           </div>
           <div className="weapon__rarity">
             <TriangleSVG />

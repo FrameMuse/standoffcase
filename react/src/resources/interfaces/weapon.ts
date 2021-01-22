@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-export type WeaponRarity = "common" | "uncommon" | "rare" | "legendary" | "arcane" | null
+export type WeaponRarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | "arcane" | null
 export interface WeaponPreviewProps {
   title: string
   image: string
@@ -14,9 +14,9 @@ export interface WeaponPreviewProps {
 export interface WeaponProps {
   id?: number
   name: string
-  skin: string
+  subname: string
   image?: string
   price: number
   // oldPrice: number
-  rarity: WeaponRarity
+  class_name: WeaponRarity
 }
