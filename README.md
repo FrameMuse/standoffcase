@@ -31,6 +31,19 @@ POST /api/contract/create - Cделать контракт (ids - array)
 
 
 
+
+
+
+### API UPGRADE
+
+GET /api/upgrade/items - Список вещей для Upgrade (name, maxPrice, minPrice)
+
+
+
+
+
+
+
 ### API ITEM
 
 POST /api/item/sell - Продажа предметов (ids - array, type - all(Продажа всех предметов, ids отправлять не нужно) or ids(Продажа предметов по id, ids отправлять нужно))
