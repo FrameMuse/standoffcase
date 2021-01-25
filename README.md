@@ -58,6 +58,12 @@ GET /api/user/info - Получить инфорамацию пользоват�
 
 GET /api/user/{userId}/inventory/{type}?minPrice=&maxPrice&name=&rarity - Получить инвентарь пользователя (type = active или history, userId = ID пользователя)
 
+GET /api/user/{userId}/stats - Получение статистики пользователя
+
+GET /api/user/{userId}/contracts - Получение контрактов пользователя
+
+GET /api/user/{userId}/upgrades - Получение upgrdes пользователя
+
 
 
 
