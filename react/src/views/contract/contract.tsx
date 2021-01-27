@@ -14,7 +14,7 @@ import "../../assets/scss/views/contract.scss"
 const weapon = {
   name: "AWP",
   skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  
   price: 85.37,
   rarity: "legendary"
 }

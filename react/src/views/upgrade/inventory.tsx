@@ -12,7 +12,7 @@ import Search from "../../app/components/UI/Search"
 const weapon = {
   name: "AWP",
   skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  
   price: 85.37,
   rarity: "legendary"
 }

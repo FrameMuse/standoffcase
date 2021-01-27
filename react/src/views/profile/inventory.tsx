@@ -18,7 +18,7 @@ import RaritySelector from "../../app/components/Standoff/RaritySelector";
 const weapon = {
   name: "AWP",
   skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  
   price: 85.37,
   rarity: "legendary"
 }

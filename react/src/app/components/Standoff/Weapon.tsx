@@ -3,39 +3,56 @@
 ** Full License is in the root directory
 */
 
-import { memo } from 'react'
 import Price from '../../helpers/Price'
-import { WeaponProps } from '../../../resources/interfaces/weapon'
+import Button from '../UI/Button'
+import { memo } from 'react'
+import { WeaponParams, WeaponProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'
+import { getRarityIndex } from './RaritySelector'
 // SCSS
 import '../../../assets/scss/components/weapon.scss'
 // SVG
-// import TriangleSVG from '../../../assets/s/vg/triangle.svg'
+import { ReactComponent as SVGTriangle } from '../../../assets/svg/triangle.svg'
 // import SvgUse from '../formatting/svg'
+// const SVGTriangle = memo(TriangleSVG)
 
-function Weapon(props: WeaponProps) {
-  const price = new Price(props.price)
+function Weapon(props: WeaponProps & WeaponParams) {
+  const image = "/assets/images/weapon/" + props.id + ".png"
+  
+  const modifiers: string[] = []
+
+  modifiers.push("green")
+
+  if (props.type === "action") {
+    modifiers.push("right-coll")
+  }
+
   return (
-    <div className={classWithModifiers("weapon", [props.rarity])}>
+    <div className={classWithModifiers("weapon", [props.class_name?.toLowerCase()])}>
       <div className="weapon__layout">
         <div className="weapon__top">
-          <div className="weapon__price weapon__price--green1">{price.toString()}</div>
+          <div className={classWithModifiers("weapon__price", modifiers)}>{props.price.toPrice()}</div>
+          {props.type === "status" && <span className="weapon__status">Продано</span>}
+          {props.type === "action" && (
+            <Button padding="0em 1em" type="left-coll" onClick={() => props.action?.[1](props)}>{props.action?.[0]}</Button>
+          )}
         </div>
         <div className="weapon-image">
           <div className="weapon-image__triangle">
+            <SVGTriangle />
             {/* <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}
           </div>
-          <img src="/assets/images/awp.png" alt="weapon image" className="weapon-image__image" />
+          <img src={image} alt="weapon image" className="weapon-image__image" />
         </div>
         <div className="weapon__bottom">
           <div className="weapon__label">
             <span className="weapon__name">{props.name}</span>
-            <span className="weapon__skin">{props.skin}</span>
+            <span className="weapon__skin">{props.subname}</span>
           </div>
           <div className="weapon__rarity">
-            {/* <SvgUse href={TriangleSVG} suffix="svg-icon" />
-            <SvgUse href={TriangleSVG} suffix="svg-icon" />
-            <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}
+            {[...Array(getRarityIndex(props.class_name))].map((_, index) => (
+              <SVGTriangle key={"TriangleSVG_" + index} />
+            ))}
           </div>
         </div>
       </div>
@@ -43,4 +60,4 @@ function Weapon(props: WeaponProps) {
   )
 }
 
-export default memo(Weapon)
+export default Weapon
