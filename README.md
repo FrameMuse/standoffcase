@@ -38,6 +38,9 @@ POST /api/contract/create - Cделать контракт (ids - array)
 
 GET /api/upgrade/items - Список вещей для Upgrade (name, maxPrice, minPrice)
 
+POST /api/upgrade/start - Сделать апгред
+Данные при использовании баланса (amount = баланс который хочется апгрейднуть, selectItem = ID предмета который выбран для получения в апгрейде)
+Данные при использовании предметов (ids = array, selectItem = ID предмета который выбран для получения в апгрейде)
 
 
 
