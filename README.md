@@ -67,6 +67,21 @@ GET /api/user/{userId}/upgrades - Получение upgrdes пользоват�
 
 
 
+
+
+### API TICKET
+
+GET /api/ticket/list - Список тикетов
+
+POST /api/ticket/create - Создать тикет (title = заголовок, msg = сообщение) 
+
+POST /api/ticket/send - Отправить сообщение в тикет (msg = сообщение, id = ID тикета) 
+
+
+
+
+
+
 ### Данные Users
 
 id - ID Пользователя 
