@@ -4,6 +4,10 @@
 */
 
 export type WeaponRarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | "arcane" | null
+export type WeaponType = "status" | "action" | "real"
+
+export type WeaponChooseEvent = (weapon: WeaponProps) => void
+export type DropChooseEvent = (drop: Drop) => void
 export interface WeaponPreviewProps {
   title: string
   image: string
@@ -12,11 +16,22 @@ export interface WeaponPreviewProps {
 
 
 export interface WeaponProps {
-  id?: number
+  id: number
   name: string
   subname: string
-  image?: string
   price: number
-  // oldPrice: number
   class_name: WeaponRarity
+}
+
+export interface WeaponParams {
+  type?: WeaponType
+  action?: [string, WeaponChooseEvent]
+}
+
+// Drop
+export interface Drop {
+  id: number
+  type?: number
+  status?: number
+  item: WeaponProps
 }

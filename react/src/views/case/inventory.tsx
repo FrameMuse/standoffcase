@@ -21,7 +21,7 @@ export default function Inventory({ items }: { items?: WeaponProps[] }) {
       <Article type="center" title="Ты можешь получить" />
       <div className="case-inventory__container">
         {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
-        {items && <WeaponsList weapons={items} />}
+        {items && <WeaponsList items={items} />}
       </div>
     </div>
   )
