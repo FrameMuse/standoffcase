@@ -8,7 +8,11 @@ import { Article } from '../../app/components/formatting/article'
 import ChatBox from '../../app/components/other/ChatBox'
 import { classWithModifiers } from '../../resources/utils'
 
-type TicketStatus = "open" | "closed" | "deleted"
+const TicketStatus = {
+  0: "open",
+  1: "closed",
+  2: "deleted",
+} as const
 
 interface TicketsProps {
 
