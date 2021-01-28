@@ -5,17 +5,18 @@
 
 @import "../shared";
 
-.chat-box {
+.chat {
   display: grid;
 }
 
-.chat-box__field {
+.chat__field {
   @include grid(1em);
+  overflow: auto;
 }
 
 /* Message */
 
-.chat-box-message {
+.chat-message {
   display: flex;
   max-width: 60%;
 
@@ -23,7 +24,7 @@
     flex-direction: row-reverse;
     margin-left: auto;
 
-    .chat-box-message__message {
+    .chat-message__message {
       margin-left: unset;
       margin-right: 0.5em;
       border-radius: 0.75em 0.25em 0.75em 0.75em;
@@ -31,7 +32,7 @@
   }
 }
 
-.chat-box-message__author-avatar {
+.chat-message__author-avatar {
   $size: 3.5em;
 
   width: $size;
@@ -40,19 +41,19 @@
   border-radius: 100%;
 }
 
-.chat-box-message__message {
+.chat-message__message {
   padding: 1em;
   margin-left: 0.5em;
   background: color(Blue-3);
   border-radius: 0.25em 0.75em 0.75em 0.75em;
 }
 
-.chat-box-message__text {
+.chat-message__text {
   display: inline;
   @include font(14px, 600, 1.25);
 }
 
-.chat-box-message__datetime {
+.chat-message__datetime {
   margin-top: 0.5em;
   margin-left: 0.5em;
   float: right;
@@ -62,7 +63,7 @@
 
 /* Send */
 
-.chat-box-send {
+.chat-send {
   display: flex;
   align-items: stretch;
   padding-top: 2em;
@@ -70,7 +71,7 @@
   border-top: 1px solid color(hr);
 }
 
-.chat-box-send__message {
+.chat-send__message {
   flex: 1;
   margin-right: 0.5em;
   background: #171d22;

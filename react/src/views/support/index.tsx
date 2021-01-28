@@ -4,16 +4,13 @@
 */
 
 import { Article } from '../../app/components/formatting/article'
-import Branch, { BranchSection, BranchSidebar } from '../../app/components/formatting/branch'
 import { FAQ, FAQClause } from '../../app/components/other/FAQ'
 import SwitchContent, { SwitchContentRoute } from '../../app/components/other/SwitchContent'
 import { ViewProps } from '../../resources/interfaces/router'
-import Input from '../../app/components/UI/Input'
-import Textarea from '../../app/components/formatting/textarea'
 // SCSS
 import "../../assets/scss/views/support.scss"
-import Button from '../../app/components/UI/Button'
 import Tickets from './Tickets'
+import SupportForm from './SupportForm'
 
 export default (props: ViewProps) => {
   return (
@@ -31,6 +28,7 @@ export default (props: ViewProps) => {
                 Самые распространённые проблемы с которыми встречаются наши
                 пользователи представлены ниже
               </Article>
+
               <FAQ>
                 <FAQClause summary="Как я выведу скин с сайта?">123</FAQClause>
                 <FAQClause summary="Как вывести скин?">123</FAQClause>
@@ -39,20 +37,11 @@ export default (props: ViewProps) => {
                 <FAQClause summary="Я или же сайт берет на себя комиссию на рынке в игре?">123</FAQClause>
                 <FAQClause summary="В течении какого времени ко мне придет выигрыш голдой?">123</FAQClause>
               </FAQ>
+              
             </div>
             <div className="support-sections__main">
 
-              <div className="support-form">
-                <Article prefix="support-article" title="Не нашёл ответа на свой вопрос?">
-                  Укажи проблему в поле для названия и максимально подробно распиши её в следующем поле.
-                  Агент поддержки свяжется с тобой в течении 24 часов
-                </Article>
-                <div className="support-form__container">
-                  <Input width="100%" placeholder="Проблема с которой вы столкнулись" />
-                  <Textarea maxLength={512} placeholder="Максимально подробно опишите проблему" />
-                  <Button className="support-form__submit" color="green">Создать обращение</Button>
-                </div>
-              </div>
+              <SupportForm />
 
               <Tickets />
 
@@ -88,4 +77,3 @@ export default (props: ViewProps) => {
     </main>
   )
 }
-
