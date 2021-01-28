@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import Button from "./Button";
+import ButtonTool from "./ButtonTool";
 import { useEffect, useState } from "react";
 import { classWithModifiers } from "../../../resources/utils";
 // SVG
@@ -24,7 +24,7 @@ export default function DisplayButton({ children, onChange }: { children?: any, 
   useEffect(() => onChange && onChange(state), [onChange, state])
 
   return (
-    <Button
+    <ButtonTool
       onClick={() => setState(!state)}
       children={children}
       iconRight={<SVGChevron className={classWithModifiers("svg-chevron", modifiers)} />}

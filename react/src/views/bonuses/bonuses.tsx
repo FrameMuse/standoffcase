@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import Button from "../../app/components/UI/Button";
+import ButtonTool from "../../app/components/UI/ButtonTool";
 // SCSS
 import "../../assets/scss/views/bonuses.scss"
 
@@ -19,7 +19,7 @@ export default function Bonuses() {
             и повышайте свой бонус.
           </p>
         </div>
-        <Button type="magic" color="yellow">Получить бонус</Button>
+        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
       </div>
       <div className="bonuses__bonus">
         <div className="bonuses__info">
@@ -30,7 +30,7 @@ export default function Bonuses() {
             его можно только один раз.
           </p>
         </div>
-        <Button type="magic" color="yellow">Получить бонус</Button>
+        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
       </div>
       <div className="bonuses__bonus">
         <div className="bonuses__info">
@@ -40,7 +40,7 @@ export default function Bonuses() {
             сайта! Участвуй и побеждай!
           </p>
         </div>
-        <Button type="magic" color="yellow">Получить бонус</Button>
+        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
       </div>
     </div>
   )

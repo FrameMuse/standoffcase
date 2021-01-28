@@ -5,13 +5,13 @@
 
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import ContractBox from "../../app/components/Standoff/ContractBox";
-import Button from "../../app/components/UI/Button";
+import ButtonTool from "../../app/components/UI/ButtonTool";
 
 export default function Contracts() {
   return (
     <BranchSection>
       <BranchHeader title="Контракты" desc={3 + " созданных контракта"}>
-        <Button padding="2em 3.5em">Новый контракт</Button>
+        <ButtonTool padding="2em 3.5em">Новый контракт</ButtonTool>
       </BranchHeader>
       <BranchContainer>
         <ContractBox />

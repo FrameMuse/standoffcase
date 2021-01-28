@@ -3,7 +3,6 @@
 ** Full License is in the root directory
 */
 
-import Button from "../../app/components/UI/Button";
 import { ViewProps } from "../../resources/interfaces/router";
 import WheelPage from "./WheelPage";
 

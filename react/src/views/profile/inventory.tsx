@@ -5,7 +5,7 @@
 
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import WeaponsList from "../../app/components/Standoff/WeaponsList";
-import Button from "../../app/components/UI/Button";
+import ButtonTool from "../../app/components/UI/ButtonTool";
 import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
@@ -30,7 +30,7 @@ export default function Inventory() {
     <BranchSection>
       <BranchHeader title="Ваши предметы" desc={"Всего " + 28 + " предметов"}>
         <Row>
-          <Button>Продать все предметы <em className="green-color">{price.toString()}</em></Button>
+          <ButtonTool>Продать все предметы <em className="green-color">{price.toString()}</em></ButtonTool>
           <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
         </Row>
       </BranchHeader>
@@ -40,7 +40,7 @@ export default function Inventory() {
             <Search width="15em" placeholder="Название скина" />
             <PriceFromTo from="0" to="0" />
             <RaritySelector />
-            <Button><em className="red-color">Сброс</em></Button>
+            <ButtonTool><em className="red-color">Сброс</em></ButtonTool>
           </Row>
         </BranchContainer>
       </If>
