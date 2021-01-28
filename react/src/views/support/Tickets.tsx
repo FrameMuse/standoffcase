@@ -76,7 +76,7 @@ function Ticket({ id, status, subject, messages, dateTime }: TicketProps) {
       <div className={classWithModifiers("support-tickets__header", modifiers)} onClick={() => setDeployed(!deployed)}>
         <div className={classWithModifiers("support-tickets__status", [status])} />
         <div className="support-tickets__subject">{subject}</div>
-        <div className="support-tickets__datetime">{dateTime}</div>
+        <div className="support-tickets__datetime">{dateTime.toLocaleDateTime()}</div>
       </div>
       <div className={classWithModifiers("support-tickets__content", modifiers)} style={{ "--height": height } as any} ref={element => setHeight(element?.scrollHeight)}>
         <div className="support-tickets__inner">
