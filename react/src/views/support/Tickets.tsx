@@ -43,7 +43,25 @@ export default function Tickets() {
   )
 }
 
-function Ticket({ status, subject, dateTime }: TicketProps) {
+export interface TicketChatMessage {
+  created_at: Date | string
+  msg: string
+  ticket_id: number
+  user: {
+    id: number
+    photo: string
+  }
+  user_id: number
+}
+interface TicketProps {
+  id: number
+  status: ValueOf<typeof TicketStatus>
+  subject: string
+  messages: TicketChatMessage[]
+  dateTime: string
+}
+
+function Ticket({ id, status, subject, messages, dateTime }: TicketProps) {
   const [deployed, setDeployed] = useState<boolean>(false)
   const [height, setHeight] = useState<number | undefined>()
 
