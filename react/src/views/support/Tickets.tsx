@@ -4,6 +4,8 @@
 */
 
 import { useState } from 'react'
+import { useQuery } from 'react-fetching-library'
+import { getTicketsList, ticketSend } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
 import ChatBox from '../../app/components/other/ChatBox'
 import { classWithModifiers } from '../../resources/utils'
@@ -14,29 +16,28 @@ const TicketStatus = {
   2: "deleted",
 } as const
 
-interface TicketsProps {
-
-}
-
-interface TicketProps {
-  status: TicketStatus
-  subject: string
-  dateTime: string
-}
-
 export default function Tickets() {
+  const { error, loading, payload } = useQuery(getTicketsList)
+
+  if (error) return null
+  if (loading) return null
+
   return (
     <div className="support-tickets">
       <Article prefix="support-article" title="Мои обращения" />
       <div className="support-tickets__container">
-        <Ticket
+        {payload?.data?.map((ticket, index) => (
+          <Ticket id={ticket.id || 9} key={"ticket_" + index} status="open" subject={ticket.title} dateTime={ticket.created_at} messages={ticket.messages} />
+        ))}
+
+        {/* <Ticket
           subject="Не могу вывести скин"
           dateTime="27.10.2020 в 15:10 МСК"
           status="closed" />
-          <Ticket
+        <Ticket
           subject="Верните деньги!11!"
           dateTime="27.10.2020 в 15:10 МСК"
-          status="open" />
+          status="open" /> */}
       </div>
     </div>
   )
