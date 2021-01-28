@@ -11,10 +11,12 @@ import UpgradeMaster from "./UpgradeMaster"
 
 // SVG
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
+import { useState } from "react"
+import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
 
 export default (props: ViewProps) => {
   return (
-    <main>
+    <>
       <Article title="Апгрейд">
         Отдаёте <em>3 или более</em> предметов - получаете рандомный
         <br />
@@ -28,6 +30,6 @@ export default (props: ViewProps) => {
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
       </Features>
-    </main>
+    </>
   )
 }

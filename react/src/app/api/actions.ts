@@ -18,14 +18,26 @@ export const getCases: Action<GetCasesRequest> = {
   method: "GET",
 }
 
-// Get Case Page Request
-interface GetCasePageRequest {
-  case: {
-    id: number
-    price: number
-  }
-  items: WeaponProps[]
+export const getWeaponsToUpgrade: Action<{ count: number, items: PaginationType<WeaponProps[]> }> = {
+  method: "GET",
+  endpoint: "/upgrade/items",
+  cache: "force-cache"
 }
+
+
+
+  }
+export const postUpgradeWeapon = (upgradeWeaponId: number, bodyOverload: { amount?: number, ids?: number[] }) => ({
+  method: "POST",
+  endpoint: "/upgrade/start",
+  body: {
+    upgradeWeaponId,
+    ...bodyOverload
+  }
+} as Action)
+
+
+
 
 export const getCasePage = (caseId: number) => ({
   endpoint: "/case/get/" + caseId,

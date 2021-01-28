@@ -49,7 +49,9 @@
   position: absolute;
   --icon-size: 10em;
   color: #3b4b5c;
-  filter: drop-shadow(0 0 1.5em #3b4b5c)
+  filter: drop-shadow(0 0 1.5em #3b4b5c);
+
+  @include Rarity;
 }
 
 .upgrade-weapon__image {
@@ -57,6 +59,11 @@
   top: 0.5em;
   max-width: 75%;
   filter: drop-shadow(0 0.5em 0.5em rgba(0, 0, 0, 0.5)) grayscale(1) opacity(0.5) brightness(0.75) sepia(1) hue-rotate(175deg) saturate(0.75);
+  transition: 200ms filter;
+
+  &--filled {
+    filter: unset;
+  }
 }
 
 .upgrade-weapon__name {
