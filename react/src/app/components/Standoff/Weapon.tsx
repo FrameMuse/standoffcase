@@ -4,7 +4,7 @@
 */
 
 import Price from '../../helpers/Price'
-import Button from '../UI/Button'
+import ButtonTool from '../UI/ButtonTool'
 import { memo } from 'react'
 import { WeaponParams, WeaponProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'
@@ -34,7 +34,7 @@ function Weapon(props: WeaponProps & WeaponParams) {
           <div className={classWithModifiers("weapon__price", modifiers)}>{props.price.toPrice()}</div>
           {props.type === "status" && <span className="weapon__status">Продано</span>}
           {props.type === "action" && (
-            <Button padding="0em 1em" type="left-coll" onClick={() => props.action?.[1](props)}>{props.action?.[0]}</Button>
+            <ButtonTool padding="0em 1em" type="left-coll" onClick={() => props.action?.[1](props)}>{props.action?.[0]}</ButtonTool>
           )}
         </div>
         <div className="weapon-image">

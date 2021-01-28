@@ -6,7 +6,7 @@
 import { Article } from '../../app/components/formatting/article';
 import Input from '../../app/components/UI/Input';
 import Textarea from '../../app/components/formatting/textarea';
-import ButtonLoading from '../../app/components/UI/ButtonLoading';
+import ButtonTool from '../../app/components/UI/ButtonTool';
 import { createTicket } from '../../app/api/actions';
 import { ClientAPI } from '../../app/api/client';
 
@@ -25,7 +25,7 @@ export default function SupportForm() {
       <form className="support-form__container" onSubmit={event => event.preventDefault()}>
         <Input name="title" width="100%" placeholder="Проблема с которой вы столкнулись" />
         <Textarea name="msg" maxLength={512} placeholder="Максимально подробно опишите проблему" />
-        <ButtonLoading submit onClick={createTicketEvent} className="support-form__submit" color="green">Создать обращение</ButtonLoading>
+        <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">Создать обращение</ButtonTool>
       </form>
     </div>
   );

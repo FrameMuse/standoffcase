@@ -5,7 +5,7 @@
 
 import useTranslation from "../../../resources/hooks/useTranslation"
 import { User } from "../../../resources/interfaces/user"
-import Button from "../UI/Button"
+import ButtonTool from "../UI/ButtonTool"
 // SCSS
 import "../../../assets/scss/components/mini-account.scss"
 import Price from "../../helpers/Price"
@@ -20,7 +20,7 @@ function MiniAccount(props: User) {
       <div className="mini-account__label mini-account__label--right-coll">
         <span className="mini-account__text">{Price.convertAndFormat(props.balance)}</span>
       </div>
-      <Button type="left-coll" color="green" padding="1.25em">Пополнить баланс</Button>
+      <ButtonTool type="left-coll" color="green" padding="1.25em">Пополнить баланс</ButtonTool>
     </div>
   )
 }

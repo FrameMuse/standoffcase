@@ -5,7 +5,7 @@
 
 import { PureComponent } from "react"
 import { classWithModifiers, easeInOutQuad } from "../../resources/utils"
-import Button from "../../app/components/UI/Button"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 // SCSS
 import "../../assets/scss/views/wheel.scss"
 // Wheel Images
@@ -96,7 +96,7 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
     const { status } = this.state
     return (
       <div className="wheel-container">
-        <Button
+        <ButtonTool
           type="magic"
           color="yellow"
           onClick={() => status === "waiting" ? this.run() : this.reset()}

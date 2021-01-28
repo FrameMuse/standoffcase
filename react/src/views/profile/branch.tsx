@@ -5,7 +5,7 @@
 
 import { BrowserRouter, HashRouter, Route, Switch } from "react-router-dom";
 import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch";
-import Button from "../../app/components/UI/Button";
+import ButtonTool from "../../app/components/UI/ButtonTool";
 import Price from "../../app/helpers/Price";
 import Contracts from "./contracts";
 import Deposits from "./deposits";
@@ -22,7 +22,7 @@ export default function ProfileBranch() {
       <HashRouter hashType="hashbang">
         <BranchSidebar>
           <BranchHeader reverse title={price.toString()} desc="Баланс:">
-            <Button padding="1.5em 2.5em" color="green">Пополнить баланс</Button>
+            <ButtonTool padding="1.5em 2.5em" color="green">Пополнить баланс</ButtonTool>
           </BranchHeader>
           <BranchContainer>
               <BranchNav>

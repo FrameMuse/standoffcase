@@ -5,7 +5,7 @@
 
 import { ViewProps } from "../../resources/interfaces/router"
 import { Article } from "../../app/components/formatting/article"
-import Button from "../../app/components/UI/Button"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 import Price from "../../app/helpers/Price"
 import Table, { TableUser } from "../../app/components/formatting/table"
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent"
@@ -73,7 +73,7 @@ export default (props: ViewProps) => {
                     Открывай кейсы. Больше профит - выше строчка топа
                   </p>
                 </div>
-                <Button type="magic" color="yellow">Открыть кейсы</Button>
+                <ButtonTool type="magic" color="yellow">Открыть кейсы</ButtonTool>
               </div>
             </div>
             <div className="top__table">

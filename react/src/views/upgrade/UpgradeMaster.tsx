@@ -6,7 +6,7 @@
 import { Component } from "react"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
 import { classWithModifiers } from "../../resources/utils"
-import Button from "../../app/components/UI/Button"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
 import "../../assets/scss/views/upgrade-master.scss"
@@ -104,7 +104,7 @@ export class UpgradeMaster extends Component<UpgradeMasterProps, UpgradeMasterSt
         <div className="upgrade__actions">
           <input type="range" min="0" max="100" defaultValue="40" step="1" onInput={e => this.setState({ chance: Number(e.currentTarget.value) })} />
           <Tumbler first="Использовать баланс" last="Использовать скины" />
-          <Button type="magic" color="yellow" onClick={() => this.run()}>Апгрейд</Button>
+          <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>Апгрейд</ButtonTool>
         </div>
       </div>
     )

@@ -4,7 +4,7 @@
 */
 
 import { PureComponent } from "react"
-import Button from "../../app/components/UI/Button"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 import Selector, { OnSelectOption } from "../../app/components/UI/Selector"
 import Price from "../../app/helpers/Price"
 import { ClientAPI } from "../../app/api/client"
@@ -156,9 +156,9 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
       <div className="case-page-preview">
         <img src="/assets/images/case.png" alt="case" className="case-page-preview__image" />
         <div className="case-page-preview__buttons">
-          <Button padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</Button>
-          <Button padding="1.25em" color="green">{(new Price(190)).toString()}</Button>
-          <Button padding="1.25em" keyPress="f" color="yellow" onClick={() => this.run(true)}>Открыть быстро [F]</Button>
+          <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
+          <ButtonTool padding="1.25em" color="green">{(new Price(190)).toString()}</ButtonTool>
+          <ButtonTool padding="1.25em" keyPress="f" color="yellow" onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
         </div>
         <div className="case-page__multiple">
           <em>Сколько открываем?</em>
@@ -193,8 +193,8 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
             </div>
           </div>
           <div className="case-final-info__buttons">
-            <Button padding="1.5em 3.5em" onClick={() => this.reset()}>Попробовать еще</Button>
-            <Button padding="1.5em 3.5em" color="yellow" onClick={() => this.sellAllItems()}>Продать всё за {priceOfAll.toString()}</Button>
+            <ButtonTool padding="1.5em 3.5em" onClick={() => this.reset()}>Попробовать еще</ButtonTool>
+            <ButtonTool padding="1.5em 3.5em" color="yellow" onClick={() => this.sellAllItems()}>Продать всё за {priceOfAll.toString()}</ButtonTool>
           </div>
         </div>
       </div>
@@ -220,8 +220,8 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
 
             </div>
             <div className="case-final-drop__buttons">
-              <Button className="case-final-drop__button" onClick={() => this.sellItem(item.id)}>Продать за {price.toString()}</Button>
-              <Button className="case-final-drop__button">В контракт</Button>
+              <ButtonTool className="case-final-drop__button" onClick={() => this.sellItem(item.id)}>Продать за {price.toString()}</ButtonTool>
+              <ButtonTool className="case-final-drop__button">В контракт</ButtonTool>
             </div>
           </div>
 
