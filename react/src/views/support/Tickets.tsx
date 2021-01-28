@@ -5,9 +5,13 @@
 
 import { useState } from 'react'
 import { useQuery } from 'react-fetching-library'
+import { useSelector } from 'react-redux'
 import { getTicketsList, ticketSend } from '../../app/api/actions'
+import { ClientAPI } from '../../app/api/client'
+import ChatContainer from '../../app/components/Chat/ChatContainer'
+import { ChatMessageProps } from '../../app/components/Chat/ChatMessage'
 import { Article } from '../../app/components/formatting/article'
-import ChatBox from '../../app/components/other/ChatBox'
+import { ValueOf } from '../../resources/interfaces/Object'
 import { classWithModifiers } from '../../resources/utils'
 
 const TicketStatus = {
@@ -80,9 +84,58 @@ function Ticket({ id, status, subject, messages, dateTime }: TicketProps) {
       </div>
       <div className={classWithModifiers("support-tickets__content", modifiers)} style={{ "--height": height + "px" } as any} ref={element => setHeight(element?.scrollHeight)}>
         <div className="support-tickets__inner">
-          <ChatBox />
+          <TicketChat id={id} messages={messages} />
         </div>
       </div>
     </div>
+  )
+}
+
+function TicketChat({ id, messages }: { id: number, messages: TicketChatMessage[] }) {
+  const user = useSelector(state => state.user)
+  const [messagesStore, setMessagesStore] = useState(messages.map(message => toChatMessage(message)))
+
+  // function createTicketMessage(ticket_id: number, msg: string): TicketChatMessage {
+  //   return {
+  //     created_at: new Date,
+  //     msg,
+  //     ticket_id,
+  //     user: {
+  //       id: user.id,
+  //       photo: user.photo,
+  //     },
+  //     user_id: user.id
+  //   }
+  // }
+
+  function toChatMessage(message: TicketChatMessage): ChatMessageProps {
+    return {
+      isOwner: user.id === message.user.id,
+      message: message.msg,
+      authorImage: message.user.photo,
+      datetime: message.created_at,
+    }
+  }
+
+  function postSendRequest(message: string) {
+    ClientAPI
+      .query(ticketSend(id, message))
+      .then(({ error }) => {
+        if (!error) {
+          setMessagesStore(store => [
+            ...store,
+            {
+              isOwner: true,
+              message,
+              authorImage: user.photo,
+              datetime: new Date,
+            }
+          ])
+        }
+      })
+  }
+
+  return (
+    <ChatContainer onMessageSend={postSendRequest} messages={messagesStore} maxHeight="50vh" />
   )
 }
