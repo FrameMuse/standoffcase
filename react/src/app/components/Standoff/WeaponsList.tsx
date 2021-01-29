@@ -3,27 +3,23 @@
 ** Full License is in the root directory
 */
 
-import { WeaponProps } from "../../../resources/interfaces/weapon";
+import { Drop, WeaponParams, WeaponProps } from "../../../resources/interfaces/weapon";
 import Weapon from "./Weapon";
 // SCSS
 import '../../../assets/scss/components/weapons-list.scss'
 import React from "react";
 
-interface WeaponsListProps {
-  weapons: WeaponProps[] | null
+interface WeaponsListProps extends WeaponParams {
+  items: WeaponProps[] | null
   maxHeight?: string
 }
 
-function WeaponExpensive() {
-  
-}
-
-function WeaponsList({ weapons, maxHeight }: WeaponsListProps) {
+function WeaponsList({ items, maxHeight, type, action }: WeaponsListProps) {
   return (
     <div className="weapons-list" style={{ maxHeight }}>
-      {weapons?.map((weapon, index) => (
+      {items?.map((item, index) => (
         <div className="weapons-list__weapon" key={"weapon_key_" + index}>
-          <Weapon {...weapon} />
+          <Weapon action={action} type={type} {...item} />
         </div>
       ))}
     </div>
