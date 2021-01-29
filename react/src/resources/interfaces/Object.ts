@@ -6,3 +6,7 @@
 export interface RegularObject {
   [key: string]: any
 }
+
+export interface FormCollection<E = {}> extends HTMLFormElement {
+  elements: E & HTMLFormControlsCollection
+}
