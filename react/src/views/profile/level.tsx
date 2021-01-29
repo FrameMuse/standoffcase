@@ -16,13 +16,13 @@ export default function Level() {
         <div className="profile-level-line__progress" style={{ "--profile-level-progress": user.getLevelProgress() } as any} />
         
         <div className="profile-level__info">
-          <div className="profile-level__current">Уровень 2</div>
+          <div className="profile-level__current">Уровень {user.lvl}</div>
           <div className="profile-level__exp"><em>{user.exp} XP</em> из <em>2 000 XP</em> до</div>
-          <div className="profile-level__next">Уровеня 3</div>
+          <div className="profile-level__next">Уровеня {user.lvl + 1}</div>
         </div>
       </div>
       <div className="profile-level__level">
-        <MiniLevel relative level={user.level} color="red" />
+        <MiniLevel relative level={user.lvl} color="red" />
       </div>
     </div>
   )

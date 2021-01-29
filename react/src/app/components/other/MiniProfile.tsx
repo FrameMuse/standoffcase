@@ -13,7 +13,7 @@ import { ReactComponent as BellSVG } from "../../../assets/svg/bell.svg"
 import { ReactComponent as ExitSVG } from "../../../assets/svg/exit.svg"
 import { Link } from "react-router-dom"
 
-function MiniProfile(props: User) {
+function MiniProfile(user: User) {
   return (
     <div className="mini-profile">
       <div className="mini-profile__icon">
@@ -21,11 +21,11 @@ function MiniProfile(props: User) {
         <Status active={true} />
       </div>
       <div className="mini-profile__image">
-        <img src={props.photo} alt="user avatar" className="mini-profile__avatar" />
-        <MiniLevel level={props.level} />
+        <img src={user.photo} alt="user avatar" className="mini-profile__avatar" />
+        <MiniLevel level={user.lvl} />
         <Link className="ghost" to="/profile" />
       </div>
-      <div className="mini-profile__icon">
+      <div className="mini-profile__icon" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>
         <ExitSVG />
       </div>
     </div>

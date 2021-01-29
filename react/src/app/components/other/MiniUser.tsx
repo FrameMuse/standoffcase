@@ -16,7 +16,7 @@ export default function MiniUser() {
     <div className="mini-user">
       <div className="mini-user__image">
         <img src={user.photo} alt="user photo" className="mini-user__photo" />
-        <MiniLevel level={user.level} color="red" />
+        <MiniLevel level={user.lvl} color="red" />
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.getFullName()}</div>

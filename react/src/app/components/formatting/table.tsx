@@ -29,12 +29,12 @@ function Table({ thead, theadExtra, children }: TableProps) {
   )
 }
 
-export function TableUser(user: User) {
+export function TableUser(user: Pick<User, "photo" | "firstname" | "lastname">) {
   return (
     <td>
       <div className="usual-table__user">
         <img src={user.photo} alt="user's avatar" className="usual-table__avatar" />
-        <span>{user.getFullName()}</span>
+        <span>{user.firstname} {user.lastname}</span>
       </div>
     </td>
   )

@@ -15,7 +15,7 @@ export interface User extends UserEnhancments {
   firstname: string
   id: number
   lastname: string
-  level: number
+  lvl: number
   access_level: "default" | "admin" | "moderator"
   exp: number
   photo: string

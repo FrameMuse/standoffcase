@@ -7,8 +7,6 @@ import { User } from "../interfaces/user"
 
 type Action = { type: string, payload: User }
 
-const USER_UPDATE = "USER/UPDATE"
-
 const initState: User = {
   authed: false,
   balance: 1562,
@@ -20,7 +18,7 @@ const initState: User = {
   firstname: "FrameMuse",
   id: 0,
   lastname: "Фреймъюсович",
-  level: 5,
+  lvl: 5,
   exp: 1500,
   access_level: "admin",
   standoff_photo: "",
@@ -37,11 +35,17 @@ const initState: User = {
 // eslint-disable-next-line
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
-
-    case USER_UPDATE:
+    
+    case "USER_INFO_UPDATE":
       return { ...state, ...payload }
 
     default:
       return state
   }
 }
+
+export const updateUserInfo = (payload: any) => ({
+  type: "USER_INFO_UPDATE",
+  payload
+})
+
