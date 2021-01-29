@@ -91,6 +91,15 @@ GET /api/top/day - Топ дня
 GET /api/top/all - Топ за всё время
 
 
+## API REF
+
+GET /invite/{id} - Реферальная ссылка (ID - ID игрока) Нужно делать тебе редирект с https://standoff-case.ru/invite/{id} на https://api.standoff-case.ru/invite/{id}
+
+GET /api/ref/info - Информация при заходе в рефералку
+
+POST /api/ref/update - Обновить реферальный код (code - новый код)
+
+POST /api/ref/active - Активировать реферальный код (code - код для активации)
 
 
 
