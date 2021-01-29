@@ -72,3 +72,35 @@
     color: color(White);
   }
 }
+
+// Weapon
+
+@function rarity($name) {
+  @return var(--rarity-#{$name});
+}
+
+@mixin Rarity($tag: "color") {
+  &--common {
+    #{$tag}: rarity(common);
+  }
+
+  &--uncommon {
+    #{$tag}: rarity(uncommon);
+  }
+
+  &--rare {
+    #{$tag}: rarity(rare);
+  }
+
+  &--epic {
+    #{$tag}: rarity(common);
+  }
+
+  &--legendary {
+    #{$tag}: rarity(legendary);
+  }
+
+  &--arcane {
+    #{$tag}: rarity(arcane);
+  }
+}

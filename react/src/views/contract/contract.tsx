@@ -6,15 +6,14 @@
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import WeaponsList from "../../app/components/Standoff/WeaponsList"
 import RaritySelector from "../../app/components/Standoff/RaritySelector"
-import Price from "../../app/helpers/Price"
-import Button from "../../app/components/UI/Button"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 // SCSS
 import "../../assets/scss/views/contract.scss"
 
 const weapon = {
   name: "AWP",
   skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  
   price: 85.37,
   rarity: "legendary"
 }
@@ -47,7 +46,7 @@ export default function Contract() {
             <p className="contract-create__text">
               Вы можете получить предмет от <em>{price.toString()}</em> до <em>{price.toString()}</em>
             </p>
-            <Button color="red">Добавьте 3 предмета</Button>
+            <ButtonTool submit onClick={createContract} disabled={slots.length < 3} color={slots.length < 3 ? "red" : "yellow"}>{slots.length < 3 ? "Добавьте 3 предмета" : "Создать контракт"}</ButtonTool>
           </div>
         </BranchContainer>
       </BranchSection>

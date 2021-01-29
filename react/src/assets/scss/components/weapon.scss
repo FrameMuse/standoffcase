@@ -8,14 +8,26 @@
 // Colors
 // $weaponPurple:
 
+:root {
+  --rarity-common: #c2c2c2;
+  --rarity-uncommon: color(Green-2);
+  --rarity-rare: hsl(230, 65%, 50%);
+  --rarity-epic: hsl(10, 65%, 50%);
+  --rarity-legendary: hsl(0, 45%, 40%);
+  --rarity-arcane: hsl(300, 100%, 30%);
+}
+
 .weapon {
   width: $weaponSize;
+  height: 15em;
   // height: $weaponSize * 0.75;
 
   background: #111519 url("../../svg/shape-bg.svg") no-repeat center/300%;
   border-radius: 0.5em;
 
   --rariry-color: purple;
+
+  @include Rarity("--rariry-color");
 }
 
 .weapon__layout {
@@ -27,17 +39,28 @@
 
 .weapon__top {
   display: flex;
+  
+  &--grid {
+    display: grid;
+    row-gap: 1em;
+  }
 }
 
 .weapon__price {
-  @include font($weight: 600);
-  padding: 0.75em;
+  @include font(14px, 600);
+  padding: 0.75rem 1rem;
   background: color(Blue-3);
-  border-radius: 0.5em;
+  @include border-radius-coll(0.5rem);
 
   &--green {
     background: color(Green-1);
   }
+}
+
+.weapon__status {
+  @include font(1.25em, 600);
+  color: color(Green-2);
+  margin-left: auto;
 }
 
 // Image
@@ -52,6 +75,8 @@
   color: var(--rariry-color);
   filter: drop-shadow(0 4px 8px);
   will-change: filter;
+
+  
 }
 
 .weapon-image__image {

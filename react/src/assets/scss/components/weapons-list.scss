@@ -11,8 +11,9 @@
 
   @include grid($listIndent, null, repeat(auto-fill, $weaponSize));
 
+  // width: 100%;
   min-width: $weaponSize * $listMin + $listIndent * ($listMin - 1);
-  max-height: 75vh;
+  // max-height: 75vh;
   overflow: auto;
 }
 

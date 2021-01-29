@@ -3,7 +3,11 @@
 ** Full License is in the root directory
 */
 
-export type WeaponRarity = "common" | "uncommon" | "rare" | "legendary" | "arcane" | null
+export type WeaponRarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | "arcane" | null
+export type WeaponType = "status" | "action" | "real"
+
+export type WeaponChooseEvent = (weapon: WeaponProps) => void
+export type DropChooseEvent = (drop: Drop) => void
 export interface WeaponPreviewProps {
   title: string
   image: string
@@ -12,10 +16,22 @@ export interface WeaponPreviewProps {
 
 
 export interface WeaponProps {
+  id: number
   name: string
-  skin: string
-  image: string
+  subname: string
   price: number
-  // oldPrice: number
-  rarity: WeaponRarity
+  class_name: WeaponRarity
+}
+
+export interface WeaponParams {
+  type?: WeaponType
+  action?: [string, WeaponChooseEvent]
+}
+
+// Drop
+export interface Drop {
+  id: number
+  type?: number
+  status?: number
+  item: WeaponProps
 }

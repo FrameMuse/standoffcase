@@ -11,10 +11,10 @@ import "../../../assets/scss/components/upgrade-box.scss"
 
 const weapon: WeaponProps = {
   name: "AWP",
-  skin: "Asiimov",
-  image: "/assets/images/awp.png",
+  subname: "Asiimov",
+  
   price: 85.37,
-  rarity: "legendary"
+  class_name: "legendary"
 }
 
 export default function UpgradeBox() {
