@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import React, { Suspense } from "react";
+import React, { StrictMode, Suspense } from "react";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
@@ -19,6 +19,7 @@ import { ClientAPI } from "./api/client";
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
+const Preload = React.lazy(() => import("./Preload"))
 const PopupModal = React.lazy(() => import("../views/PopupModal"))
 
 // Store
@@ -31,20 +32,23 @@ declare module "react-redux" {
 
 export default function App() {
   return (
-    <Suspense fallback>
-      <Provider store={store}>
-        <BrowserRouter>
-          <Enhancments />
-          <ClientContextProvider client={ClientAPI}>
-            <Header />
-            <Suspense fallback="penis">
-              <Router loginByPassword="Пенисы на дороге не валяются" /> 
-            </Suspense>
-            <Footer />
-            <PopupModal />
-          </ClientContextProvider>
-        </BrowserRouter>
-      </Provider>
-    </Suspense>
+    <StrictMode>
+      <Suspense fallback>
+        <Provider store={store}>
+          <BrowserRouter>
+            <Enhancments />
+            <Preload />
+            <ClientContextProvider client={ClientAPI}>
+              <Header />
+              <Suspense fallback="penis">
+                <Router loginByPassword="Пенисы на дороге не валяются" /> 
+              </Suspense>
+              <Footer />
+              <PopupModal />
+            </ClientContextProvider>
+          </BrowserRouter>
+        </Provider>
+      </Suspense>
+    </StrictMode>
   )
 }

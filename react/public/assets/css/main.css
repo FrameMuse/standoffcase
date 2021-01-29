@@ -48,6 +48,8 @@
 
 html {
     font: 12px/1 "Manrope", "Ubuntu", "Arial", "sans-serif";
+    /* touch-action: manipulation; */
+    overflow-x: hidden;
 }
 
 body {
