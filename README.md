@@ -84,6 +84,17 @@ POST /api/ticket/send - Отправить сообщение в тикет (msg
 
 
 
+### API TOP
+
+GET /api/top/day - Топ дня
+
+GET /api/top/all - Топ за всё время
+
+
+
+
+
+
 
 ### Данные Users
 
