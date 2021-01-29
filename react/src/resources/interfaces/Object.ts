@@ -3,6 +3,8 @@
 ** Full License is in the root directory
 */
 
+export type ValueOf<T> = T[keyof T];
+
 export interface RegularObject {
   [key: string]: any
 }
