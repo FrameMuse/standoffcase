@@ -7,15 +7,35 @@ import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } f
 import WeaponsList from "../../app/components/Standoff/WeaponsList"
 import RaritySelector from "../../app/components/Standoff/RaritySelector"
 import ButtonTool from "../../app/components/UI/ButtonTool"
+import { postCreateContract } from "../../app/api/actions"
+import { Drop} from "../../resources/interfaces/weapon"
+import { useState } from "react"
+import { ClientAPI } from "../../app/api/client"
 // SCSS
 import "../../assets/scss/views/contract.scss"
 
-const weapon = {
-  name: "AWP",
-  skin: "Asiimov",
-  
-  price: 85.37,
-  rarity: "legendary"
+function useSlots() {
+  const [slots, setSlots] = useState<Drop[]>([])
+
+  function add(drop: Drop) {
+    if (slots.length < 8) {
+      setSlots(state => [...state, drop])
+    }
+  }
+
+  function remove(drop: Drop) {
+    setSlots(state => state.filter(slot => slot.id !== drop.id))
+  }
+
+  function createContract() {
+    ClientAPI
+      .query(postCreateContract(slots.map(slot => slot.id)))
+      .then(() => {
+        setSlots([])
+      })
+  }
+
+  return { slots, add, remove, createContract }
 }
 
 export default function Contract() {
