@@ -6,11 +6,17 @@
 import { Action } from "react-fetching-library";
 import { CasesListProps } from "../../resources/interfaces/case";
 import { WeaponProps } from "../../resources/interfaces/weapon";
+import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, GetTicketsListRequest, OpenCaseRequest, SellItemRequest, TopUserRequest } from "./requests";
 
-// Get Cases Request
-interface GetCasesRequest {
-  themes: string[]
-  lists: CasesListProps[]
+
+
+export const fetchDailyTop: Action<{ users: TopUserRequest[] }> = {
+  endpoint: "/top/day",
+  method: "GET",
+}
+export const fetchTotalTop: Action<{ users: TopUserRequest[] }> = {
+  endpoint: "/top/all",
+  method: "GET",
 }
 
 export const getCases: Action<GetCasesRequest> = {
