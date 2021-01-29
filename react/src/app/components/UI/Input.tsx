@@ -11,9 +11,12 @@ type InputTypes = "text" | "number"
 export interface InputProps {
   type?: InputTypes
   icon?: any
+  name?: string
   width?: string
   className?: string
   placeholder?: string
+
+  value?: string
   defaultValue?: string
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
@@ -28,9 +31,11 @@ function Input(props: InputProps) {
       )}
       <input
         type={props.type || "text"}
+        name={props.name}
         className="input__input"
         style={{ width: props.width }}
         onChange={props.onChange}
+        value={props.value}
         defaultValue={props.defaultValue}
         placeholder={props.placeholder} />
     </label>

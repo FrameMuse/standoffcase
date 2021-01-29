@@ -4,7 +4,7 @@
 */
 
 import { classWithModifiers } from "../../../resources/utils"
-// SVG
+
 import "../../../assets/scss/components/article.scss"
 
 interface ArticleProps {

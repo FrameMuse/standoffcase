@@ -7,6 +7,7 @@
 import '../../../assets/scss/components/textarea.scss'
 
 export interface TextareaProps {
+  name?: string
   width?: string
   hegiht?: string
   maxLength?: number

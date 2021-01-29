@@ -45,7 +45,7 @@ export default function Inventory() {
         </BranchContainer>
       </If>
       <BranchContainer>
-        <WeaponsList weapons={Array(50).fill(weapon)} maxHeight="100vh" />
+        <WeaponsList items={Array(50).fill(weapon)} maxHeight="100vh" />
       </BranchContainer>
     </BranchSection>
   )

@@ -9,6 +9,7 @@ import SwitchContent, { SwitchContentRoute } from "../../app/components/other/Sw
 import { WeaponProps } from "../../resources/interfaces/weapon";
 
 const weapon: WeaponProps = {
+  id: 1,
   name: "AWP",
   subname: "Asiimov",
   

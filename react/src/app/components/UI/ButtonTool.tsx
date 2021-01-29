@@ -105,7 +105,7 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
   // Tests for errors
   if (process.env.NODE_ENV === "development") {
     if (!button) {
-      console.warn("Button current is null", button);
+      // console.warn("Button current is null", button);
     }
   }
   // Button Action
@@ -118,7 +118,8 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
 
     return new Promise<void>(async (resolve, reject) => {
       if (!button) {
-        return reject("Button is null")
+        return
+        // return reject("Button is null")
       }
 
       const { form, clientWidth } = button;

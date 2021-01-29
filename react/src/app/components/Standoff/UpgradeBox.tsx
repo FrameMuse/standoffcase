@@ -10,6 +10,7 @@ import Weapon from "./Weapon"
 import "../../../assets/scss/components/upgrade-box.scss"
 
 const weapon: WeaponProps = {
+  id: 1,
   name: "AWP",
   subname: "Asiimov",
   

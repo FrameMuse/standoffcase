@@ -11,6 +11,7 @@ import "../../../assets/scss/components/contract-box.scss"
 import Price from "../../helpers/Price"
 
 const weapon: WeaponProps = {
+  id: 1,
   name: "AWP",
   subname: "Asiimov",
   
