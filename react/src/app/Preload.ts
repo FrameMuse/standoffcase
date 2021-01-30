@@ -9,27 +9,25 @@ import { useDispatch } from "react-redux"
 import { getUserInfo } from "./api/actions"
 import { updateUserInfo } from "../resources/reducers/user"
 import { ClientAPI } from "./api/client"
+import useCacheQuery from "../resources/hooks/useCacheQuery"
+import { useEffect } from "react"
 
 export default function Preload() {
   const dispatch = useDispatch()
-  
-  ClientAPI
-    .query(getUserInfo)
-    .then(result => {
-      if (result.error) {
-        throw result.errorObject
-      } else {
-        if (result.payload) {
-          dispatch(updateUserInfo(result.payload))
-          // Socket
-          ClientSocket.setupQuery({
-            userId: result.payload.id
-          })
+  const { error, payload } = useCacheQuery(getUserInfo)
 
-          ClientSocket.serveSocket()
-        }
-      }
-    })
+  useEffect(() => {
+    if (!error && payload) {
+      dispatch(updateUserInfo(payload))
+      // Socket
+      ClientSocket.setupQuery({
+        userId: payload.id
+      })
+
+      ClientSocket.serveSocket()
+    }
+  }, [error, payload])
+
 
   // NULL
   return null
