@@ -54,9 +54,12 @@ export default function Contract() {
         <BranchHeader type="small" reverse title={<>0 предметов, <em>{price.toString()}</em></>} desc="Выбрано для обмена:" />
         <BranchContainer>
           <div className="contract-slots">
-            {[...Array(8)].map((_, index) => (
-              <div className="contract-slots__slot">
-                <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
+            {[...slots, ...Array(8 - slots.length)].map((slot, index) => (
+              <div className="contract-slots__slot" key={"slot_" + index}>
+                <If state={!slot}>
+                  <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
+                </If>
+                {slot && <Weapon {...slot.item} type="action" action={["Удалить", () => remove(slot)]} />}
               </div>
             ))}
           </div>
