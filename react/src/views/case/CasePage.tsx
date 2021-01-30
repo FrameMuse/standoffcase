@@ -3,6 +3,9 @@
 ** Full License is in the root directory
 */
 
+// Images
+import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
+// Staff
 import { PureComponent } from "react"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Selector, { OnSelectOption } from "../../app/components/UI/Selector"
@@ -16,15 +19,12 @@ import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers } from "../../resources/utils"
 import CaseScrolling from "./CaseScrolling"
 import FinalDrop from "./FinalDrop"
-// Images
-import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
+import { GetCasePageRequest } from "../../app/api/requests"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
-interface CasePagePoprs {
+interface CasePagePoprs extends GetCasePageRequest {
   title?: string
-  items?: WeaponProps[]
-  caseId: number
 }
 
 export interface CasePageState {
@@ -86,7 +86,7 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
 
   run(fast?: boolean) {
     ClientAPI
-      .query(openCase(this.props.caseId, this.state.multiplier))
+      .query(openCase(this.props.case.id, this.state.multiplier))
       .then(response => {
         if (response?.payload?.items && this.props.items) {
           this.setState({
@@ -157,7 +157,7 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
         <img src="/assets/images/case.png" alt="case" className="case-page-preview__image" />
         <div className="case-page-preview__buttons">
           <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
-          <ButtonTool padding="1.25em" color="green">{(new Price(190)).toString()}</ButtonTool>
+          <ButtonTool padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</ButtonTool>
           <ButtonTool padding="1.25em" keyPress="f" color="yellow" onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
         </div>
         <div className="case-page__multiple">
