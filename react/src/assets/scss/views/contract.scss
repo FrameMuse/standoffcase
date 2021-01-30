@@ -12,12 +12,10 @@
 }
 
 .contract-slots__slot {
-  $size: 16em;
-
   @include display(grid, items, center, center);
 
-  width: $size;
-  height: $size;
+  width: $weaponSize;
+  height: 15em;
 
   background: #111519;
   border-radius: 0.25em;
