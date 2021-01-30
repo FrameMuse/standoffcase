@@ -104,6 +104,21 @@ POST /api/ref/active - Активировать реферальный код (c
 
 
 
+## API BATTLE
+
+GET /api/battle/list
+
+POST /api/battle/create
+
+POST /api/battle/cancel
+
+POST /api/battle/join
+
+GET /api/battle/get/{id}
+
+
+
+
 
 ### Данные Users
 
