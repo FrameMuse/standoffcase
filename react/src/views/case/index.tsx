@@ -24,7 +24,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
   return (
     <main>
       <Article title={casePageTranslation.title} type="center">
-        Это <em>грёбанный</em> кейс{casePageTranslation.desc}
+        {casePageTranslation.desc}
       </Article>
       {payload && <CasePage {...payload} />}
       <Inventory items={payload?.items} />
