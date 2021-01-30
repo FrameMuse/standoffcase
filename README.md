@@ -106,15 +106,15 @@ POST /api/ref/active - Активировать реферальный код (c
 
 ## API BATTLE
 
-GET /api/battle/list
+GET /api/battle/list - Список кейсов с баттлами
 
-POST /api/battle/create
+POST /api/battle/create - создать баттл (case_id - ID кейса)
 
-POST /api/battle/cancel
+POST /api/battle/cancel - отменить баттл (id - ID кейса)
 
-POST /api/battle/join
+POST /api/battle/join - Присоединиться к баттлу (case_id - ID кейса)
 
-GET /api/battle/get/{id}
+GET /api/battle/get/{id} - информация о батле {id} - Id батла
 
 
 
