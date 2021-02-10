@@ -9,6 +9,7 @@ import statistics from "./statistics"
 import translation from "./translation"
 import user from "./user"
 import viewport from "./viewport"
+import liveFeed from "./live-feed"
 
 const reducers = {
   user,
@@ -16,6 +17,7 @@ const reducers = {
   viewport,
   statistics,
   upgrade,
+  liveFeed,
 }
 
 export default combineReducers(reducers)
