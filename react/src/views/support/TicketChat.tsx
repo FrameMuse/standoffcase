@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 import { ticketSend } from '../../app/api/actions';
 import { ClientAPI } from '../../app/api/client';
 import ChatContainer from '../../app/components/Chat/ChatContainer';
-import { TicketContext } from './Tickets';
+import { TicketContext } from './TicketFactory';
 
 export default function TicketChat({ id }: { id: number; }) {
   const user = useSelector(state => state.user);

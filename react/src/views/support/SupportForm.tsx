@@ -9,11 +9,31 @@ import Textarea from '../../app/components/formatting/textarea';
 import ButtonTool from '../../app/components/UI/ButtonTool';
 import { createTicket } from '../../app/api/actions';
 import { ClientAPI } from '../../app/api/client';
+import { FormCollection } from '../../resources/interfaces/Object';
+import { TicketChatMessage, TicketProps } from './Tickets';
+import WebStore from '../../resources/stores/store';
 
-export default function SupportForm() {
-  function createTicketEvent(finish: Function, form: any) {
+export default function SupportForm({ setTickets }: { setTickets: React.Dispatch<React.SetStateAction<TicketProps[]>> }) {
+  function createTicketEvent(finish: Function, form: FormCollection<{ title: HTMLInputElement; msg: HTMLTextAreaElement }>) {
     ClientAPI
       .query(createTicket(form.elements.title.value, form.elements.msg.value))
+      .then(({ error, payload }) => {
+        if (error || !payload) return
+
+        const { user } = WebStore.store.getState()
+        const message: TicketChatMessage = {
+          ...payload,
+          user,
+          msg: form.elements.msg.value,
+          ticket_id: payload.id,
+        }
+        const ticket: TicketProps = {
+          ...payload,
+          status: 0,
+          messages: [message]
+        }
+        setTickets(tickets => [ticket, ...tickets])
+      })
       .then(() => finish())
   }
   return (

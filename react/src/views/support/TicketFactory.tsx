@@ -3,11 +3,13 @@
 ** Full License is in the root directory
 */
 
-import { useState } from 'react';
+import { createContext, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ChatMessageProps } from '../../app/components/Chat/ChatMessage';
 import TicketTemplate from './TicketTemplate';
-import { TicketProps, TicketChatMessage, TicketContext } from './Tickets';
+import { TicketProps, TicketChatMessage } from './Tickets';
+
+export const TicketContext = createContext<[ChatMessageProps[], React.Dispatch<React.SetStateAction<ChatMessageProps[]>>]>([[], () => {}])
 
 export function TicketFactory(props: TicketProps) {
   const user = useSelector(state => state.user);

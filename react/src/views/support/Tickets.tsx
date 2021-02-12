@@ -3,9 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { createContext } from 'react'
 import { getTicketsList } from '../../app/api/actions'
-import { ChatMessageProps } from '../../app/components/Chat/ChatMessage'
 import { Article } from '../../app/components/formatting/article'
 import QueryWithCover from '../../app/components/other/QueryWithCover'
 import { TicketFactory } from './TicketFactory'
@@ -28,17 +26,20 @@ export interface TicketProps {
   created_at: string
 }
 
-export const TicketContext = createContext<[ChatMessageProps[], React.Dispatch<React.SetStateAction<ChatMessageProps[]>>]>([[], () => {}])
-
-export default function Tickets() {
+export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] }) {
   return (
     <QueryWithCover action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
           <Article prefix="support-article" title="Мои обращения" />
           <div className="support-tickets__container">
-            {payload.data.map((ticket, index) => (
+            {/* extraTickets is just-added tickets using SupportForm */}
+            {extraTickets.map((ticket, index) => (
               <TicketFactory key={"ticket_" + index} {...ticket} />
+            ))}
+            {/* Tickets loaded by the request */}
+            {payload.data.map(ticket => (
+              <TicketFactory key={ticket.id} {...ticket} />
             ))}
           </div>
         </div>
