@@ -42,4 +42,47 @@
   }
 }
 
+/* Contract Drop */
 
+.contract-drop {
+  @include grid(2em) {
+    align-items: center;
+    justify-items: center;
+  }
+
+  padding: 5em 0;
+  margin-bottom: 2.5em;
+  background: url("../../svg/shape-bg.svg") no-repeat center/200em;
+  border-bottom: 2px solid color(hr);
+
+  .case-final-drop__drop {
+    margin-left: unset;
+  }
+}
+
+.contract-drop__button {
+  justify-content: center;
+  width: 17.5em;
+  padding: 1.5em 0;
+  background: rgba(157, 193, 230, 0.15)
+}
+
+/* Contract Bottom */
+
+.contract-bottom { 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contract-bottom__buttons {
+  display: flex;
+
+  & > * {
+    margin-left: 1em;
+  }
+
+  & > :first-child {
+    margin-left: unset;
+  }
+}
