@@ -11,6 +11,7 @@ import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
 import { CreateQuery } from "../../resources/utils";
 import { BattleResponse } from "../../views/battle/battle";
 import { BattleCase } from "../../views/battles";
+import { TicketProps } from "../../views/support/Tickets";
 import { UserStatsStats } from "../components/other/UserStats";
 import { BattleBoxProps } from "../components/Standoff/BattleBox";
 import { UpgradeProps } from "../components/Standoff/UpgradeBox";
@@ -44,7 +45,7 @@ export const getUserInfo: Action<User> = {
 
 
 
-export const getTicketsList: Action<PaginationType<GetTicketsListRequest>> = {
+export const getTicketsList: Action<PaginationType<TicketProps[]>> = {
   endpoint: "/ticket/list",
   method: "GET",
 }
@@ -183,7 +184,12 @@ export const createTicket = (title: string, msg: string) => ({
     title,
     msg
   }
-} as Action<DefaultPostRequest>)
+} as Action<{
+  id: number
+  user_id: number
+  title: string
+  created_at: string
+}>)
 
 
 
