@@ -4,13 +4,14 @@
 */
 
 // Import
+import { DefaultReducers } from 'react-redux'
 import { createStore, applyMiddleware, compose, combineReducers, Store, ReducersMapObject, Reducer } from 'redux'
 import thunk from 'redux-thunk'
 // Compositing
 
 class WebStore {
-  public static store = {} as Store
-  private static asyncReducers = {} as ReducersMapObject
+  public static store: Store<DefaultReducers>
+  private static asyncReducers: ReducersMapObject<DefaultReducers>
 
   public static create(reducer: Reducer<any, any>) {
     WebStore.store = createStore(

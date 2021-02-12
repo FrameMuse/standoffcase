@@ -13,7 +13,7 @@ import liveFeed from "./live-feed"
 import localInventory from "./localInventory"
 import errorsStack from "./errors-stack"
 
-const reducers = {
+export const reducers = {
   user,
   translation,
   viewport,
