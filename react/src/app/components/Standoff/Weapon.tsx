@@ -4,60 +4,122 @@
 */
 
 import Price from '../../helpers/Price'
+import Button from '../UI/Button'
 import ButtonTool from '../UI/ButtonTool'
-import { memo } from 'react'
+import { memo, PureComponent } from 'react'
 import { WeaponParams, WeaponProps } from '../../../resources/interfaces/weapon'
-import { classWithModifiers } from '../../../resources/utils'
+import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
 import { getRarityIndex } from './RaritySelector'
 // SCSS
 import '../../../assets/scss/components/weapon.scss'
 // SVG
-import { ReactComponent as SVGTriangle } from '../../../assets/svg/triangle.svg'
+import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
+import { ClientAPI } from '../../api/client'
+import { fetchBattleCreate, fetchWithdrawItem } from '../../api/actions'
 // import SvgUse from '../formatting/svg'
-// const SVGTriangle = memo(TriangleSVG)
+const SVGTriangle = memo(TriangleSVG)
 
-function Weapon(props: WeaponProps & WeaponParams) {
-  const image = "/assets/images/weapon/" + props.id + ".png"
-  
-  const modifiers: string[] = []
-
-  modifiers.push("green")
-
-  if (props.type === "action") {
-    modifiers.push("right-coll")
+class Weapon extends PureComponent<WeaponProps & WeaponParams> {
+  get status() {
+    switch (this.props.status) {
+      // case 1:
+      //   return "Продан"
+      case 2:
+        return "Продано"
+      // case 3:
+      //   return "Продан"
+      // case 4:
+      //   return "Продан"
+      // case 5:
+      //   return "Продан"
+      case 6:
+        return "Выведен"
+    }
   }
 
-  return (
-    <div className={classWithModifiers("weapon", [props.class_name?.toLowerCase()])}>
-      <div className="weapon__layout">
-        <div className="weapon__top">
-          <div className={classWithModifiers("weapon__price", modifiers)}>{props.price.toPrice()}</div>
-          {props.type === "status" && <span className="weapon__status">Продано</span>}
-          {props.type === "action" && (
-            <ButtonTool padding="0em 1em" type="left-coll" onClick={() => props.action?.[1](props)}>{props.action?.[0]}</ButtonTool>
-          )}
-        </div>
-        <div className="weapon-image">
-          <div className="weapon-image__triangle">
-            <SVGTriangle />
-            {/* <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}
+  requestWithdraw() {
+
+    const promise = new Promise<boolean>(resolve => {
+      ClientAPI
+        .query(fetchWithdrawItem(this.props.id))
+        .then(({ payload }) => {
+          const success = payload?.success || false
+          resolve(success)
+        })
+    })
+
+    this.props.onWithdraw && this.props.onWithdraw(this.props, promise)
+
+    return promise
+  }
+
+  render() {
+    const modifiers: Array<string | undefined> = [this.props.class_name?.toLowerCase()]
+
+    if (this.props.priceColor) {
+      modifiers.push(this.props.priceColor)
+    }
+
+    return (
+      <div className={classWithModifiers("weapon", modifiers)}>
+        <div className="weapon__layout">
+          {this.renderTop()}
+          <div className="weapon-image">
+            <div className="weapon-image__triangle">
+              <SVGTriangle />
+              {/* <SvgUse href={TriangleSVG} suffix="svg-icon" /> */}
+            </div>
+            <img src={getWeaponImage(this.props.id)} alt="weapon image" className="weapon-image__image" />
           </div>
-          <img src={image} alt="weapon image" className="weapon-image__image" />
-        </div>
-        <div className="weapon__bottom">
-          <div className="weapon__label">
-            <span className="weapon__name">{props.name}</span>
-            <span className="weapon__skin">{props.subname}</span>
-          </div>
-          <div className="weapon__rarity">
-            {[...Array(getRarityIndex(props.class_name))].map((_, index) => (
-              <SVGTriangle key={"TriangleSVG_" + index} />
-            ))}
-          </div>
+          {this.renderBottom()}
         </div>
       </div>
-    </div>
-  )
+    )
+  }
+
+  renderTop() {
+    const modifiers: string[] = []
+
+    if (this.props.priceColor) {
+      modifiers.push(this.props.priceColor)
+    }
+
+    if (this.props.type === "action" && !this.status) {
+      modifiers.push("green")
+      modifiers.push("right-coll")
+    }
+
+    return (
+      <div className="weapon-top">
+        <div className="weapon-top__info">
+          <div className="weapon-top__row">
+            <div className={classWithModifiers("weapon__price", modifiers)}>{this.props.price.toPrice()}</div>
+            {this.props.type === "action" && !this.status && (
+              <Button className="button--left-coll weapon-top__sell" onClick={() => this.props.action?.[1](this.props)}>{this.props.action?.[0]}</Button>
+            )}
+          </div>
+          {this.props.withdraw && !this.status && <Button className="weapon-top__withdraw" onClick={() => this.requestWithdraw()}>Получить скин</Button>}
+        </div>
+        {this.status && <span className={classWithModifiers("weapon__status", modifiers)}>{this.status}</span>}
+      </div>
+    )
+  }
+
+  renderBottom() {
+    return (
+      <div className="weapon__bottom">
+        <div className="weapon__label">
+          <span className="weapon__name">{this.props.name}</span>
+          <span className="weapon__skin">{this.props.subname}</span>
+        </div>
+        <div className="weapon__rarity">
+          {[...Array(getRarityIndex(this.props.class_name))].map((_, index) => (
+            <SVGTriangle key={"TriangleSVG_" + index} />
+          ))}
+        </div>
+      </div>
+    )
+  }
 }
 
 export default Weapon

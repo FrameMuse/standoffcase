@@ -4,7 +4,7 @@ import { WeaponProps } from "../../resources/interfaces/weapon";
 import { ReactComponent as SVGTriangle } from "../../assets/svg/triangle.svg";
 import { getRarityIndex } from "../../app/components/Standoff/RaritySelector";
 
-function FinalDrop({ weapon, hidden }: { weapon: WeaponProps, hidden: boolean }) {
+function FinalDrop({ weapon, hidden }: { weapon: WeaponProps, hidden?: boolean }) {
   const image = "/assets/images/weapon/" + weapon.id + ".png"
   return (
     <div className={classWithModifiers("case-final-drop__drop", [hidden ? "hidden" : null, weapon.class_name?.toLowerCase()])}>

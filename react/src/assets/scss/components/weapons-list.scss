@@ -9,7 +9,9 @@
   $listMin: 2;
   $listIndent: 2em;
 
-  @include grid($listIndent, null, repeat(auto-fill, $weaponSize));
+  @include grid($listIndent, null, repeat(auto-fill, $weaponSize)) {
+    align-content: baseline;
+  }
 
   // width: 100%;
   min-width: $weaponSize * $listMin + $listIndent * ($listMin - 1);

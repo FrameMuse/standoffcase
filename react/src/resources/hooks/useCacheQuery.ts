@@ -3,34 +3,56 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useState } from "react";
-import { Action, QueryResponse } from "react-fetching-library";
+import { useEffect, useMemo, useState } from "react";
+import { Action, QueryResponse, useMutation, useQuery } from "react-fetching-library";
 import { ClientAPI } from "../../app/api/client";
 
-function useCacheQuery<C = any, T = any>(action: Action<T, C>): QueryResponse<T> & { loading: boolean } {
-  const [loading, setLoading] = useState(true)
-  const CachedResponse = ClientAPI.cache?.get(action)
+interface AError {
+  error?: number
+  // data?: any
+}
 
-  useEffect(() => {
-    if (!loading && CachedResponse) return
+function useCacheQuery<C = any, T = any>(action: Action<T, C>): QueryResponse<AError & T> & { loading: boolean, reload: Function } {
+  const response = useQuery(action)
+  
+  // const [loading, setLoading] = useState(true)
+  // const [shouldReload, setShouldReload] = useState(false)
+  // const [response, setResponse] = useState<QueryResponse<T> | undefined>(ClientAPI.cache?.get(action))
+  
+  // useEffect(() => {
+  //   console.log("renderuseCacheQuery", response);
+  // }, [response])
 
-    ClientAPI
-      .query(action)
-      .then(response => {
-        setLoading(false)
-        ClientAPI.cache?.add(action, response)
-      })
-  }, [action, loading, CachedResponse])
+  // function makeRequest() {
+  //   // ClientAPI
+  //   //   .query(action)
+  //   //   .then((response) => {
+  //   //     setResponse(response)
+  //   //     setShouldReload(false)
+  //   //     setLoading(false)
+  //   //   })
 
-  // Return cache if have
-  if (CachedResponse) {
-    return {
-      ...CachedResponse,
-      loading
-    }
-  }
-  // Default return
-  return { error: true, loading }
+  // }
+
+  // function reload() {
+  //   // if (response) {
+  //     // console.trace("reloading", response, loading)
+  //     // makeRequest()
+  //     setShouldReload(true)
+  //   // }
+  // }
+
+  // useEffect(() => makeRequest(), [])
+  // useEffect(() => {   
+  //   if (shouldReload) {
+  //     makeRequest()
+  //   }
+  // }, [shouldReload])
+
+  return useMemo(() => ({
+    ...response,
+    reload: response.query
+  }), [response.loading])
 }
 
 export default useCacheQuery

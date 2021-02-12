@@ -3,21 +3,20 @@
 ** Full License is in the root directory
 */
 
+import { WeaponProps } from "../interfaces/weapon"
+
 type Action = { type: string, payload: typeof initState }
 
-const initState = {
-  battles: 0,
-  cases: 0,
-  contracts: 0,
-  online: 0,
-  users: 0
-}
+const initState: Array<{
+  id: number
+  item: WeaponProps
+}> = []
 
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
     
     case "LIVE":
-      return { ...state, ...payload }
+      return [...payload, ...state].slice(0, 20)
 
     default:
       return state

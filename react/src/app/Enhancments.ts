@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { useEffect } from "react"
 import { useHistory } from "react-router-dom"
 import { stopBubbling } from "../resources/utils"
 import { ClientAPI } from "./api/client"
@@ -10,47 +11,50 @@ import Viewport from "./controllers/Viewport"
 
 declare global  {
   interface String {
-    toLocaleDateTime(): string
+    toLocaleDateTime(onlyDate?: boolean): string
   }
 
   interface Number {
     toPrice(): string
-    toLocaleDateTime(): string
+    toLocaleDateTime(onlyDate?: boolean): string
   }
 
   interface Date {
-    toLocaleDateTime(): string
+    toLocaleDateTime(onlyDate?: boolean): string
   }
 }
 
 export default function Enhancments() {
-  // Viewport
-  Viewport.onUpdateCallback = function (key, value) {
-    const viewport = document.getElementById("viewport") as HTMLMetaElement
-
-    if (viewport) {
-      // viewport.content = `width=${value}, initial-scale=1.0, minimum-scale=1, maximum-scale=3, shrink-to-fit=no`
-    }
-  }
-  Viewport.listen({
-    "(min-width: 1260px)": "desktop",
-    "(max-width: 1260px) and (min-width: 600px)": "tablet",
-    "(max-width: 560px)": "mobile"
-  })
-
-  // History
   const history = useHistory()
-  let prevLocation = window.location as any
 
-  history.listen((location) => {
-    if (!location) return null
-    if (location.pathname !== prevLocation.pathname) {
-      window.scrollTo(0, 0)
+  useEffect(() => {
+    // Viewport
+    Viewport.onUpdateCallback = function (key, value) {
+      const viewport = document.getElementById("viewport") as HTMLMetaElement
+
+      if (viewport) {
+        // viewport.content = `width=${value}, initial-scale=1.0, minimum-scale=1, maximum-scale=3, shrink-to-fit=no`
+      }
     }
+    Viewport.listen({
+      "(min-width: 1260px)": "desktop",
+      "(max-width: 1260px) and (min-width: 600px)": "tablet",
+      "(max-width: 560px)": "mobile"
+    })
 
-    prevLocation = location
-  })
-  
+    // History
+    let prevLocation = window.location as any
+
+    history.listen((location) => {      
+      if (!location) return null
+      if (location.pathname !== prevLocation.pathname) {
+        window.scrollTo(0, 0)
+      }
+
+      prevLocation = location
+    })
+    return () => {}
+  }, [])
   // NULL
   return null
 }
@@ -66,6 +70,8 @@ if (process.env.NODE_ENV === "development") {
       // 2 - проданный предмет
       // 3 - предмет ушёл в контракт
       // 4 - предмет ушёл в upgrade
+      // 5 - активированый бонус
+      // 6 - выведенный предмет
       
     // TYPE
       // 1 - выпало из кейсы
@@ -75,6 +81,15 @@ if (process.env.NODE_ENV === "development") {
     
   }
 }
+
+const log = console.log
+
+console.log = function (...args: any) {
+  if (process.env.NODE_ENV === "development") {
+    log(...args)
+  }
+}
+
 
 // Extentions
 require("../resources/ext")

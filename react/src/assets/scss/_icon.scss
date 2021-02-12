@@ -19,6 +19,6 @@
 //   @extend %icon;
 // }
 
-// img[class *="icon--"] {
-//   object-fit: contain;
-// }
+img.icon {
+  object-fit: contain;
+}

@@ -13,6 +13,12 @@ $rewardIndent: 5em;
   padding-top: $rewardIndent;
   margin-top: $rewardIndent;
   border-top: 1px solid color(hr);
+
+  &:hover {
+    .rewards__arrow {
+      opacity: 1;
+    }
+  }
 }
 
 .rewards__arrow {
@@ -20,6 +26,8 @@ $rewardIndent: 5em;
   background: color(Blue-3);
   border-radius: 100%;
   cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms;
 
   &--left {
     transform: rotate(90deg);

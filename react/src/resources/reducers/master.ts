@@ -10,6 +10,8 @@ import translation from "./translation"
 import user from "./user"
 import viewport from "./viewport"
 import liveFeed from "./live-feed"
+import localInventory from "./localInventory"
+import errorsStack from "./errors-stack"
 
 const reducers = {
   user,
@@ -18,6 +20,8 @@ const reducers = {
   statistics,
   upgrade,
   liveFeed,
+  localInventory,
+  errorsStack,
 }
 
 export default combineReducers(reducers)

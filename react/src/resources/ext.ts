@@ -5,14 +5,14 @@
 
 import { toLocaleDateTime } from "./utils/datetime"
 
-Date.prototype.toLocaleDateTime = function () {
-  return toLocaleDateTime(this)
+Date.prototype.toLocaleDateTime = function (onlyDate?: boolean) {
+  return toLocaleDateTime(this, onlyDate)
 }
 
-String.prototype.toLocaleDateTime = function () {
-  return toLocaleDateTime(this as string)
+String.prototype.toLocaleDateTime = function (onlyDate?: boolean) {
+  return toLocaleDateTime(this as string, onlyDate)
 }
 
-Number.prototype.toLocaleDateTime = function () {
-  return toLocaleDateTime(this as number)
+Number.prototype.toLocaleDateTime = function (onlyDate?: boolean) {
+  return toLocaleDateTime(this as number, onlyDate)
 }

@@ -4,7 +4,6 @@
 */
 
 import { CasesListProps } from "../../resources/interfaces/case"
-import { ChatBoxMessageProps } from "../../resources/interfaces/ChatBox"
 import { PaginationType } from "../../resources/interfaces/Object"
 import { User } from "../../resources/interfaces/user"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
@@ -15,7 +14,13 @@ export interface DefaultPostRequest {
 }
 
 export interface CreateContractRequest {
-  error: number // Deprecated
+  created_at: string
+  id: number
+  item: WeaponProps
+  item_id: number
+  status: number
+  type: number
+  user_id: number
 }
 
 export interface SellItemRequest {
@@ -51,6 +56,32 @@ export type GetTicketsListRequest = Array<{
   status: number
   title: string
 }>
+
+export interface UserRewardsRequest {
+  items: number
+  rewards: {
+    battles: {
+      win: number,
+      lose: number
+    }
+    bestCase: {
+      id: number
+    }
+    bestItem: {
+      id: number,
+      class_name: string,
+      name: string,
+      subname: string,
+      price: number
+    }
+    cases: number
+    contracts: number
+    upgrades: {
+      win: number,
+      lose: number
+    }
+  }
+}
 
 export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo"> {
   battles: number

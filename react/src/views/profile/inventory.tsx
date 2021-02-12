@@ -4,49 +4,97 @@
 */
 
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import WeaponsList from "../../app/components/Standoff/WeaponsList";
 import ButtonTool from "../../app/components/UI/ButtonTool";
 import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import Price from "../../app/helpers/Price";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import If from "../../app/components/UI/If";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
-
-const weapon = {
-  name: "AWP",
-  skin: "Asiimov",
-  
-  price: 85.37,
-  rarity: "legendary"
-}
+import { ProfileContext } from ".";
+import Skeleton from "../../app/skeletons/skeleton";
+import useTranslation from "../../resources/hooks/useTranslation";
+import { InventoryContainer } from "../../app/components/Standoff/LocalInventory";
+import { Filters } from "../../resources/interfaces/game";
+import Button from "../../app/components/UI/Button";
+import QueryWithCover from "../../app/components/other/QueryWithCover";
+import { useDispatch, useSelector } from "react-redux";
+import { getUserInventory } from "../../app/api/actions";
+import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
+import Standoff from "../../app/controllers/Standoff";
+import useCacheQuery from "../../resources/hooks/useCacheQuery";
+import Error from "../../app/components/other/Error";
+import Loader from "../../app/components/other/Loader";
 
 export default function Inventory() {
+  useTranslation()
+
+  
+  const user = useSelector(state => state.user)
+  // const dispatch = useDispatch()
+  const [exept, setExept] = useState<number[]>([])
+  const [exeptPrice, setExeptPrice] = useState<number>(0)
+  const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
-  const price = new Price(5678)
+
+  const { error, loading: inventoryLoading, payload: inventory, reload } = useCacheQuery(getUserInventory(user.id, "active", filters))
+
+  function sellWeapon({ id, item }: Drop) {
+    Standoff.sell(id)
+
+    setExept([...exept, id])
+    setExeptPrice(exeptPrice + item.price)
+  }
+
+  function sellAllWeapons() {
+    if (inventory) {
+      Standoff
+        .sellAllWeapons()
+        .then(() => {
+          reload()
+          setExept([])
+          setExeptPrice(0)
+        })
+    }
+  }
+
+  async function withdrawWeapon(weapon: WeaponProps, pending: PromiseLike<boolean>) {
+    await pending
+
+    setExept([...exept, weapon.id])
+    setExeptPrice(exeptPrice + weapon.price)
+  }
+
   return (
-    <BranchSection>
-      <BranchHeader title="Ваши предметы" desc={"Всего " + 28 + " предметов"}>
-        <Row>
-          <ButtonTool>Продать все предметы <em className="green-color">{price.toString()}</em></ButtonTool>
-          <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
-        </Row>
-      </BranchHeader>
-      <If state={displayFilters}>
-        <BranchContainer>
-          <Row>
-            <Search width="15em" placeholder="Название скина" />
-            <PriceFromTo from="0" to="0" />
-            <RaritySelector />
-            <ButtonTool><em className="red-color">Сброс</em></ButtonTool>
-          </Row>
-        </BranchContainer>
-      </If>
-      <BranchContainer>
-        <WeaponsList items={Array(50).fill(weapon)} maxHeight="100vh" />
-      </BranchContainer>
-    </BranchSection>
+    <ProfileContext.Consumer>
+      {({ loading, payload }) => (
+        <BranchSection>
+          <BranchHeader title="Ваши предметы" desc={loading ? <Skeleton width="10em" /> : "Всего " + ((payload?.items || 0) - exept.length) + " предметов"}>
+            <Row>
+              <Button onClick={() => sellAllWeapons()}>Продать все предметы <em className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</em></Button>
+              <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
+            </Row>
+          </BranchHeader>
+          <If state={displayFilters}>
+            <BranchContainer>
+              <Row>
+                <Search width="15em" placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
+                <PriceFromTo from="0" to="0" onChange={data => setFilters({ ...filters, ...data })} />
+                <RaritySelector />
+                <Button onClick={() => setFilters(undefined)}><em className="red-color">Сброс</em></Button>
+              </Row>
+            </BranchContainer>
+          </If>
+          <BranchContainer>
+            {error && <Error code={6} />}
+            {inventoryLoading && <Loader />}
+            {inventory && (
+              <InventoryContainer withdraw onWithdraw={withdrawWeapon} exept={exept} action={["Продать", sellWeapon]} drops={inventory.items.data} />
+            )}
+          </BranchContainer>
+        </BranchSection>
+      )}
+    </ProfileContext.Consumer>
   )
 }

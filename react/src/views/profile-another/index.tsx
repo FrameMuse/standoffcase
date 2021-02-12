@@ -10,19 +10,28 @@ import AnotherProfileBranch from "./another-branch"
 import Rewards from "../profile/rewards"
 // SCSS
 import "../../assets/scss/views/profile/profile.scss"
+import { ProfileContext } from "../profile"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
+import { getUserInfo, getUserStats } from "../../app/api/actions"
+import useCacheQuery from "../../resources/hooks/useCacheQuery"
 
 export default (props: ViewProps<{ userId: number }>) => {
   const { userId } = props.match.params
+  const response = useCacheQuery(getUserStats(userId))
   return (
-    <main>
+    <ProfileContext.Provider value={response}>
       <div className="profile">
-        <div className="profile__user-and-level">
-          <MiniUser />
-          <Level />
-        </div>
+        <QueryWithCover action={getUserInfo}>
+          {({ payload: user }) => (
+            <div className="profile__user-and-level">
+              <MiniUser user={user} />
+              <Level dUser={user} />
+            </div>
+          )}
+        </QueryWithCover>
         <Rewards />
       </div>
-      <AnotherProfileBranch />
-    </main>
+      <AnotherProfileBranch userId={userId} />
+    </ProfileContext.Provider>
   )
 }

@@ -6,7 +6,7 @@
 @import "../shared";
 
 .upgrade-box {
-  @include box;
+  @include Box;
   @include display(inline-flex, items, center);
   justify-content: center;
 }

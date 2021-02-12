@@ -45,6 +45,10 @@ header {
   color: color(Green-1);
 }
 
+.yellow-color {
+  color: color(Broom);
+}
+
 :root {
   --row-margin-left: 1em;
 }
@@ -61,8 +65,22 @@ header {
   }
 }
 
+// Container
+
 .contract-container {
   @include grid(2em, null, repeat(auto-fit, 54em)) {
+    justify-items: baseline;
+  }
+}
+
+.upgrades-container {
+  @include grid(2em, null, repeat(auto-fit, 38em)) {
+    justify-items: baseline;
+  }
+}
+
+.battles-container {
+  @include grid(2em, null, repeat(auto-fit, 38em)) {
     justify-items: baseline;
   }
 }

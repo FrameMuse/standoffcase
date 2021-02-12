@@ -11,18 +11,24 @@ import "../../../assets/scss/components/tumbler.scss"
 interface TumblerProps {
   first: string
   last: string
+  value?: number
   default?: number
   onChange?: (key: number, value: string) => void
 }
 
 export default function Tumbler(props: TumblerProps) {
-  const [state, setState] = useState(props.default || 0)
-  const textState = [props.first, props.last][state]
-  useEffect(() => {
+  const [state, _setState] = useState(props.value || props.default || 0)
+  function setState(value: number) {
+    _setState(value)
     if (props.onChange) {
-      props.onChange(state, textState)
+      props.onChange(value, [props.first, props.last][value])
     }
-  }, [state, props.onChange])
+  }
+  useEffect(() => {
+    if (props.value) {
+      _setState(props.value)
+    }
+  }, [props.value])
   return (
     <div className="tumbler">
       <span className={classWithModifiers("tumbler__text", state === 0 ? ["active"] : [])} onClick={() => setState(0)}>{props.first}</span>

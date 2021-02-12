@@ -7,9 +7,10 @@ import { useSelector } from "react-redux";
 import { MiniLevel } from "../../app/components/other/MiniUser";
 // SCSS
 import "../../assets/scss/views/profile/level.scss"
+import { User } from "../../resources/interfaces/user";
 
-export default function Level() {
-  const user = useSelector(state => state.user)
+export default function Level({ dUser }: { dUser?: User }) {
+  const user = useSelector(state => ({ ...state.user, ...dUser }))
   return (
     <div className="profile-level">
       <div className="profile-level-line">

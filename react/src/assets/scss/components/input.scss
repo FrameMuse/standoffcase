@@ -9,14 +9,15 @@
   @include display(inline-flex, items, center);
   padding: 1em 1.5em;
   background: color(Dark);
-  border: 1px solid color(Blue-3);
+  border: 1px solid color(hr);
   border-radius: 0.75em;
   transition: 200ms border-color;
+  cursor: text;
 
-  &:focus-within {
-    border-color: #445868;
+  &:active, &:focus-within {
+    border-color: color(Blue-2);
     .input__icon {
-      color: #445868;
+      color: color(Blue-2);
     }
   }
 }
@@ -26,9 +27,21 @@
   margin-right: 1rem;
   color: color(Blue-3);
   transition: 200ms color;
+
+  &--white {
+    color: color(White);
+  }
+
+  &--broom {
+    color: color(Broom);
+  }
 }
 
 .input__input {
   @include font(1.25em, 600);
   color: #445868;
+
+  &--white {
+    color: color(White);
+  }
 }

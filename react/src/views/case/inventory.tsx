@@ -7,14 +7,6 @@ import { Article } from "../../app/components/formatting/article";
 import WeaponsList from "../../app/components/Standoff/WeaponsList";
 import { WeaponProps } from "../../resources/interfaces/weapon";
 
-const weapon = {
-  name: "AWP",
-  skin: "Asiimov",
-  
-  price: 85.37,
-  rarity: "legendary"
-}
-
 export default function Inventory({ items }: { items?: WeaponProps[] }) {
   return (
     <div className="case-inventory">

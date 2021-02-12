@@ -15,10 +15,10 @@ class Price extends ComplicatedString {
 
     this.value = amount
   }
-  public static convertAndFormat(number: number, locale?: string) {
+  public static convertAndFormat(number: number, currency = true) {
     const options = {
       style: 'currency',
-      currency: Price.currency.name,
+      currency: currency ? Price.currency.name : undefined,
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
     }

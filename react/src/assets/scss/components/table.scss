@@ -21,9 +21,11 @@
   }
 
   thead th {
-    @include font(14px, 600);
+    @include font(14px, 600) {
+      color: color(Blue-2);
+      text-align: left;
+    }
     padding: 1.5rem;
-    color: color(Blue-2);
     background: unset;
   }
 }

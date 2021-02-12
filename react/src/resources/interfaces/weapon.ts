@@ -18,13 +18,17 @@ export interface WeaponPreviewProps {
 export interface WeaponProps {
   id: number
   name: string
-  subname: string
   price: number
+  status: number
+  subname: string
   class_name: WeaponRarity
 }
 
 export interface WeaponParams {
   type?: WeaponType
+  withdraw?: boolean
+  onWithdraw?(weapon: WeaponProps, pending: PromiseLike<boolean>): void
+  priceColor?: "green" | "red"
   action?: [string, WeaponChooseEvent]
 }
 

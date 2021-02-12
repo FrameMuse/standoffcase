@@ -5,7 +5,7 @@
 
 import { useSelector } from "react-redux"
 import MiniAccount from "../../app/components/other/MiniAccount"
-import MiniProfile from "../../app/components/other/MiniProfile"
+import MiniProfile from "./MiniProfile"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 
 function TopbarProfile() {

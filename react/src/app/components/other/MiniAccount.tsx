@@ -3,23 +3,27 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import { useHistory } from "react-router-dom"
+import "../../../assets/scss/components/mini-account.scss"
+// STAFF
 import useTranslation from "../../../resources/hooks/useTranslation"
 import { User } from "../../../resources/interfaces/user"
+import Button from "../UI/Button"
 import ButtonTool from "../UI/ButtonTool"
-// SCSS
-import "../../../assets/scss/components/mini-account.scss"
 
 function MiniAccount(user: User) {
   useTranslation()
+  const history = useHistory()
   return (
     <div className="mini-account">
       <div className="mini-account__label">
-        <span className="mini-account__text">{user.bonuses.toLocaleString()} Б</span>
+        <span className="mini-account__text">{user.bonus_balance.toLocaleString()} Б</span>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
         <span className="mini-account__text">{user.balance.toPrice()}</span>
       </div>
-      <ButtonTool type="left-coll" color="green" padding="1.25em">Пополнить баланс</ButtonTool>
+      <Button modify="left-coll" color="green" padding="1.25em" onClick={() => history.push("/payment")}>Пополнить баланс</Button>
     </div>
   )
 }

@@ -3,15 +3,17 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "../../../assets/scss/components/mini-user.scss"
+// STAFF
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-// SCSS
-import "../../../assets/scss/components/mini-user.scss"
+import { User } from '../../../resources/interfaces/user'
 import { classWithModifiers } from '../../../resources/utils'
 
-export default function MiniUser() {
-  const user = useSelector(state => state.user)
+export default function MiniUser({ user: EUser }: { user?: User }) {
+  const user = useSelector(state => EUser || state.user)
   return (
     <div className="mini-user">
       <div className="mini-user__image">

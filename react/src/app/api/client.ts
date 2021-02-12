@@ -4,11 +4,10 @@
 */
 
 import { Action, Client, createClient, QueryResponse } from 'react-fetching-library';
-import ErrorMessagePopup from '../components/popup/ErrorMessagePopup';
-import Popup from '../controllers/Popup';
+import WebStore from '../../resources/stores/store';
 import { СacheProvider } from './cache';
 
-export const requestHostInterceptor = (host: string) => (client: Client) => async (action: Action) => {
+export const requestHostInterceptor = (host: string) => () => async (action: Action) => {
   return {
     ...action,
     headers: {
@@ -21,7 +20,7 @@ export const requestHostInterceptor = (host: string) => (client: Client) => asyn
   } as Action
 }
 
-export const responseInterceptor = (client: Client) => async (action: Action, response: QueryResponse) => {
+export const responseInterceptor = () => async (action: Action, response: QueryResponse) => {
   
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
@@ -30,19 +29,26 @@ export const responseInterceptor = (client: Client) => async (action: Action, re
   }
 
   if (response.payload.error) {
+    WebStore.store.dispatch({
+      type: "ERRORS_STACK/ADD",
+      payload: {
+        text: response.payload.error
+      }
+    })
+    
     return {
       ...response,
-      ...response.payload.error,
+      // ...response.payload.error,
       error: true
     }
   }
 
   if (response.payload.text_error) {
 
-    Popup.open(ErrorMessagePopup, {
-      title: "Временная ошибка",
-      ...response.payload
-    })
+    // Popup.open(ErrorMessagePopup, {
+    //   title: "Временная ошибка",
+    //   ...response.payload
+    // })
 
     return {
       ...response,
@@ -50,9 +56,15 @@ export const responseInterceptor = (client: Client) => async (action: Action, re
     }
   }
 
-  // console.log(response, "asdd");
+  if (response.error) {
+    WebStore.store.dispatch({
+      type: "ERRORS_STACK/ADD",
+      payload: {
+        text: "неизвестная ошибка"
+      }
+    })
+  }
   
-
   return response
 }
 

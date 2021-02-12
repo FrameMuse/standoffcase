@@ -3,8 +3,8 @@
 ** Full License is in the root directory
 */
 
-export function toLocaleDateTime(date: Date | string | number) {
-  const DateTime = new Date(date).toISOString().split("T")
+export function toLocaleDateTime(date: Date | string | number, onlyDate?: boolean) {
+  const DateTime = new Date(date).toLocaleString()
 
-  return DateTime[0] + " / " + DateTime[1].split(".")[0]
+  return onlyDate ? DateTime.split(",")[0] : DateTime
 }

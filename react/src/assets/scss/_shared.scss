@@ -36,10 +36,11 @@
   }
 }
 
-@mixin box {
-  padding: 1.5em;
-  background: hsla(210, 20%, 20%, 0.2);
-  border: 1px solid color(Blue-3);
+@mixin Box($padding: 1.5em, $bg: hsla(210, 20%, 20%, 0.2)) {
+  padding: $padding;
+  // background: hsla(210, 20%, 20%, 0.2);
+  background: $bg;
+  border: 1px solid color(hr);
   border-radius: 0.5em;
 }
 
@@ -71,6 +72,8 @@
     @include font(16px, 600);
     color: color(White);
   }
+
+  @content;
 }
 
 // Weapon
@@ -105,9 +108,17 @@
   }
 }
 
+@mixin Image($size, $fit: null) {
+  width: $size;
+  height: $size;
+  object-fit: $fit;
+  
+  @content;
+}
+
 // Perfomance
 @mixin Perfomance($tag: "transform") {
   perspective: 1000px;
   backface-visibility: hidden;
-  will-change: $tag;
+  will-change: #{$tag};
 }

@@ -3,32 +3,32 @@
 ** Full License is in the root directory
 */
 
-import React, { useState } from "react"
-import { useQuery } from "react-fetching-library"
-import { useDispatch } from "react-redux"
-import { getWeaponsToUpgrade } from "../../app/api/actions"
+import React, { createContext, useContext, useEffect, useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
-import InventoryContainer from "../../app/components/Standoff/InventoryContainer"
+import Error from "../../app/components/other/Error"
+import Loader from "../../app/components/other/Loader"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
+import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
 import WeaponsList from "../../app/components/Standoff/WeaponsList"
 import PriceFromTo from "../../app/components/UI/PriceFromTo"
 import Search from "../../app/components/UI/Search"
+import Skeleton from "../../app/skeletons/skeleton"
+import useCacheQuery from "../../resources/hooks/useCacheQuery"
+import { Filters } from "../../resources/interfaces/game"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+
+const UpgradeContext = createContext<Drop | null>(null)
 
 export default () => {
   const dispatch = useDispatch()
-  const [count, setCount] = useState(0)
-  const { error, payload } = useQuery(getWeaponsToUpgrade)
-
-  function setUpgradeWeapon(weapon: WeaponProps) {
-    dispatch({
-      type: "UPDATE/SET",
-      payload: {
-        weapon
-      }
-    })
-  }
+  const user = useSelector(state => state.user)
+  
+  const [drop, setDrop] = useState<Drop | null>(null)
 
   function setInventoryDrop(drop: Drop) {
+    setDrop(drop)
     dispatch({
       type: "UPDATE/SET",
       payload: {
@@ -39,24 +39,70 @@ export default () => {
 
   return (
     <Branch>
-      <BranchSidebar>
-        <BranchHeader title="Ваши предметы" desc={"Всего " + count + " предметов"} />
-        <BranchContainer>
-          <InventoryContainer maxHeight="83.5em" setCount={setCount} onChoose={setInventoryDrop} />
-        </BranchContainer>
-      </BranchSidebar>
-
-      <BranchSection>
-        <BranchHeader title="Апгрейд предметы" desc={"Всего " + payload?.count + " предметов"}>
-          <Search placeholder="Название скина" />
-          <PriceFromTo from="0" to="0" />
-        </BranchHeader>
-        <BranchContainer>
-          {!error && payload?.items?.data && (
-            <WeaponsList items={payload.items.data} type="action" action={["Выбрать", setUpgradeWeapon]} />
-          )}
-        </BranchContainer>
-      </BranchSection>
+      <QueryWithCover action={getUserInventory(user.id, "active")}>
+        {({ payload }) => (
+          <BranchSidebar>
+            <BranchHeader title="Ваши предметы" desc={"Всего " + payload.items.total + " предметов"} />
+            <BranchContainer>
+              <InventoryContainer exept={[drop?.id || 0]} action={["Выбрать", setInventoryDrop]} drops={payload.items.data} />
+            </BranchContainer>
+          </BranchSidebar>
+        )}
+      </QueryWithCover>
+      <UpgradeContext.Provider value={drop}>
+        <Upgrades />
+      </UpgradeContext.Provider>
     </Branch>
+  )
+}
+
+function Upgrades() {
+  const dispatch = useDispatch()
+
+  const drop = useContext(UpgradeContext)
+
+  const [weapon, setWeapon] = useState<WeaponProps | null>(null)
+  const [filters, setFilters] = useState<Partial<Filters>>()
+
+  const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
+
+  // const upToPercent = payload?.items?.data?.filter(item => UpgradeChanceFormula(drop?.item?.price || 0, item.price)).map(item => item.id) || []
+
+  function setUpgradeWeapon(weapon: WeaponProps) {
+    setWeapon(weapon)
+    dispatch({
+      type: "UPDATE/SET",
+      payload: {
+        weapon
+      }
+    })
+  }
+
+  useEffect(() => {
+    if (!drop) return
+    const { price } = drop.item
+    // const chance = UpgradeChanceFormula(price, price * 1.3)
+
+    setFilters(filters => ({
+      ...filters,
+      minPrice: price * 1.35,
+      maxPrice: price * 3.5,
+    }))
+  }, [drop])
+
+  return (
+    <BranchSection>
+      <BranchHeader title="Апгрейд предметы" desc={loading ? <Skeleton width="10em" /> : "Всего " + payload?.count + " предметов"}>
+        <Search placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
+        <PriceFromTo from={filters?.minPrice || 0} to={filters?.maxPrice || 0} onChange={data => setFilters({ ...filters, ...data })} />
+      </BranchHeader>
+      <BranchContainer>
+        {loading && <Loader />}
+        {error && <Error code={payload?.error} />}
+        {!error && !loading && payload && (
+          <WeaponsList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} type="action" action={["Выбрать", setUpgradeWeapon]} items={payload.items.data} />
+        )}
+      </BranchContainer>
+    </BranchSection>
   )
 }

@@ -4,12 +4,17 @@
 */
 
 import { io } from "socket.io-client";
-import { RegularObject } from "../../resources/interfaces/Object";
+import { RegularObject, ValueOf } from "../../resources/interfaces/Object";
+import { SocketCallback as SC } from "../../resources/interfaces/socket";
 import WebStore from "../../resources/stores/store";
-import { SocketActions } from "./actions";
+import { SocketActions as SA } from "./actions";
 
-export class SocketIO<SA extends SocketActions = SocketActions, C extends Function = (type: string, payload: SA["payload"]) => void, A = SA["type"]> {
-  private callbacksMap = new Map<A | [A, C], C>()
+export class SocketIO<
+  A extends keyof SA = keyof SA,
+  P extends ValueOf<SA> = any,
+> {
+  public serving?: boolean
+  private callbacksMap = new Map<A | [A, SC<any>], SC<any>>()
   private settings: RegularObject | undefined = {
     reconnectionDelay: 10,
     query: ""
@@ -29,36 +34,40 @@ export class SocketIO<SA extends SocketActions = SocketActions, C extends Functi
   }
 
   public serveSocket() {
+    this.serving = true
+
     const IO = io("https://" + window.location.hostname, this.settings);
 
-    IO.on('standoffcase:App\\Events\\LiveEvent', ({ type, payload }: { type: A, payload: SA["payload"] }) => {
+    IO.on('standoffcase:App\\Events\\LiveEvent', ({ type, payload }: { type: A, payload: P }) => {
       if (process.env.NODE_ENV === "development") {
         console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
       }
       if (this.callbacksMap.has(type)) {
         const callback = this.callbacksMap.get(type)
 
-        callback?.call(null, type, payload)
+        callback?.call(type, payload)
       } else {
         if (type && payload) {
-          console.log(666,type, payload);
-          
           WebStore.store.dispatch({ type, payload })
         }
       }
     });
   }
 
-  public set(action: A, callback: C) {
+  public set<T extends A = any>(action: T, callback: SC<T>) {
+    this.callbacksMap.set(action, callback);
+  }
+  
+  public delete<T extends A = any>(action: T) {
+    this.callbacksMap.delete(action);
+  }
+
+  public add<T extends A = any>(action: T, callback: SC<T>) {
     this.callbacksMap.set(action, callback);
   }
 
-  public add(action: A, callback: C) {
-    this.callbacksMap.set([action, callback], callback);
-  }
-
-  public delete(action: A, callback: C) {
-    this.callbacksMap.delete([action, callback]);
+  public remove<T extends A = any>(action: T, callback: SC<T>) {
+    this.callbacksMap.set(action, callback);
   }
 }
 

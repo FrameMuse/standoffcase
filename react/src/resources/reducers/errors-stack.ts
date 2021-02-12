@@ -1,0 +1,26 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import { ErrorsStackErrorProps } from "../../app/components/other/ErrorsStack"
+
+type Action = { type: string, payload: ErrorsStackErrorProps }
+
+let errorsCount = 0
+const initState: Array<ErrorsStackErrorProps> = []
+
+export default (state = initState, { type, payload }: Action) => {
+  switch (type) {
+
+    case "ERRORS_STACK/ADD":
+      errorsCount += 1
+      return [...state, { ...payload, id: errorsCount }]
+    
+    case "ERRORS_STACK/REMOVE":
+      return state.filter(error => error.id !== payload.id)
+
+    default:
+      return state
+  }
+}

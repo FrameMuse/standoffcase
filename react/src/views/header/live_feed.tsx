@@ -3,18 +3,14 @@
 ** Full License is in the root directory
 */
 
-import WeaponPreview from '../../app/components/Standoff/WeaponPreview'
-import { WeaponPreviewProps } from '../../resources/interfaces/weapon'
 // SCSS
 import '../../assets/scss/views/live-feed.scss'
-
-const TestWeaponPreviewProps: WeaponPreviewProps = {
-  title: "Frost Wyrm",
-  image: "/assets/images/Frost-Wyrm.png",
-  rarity: "common"
-}
+// STAFF
+import WeaponPreview from '../../app/components/Standoff/WeaponPreview'
+import { useSelector } from 'react-redux'
 
 function LiveFeed() {
+  const liveFeed = useSelector(state => state.liveFeed)
   return (
     <div className="live-feed">
       <div className="live-feed__header">
@@ -22,8 +18,8 @@ function LiveFeed() {
         <h3 className="live-feed__title">Live-лента</h3>
       </div>
       <div className="live-feed__container">
-        {[...Array(20)].map((_, key) => (
-          <WeaponPreview key={"WeaponPreview_" + key} {...TestWeaponPreviewProps} />
+        {liveFeed.map((drop, key) => (
+          <WeaponPreview key={"WeaponPreview_" + key} title={drop.item.name + " " + drop.item.subname} image={"/assets/images/weapon/" + drop.item.id + ".png"} rarity={drop.item.class_name} />
         ))}
       </div>
     </div>

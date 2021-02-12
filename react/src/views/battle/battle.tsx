@@ -1,0 +1,342 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+// SCSS
+import "../../assets/scss/views/battle.scss"
+// IMAGES
+import VSLogo from "../../assets/images/vs1.png"
+// STAFF
+import { PureComponent } from 'react'
+import { User } from '../../resources/interfaces/user'
+import { classWithModifiers, getCaseImage } from '../../resources/utils'
+import BattleUser from "./BattleUser"
+import CaseSkeletonScrolling from "../case/CaseSkeletonScrolling"
+import Translation from "../../app/controllers/Translation"
+import Button from "../../app/components/UI/Button"
+import ClientSocket from "../../app/socket/ClientSocket"
+import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { ClientAPI } from "../../app/api/client"
+import { fetchBattleCancel, fetchBattleJoin, postSellItem } from "../../app/api/actions"
+import shuffleArray from "../../resources/utils/shufle"
+import Error from "../../app/components/other/Error"
+import FinalDrop from "../case/FinalDrop"
+import CaseScrolling from "../case/CaseScrolling"
+import { connect } from "react-redux"
+
+type BattleStatus = "searching" | "running" | "finish"
+export type BattleWinner = "host" | "opponent" | "draw"
+export type BattleUser = Pick<User, "id" | "photo" | "firstname" | "lastname" | "lvl">
+
+export interface BattleJoin {
+  id: number
+  status: number
+  owner: BattleUser
+  ownerDrop: Drop
+  opponentDrop?: Drop
+  opponent?: BattleUser
+}
+export interface BattleResponse extends BattleJoin {
+  case: {
+    id: number
+    price: number
+  }
+}
+interface BattleProps {
+  user: User
+  battle: BattleResponse
+  items: Array<WeaponProps>
+}
+export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDrop" | "opponent"> {
+  error?: number
+  status: BattleStatus
+  winner: BattleWinner | null
+  
+  soldHost?: boolean
+  soldOpponent?: boolean
+  soldAll?: boolean
+}
+
+class Battle extends PureComponent<BattleProps, BattleState> {
+  state: BattleState = {
+    ...this.props.battle,
+    status: "searching",
+    winner: null
+  }
+
+  componentDidMount() {
+    if (this.props.battle.opponent) {
+      this.handleJoin(this.props.battle)
+    } else {
+      ClientSocket.set("BATTLES_JOIN", payload => this.handleJoin(payload))
+    }
+  }
+  componentWillUnmount() {
+    ClientSocket.delete("BATTLES_JOIN")
+  }
+
+  getWinner(status: number): BattleWinner {
+    switch (status) {
+      case 1:
+        return "host"
+
+      case 2:
+        return "opponent"
+    
+      case 3:
+      default:
+        return "draw"
+    }
+  }
+
+  handleJoin(payload: BattleJoin) {
+    const { battle } = this.props
+
+    if (battle.id === payload.id) {
+      this.setState({
+        ...payload,
+        status: "running",
+        winner: this.getWinner(payload.status),
+        soldHost: payload.ownerDrop.status !== 1,
+        soldOpponent: payload.opponentDrop?.status !== 1,
+      })
+    }
+  }
+
+  getScrollingItems(item: WeaponProps): WeaponProps[] {
+    return [
+      ...shuffleArray(this.props.items),
+      item,
+      ...shuffleArray(this.props.items)
+    ]
+  }
+
+  get myId() {
+    return this.props.user.id
+  }
+
+  get amHost() {
+    return this.myId === this.props.battle.owner.id
+  }
+
+  get amOpponent() {
+    return this.myId === this.state?.opponent?.id
+  }
+
+  /**
+   * True means win
+   * 
+   * False means lose
+   * 
+   * Null means a draw
+   * @returns Either (true, false) or null
+   */
+  get didIWin() {
+    const { winner } = this.state
+
+    if (this.amHost && winner === "host") {
+      return true
+    }
+
+    if (this.amOpponent && winner === "opponent") {
+      return true
+    }
+
+    if (winner === "draw") {
+      return null
+    }
+
+    return false
+  }
+
+  sellItem(id: number) {
+    return ClientAPI.query(postSellItem([id], "ids"))
+  }
+
+  sellAllItems() {
+    const { ownerDrop, opponentDrop } = this.state
+
+    if (ownerDrop && opponentDrop) {
+      ClientAPI
+        .query(postSellItem([ownerDrop.id, opponentDrop.id], "ids"))
+        .then(() => this.setState({ soldAll: true }))
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return <Error code={this.state.error} />
+    }
+
+    return (
+      <div className="battle__container">
+        {this.renderTop()}
+        {this.renderContent()}
+        {this.renderBottom()}
+      </div>
+    )
+  }
+
+  renderTop() {
+    const { id, price } = this.props.battle.case
+    return (
+      <div className="battle-top">
+        <div className="battle-top__left">
+          <BattleUser type="host" user={this.props.battle.owner} {...this.state} />
+        </div>
+        <div className="battle-top__logo">
+          <div className="battle-top__pieces" />
+          <img src={VSLogo} alt="versus logo" className="battle-top__vs-logo"/>
+          <div className="battle-top-case">
+            <img src={getCaseImage(id)} alt="weapon image" className="battle-top-case__image"/>
+            <div className="battle-top-case__price">{price.toPrice()}</div>
+          </div>
+        </div>
+        <div className="battle-top__right">
+          <BattleUser type="opponent" user={this.state.opponent} {...this.state} />
+        </div>
+      </div>
+    )
+  }
+  renderBottom() {
+    const { status, soldHost, soldOpponent, soldAll } = this.state
+
+    const { cases } = Translation.get()
+    const caseId = this.props.battle.case.id as unknown as keyof typeof cases
+    const caseTranslation = cases[caseId]
+    const cancelBattle = () => {
+      ClientAPI
+        .query(fetchBattleCancel(this.props.battle.id))
+        .then(() => window.location.href = "/battles")
+    }
+    return (
+      <div className="battle-bottom">
+        <div className="battle-bottom-info">
+          <div className="battle-bottom-info__title">{caseTranslation?.title}</div>
+          <p className="battle-bottom-info__text">
+            Вы открывайте кейс {caseTranslation?.title} 
+          </p>
+        </div>
+        <div className="battle-bottom__buttons">
+          {status === "searching" && <Button className="battle-bottom__button" onClick={cancelBattle}>Отменить</Button>}
+          {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && <Button className="battle-bottom__button" onClick={() => this.sellAllItems()}>Продать всё</Button>}
+        </div>
+      </div>
+    )
+  }
+  renderContent() {
+    switch (this.state.status) {
+      case "searching":
+        return (
+          <div className="battle-content">
+            <div className="battle-content__scrolling">
+              <CaseSkeletonScrolling />
+            </div>
+            <div className="battle-content__splitter" />
+            <div className="battle-content__scrolling">
+              <CaseSkeletonScrolling />
+            </div>
+          </div>
+        )
+
+      case "running":
+        return (
+          <div className="battle-content">
+            <div className="battle-content__scrolling">
+              {this.renderOwner()}
+            </div>
+            <div className="battle-content__splitter" />
+            <div className="battle-content__scrolling">
+              {this.renderOpponent()}
+            </div>
+          </div>
+        )
+
+      case "finish":
+        return this.renderPrizeItems()
+    
+      default:
+        return <Error text="Неизвестная ошибка: 69" />
+    }
+  }
+
+  renderPrizeItems() {
+    const { ownerDrop, opponentDrop, soldHost, soldOpponent, soldAll, winner } = this.state
+
+    if (!ownerDrop || !opponentDrop) {
+      return <Error text="Неизвестная ошибка: 68" />
+    }
+
+    const sellHostItem = () => {
+      this.sellItem(ownerDrop.id)
+      this.setState({
+        soldHost: true
+      })
+    }
+
+    const sellOpponentItem = () => {
+      this.sellItem(opponentDrop.id)
+      this.setState({
+        soldOpponent: true
+      })
+    }
+
+    return (
+      <div className="battle-content">
+        {/* <div className="battle-content__drop"> */}
+          <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
+            <FinalDrop hidden={false} weapon={ownerDrop.item} />
+            {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
+              <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
+            )}
+          </div>
+        {/* </div> */}
+        {/* <div className="battle-content__drop"> */}
+          <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
+            <FinalDrop hidden={false} weapon={opponentDrop.item} />
+            {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
+              <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
+            )}
+          </div>
+        {/* </div> */}
+      </div>
+    )
+  }
+
+  onScrollingEnd() {
+    // alert("end")
+    this.setState({
+      status: "finish",
+      // soldHost: false,
+      // soldOpponent: false
+    })
+
+    if (process.env.NODE_ENV === "development") {
+      console.log('==================================== penis');
+      console.table([["My Id", "Am Host?", "Am Opponent?", "Did I win?", "Winner", "p"], [this.myId, this.amHost, this.amOpponent, this.didIWin, this.state.winner, "penis"]]);
+      console.log('==================================== penis', this.state);
+    }
+  }
+
+  renderOwner() {
+    if (this.state.ownerDrop) {
+      const item = this.state.ownerDrop.item
+      const items = this.getScrollingItems(item)
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+    }
+
+    return <Error text="Неизвестная ошибка: 66" />
+  }
+  renderOpponent() {
+    if (this.state.opponentDrop) {
+      const item = this.state.opponentDrop.item
+      const items = this.getScrollingItems(item)
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+    }
+
+    return <Error text="Неизвестная ошибка: 67" />
+  }
+}
+
+export default connect(state => ({ user: state.user }))(Battle)

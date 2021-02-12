@@ -5,39 +5,33 @@
 
 // SCSS
 import '../../../assets/scss/components/input.scss'
+// STAFF
+import { InputHTMLAttributes } from 'react'
+import { classWithModifiers } from '../../../resources/utils'
 
 type InputTypes = "text" | "number"
 
-export interface InputProps {
+export interface InputProps extends InputHTMLAttributes<any> {
   type?: InputTypes
   icon?: any
-  name?: string
-  width?: string
-  className?: string
-  placeholder?: string
-
-  value?: string
-  defaultValue?: string
-  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
+  iconColor?: "white" | "broom"
+  color?: "white"
 }
 
 function Input(props: InputProps) {
   return (
     <label className={props.className ? "input " + props.className : "input"}>
       {props.icon && (
-        <div className="input__icon">
+        <div className={classWithModifiers("input__icon", [props.iconColor])}>
           {props.icon}
         </div>
       )}
       <input
+        {...props}
         type={props.type || "text"}
-        name={props.name}
+        style={{ width: props.width, color: props.color }}
         className="input__input"
-        style={{ width: props.width }}
-        onChange={props.onChange}
-        value={props.value}
-        defaultValue={props.defaultValue}
-        placeholder={props.placeholder} />
+      />
     </label>
   )
 }
