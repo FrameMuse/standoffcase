@@ -8,7 +8,7 @@ import "../../assets/scss/views/top.scss"
 // STAFF
 import { ViewProps } from "../../resources/interfaces/router"
 import { Article } from "../../app/components/formatting/article"
-import SwitchContent from "../../app/components/other/SwitchContent"
+import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent"
 import { TotalTop } from "./TotalTop"
 import { DailyTop } from "./DailyTop"
 
@@ -22,12 +22,12 @@ export default (props: ViewProps) => {
       </Article>
       <div className="top">
         <SwitchContent type="custom-content" style="separate" menu="Общий топ, Топ дня">
-          {path => (
-            <>
-              {path === "Общий топ" && <TotalTop />}
-              {path === "Топ дня" && <DailyTop />}
-            </>
-          )}
+          <SwitchContentRoute path="Общий топ">
+            <TotalTop />
+          </SwitchContentRoute>
+          <SwitchContentRoute path="Топ дня">
+            <DailyTop />
+          </SwitchContentRoute>
         </SwitchContent>
       </div>
     </main>

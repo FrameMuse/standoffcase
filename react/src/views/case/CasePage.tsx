@@ -3,6 +3,9 @@
 ** Full License is in the root directory
 */
 
+// Images
+import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
+// Staff
 import { PureComponent } from "react"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Selector, { OnSelectOption } from "../../app/components/UI/Selector"
@@ -16,18 +19,18 @@ import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers } from "../../resources/utils"
 import CaseScrolling from "./CaseScrolling"
 import FinalDrop from "./FinalDrop"
-// Images
-import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
+import { GetCasePageRequest } from "../../app/api/requests"
+import Loader from "../../app/components/other/Loader";
+import Error from "../../app/components/other/Error";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
-interface CasePagePoprs {
+interface CasePagePoprs extends GetCasePageRequest {
   title?: string
-  items?: WeaponProps[]
-  caseId: number
 }
 
 export interface CasePageState {
+  error?: number
   status: CasePageStatus
   indent: string | null
   multiplier: number
@@ -85,12 +88,21 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
   }
 
   run(fast?: boolean) {
+    this.setStatus(fast ? "finished" : "running")
+
     ClientAPI
-      .query(openCase(this.props.caseId, this.state.multiplier))
+      .query(openCase(this.props.case.id, this.state.multiplier))
       .then(response => {
+        if (response.error) {
+          this.setState({
+            // @ts-ignore
+            error: response?.payload?.error
+          })
+
+          return
+        }
         if (response?.payload?.items && this.props.items) {
           this.setState({
-            status: fast ? "finished" : "running",
             currentDropIndex: this.props.items.length * 2,
             prizeDrops: response.payload.items,
             scrollWeapons: this.getScrollItems(response.payload.items)
@@ -99,7 +111,7 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
       })
   }
 
-  shufflePrizeItems(item: any) {
+  shufflePrizeItems(item: WeaponProps): WeaponProps[] {
     if (this.props.items) {
       return [
         ...shuffleArray(this.props.items),
@@ -145,7 +157,7 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
     return (
       <div className="case-page">
         {this.state.status === "waiting" && this.renderPreview()}
-        {this.state.status === "running" && <CaseScrolling onScrollingEnd={() => this.onScrollingEnd()} {...this.state} />}
+        {this.state.status === "running" && this.renderScrolling()}
         {this.state.status === "finished" && this.renderFinal()}
       </div>
     )
@@ -157,8 +169,8 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
         <img src="/assets/images/case.png" alt="case" className="case-page-preview__image" />
         <div className="case-page-preview__buttons">
           <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
-          <ButtonTool padding="1.25em" color="green">{(new Price(190)).toString()}</ButtonTool>
-          <ButtonTool padding="1.25em" keyPress="f" color="yellow" onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
+          <ButtonTool padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</ButtonTool>
+          <ButtonTool padding="1.25em" color="yellow" keyPress="f" onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
         </div>
         <div className="case-page__multiple">
           <em>Сколько открываем?</em>
@@ -174,11 +186,25 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
     )
   }
 
+  renderLoading() {
+    if (this.state.error) {
+      return <Error code={this.state.error} onClick={() => this.run()} />
+    }
+
+    if (this.state.scrollWeapons.length === 0) {
+      return <Loader />
+    }
+  }
+
+  renderScrolling() {
+    return this.renderLoading() || <CaseScrolling onScrollingEnd={() => this.onScrollingEnd()} {...this.state} />
+  }
+
   renderFinal() {
     const { prizeDrops: prizeItems } = this.state
     const priceOfAll = new Price(prizeItems.reduce((result, item) => result + item.item.price, 0))
 
-    return (
+    return this.renderLoading() || (
       <div className="case-final">
         <Article title="Ваш дроп" type="center">Вы выиграли следующие скины</Article>
         {this.renderPrizeItems()}

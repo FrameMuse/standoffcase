@@ -48,6 +48,7 @@
 
 html {
     font: 12px/1 "Manrope", "Ubuntu", "Arial", "sans-serif";
+    /* touch-action: manipulation; */
 }
 
 body {
@@ -57,7 +58,8 @@ body {
     line-height: 1;
     color: white;
     background: #151a1f;
-    overflow-y: scroll;
+    overflow: auto;
+    /* overflow-y: scroll; */
 }
 
 ::-webkit-scrollbar {
@@ -67,13 +69,13 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--hsl-Blue-3);
     border-radius: 10em;
     /* z-index: inherit; */
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--hsl-Blue-3);
+    background: var(--hsl-Blue-2);
     border-radius: 10em;
     /* z-index: inherit; */
 }
@@ -104,7 +106,7 @@ button, input {
     text-align: inherit;
 }
 
-input[type="text"] {
+input[type="text"], input[type=number] {
     cursor: text;
 }
 
@@ -124,7 +126,7 @@ input:focus::placeholder {
     color: transparent;
 }
 
-button:active {
+button:not(:disabled):active {
     transform: scale(0.95);
 }
 
@@ -153,7 +155,7 @@ a.ghost {
     right: 0;
     bottom: 0;
     /* z-index: 5; */
-    border-bottom-color: transparent;
+    /* border-bottom-color: transparent; */
 }
 
 b {
@@ -180,4 +182,11 @@ hr {
 
 .invisible {
     visibility: hidden;
+}
+
+@media screen and (max-width: 1000px) {
+    html {
+        overflow-x: hidden;
+        width: 100%;
+    }
 }

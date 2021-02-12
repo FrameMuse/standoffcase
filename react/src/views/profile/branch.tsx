@@ -3,54 +3,68 @@
 ** Full License is in the root directory
 */
 
-import { BrowserRouter, HashRouter, Route, Switch } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { BrowserRouter, Route, Switch } from "react-router-dom";
+import { ProfileContext } from ".";
 import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch";
 import ButtonTool from "../../app/components/UI/ButtonTool";
-import Price from "../../app/helpers/Price";
+import Skeleton from "../../app/skeletons/skeleton";
+import useTranslation from "../../resources/hooks/useTranslation";
+import Battles from "./battles";
 import Contracts from "./contracts";
 import Deposits from "./deposits";
 // Pages
 import Inventory from "./inventory";
+import Settings from "./settings";
 import Upgrades from "./upgrades";
 // SCCS
 // import "../../assets/scss/views/profile/branch.scss"
 
 export default function ProfileBranch() {
-  const price = new Price(562.569123)
+  const user = useSelector(state => state.user)
+  useTranslation()
   return (
     <Branch className="profile-branch">
-      <HashRouter hashType="hashbang">
+      <BrowserRouter basename="/profile">
         <BranchSidebar>
-          <BranchHeader reverse title={price.toString()} desc="Баланс:">
+          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Баланс:">
             <ButtonTool padding="1.5em 2.5em" color="green">Пополнить баланс</ButtonTool>
           </BranchHeader>
-          <BranchContainer>
-              <BranchNav>
-                <BranchLink status="28">Предметы</BranchLink>
-                <BranchLink to="contracts" status="13">Контракты</BranchLink>
-                <BranchLink to="fights" status="8">Сражения</BranchLink>
-                <BranchLink to="upgrades" status="12">Апгрейды</BranchLink>
-                <BranchLink to="bonuses">Бонусы</BranchLink>
-                <BranchLink to="deposits">История пополнений</BranchLink>
-                <BranchLink to="withdraws">История выводов</BranchLink>
-              </BranchNav>
-              <BranchNav>
-                <BranchLink to="settings">Настройки</BranchLink>
-                <BranchLink to="referal">Реферальная система</BranchLink>
-              </BranchNav>
-              <BranchNav>
-                <BranchLink to="exit">Выйти</BranchLink>
-              </BranchNav>
-          </BranchContainer>
+          <ProfileContext.Consumer>
+            {({ payload }) => (
+              <BranchContainer>
+                <BranchNav>
+                  <BranchLink to="/" status={payload?.items}>Предметы</BranchLink>
+                  <BranchLink to="contracts" status={payload?.rewards?.contracts}>Контракты</BranchLink>
+                  <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>Сражения</BranchLink>
+                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.win || 0)}>Апгрейды</BranchLink>
+                  <BranchLink to="bonuses">Бонусы</BranchLink>
+                  <BranchLink to="deposits">История пополнений</BranchLink>
+                  <BranchLink to="withdraws">История выводов</BranchLink>
+                </BranchNav>
+                <BranchNav>
+                  <BranchLink to="settings">Настройки</BranchLink>
+                  <BranchLink to="referal">Реферальная система</BranchLink>
+                </BranchNav>
+                <BranchNav>
+                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>Выйти</BranchLink>
+                </BranchNav>
+            </BranchContainer>
+            )}
+          </ProfileContext.Consumer>
         </BranchSidebar>
 
         <Switch>
-          <Route exact path="/" render={props => <Inventory />} />
-          <Route exact path="/contracts" render={props => <Contracts />} />
-          <Route exact path="/upgrades" render={props => <Upgrades />} />
-          <Route exact path="/deposits" render={props => <Deposits />} />
+          <Route exact path="/" render={() => <Inventory />} />
+          <Route exact path="/contracts">
+            <Contracts user={user} />
+          </Route>
+          <Route exact path="/battles" render={() => <Battles />} />
+          <Route exact path="/upgrades" render={() => <Upgrades />} />
+          <Route exact path="/deposits" render={() => <Deposits />} />
+          <Route exact path="/settings" render={() => <Settings />} />
         </Switch>
-      </HashRouter>
+      </BrowserRouter>
     </Branch>
   )
 }

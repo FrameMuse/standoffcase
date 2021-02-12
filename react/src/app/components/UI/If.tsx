@@ -13,7 +13,7 @@ interface IfProps {
 export default function If({ state, children }: IfProps) {
   const Expensive = useMemo(() => children, [children])
 
-  if (state) {
+  if (state ?? true) {
     return Expensive
   } else {
     return null

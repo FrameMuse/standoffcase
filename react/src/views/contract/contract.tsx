@@ -4,52 +4,142 @@
 */
 
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
-import WeaponsList from "../../app/components/Standoff/WeaponsList"
 import RaritySelector from "../../app/components/Standoff/RaritySelector"
-import ButtonTool from "../../app/components/UI/ButtonTool"
+import Button from "../../app/components/UI/Button"
+import Weapon from "../../app/components/Standoff/Weapon"
+import { getUserInventory, postCreateContract } from "../../app/api/actions"
+import { Drop} from "../../resources/interfaces/weapon"
+import { useState } from "react"
+import { ClientAPI } from "../../app/api/client"
+import If from "../../app/components/UI/If"
 // SCSS
 import "../../assets/scss/views/contract.scss"
+import useTranslation from "../../resources/hooks/useTranslation"
+import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
+import Skeleton from "../../app/skeletons/skeleton"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
+import { useSelector } from "react-redux"
+import { classWithModifiers } from "../../resources/utils"
+import FinalDrop from "../case/FinalDrop"
+import { CreateContractRequest } from "../../app/api/requests"
+import Standoff from "../../app/controllers/Standoff"
 
-const weapon = {
-  name: "AWP",
-  skin: "Asiimov",
-  
-  price: 85.37,
-  rarity: "legendary"
+function useSlots() {
+  const [slots, setSlots] = useState<Drop[]>([])
+
+  function add(drop: Drop) {
+    if (slots.length < 8) {
+      setSlots(state => [...state, drop])
+    }
+  }
+
+  function remove(drop: Drop) {
+    setSlots(state => state.filter(slot => slot.id !== drop.id))
+  }
+
+  return { slots, setSlots, add, remove }
 }
 
 export default function Contract() {
-  const price = new Price(0)
+  useTranslation()
+  const user = useSelector(state => state.user)
+  const [status, setStatus] = useState<"waiting" | "running" | "finished">("waiting")
+  const [drops, setDrops] = useState<Drop[]>([])
+  const [session, setSession] = useState(0)
+  const [payload, setPayload] = useState<CreateContractRequest>()
+  const { slots, setSlots, add, remove } = useSlots()
+  
+  const DropPrice = slots.reduce((result, slot) => result + slot.item.price, 0)
+
+  function createContract() {
+    const ids = slots.map(slot => slot.id)
+
+    ClientAPI
+      .query(postCreateContract(ids))
+      .then(({ error, payload }) => {
+        if (error || !payload) return
+
+        setSession( s => s + 1 )
+        setSlots([])
+        setDrops(drops => drops.filter(drop => !ids.includes(drop.id)))
+        setDrops(drops => [payload, ...drops])
+        setStatus("finished")
+        setPayload(payload)
+      })
+  }
+
+  function sellDrop() {
+    if (!payload) return
+
+    Standoff
+      .sell(payload.id)
+      .then(() => {
+        setDrops(drops => drops.filter(drop => drop.id !== payload.id))
+        setStatus("waiting")
+        setPayload(undefined)
+      })
+  }
+
   return (
     <Branch className="contract">
-      <BranchSidebar>
-        <BranchHeader type="small" reverse title="5 предметов" desc="Доступно для обмена:">
-          <RaritySelector />
-        </BranchHeader>
-        <BranchContainer>
-          <WeaponsList weapons={Array(50).fill(weapon)} maxHeight="100vh" />
-        </BranchContainer>
+      <BranchSidebar style={{ width: "40em" }}>
+        <QueryWithCover action={getUserInventory(user.id, "active")}>
+          {({ loading, payload }) => {
+            if (session === 0) {
+              setDrops(payload.items.data)
+            }
+            return (
+              <>
+                <BranchHeader type="small" reverse title={loading ? <Skeleton width="10em" /> : (payload.items.total + " предметов")} desc="Доступно для обмена:">
+                  <RaritySelector />
+                </BranchHeader>
+                <BranchContainer>
+                  <InventoryContainer action={["Добавить", add]} exept={slots.map(slot => slot.id)} drops={drops} />
+                </BranchContainer>
+              </>
+            )
+          }}
+        </QueryWithCover>
       </BranchSidebar>
-      <BranchSection>
-        <BranchHeader type="small" reverse title={<>0 предметов, <em>{price.toString()}</em></>} desc="Выбрано для обмена:" />
-        <BranchContainer>
-          <div className="contract-slots">
-            {[...Array(8)].map((_, index) => (
-              <div className="contract-slots__slot">
-                <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
-              </div>
-            ))}
+      <If state={status === "waiting"}>
+        <BranchSection>
+          <BranchHeader type="small" reverse title={<>{slots.length} предметов, <em>{DropPrice.toPrice()}</em></>} desc="Выбрано для обмена:" />
+          <BranchContainer>
+            <div className="contract-slots">
+              {[...slots, ...Array(8 - slots.length)].map((slot, index) => (
+                <div className="contract-slots__slot" key={"slot_" + index}>
+                  <If state={!slot}>
+                    <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
+                  </If>
+                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", () => remove(slot)]} />}
+                </div>
+              ))}
+            </div>
+          </BranchContainer>
+          <BranchContainer>
+            <div className="contract-create">
+              <p className="contract-create__text">
+                Вы можете получить предмет от <em>{(DropPrice / 4).toPrice()}</em> до <em>{(DropPrice * 4).toPrice()}</em>
+              </p>
+              <Button onClick={createContract} disabled={slots.length < 3} color={slots.length < 3 ? "red" : "yellow"}>{slots.length < 3 ? "Добавьте " + (3 - slots.length) + " предмета" : "Создать контракт"}</Button>
+            </div>
+          </BranchContainer>
+        </BranchSection>
+      </If>
+      <If state={status === "finished"}>
+        <BranchSection>
+          <div className={classWithModifiers("contract-drop case-final-drop", [payload?.item?.class_name?.toLowerCase()])}>
+            {payload && <FinalDrop hidden={false} weapon={payload.item} />}
+            <Button className="contract-drop__button" onClick={() => sellDrop()}>Продать</Button>
           </div>
-        </BranchContainer>
-        <BranchContainer>
-          <div className="contract-create">
-            <p className="contract-create__text">
-              Вы можете получить предмет от <em>{price.toString()}</em> до <em>{price.toString()}</em>
-            </p>
-            <ButtonTool submit onClick={createContract} disabled={slots.length < 3} color={slots.length < 3 ? "red" : "yellow"}>{slots.length < 3 ? "Добавьте 3 предмета" : "Создать контракт"}</ButtonTool>
+          <div className="contract-bottom">
+            <div></div>
+            <div className="contract-bottom__buttons">
+              <Button onClick={() => setStatus("waiting")}>Создать новый контракт</Button>
+            </div>
           </div>
-        </BranchContainer>
-      </BranchSection>
+        </BranchSection>
+      </If>
     </Branch>
   )
 }

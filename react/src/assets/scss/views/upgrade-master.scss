@@ -15,6 +15,126 @@
   justify-content: space-between;
 }
 
+/* Upgrade Balance Range */
+
+.balance-range {
+  position: absolute;
+  top: 7.5em;
+
+  @include grid(1.5em);
+  // align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.balance-range__title {
+  @include font(2.5em, 700);
+}
+
+.balance-range__input {
+  display: flex;
+  width: 80%;
+
+  @mixin track {
+    width: 100%;
+    height: 0.75em;
+    // box-shadow: 0px 0px 0px #000000;
+    background: linear-gradient(to right, color(Red-1), color(Green-1));
+    border-radius: 10em;
+
+    &:focus {
+      background: red;
+    }
+  }
+
+  @mixin thumb {
+    $size: 1.5em;
+
+    appearance: none;
+
+    width: $size;
+    height: $size;
+    
+    margin-top: -($size / 4);
+
+    background: white;
+    // border: 1px solid color(hr);
+    border-radius: 100%;
+    box-shadow: 0 0 10px -2px color(Blue-4);
+
+    cursor: pointer;
+  }
+
+  &::-webkit-slider-runnable-track {
+    @include track;
+  }
+
+  &::-moz-range-track {
+    @include track;
+  }
+
+  &::-ms-track {
+    @include track;
+  }
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &::-ms-thumb {
+    @include thumb;
+  }
+}
+
+/* Upgrade Drop */
+
+.upgrade-drop {
+  @include grid(2em) {
+    align-items: center;
+    justify-items: center;
+  }
+
+  padding: 5em 0;
+  margin-bottom: 2.5em;
+  background: url("../../svg/shape-bg.svg") no-repeat center/200em;
+  border-bottom: 2px solid color(hr);
+
+  .case-final-drop__drop {
+    margin-left: unset;
+  }
+}
+
+.upgrade-drop__button {
+  justify-content: center;
+  width: 17.5em;
+  padding: 1.5em 0;
+  background: rgba(157, 193, 230, 0.15)
+}
+
+/* Upgrade Bottom */
+
+.upgrade-bottom { 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.upgrade-bottom__buttons {
+  display: flex;
+
+  & > * {
+    margin-left: 1em;
+  }
+
+  & > :first-child {
+    margin-left: unset;
+  }
+}
+
 /* Weapon */
 
 .upgrade-weapon {
@@ -97,6 +217,7 @@
   $padding: 2.5em;
   $border-width: 2.5em;
 
+  --circle-pos: 0;
   --circle-filled: 0;
   --circle-border-color-1: #1e252c;
   --circle-border-color-2: #1e252c;
@@ -114,8 +235,8 @@
   box-shadow: inset 0 0 1.5em 1.5em hsla(210, 35%, 10%, 0.4);
 
   &--running {
-    --circle-border-color-1: #{color(Red-2)};
-    --circle-border-color-2: #{color(Green-2)};
+    --circle-border-color-1: #{color(Green-2)};
+    --circle-border-color-2: #{color(Red-2)};
   }
 
   @mixin pseudo {
@@ -201,8 +322,11 @@
   width: 100%;
   height: 100%;
 
+  @include Perfomance;
+
   &--running {
-    animation: rotate 12s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    transform: rotate(calc((var(--circle-pos) * 3.6deg) + 2160deg));
+    transition: transform 12s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
   &::before {
@@ -230,12 +354,12 @@
   text-align: center;
 }
 
-@keyframes rotate {
-  from {
-    transform: rotate(0deg);
-  }
+// @keyframes rotate {
+//   from {
+//     transform: rotate(0deg);
+//   }
 
-  to {
-    transform: rotate(2290deg);
-  }
-}
+//   to {
+//     transform: rotate(2290deg);
+//   }
+// }

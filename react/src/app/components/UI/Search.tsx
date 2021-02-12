@@ -10,7 +10,7 @@ import Input, { InputProps } from './Input'
 interface SearchProps {
   className?: string
   placeholder?: string
-  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
+  // onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 function Search(props: SearchProps & InputProps) {

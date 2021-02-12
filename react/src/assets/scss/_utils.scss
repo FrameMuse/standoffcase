@@ -24,6 +24,8 @@
     }
   }
   line-height: $line-height;
+
+  @content;
 }
 
 @mixin display($display, $content, $align: null, $justify: null) {
@@ -47,6 +49,8 @@
     }
   }
   gap: $gap;
+  
+  @content;
 }
 
 @mixin flex-centered {
@@ -97,6 +101,14 @@
   &:hover {
     text-decoration: unset;
   }
+}
+
+// image
+
+@mixin hideImageAlt {
+  text-indent: 100%;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 // Color

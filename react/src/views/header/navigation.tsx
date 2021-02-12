@@ -18,10 +18,12 @@ function Navigation() {
       <div className="navigation__inner">
         <NavLink to="/" exact>{translation.navigation.home}</NavLink>
         <NavLink to="/contract">{translation.navigation.contract}</NavLink>
+        <NavLink to="/upgrade">{translation.navigation.upgrade}</NavLink>
         <NavLink to="/bonuses">{translation.navigation.bonuses}</NavLink>
         <NavLink to="/top">{translation.navigation.top}</NavLink>
-        <NavLink to="/fights" newby>{translation.navigation.fights}</NavLink>
+        <NavLink to="/battles" newby>{translation.navigation.battles}</NavLink>
         <NavLink to="/support">{translation.navigation.support}</NavLink>
+        {process.env.NODE_ENV === "development" && <NavLink to="/errors" newby>ERRORS</NavLink>}
         <NavLink to="/battle_pass">{translation.navigation.battle_pass}</NavLink>
       </div>
     </nav>

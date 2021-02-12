@@ -7,3 +7,10 @@ export interface Participant {
   status: string
   
 }
+
+export interface Filters {
+  minPrice: number
+  maxPrice: number
+  name: string
+  rarity: string
+}

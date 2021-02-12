@@ -5,25 +5,29 @@
 
 import { User } from "../interfaces/user"
 
-type Action = { type: string, payload: User }
+type Action = { type: string, payload: typeof initState }
 
-const USER_UPDATE = "USER/UPDATE"
-
-const initState: User = {
+// @ts-ignore
+const initState: User & { loaded: boolean } = {
   authed: false,
   balance: 1562,
-  bonuses: 120,
+  bonus_balance: 120,
   photo: "/assets/images/avatar.jpg",
+  loaded: false,
   // account_type: "VK",
   // created_at: 0,
   // dist_id: 0,
   firstname: "FrameMuse",
   id: 0,
   lastname: "Фреймъюсович",
-  level: 5,
+  lvl: 5,
   exp: 1500,
   access_level: "admin",
-  standoff_photo: "",
+  standoff_photo: null,
+
+  getStandoffPhoto() {
+    return this.standoff_photo || "/assets/images/avatars/" + this.id + ".png"
+  },
 
   getFullName() {
     return this.firstname + " " + this.lastname
@@ -34,14 +38,27 @@ const initState: User = {
   },
 }
 
+// console.log(initState);
+
+
+// export const CachedUserInfo = JSON.parse(localStorage.getItem("UserInfoCache") || "null") as typeof initState
+
 // eslint-disable-next-line
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
-
-    case USER_UPDATE:
-      return { ...state, ...payload }
+    
+    case "USER_INFO_UPDATE":
+      // Cache
+      // localStorage.setItem("UserInfoCache", JSON.stringify(state))
+      return { ...state, ...payload, loaded: true }
 
     default:
       return state
   }
 }
+
+export const updateUserInfo = (payload: any) => ({
+  type: "USER_INFO_UPDATE",
+  payload
+})
+

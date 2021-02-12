@@ -3,10 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { ReactElement, useState } from "react";
 // SCSS
 import "../../../assets/scss/components/switch-content.scss"
+// STAFF
+import { ReactElement, useEffect, useMemo, useState } from "react";
 import { classWithModifiers } from "../../../resources/utils";
+import { RegularObject } from "../../../resources/interfaces/Object";
 
 interface SwitchContentProps {
   menu: string
@@ -21,9 +23,20 @@ interface SwitchContentRouteProps {
 }
 
 export default function SwitchContent({ menu, type, style, children }: SwitchContentProps) {
-  const items = menu.split(", ")
-  const content = Object.fromEntries(children.map(child => [child.props.path, child.props.children]))
+  const [items, setItems] = useState(menu.split(", "))
+  const [content, setContent] = useState<RegularObject>()
   const [choice, Choose] = useState(items[0])
+
+  useEffect(() => {
+    setContent(
+      Object.fromEntries(children.map(child => [child.props.path, child.props.children]))
+    )
+  }, [children])
+
+  useEffect(() => {
+    setItems(menu.split(", "))
+  }, [menu])
+
   return (
     <div className={classWithModifiers("switch-content", [type])}>
       <div className={classWithModifiers("switch-content-menu", [style])}>
@@ -34,7 +47,7 @@ export default function SwitchContent({ menu, type, style, children }: SwitchCon
         ))}
       </div>
       <div className="switch-content__container">
-        {content[choice]}
+        {useMemo(() => content && content[choice], [content, choice])}
       </div>
     </div>
   )

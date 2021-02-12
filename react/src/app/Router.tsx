@@ -69,7 +69,8 @@ export function view(page: string): View {
     }
   } catch (error) {
     if (process.env.NODE_ENV === 'development') {
-      throw new Error("RouterError: Файл " + page + ".tsx не найден")
+      throw error
+      throw new Error("RouterError: View " + page + " не найден")
     } return require("../views/" + page).default
   }
 }

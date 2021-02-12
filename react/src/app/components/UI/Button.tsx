@@ -10,19 +10,27 @@ import { ButtonHTMLAttributes, memo } from "react"
 import { classAssign, classWithModifiers } from "../../../resources/utils"
 
 interface ButtonProps {
+  color?: "green" | "blue" | "yellow" | "red"
+  modify?: string
+  padding?: string
   children?: any
 }
 
-function ReusableButton(props: ButtonHTMLAttributes<ButtonProps>) {
+export function ReusableButton(props: ButtonProps & ButtonHTMLAttributes<any>) {
   const modifiers: string[] = []
 
-  if (props.type) {
-    modifiers.push(props.type)
+  if (props.modify) {
+    modifiers.push(props.modify)
+  }
+
+  if (props.color) {
+    modifiers.push(props.color)
   }
 
   return (
     <button
       {...props}
+      style={{ ...props.style, padding: props.padding }}
       children={(
         <span className="button__text">{props.children}</span>
       )}

@@ -1,0 +1,104 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.battle-box {
+  @include Box;
+}
+
+/* Battle Header */
+
+.battle-box-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.battle-box-header__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.battle-box-header__vs-logo {
+  position: absolute;
+  height: 10em;
+  filter: drop-shadow(0 0 3em rgba($color: #edd929, $alpha: 0.5));
+  z-index: 1;
+}
+
+.battle-box-case {
+  position: absolute;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 2em;
+  z-index: 1;
+}
+
+.battle-box-case__image {
+  height: 6.5em;
+  object-fit: contain;
+}
+
+.battle-box-case__price {
+  position: absolute;
+
+  padding: 10px 12px;
+  background: color(Green-2);
+  border-radius: 0.75rem;
+
+  @include font(1em, 700);
+}
+
+/* Battle User */
+
+.battle-box-user {
+  display: flex;
+  align-items: center;
+}
+
+.battle-box-user__image {
+  @include Image(3.5em) {
+    border-radius: 100%;
+  }
+}
+
+.battle-box-user__name {
+  @include font(1.25em, 600);
+  margin: 0 1rem;
+}
+
+.battle-box-user__circle {
+  @include Image(0.75em) {
+    background: color(Blue-1);
+    border-radius: 100%;
+  }
+
+  &--red {
+    background: color(Red-2);
+  }
+
+  &--green {
+    background: color(Green-2);
+  }
+}
+
+/* Battle Container */
+
+.battle-box__container {
+  display: flex;
+  margin-top: 1.5em;
+}
+
+.battle-box__weapon {
+  margin-left: 1.5em;
+
+  &:first-child {
+    margin-left: unset;
+  }
+}

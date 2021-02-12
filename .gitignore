@@ -33,3 +33,4 @@ Homestead.json
 package-lock.json
 .eslintcache
 build*
+*.log

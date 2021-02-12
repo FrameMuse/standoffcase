@@ -13,8 +13,9 @@ interface InputPriceProps {
   className?: string
   currency: string
   placeholder?: string
+  value?: string
   defaultValue?: string
-  onChange?: (price: ComplicatedString) => void
+  onChange?: (price: Price) => void
 }
 
 export class InputPrice extends Component<InputPriceProps> {

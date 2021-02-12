@@ -4,56 +4,26 @@
 */
 
 import { WeaponProps } from "../../../resources/interfaces/weapon"
-import Icon from "../UI/Icon"
 import Weapon from "./Weapon"
 // SCSS
 import "../../../assets/scss/components/contract-box.scss"
-import Price from "../../helpers/Price"
 
-const weapon: WeaponProps = {
-  name: "AWP",
-  subname: "Asiimov",
-  
-  price: 85.37,
-  class_name: "legendary"
-}
-
-export default function ContractBox() {
-  const price = new Price(1560)
+export default function ContractBox(props: { weapon: WeaponProps, price: number, list: number[] }) {
   return (
     <div className="contract-box">
       <div className="contract-box__inner">
         <div className="contract-box__weapon">
-          <Weapon {...weapon} />
+          <Weapon {...props.weapon} />
         </div>
         <div className="contract-box__list">
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
-          <div className="contract-box__square">
-            <img src="/assets/images/awp.png" alt="contract weapon" className="contract-box__image"/>
-          </div>
+          {[...props.list, ...Array(8 - props.list.length)].map((id, index) => (
+            <div className="contract-box__square" key={"weapon_image_" + index}>
+              {id && <img src={"/assets/images/weapon/" + id + ".png"} alt="contract weapon" className="contract-box__image" />}
+            </div>
+          ))}
         </div>
       </div>
-      <div className="contract-box__text">Стоимость контракта <em>{price.toString()}</em></div>
+      <div className="contract-box__text">Стоимость контракта <em>{props.price.toPrice()}</em></div>
     </div>
   )
 }

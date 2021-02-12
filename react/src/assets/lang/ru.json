@@ -9,9 +9,10 @@
   "navigation": {
     "home": "Кейсы",
     "contract": "Контракт",
+    "upgrade": "Апгрейд",
     "bonuses": "Бонусы",
     "top": "Топ",
-    "fights": "Сражения",
+    "battles": "Сражения",
     "support": "Поддержка",
     "battle_pass": "Сезонный пропуск"
   },
@@ -48,10 +49,24 @@
     }
   },
   "cases": {
+    "1": {
+      "title": "Спецназ",
+      "desc": "Жирный мудила в маске",
+      "image": "/assets/images/case.png"
+    },
     "18": {
       "title": "Спасение",
       "desc": "anal",
       "image": "/assets/images/case.png"
+
+    }
+  },
+  "battles": {},
+  "battle": {
+    "user_status": {
+      "host": "Создатель",
+      "opponent": "Противник",
+      "searching": "Поиск противника..."
     }
   }
 }

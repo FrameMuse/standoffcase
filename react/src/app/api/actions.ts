@@ -4,9 +4,17 @@
 */
 
 import { Action } from "react-fetching-library";
-import { CasesListProps } from "../../resources/interfaces/case";
-import { WeaponProps } from "../../resources/interfaces/weapon";
-import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, GetTicketsListRequest, OpenCaseRequest, SellItemRequest, TopUserRequest } from "./requests";
+import { Filters } from "../../resources/interfaces/game";
+import { PaginationType } from "../../resources/interfaces/Object";
+import { User } from "../../resources/interfaces/user";
+import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
+import { CreateQuery } from "../../resources/utils";
+import { BattleResponse } from "../../views/battle/battle";
+import { BattleCase } from "../../views/battles";
+import { UserStatsStats } from "../components/other/UserStats";
+import { BattleBoxProps } from "../components/Standoff/BattleBox";
+import { UpgradeProps } from "../components/Standoff/UpgradeBox";
+import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, GetTicketsListRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
 
 
 
@@ -19,43 +27,269 @@ export const fetchTotalTop: Action<{ users: TopUserRequest[] }> = {
   method: "GET",
 }
 
+
+
 export const getCases: Action<GetCasesRequest> = {
   endpoint: "/case/list",
   method: "GET",
 }
 
-export const getWeaponsToUpgrade: Action<{ count: number, items: PaginationType<WeaponProps[]> }> = {
+
+
+export const getUserInfo: Action<User> = {
   method: "GET",
-  endpoint: "/upgrade/items",
-  cache: "force-cache"
+  endpoint: "/user/info",
+  cache: "no-cache"
 }
 
 
 
+export const getTicketsList: Action<PaginationType<GetTicketsListRequest>> = {
+  endpoint: "/ticket/list",
+  method: "GET",
+}
+
+// Upgrades
+
+export const fetchUpgrades = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/" + userId + "/upgrades",
+}) as Action<PaginationType<Array<UpgradeProps>>>
+
+export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
+  method: "GET",
+  endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
+}) as Action<{
+  count: number
+  items: PaginationType<WeaponProps[]>
+}>
+
+// Battle
+
+export const fetchBattlesList: Action<{
+  active: number
+  total: number
+  userStats: UserStatsStats
+  cases: BattleCase[]
+
+}> = {
+  method: "GET",
+  endpoint: "/battle/list",
+}
+
+export const fetchBattles = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/" + userId + "/battles",
+}) as Action<PaginationType<BattleBoxProps[]>>
+
+export const fetchBattleInfo = (case_id: number) => ({
+  method: "GET",
+  endpoint: "/battle/get/" + case_id,
+}) as Action<{
+  battle: BattleResponse
+  items: Array<WeaponProps>
+}>
+
+export const fetchBattleCreate = (case_id: number) => ({
+  method: "POST",
+  endpoint: "/battle/create",
+  body: {
+    case_id
   }
-export const postUpgradeWeapon = (upgradeWeaponId: number, bodyOverload: { amount?: number, ids?: number[] }) => ({
+}) as Action<{ battle_id: number }>
+
+export const fetchBattleCancel = (id: number) => ({
+  method: "POST",
+  endpoint: "/battle/cancel",
+  body: {
+    id
+  }
+}) as Action<{ id: number }>
+
+export const fetchBattleJoin = (case_id: number) => ({
+  method: "POST",
+  endpoint: "/battle/join",
+  body: {
+    case_id
+  }
+}) as Action<{
+  battle_id: number
+  status: number
+  ownerItem: Drop
+  userItem: Drop
+}>
+
+// Image
+
+export const fetchUploadAvatar = (file: Blob) => ({
+  method: "POST",
+  endpoint: "/user/avatar/upload",
+  body: {
+    file
+  }
+}) as Action
+
+// News
+
+export const fetchNewsList = (lang: string) => ({
+  method: "GET",
+  endpoint: "/news/get/" + lang,
+}) as Action<Array<{
+  id: number
+  title: string
+  content: string
+  button: {
+    title: string
+    link: string
+  }
+  created_at: string
+}>>
+
+// Profile
+
+export const getUserStats = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/" + userId + "/stats",
+}) as Action<UserRewardsRequest>
+
+export const getUserContracts = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/" + userId + "/contracts",
+} as Action<PaginationType<Array<{
+  item_list: Array<{
+    contract_id: number
+    item_id: number
+  }>
+  win_item: WeaponProps
+  price: number
+}>>>)
+
+export const getUserInventory = (id: number, type: "active" | "history", filters?: Partial<Filters>) => ({
+  method: "GET",
+  endpoint: "/user/" + id + "/inventory/" + type + (filters ? "?" + CreateQuery(filters) : ""),
+} as Action<getInventoryRequest>);
+
+// export const getUserRewards = (userId: number) => ({
+//   method: "GET",
+//   endpoint: "/user/" + userId + "/stats",
+// } as Action<UserRewardsRequest>)
+
+
+
+export const createTicket = (title: string, msg: string) => ({
+  method: "POST",
+  endpoint: "/ticket/create",
+  body: {
+    title,
+    msg
+  }
+} as Action<DefaultPostRequest>)
+
+
+
+export const ticketSend = (id: number, msg: string) => ({
+  method: "POST",
+  endpoint: "/ticket/send",
+  body: {
+    id,
+    msg
+  }
+} as Action<DefaultPostRequest>)
+
+
+
+export const postUpgradeWeapon = (selectItem: number, bodyOverload: { amount?: number, id?: number }) => ({
   method: "POST",
   endpoint: "/upgrade/start",
   body: {
-    upgradeWeaponId,
+    selectItem,
     ...bodyOverload
   }
-} as Action)
+} as Action<{
+  item: Drop
+  // success: boolean
+  winNum: number
+}>)
 
 
 
 
 export const getCasePage = (caseId: number) => ({
-  endpoint: "/case/get/" + caseId,
   method: "GET",
+  endpoint: "/case/get/" + caseId,
 } as Action<GetCasePageRequest>)
 
-// Open Case
-interface OpenCaseRequest {
-  items: WeaponProps[]
-}
+
 
 export const openCase = (caseId: number, multiplier: number) => ({
-  endpoint: "/case/open/" + caseId + "/" + multiplier,
   method: "POST",
+  endpoint: "/case/open/" + caseId + "/" + multiplier,
 } as Action<OpenCaseRequest>)
+
+
+
+export const postCreateContract = (ids: number[]) => ({
+  method: "POST",
+  endpoint: "/contract/create",
+  body: { ids },
+} as Action<CreateContractRequest>)
+
+
+
+// Weapon
+
+export const postSellItem = (ids: number[] | null, type: "all" | "ids") => ({
+  method: "POST",
+  endpoint: "/item/sell",
+  body: {
+    ids,
+    type
+  },
+} as Action<SellItemRequest>);
+
+export const fetchWithdrawItem = (id: number) => ({
+  method: "POST",
+  endpoint: "/item/withdraw",
+  body: {
+    id
+  },
+}) as Action<{ success: boolean }>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Писать суда
+
+// Sample
+// export const fetch[Название Реквества] = (ids: number[] | null, type: "all" | "ids") => ({
+//   method: "POST",
+//   endpoint: "/item/sell",
+//   body: { ids, type },
+// } as Action<{
+//   gat: string
+//   pizdec: number
+//   pagination: PaginationType<{
+//     lolipoop: "hueta" | "anal" | null
+//   }>
+//   weapon: WeaponProps
+//   drop: Drop
+//   weaponsArray: Array<WeaponProps>
+// }>);
+
+export const fetchCaseOpen = (id: number) => ({
+  method: "GET",
+  endpoint: "/case/open/" + id,
+} as Action<{
+  ownerAsd: Array<WeaponProps>
+}>);

@@ -37,8 +37,9 @@
 
 // Top
 
-.weapon__top {
+.weapon-top {
   display: flex;
+  align-items: center;
   
   &--grid {
     display: grid;
@@ -46,21 +47,59 @@
   }
 }
 
+.weapon-top__info {
+  display: grid;
+  justify-items: baseline;
+  row-gap: 0.5em;
+}
+
+.weapon-top__row {
+  display: flex;
+}
+
 .weapon__price {
   @include font(14px, 600);
-  padding: 0.75rem 1rem;
+  padding: 10px 12px;
   background: color(Blue-3);
   @include border-radius-coll(0.5rem);
 
   &--green {
     background: color(Green-1);
   }
+
+  &--red {
+    background: color(Red-2);
+  }
+}
+
+.weapon-top__sell {
+  padding: 10px 12px;
 }
 
 .weapon__status {
-  @include font(1.25em, 600);
-  color: color(Green-2);
+  @include font(1.25em, 700);
+  color: color(Blue-2);
   margin-left: auto;
+
+  &--red {
+    color: color(Red-1);
+  }
+
+  &--green {
+    color: color(Green-1);
+  }
+}
+
+.weapon-top__withdraw {
+  padding: 1em 1.25em;
+  background: color(Broom);
+  border-radius: 0.75em;
+  
+  .button__text {
+    @include font(1em, 700) {
+      color: color(Blue-4);
+    }
+  }
 }
 
 // Image

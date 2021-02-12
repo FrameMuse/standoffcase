@@ -3,8 +3,17 @@
 ** Full License is in the root directory
 */
 
+import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
+
+export function getWeaponImage(id: number) {
+    return "/assets/images/weapon/" + id + ".png"
+}
+
+export function getCaseImage(id: number) {
+    return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
+}
 
 /*
 
@@ -23,6 +32,8 @@ export function isVideo(file: string): boolean {
     return video_exts.includes(file_ext!);
 }
 
+
+// DEPRECATED
 export function clickElementWithId(id: string) {
     const element = document.getElementById(id)
     element && element!.click()
@@ -131,19 +142,19 @@ export function limit(value: number, min = 0, max = 0) {
     return value
 }
 
-export function qsort(arr: Array<number>): Array<number> {
-    if (arr.length < 2) return arr;
+export function qsort(array: number[]): number[] {
+    if (array.length < 2) return array;
 
     const left = [];
     const right = [];
 
-    let pivot = arr[0];
+    let pivot = array[0];
 
-    for (let i = 1; i < arr.length; i++) {
-        if (pivot > arr[i]) {
-            left.push(arr[i]);
+    for (let i = 1; i < array.length; i++) {
+        if (pivot > array[i]) {
+            left.push(array[i]);
         } else {
-            right.push(arr[i]);
+            right.push(array[i]);
         }
     }
 

@@ -3,22 +3,28 @@
 ** Full License is in the root directory
 */
 
-import React, { Suspense } from "react";
+// SCSS
+import "../assets/scss/base.scss";
+import "../assets/scss/svg.scss";
+import "../assets/scss/icons.scss";
+// STAFF
+import React, { StrictMode, Suspense } from "react";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
 import WebStore from "../resources/stores/store";
 import Enhancments from "./Enhancments";
 import { ClientContextProvider } from "react-fetching-library";
-// SCSS
-import "../assets/scss/base.scss";
-import "../assets/scss/svg.scss";
-import "../assets/scss/icons.scss";
 import { ClientAPI } from "./api/client";
+import Preload from "./Preload";
+import Loader from "./components/other/Loader";
+import MiniWheel from "./components/other/MiniWheel";
+import ErrorsStack from "./components/other/ErrorsStack";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
+// const Preload = React.lazy(() => import("./Preload"))
 const PopupModal = React.lazy(() => import("../views/PopupModal"))
 
 // Store
@@ -31,20 +37,32 @@ declare module "react-redux" {
 
 export default function App() {
   return (
-    <Suspense fallback>
-      <Provider store={store}>
-        <BrowserRouter>
-          <Enhancments />
-          <ClientContextProvider client={ClientAPI}>
-            <Header />
-            <Suspense fallback="penis">
-              <Router loginByPassword="Пенисы на дороге не валяются" /> 
-            </Suspense>
-            <Footer />
-            <PopupModal />
-          </ClientContextProvider>
-        </BrowserRouter>
-      </Provider>
+    <StrictMode>
+      <ClientContextProvider client={ClientAPI}>
+        <Preload>
+          <Provider store={store}>
+            <BrowserRouter>
+              <Enhancments />
+              <StandoffCase />
+            </BrowserRouter>
+          </Provider>
+        </Preload>
+      </ClientContextProvider>
+    </StrictMode>
+  )
+}
+
+function StandoffCase() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <Header />
+      <main>
+        <Router lazy loginByPassword="Пенисы на дороге не валяются" />
+      </main>
+      <Footer />
+      <MiniWheel />
+      <PopupModal />
+      <ErrorsStack />
     </Suspense>
   )
 }

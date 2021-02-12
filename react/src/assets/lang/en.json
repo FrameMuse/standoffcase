@@ -9,11 +9,13 @@
   "navigation": {
     "home": "Home",
     "contract": "Contract",
+    "upgrade": "Upgrade",
     "bonuses": "Bonuses",
     "top": "Top",
-    "fights": "Fights",
+    "battles": "Battles",
     "faq": "FAQ",
-    "battle_pass": "Battle pass"
+    "support": "Support",
+    "battle_pass": "Battle Pass"
   },
   "views": {
     "home": {
@@ -39,6 +41,33 @@
         "search": "Search for case name...",
         "checkbox": "Only cases with bonuses"
       }
+    }
+  },
+  "themes": {
+    "unique": {
+      "title": "Summer pack",
+      "desc": "fuck off dude"
+    }
+  },
+  "cases": {
+    "1": {
+      "title": "Amon",
+      "desc": "belarusia",
+      "image": "/assets/images/case.png"
+    },
+    "18": {
+      "title": "Murder",
+      "desc": "penis",
+      "image": "/assets/images/case.png"
+
+    }
+  },
+  "battles": {},
+  "battle": {
+    "user_status": {
+      "host": "Host",
+      "opponent": "Opponent",
+      "searching": "Searching..."
     }
   }
 }

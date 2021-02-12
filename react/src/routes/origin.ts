@@ -11,7 +11,17 @@ Route.path("/wheel/:wheelId", view("wheel"), ["ExactPath"])
 Route.path("/upgrade", view("upgrade"), ["ExactPath"])
 Route.path("/contract", view("contract"), ["ExactPath"])
 Route.path("/bonuses", view("bonuses"), ["ExactPath"])
-Route.path("/profile", view("profile"), ["ExactPath"])
-Route.path("/profile/:userId([0-9]+)?", view("profile-another"), ["ExactPath"])
-Route.path("/top", view("top"), ["ExactPath"])
+Route.path("/top", view("top"))
+Route.path("/errors", view("errors"))
 Route.path("/support", view("support"))
+Route.path("/payment", view("payment"))
+
+
+
+Route.path("/profile/:userId([0-9]+)", view("profile-another"), ["ExactPath"])
+Route.path("/profile", view("profile"))
+
+// Route.path("/battles/:battleId([0-9]+)", view("battle"), ["ExactPath"])
+Route.path("/battles/:battleHash", view("battle"))
+Route.path("/battles", view("battles"), ["ExactPath"])
+

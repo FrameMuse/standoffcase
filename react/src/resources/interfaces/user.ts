@@ -5,19 +5,44 @@
 
 export interface UserEnhancments {
   getFullName(): string
+  getStandoffPhoto(): string
   getLevelProgress(): number
+
 }
 
-export interface User extends UserEnhancments {
+export interface Person {
+  id: number
+  photo: string
+  firstname: string
+  lastname: string
+}
+
+export interface ReferalInfo {
+  referal: number | null
+  referal_balance: number
+}
+
+export interface GameStats {
+  battles: number
+  bestItemId: number
+  cases: number
+  contracts: number
+  profit_day: number
+  upgrades: number
+
+  battles_win: number
+  battles_lose: number
+  battles_draw: number
+}
+
+export interface Client {
   authed: boolean
   balance: number
-  bonuses: number
-  firstname: string
-  id: number
-  lastname: string
-  level: number
+  bonus_balance: number
   access_level: "default" | "admin" | "moderator"
   exp: number
-  photo: string
-  standoff_photo: string
+  lvl: number
+  standoff_photo: string | null
 }
+
+export interface User extends Person, Client, UserEnhancments, ReferalInfo, GameStats {}

@@ -7,7 +7,7 @@
 import { Link } from 'react-router-dom'
 import '../../../assets/scss/components/logo.scss'
 
-export default function Logo({ name = "standoffcase" }) {
+export default function Logo({ name = "standoffcase", unlink = false }) {
   return (
     <div className="logo">
       <img
@@ -15,7 +15,7 @@ export default function Logo({ name = "standoffcase" }) {
         alt={name + " logo"}
         className="logo__image"
       />
-      <Link className="ghost" to="/" />
+      {!unlink && <Link className="ghost" to="/" />}
     </div>
   )
 }

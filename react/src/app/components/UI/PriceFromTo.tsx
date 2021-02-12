@@ -3,22 +3,44 @@
 ** Full License is in the root directory
 */
 
-import InputPrice from "./InputPrice";
+import Input from "./Input";
 // SCSS
 import "../../../assets/scss/components/price-from-to.scss"
+import { useEffect, useState } from "react";
 
 interface PriceFromToProps {
-  to: string
-  from: string
+  to?: string | number
+  from?: string | number
+  onChange?(data: {
+    maxPrice: number
+    minPrice: number
+  }): void
 }
 
-export default function PriceFromTo({ from, to }: PriceFromToProps) {
+export default function PriceFromTo(props: PriceFromToProps) {
+
+  const [to, _setTo] = useState(props.to)
+  const [from, _setFrom] = useState(props.from)
+
+  function setTo(value: number) {
+    _setTo(value)
+    props.onChange && props.onChange({ maxPrice: value, minPrice: +(from || 0) })
+  }
+
+  function setFrom(value: number) {
+    _setFrom(value)
+    props.onChange && props.onChange({ maxPrice: +(to || 0), minPrice: value })
+  }
+
+  useEffect(() => _setTo(props.to), [props.to])
+  useEffect(() => _setFrom(props.from), [props.from])
+
   return (
     <div className="price-from-to">
       <span className="price-from-to__text">от</span>
-      <InputPrice currency="$" defaultValue={from} />
+      <Input width="2.5em" icon="$" value={from} onChange={event => setFrom(event.target.value)} />
       <span className="price-from-to__text">до</span>
-      <InputPrice currency="$" defaultValue={to} />
+      <Input width="2.5em" icon="$" value={to} onChange={event => setTo(event.target.value)} />
     </div>
   )
 }

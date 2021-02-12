@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { useMemo } from 'react'
+import { Attributes, HtmlHTMLAttributes, useMemo } from 'react'
 import { NavLink } from 'react-router-dom'
 
 // SCSS
@@ -12,6 +12,7 @@ import { classAssign, classWithModifiers } from '../../../resources/utils'
 
 interface BranchElement {
   children?: any
+  style?: HtmlHTMLAttributes<{}>["style"]
 }
 
 interface Branch extends BranchElement {
@@ -51,13 +52,13 @@ export function BranchHeader({ title, desc, children, type, reverse }: BranchHea
   )
 }
 
-export function BranchSidebar({ children }: BranchElement) {
-  return useMemo(() => <div className="branch__sidebar">{children}</div>, [children])
+export function BranchSidebar(props: BranchElement) {
+  return <div className="branch__sidebar" {...props} />
 }
 
-export function BranchSection({ children }: BranchElement) {
+export function BranchSection({ children, flex }: BranchElement & { flex?: string }) {
   return (
-    <div className="branch__section">{children}</div>
+    <div className="branch__section" style={{ flex }}>{children}</div>
   )
 }
 
@@ -75,10 +76,10 @@ export function BranchNav({ children }: BranchElement) {
 
 export function BranchLink({ children, onClick, status, to }: BranchLink) {
   return (
-    <NavLink exact className="branch-nav__link" activeClassName="branch-nav__link--active" to={to || ""} onClick={onClick}>
+    <NavLink exact className="branch-nav__link" activeClassName="branch-nav__link--active" to={to || {}} onClick={onClick}>
       <span className="branch-nav__text">{children}</span>
-      {status && <span className="branch-nav__status">{status}</span>}
-      {status && <span className="branch-nav__attention"></span>}
+      {status !== undefined && <span className="branch-nav__status">{status}</span>}
+      {/* {status && <span className="branch-nav__attention"></span>} */}
     </NavLink>
   )
 }

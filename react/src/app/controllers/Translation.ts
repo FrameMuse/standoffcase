@@ -11,7 +11,7 @@ import _lang from "../../assets/lang/ru.json" // Must be used as a type
 //   langCode: Uppercase<string>
 // }
 
-type TranslationJSON = typeof _lang
+export type TranslationJSON = typeof _lang
 
 class Translation {
   private static cache = new Map()
@@ -39,6 +39,10 @@ class Translation {
   public static get() {
     // Resolve currrent language, save and return
     return Translation.ResolveAndSave(Translation.lang)
+  }
+
+  public static getLang() {
+    return this.lang
   }
 
   public static ResolveAndSave(lang: Lowercase<string>): TranslationJSON {

@@ -7,25 +7,26 @@ import { Article } from "../../app/components/formatting/article";
 import { ViewProps } from "../../resources/interfaces/router";
 import CasePage from "./CasePage";
 import Inventory from "./inventory";
-import { useQuery } from "react-fetching-library";
+// import { useQuery } from "react-fetching-library";
 import { getCasePage } from "../../app/api/actions";
 import useTranslation from "../../resources/hooks/useTranslation";
 // SCSS
 import "../../assets/scss/views/case.scss"
+import useCacheQuery from "../../resources/hooks/useCacheQuery";
 
 
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
-  const { payload } = useQuery(getCasePage(caseId))
+  const { payload } = useCacheQuery(getCasePage(caseId))
   const translation = useTranslation()
   const casePageTranslation = (translation.cases as any)[caseId] || {}
   return (
     <main>
       <Article title={casePageTranslation.title} type="center">
-        Это <em>грёбанный</em> кейс{casePageTranslation.desc}
+        {casePageTranslation.desc}
       </Article>
-      <CasePage items={payload?.items} caseId={caseId} />
+      {payload && <CasePage {...payload} />}
       <Inventory items={payload?.items} />
     </main>
   );

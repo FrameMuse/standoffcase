@@ -87,10 +87,6 @@
   &--deployed {
     border-bottom-left-radius: unset;
     border-bottom-right-radius: unset;
-
-    + .support-tickets__content {
-      height: var(--height);
-    }
   }
 }
 
@@ -129,9 +125,7 @@
   transition: 200ms height;
 
   &--deployed {
-    .support-tickets__content {
-      height: var(--height);
-    }
+    height: var(--height);
   }
 }
 

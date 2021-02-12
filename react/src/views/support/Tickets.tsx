@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { useState } from 'react'
+import { createContext, useContext, useLayoutEffect, useState } from 'react'
 import { useQuery } from 'react-fetching-library'
 import { useSelector } from 'react-redux'
 import { getTicketsList, ticketSend } from '../../app/api/actions'
@@ -65,7 +65,29 @@ interface TicketProps {
   dateTime: string
 }
 
-function Ticket({ id, status, subject, messages, dateTime }: TicketProps) {
+const TicketContext = createContext<[ChatMessageProps[], React.Dispatch<React.SetStateAction<ChatMessageProps[]>>]>([[], () => {}])
+
+function Ticket(props: TicketProps) {
+  const user = useSelector(state => state.user)
+  const messagesStore = useState(props.messages.map(toChatMessage))
+
+  function toChatMessage(message: TicketChatMessage): ChatMessageProps {
+    return {
+      isOwner: user.id === message.user.id,
+      message: message.msg,
+      authorImage: message.user.photo,
+      datetime: message.created_at,
+    }
+  }
+
+  return (
+    <TicketContext.Provider value={messagesStore}>
+      <TicketContainer {...props} />
+    </TicketContext.Provider>
+  )
+}
+
+function TicketContainer({ id, status, subject, messages, dateTime }: TicketProps) {
   const [deployed, setDeployed] = useState<boolean>(false)
   const [height, setHeight] = useState<number | undefined>()
 
@@ -84,17 +106,17 @@ function Ticket({ id, status, subject, messages, dateTime }: TicketProps) {
       </div>
       <div className={classWithModifiers("support-tickets__content", modifiers)} style={{ "--height": height + "px" } as any} ref={element => setHeight(element?.scrollHeight)}>
         <div className="support-tickets__inner">
-          <TicketChat id={id} messages={messages} />
+          <TicketChat id={id} />
         </div>
       </div>
     </div>
   )
 }
 
-function TicketChat({ id, messages }: { id: number, messages: TicketChatMessage[] }) {
+function TicketChat({ id }: { id: number }) {
   const user = useSelector(state => state.user)
-  const [messagesStore, setMessagesStore] = useState(messages.map(message => toChatMessage(message)))
-
+  const [messages, dispatchMessages] = useContext(TicketContext)
+  
   // function createTicketMessage(ticket_id: number, msg: string): TicketChatMessage {
   //   return {
   //     created_at: new Date,
@@ -108,21 +130,12 @@ function TicketChat({ id, messages }: { id: number, messages: TicketChatMessage[
   //   }
   // }
 
-  function toChatMessage(message: TicketChatMessage): ChatMessageProps {
-    return {
-      isOwner: user.id === message.user.id,
-      message: message.msg,
-      authorImage: message.user.photo,
-      datetime: message.created_at,
-    }
-  }
-
   function postSendRequest(message: string) {
     ClientAPI
       .query(ticketSend(id, message))
       .then(({ error }) => {
         if (!error) {
-          setMessagesStore(store => [
+          dispatchMessages(store => [
             ...store,
             {
               isOwner: true,
@@ -136,6 +149,6 @@ function TicketChat({ id, messages }: { id: number, messages: TicketChatMessage[
   }
 
   return (
-    <ChatContainer onMessageSend={postSendRequest} messages={messagesStore} maxHeight="50vh" />
+    <ChatContainer onMessageSend={postSendRequest} messages={messages} maxHeight="50vh" />
   )
 }
