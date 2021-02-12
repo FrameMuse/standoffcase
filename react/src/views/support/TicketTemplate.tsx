@@ -8,7 +8,9 @@ import { classWithModifiers } from '../../resources/utils';
 import TicketChat from './TicketChat';
 import { TicketProps } from './Tickets';
 
-export default function TicketTemplate({ id, status, subject, messages, dateTime }: TicketProps) {
+const TicketStatus = ["open", "closed", "deleted"]
+
+export default function TicketTemplate({ id, status, title, messages, created_at }: TicketProps) {
   const [deployed, setDeployed] = useState<boolean>(false);
   const [height, setHeight] = useState<number | undefined>();
 
@@ -21,9 +23,9 @@ export default function TicketTemplate({ id, status, subject, messages, dateTime
   return (
     <div className="support-tickets__ticket">
       <div className={classWithModifiers("support-tickets__header", modifiers)} onClick={() => setDeployed(!deployed)}>
-        <div className={classWithModifiers("support-tickets__status", [status])} />
-        <div className="support-tickets__subject">{subject}</div>
-        <div className="support-tickets__datetime">{dateTime.toLocaleDateTime()}</div>
+        <div className={classWithModifiers("support-tickets__status", [TicketStatus[status]])} />
+        <div className="support-tickets__subject">{title}</div>
+        <div className="support-tickets__datetime">{created_at.toLocaleDateTime()}</div>
       </div>
       <div className={classWithModifiers("support-tickets__content", modifiers)} style={{ "--height": height + "px" } as any} ref={element => setHeight(element?.scrollHeight)}>
         <div className="support-tickets__inner">
