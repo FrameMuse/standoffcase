@@ -8,7 +8,7 @@
 .contract-box {
   display: inline-grid;
   row-gap: 1em;
-  @include box;
+  @include Box;
 }
 
 .contract-box__inner {
@@ -32,7 +32,7 @@
 }
 
 .contract-box__image {
-  height: 1.25em;
+  height: 3.5em;
   object-fit: contain;
 }
 

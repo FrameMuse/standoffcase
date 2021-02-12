@@ -60,3 +60,9 @@ header {
     margin-left: unset;
   }
 }
+
+.contract-container {
+  @include grid(2em, null, repeat(auto-fit, 54em)) {
+    justify-items: baseline;
+  }
+}
