@@ -3,11 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { useSelector } from "react-redux";
-import { MiniLevel } from "../../app/components/other/MiniUser";
 // SCSS
 import "../../assets/scss/views/profile/level.scss"
-import { User } from "../../resources/interfaces/user";
+// STAFF
+import { useSelector } from "react-redux"
+import { MiniLevel } from "../../app/components/other/MiniUser"
+import { User } from "../../resources/interfaces/user"
 
 export default function Level({ dUser }: { dUser?: User }) {
   const user = useSelector(state => ({ ...state.user, ...dUser }))
