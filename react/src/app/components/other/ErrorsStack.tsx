@@ -38,7 +38,7 @@ function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
     }
   })
   return (
-    <div className={classWithModifiers("errors-stack__error", [type])}>
+    <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
       <span className="errors-stack__text">{type === "error" && "Произошла ошибка:"} {text}</span>
       <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
