@@ -20,110 +20,21 @@ import { FormCollection } from "../../resources/interfaces/Object"
 import Table, { TableUser } from "../../app/components/formatting/table"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { debounce } from "../../resources/utils/snippets"
+import { QueryResponse } from "react-fetching-library"
+import { useState } from "react"
 
 function getRankImage(id: number) {
   return require("../../assets/images/ranks/" + id + ".png").default
 }
 
 export default function Referal() {
-  const addNotify = useAddNotify()
-  function Copy() {
-    navigator.permissions.query({ name: "clipboard-write" }).then(result => {
-      if (["granted", "prompt"].includes(result.state)) {
-        navigator.clipboard.writeText("pizda").then(() => {
-          addNotify("Скопировано")
-        }, function() {
-          addNotify("Некопируется", "error")
-        });
-      } else {
-        addNotify("Нету разрешения на копирование", "error")
-      }
-    });
-  }
-  function UpdateCode(code: string) {
-    if (code.length < 3) return
-    ClientAPI
-      .query(fetchReferalCodeUpdate(code))
-  }
-  function ActivateCode(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const codeInput = event.currentTarget.elements.namedItem("invite-code") as HTMLInputElement | null
-    if (!codeInput?.value || codeInput.value.length < 3) return
-    ClientAPI
-      .query(fetchReferalCodeActive(codeInput.value))
-  }
   return (
     <QueryWithCover action={fetchReferalInfo}>
       {({ payload }) => {
-        const curRefLvl = payload.lvls[payload.user.level] // Current referal level
-        const nextRefLvl = payload.lvls[payload.user.level] // Next referal level from current
         return (
           <BranchSection>
             <BranchHeader title="Реферальная система" desc="Зарабатывай баланс" />
-            <BranchContainer>
-              <div className="referal-main">
-                <div className="referal-flag">
-                  <div className="referal-flag__title">Ваш уровень</div>
-                  <img src={"https://standoffcase.ru/assets/img/rank/" + payload.user.level + ".png"} alt="rang flag image" className="referal-flag__image"/>
-                  <div className="referal-flag__completion">
-                    <div className="referal-flag__title">{payload.user.exp} из {nextRefLvl.exp}</div>
-                    <div className="referal-flag__text">до уровня {payload.user.level + 1}</div>
-                  </div>
-                </div>
-                <div className="referal-main__container">
-                  <div className="referal-stats">
-                    <div className="referal-stats__entry">
-                      <div className="referal-stats__value">{curRefLvl.percent}%</div>
-                      <div className="referal-stats__key">Текущий процент от пополения</div>
-                    </div>
-                    <div className="referal-stats__entry">
-                      <div className="referal-stats__value">{payload.count}</div>
-                      <div className="referal-stats__key">Текущих рефералов</div>
-                    </div>
-                    <div className="referal-stats__entry">
-                      <div className="referal-stats__value">{payload.user.balance.toPrice()}</div>
-                      <div className="referal-stats__key">Текущий заработок от рефералов</div>
-                    </div>
-                  </div>
-                  <div className="referal-invite">
-                    <div className="referal-invite__section">
-                      <div className="referal-invite__title">Ваш инвайт-код</div>
-                      <Input width="100%" defaultValue={payload.user.code} onChange={debounce(event => UpdateCode(event.target.value), 250)} />
-                      <p className="referal-invite__desc">
-                        Делитесь своим кодом с друзьями и получайте бонусы за каждое их пополнение. Вы можете
-                        изменить свой инвайт-код на более удобный и запоминающийся. Для этого просто нажмите
-                        на соответствующую кнопку. Код может состоять только из латинских букв и цифр.
-                      </p>
-                    </div>
-
-                    <div className="referal-invite__section">
-                      <div className="referal-invite__title">Ваш инвайт-ссылка</div>
-                      <div className="referal-invite__invite" onClick={() => Copy()}>
-                        <Input
-                          readOnly
-                          value={"https://standoff-case.ru/invite/" + payload.user.code}
-                          width="100%"
-                          className="referal-invite__input"
-                          icon={<img className="referal-invite__copy icon" src={CopyImage} alt="copy icon" />}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="referal-invite__section">
-                      <div className="referal-invite__title">Есть инвайт-код?</div>
-                      <form className="referal-invite__row" onSubmit={ActivateCode}>
-                        <Input className="referal-invite__input" name="invite-code" width="100%" placeholder="Введите инвайт-код" />
-                        <Button className="referal-invite__button">Активировать</Button>
-                      </form>
-                      <p className="referal-invite__desc">
-                        Инвайт-код можно получить от друга и ввести лишь 1 раз. Вы не можете вводить свой код.
-                      </p>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            </BranchContainer>
+            <ReferalMain {...payload} />
             <BranchContainer>
               <BranchHeader title="Доступные уровни" desc="Соси жопу" />
               <div className="referal-levels">
@@ -158,5 +69,120 @@ export default function Referal() {
         )
       }}
     </QueryWithCover>
+  )
+}
+
+function ReferalMain(props: {
+  count: number
+  lvls: Array<{
+    exp: number
+    level: number
+    money: number
+    percent: number
+  }>
+  user: {
+    balance: number
+    code: string
+    exp: number
+    level: number
+  }
+}) {
+  const addNotify = useAddNotify()
+  const [code, setCode] = useState(props.user.code)
+  function Copy(clip: string) {
+    navigator.permissions.query({ name: "clipboard-write" as any }).then(result => {
+      if (["granted", "prompt"].includes(result.state)) {
+        navigator.clipboard.writeText(clip).then(() => {
+          addNotify("Скопировано")
+        }, function() {
+          addNotify("Некопируется", "error")
+        });
+      } else {
+        addNotify("Нету разрешения на копирование", "error")
+      }
+    });
+  }
+  function UpdateCode(code: string) {
+    if (code.length < 3) return
+    ClientAPI
+      .query(fetchReferalCodeUpdate(code))
+      .then(() => setCode(code))
+  }
+  function ActivateCode(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const codeInput = event.currentTarget.elements.namedItem("invite-code") as HTMLInputElement | null
+    if (!codeInput?.value || codeInput.value.length < 3) return
+    ClientAPI
+      .query(fetchReferalCodeActive(codeInput.value))
+  }
+  const curRefLvl = props.lvls[props.user.level] // Current referal level
+  const nextRefLvl = props.lvls[props.user.level] // Next referal level from current
+  const inviteHref = window.location.origin + "/invite/" + code
+  return (
+    <BranchContainer>
+      <div className="referal-main">
+        <div className="referal-flag">
+          <div className="referal-flag__title">Ваш уровень</div>
+          <img src={"https://standoffcase.ru/assets/img/rank/" + props.user.level + ".png"} alt="rang flag image" className="referal-flag__image"/>
+          <div className="referal-flag__completion">
+            <div className="referal-flag__title">{props.user.exp} из {nextRefLvl.exp}</div>
+            <div className="referal-flag__text">до уровня {props.user.level + 1}</div>
+          </div>
+        </div>
+        <div className="referal-main__container">
+          <div className="referal-stats">
+            <div className="referal-stats__entry">
+              <div className="referal-stats__value">{curRefLvl.percent}%</div>
+              <div className="referal-stats__key">Текущий процент от пополения</div>
+            </div>
+            <div className="referal-stats__entry">
+              <div className="referal-stats__value">{props.count}</div>
+              <div className="referal-stats__key">Текущих рефералов</div>
+            </div>
+            <div className="referal-stats__entry">
+              <div className="referal-stats__value">{props.user.balance.toPrice()}</div>
+              <div className="referal-stats__key">Текущий заработок от рефералов</div>
+            </div>
+          </div>
+          <div className="referal-invite">
+
+            <div className="referal-invite__section">
+              <div className="referal-invite__title">Ваш инвайт-код</div>
+              <Input width="100%" defaultValue={code} onChange={debounce(event => UpdateCode(event.target.value), 250)} />
+              <p className="referal-invite__desc">
+                Делитесь своим кодом с друзьями и получайте бонусы за каждое их пополнение. Вы можете
+                изменить свой инвайт-код на более удобный и запоминающийся. Для этого просто нажмите
+                на соответствующую кнопку. Код может состоять только из латинских букв и цифр.
+              </p>
+            </div>
+
+            <div className="referal-invite__section">
+              <div className="referal-invite__title">Ваш инвайт-ссылка</div>
+              <div className="referal-invite__invite" onClick={() => Copy(inviteHref)}>
+                <Input
+                  readOnly
+                  value={"https://standoff-case.ru/invite/" + code}
+                  width="100%"
+                  className="referal-invite__input"
+                  icon={<img className="referal-invite__copy icon" src={CopyImage} alt="copy icon" />}
+                />
+              </div>
+            </div>
+
+            <div className="referal-invite__section">
+              <div className="referal-invite__title">Есть инвайт-код?</div>
+              <form className="referal-invite__row" onSubmit={ActivateCode}>
+                <Input className="referal-invite__input" name="invite-code" width="100%" placeholder="Введите инвайт-код" />
+                <Button className="referal-invite__button">Активировать</Button>
+              </form>
+              <p className="referal-invite__desc">
+                Инвайт-код можно получить от друга и ввести лишь 1 раз. Вы не можете вводить свой код.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </BranchContainer>
   )
 }
