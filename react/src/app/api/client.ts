@@ -30,8 +30,9 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
 
   if (response.payload.error) {
     WebStore.store.dispatch({
-      type: "ERRORS_STACK/ADD",
+      type: "NOTIFY_STACK/ADD",
       payload: {
+        type: "error",
         text: response.payload.error
       }
     })
@@ -43,23 +44,11 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
     }
   }
 
-  if (response.payload.text_error) {
-
-    // Popup.open(ErrorMessagePopup, {
-    //   title: "Временная ошибка",
-    //   ...response.payload
-    // })
-
-    return {
-      ...response,
-      error: true
-    }
-  }
-
   if (response.error) {
     WebStore.store.dispatch({
-      type: "ERRORS_STACK/ADD",
+      type: "NOTIFY_STACK/ADD",
       payload: {
+        type: "error",
         text: "неизвестная ошибка"
       }
     })

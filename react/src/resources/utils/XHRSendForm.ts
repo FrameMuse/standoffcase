@@ -21,8 +21,9 @@ export function XHRSendForm<T = any>(xhr = new XMLHttpRequest, path: string, dat
   return new Promise<T>((resolve, reject) => {
     xhr.onerror = function () {
       WebStore.store.dispatch({
-        type: "ERRORS_STACK/ADD",
+        type: "NOTIFY_STACK/ADD",
         payload: {
+          type: "error",
           text: "Ошибка в запросе"
         }
       })

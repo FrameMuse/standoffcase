@@ -13,11 +13,11 @@ const initState: Array<ErrorsStackErrorProps> = []
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
 
-    case "ERRORS_STACK/ADD":
+    case "NOTIFY_STACK/ADD":
       errorsCount += 1
       return [...state, { ...payload, id: errorsCount }]
     
-    case "ERRORS_STACK/REMOVE":
+    case "NOTIFY_STACK/REMOVE":
       return state.filter(error => error.id !== payload.id)
 
     default:

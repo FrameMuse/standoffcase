@@ -26,6 +26,14 @@
   background: color(Blue-2);
   border-radius: 0.5em 0.5em 0.25em 0.25em;
   overflow: hidden;
+
+  &--error {
+    background: color(Red-2);
+
+    .errors-stack__text {
+      color: color(White);
+    }
+  }
 }
 
 .errors-stack__text {
