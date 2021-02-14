@@ -6,7 +6,7 @@
 import { Action } from "react-fetching-library";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
-import { User } from "../../resources/interfaces/user";
+import { Person, User } from "../../resources/interfaces/user";
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
 import { CreateQuery } from "../../resources/utils";
 import { BattleResponse } from "../../views/battle/battle";
@@ -145,6 +145,70 @@ export const fetchNewsList = (lang: string) => ({
   }
   created_at: string
 }>>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Referal
+
+export const fetchReferalInfo: Action<{
+  count: number
+  list: Array<Person & { allbalance: number; referal_balance: number }>
+  lvls: Array<{
+    exp: number
+    level: number
+    money: number
+    percent: number
+  }>
+  user: {
+    balance: number
+    code: string
+    exp: number
+    level: number
+  }
+}> = {
+  method: "GET",
+  endpoint: "/ref/info"
+}
+
+export const fetchReferalCodeUpdate = (code: string) => ({
+  method: "POST",
+  endpoint: "/ref/update",
+  body: {
+    code
+  }
+}) as Action<{
+
+}>
+
+export const fetchReferalCodeActive = (code: string) => ({
+  method: "POST",
+  endpoint: "/ref/active",
+  body: {
+    code
+  }
+}) as Action<{
+  success: boolean
+}>
+
+
+
+
+
+
+
+
+
 
 // Profile
 

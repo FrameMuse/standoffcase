@@ -15,6 +15,7 @@ import Contracts from "./contracts";
 import Deposits from "./deposits";
 // Pages
 import Inventory from "./inventory";
+import Referal from "./referal";
 import Settings from "./settings";
 import Upgrades from "./upgrades";
 // SCCS
@@ -63,6 +64,7 @@ export default function ProfileBranch() {
           <Route exact path="/upgrades" render={() => <Upgrades />} />
           <Route exact path="/deposits" render={() => <Deposits />} />
           <Route exact path="/settings" render={() => <Settings />} />
+          <Route exact path="/referal" render={() => <Referal />} />
         </Switch>
       </BrowserRouter>
     </Branch>
