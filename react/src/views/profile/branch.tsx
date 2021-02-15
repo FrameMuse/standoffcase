@@ -38,7 +38,7 @@ export default function ProfileBranch() {
                   <BranchLink to="/" status={payload?.items}>Предметы</BranchLink>
                   <BranchLink to="contracts" status={payload?.rewards?.contracts}>Контракты</BranchLink>
                   <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>Сражения</BranchLink>
-                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.win || 0)}>Апгрейды</BranchLink>
+                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>Апгрейды</BranchLink>
                   <BranchLink to="bonuses">Бонусы</BranchLink>
                   <BranchLink to="deposits">История пополнений</BranchLink>
                   <BranchLink to="withdraws">История выводов</BranchLink>

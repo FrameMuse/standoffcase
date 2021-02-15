@@ -3,35 +3,36 @@
 ** Full License is in the root directory
 */
 
-import MiniUser from "../../app/components/other/MiniUser"
-import { ViewProps } from "../../resources/interfaces/router"
-import Level from "../profile/level"
-import AnotherProfileBranch from "./another-branch"
-import Rewards from "../profile/rewards"
 // SCSS
 import "../../assets/scss/views/profile/profile.scss"
-import { ProfileContext } from "../profile"
+// STAFF
+import { fetchUserProfile, getUserStats } from "../../app/api/actions"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
-import { getUserInfo, getUserStats } from "../../app/api/actions"
+import MiniUser from "../../app/components/other/MiniUser"
 import useCacheQuery from "../../resources/hooks/useCacheQuery"
+import { ViewProps } from "../../resources/interfaces/router"
+import { ProfileContext } from "../profile"
+import Rewards from "../profile/rewards"
+import Level from "../profile/level"
+import AnotherProfileInventory from "./profile-another-inventory"
 
 export default (props: ViewProps<{ userId: number }>) => {
   const { userId } = props.match.params
   const response = useCacheQuery(getUserStats(userId))
   return (
     <ProfileContext.Provider value={response}>
-      <div className="profile">
-        <QueryWithCover action={getUserInfo}>
-          {({ payload: user }) => (
+      <div className="profile profile--another">
+        <QueryWithCover action={fetchUserProfile(userId)}>
+          {({ payload }) => (
             <div className="profile__user-and-level">
-              <MiniUser user={user} />
-              <Level dUser={user} />
+              <MiniUser user={payload} />
+              <Level user={payload} />
             </div>
           )}
         </QueryWithCover>
         <Rewards />
       </div>
-      <AnotherProfileBranch userId={userId} />
+      <AnotherProfileInventory userId={userId} />
     </ProfileContext.Provider>
   )
 }

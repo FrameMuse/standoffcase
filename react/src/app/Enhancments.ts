@@ -86,7 +86,7 @@ const log = console.log
 
 console.log = function (...args: any) {
   if (process.env.NODE_ENV === "development") {
-    log(...args)
+    log.apply(this, args)
   }
 }
 
