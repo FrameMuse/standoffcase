@@ -212,6 +212,15 @@ export const fetchReferalCodeActive = (code: string) => ({
 
 // Profile
 
+export const fetchUserProfile = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/profile/" + userId,
+}) as Action<Person & {
+  lvl: number
+  exp: number
+}>
+
+
 export const getUserStats = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/stats",
