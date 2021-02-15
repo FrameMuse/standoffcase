@@ -7,10 +7,14 @@ export interface UserEnhancments {
   getFullName(): string
   getStandoffPhoto(): string
   getLevelProgress(): number
-
 }
 
-export interface Person {
+export interface LevelInfo {
+  exp: number
+  lvl: number
+}
+
+export interface Person extends LevelInfo {
   id: number
   photo: string
   firstname: string
@@ -40,8 +44,6 @@ export interface Client {
   balance: number
   bonus_balance: number
   access_level: "default" | "admin" | "moderator"
-  exp: number
-  lvl: number
   standoff_photo: string | null
 }
 
