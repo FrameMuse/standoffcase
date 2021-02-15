@@ -9,11 +9,11 @@ import "../../../assets/scss/components/mini-user.scss"
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { User } from '../../../resources/interfaces/user'
+import { LevelInfo, Person } from '../../../resources/interfaces/user'
 import { classWithModifiers } from '../../../resources/utils'
 
-export default function MiniUser({ user: EUser }: { user?: User }) {
-  const user = useSelector(state => EUser || state.user)
+export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
+  const user = useSelector(state => ({ ...state.user, ...EUser }))
   return (
     <div className="mini-user">
       <div className="mini-user__image">

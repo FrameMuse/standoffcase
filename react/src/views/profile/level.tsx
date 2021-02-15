@@ -8,10 +8,10 @@ import "../../assets/scss/views/profile/level.scss"
 // STAFF
 import { useSelector } from "react-redux"
 import { MiniLevel } from "../../app/components/other/MiniUser"
-import { User } from "../../resources/interfaces/user"
+import { LevelInfo, Person, User } from "../../resources/interfaces/user"
 
-export default function Level({ dUser }: { dUser?: User }) {
-  const user = useSelector(state => ({ ...state.user, ...dUser }))
+export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
+  const user = useSelector(state => ({ ...state.user, ...EUser }))
   return (
     <div className="profile-level">
       <div className="profile-level-line">
