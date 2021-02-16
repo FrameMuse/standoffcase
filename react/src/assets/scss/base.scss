@@ -84,3 +84,9 @@ header {
     justify-items: baseline;
   }
 }
+
+.bonuses-container {
+  @include grid(2em, null, repeat(auto-fit, 17.5em)) {
+    justify-items: baseline;
+  }
+}

@@ -11,6 +11,7 @@ import ButtonTool from "../../app/components/UI/ButtonTool";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
 import Battles from "./battles";
+import Bonuses from "./bonuses";
 import Contracts from "./contracts";
 import Deposits from "./deposits";
 // Pages
@@ -63,6 +64,7 @@ export default function ProfileBranch() {
           <Route exact path="/battles" render={() => <Battles />} />
           <Route exact path="/upgrades" render={() => <Upgrades />} />
           <Route exact path="/deposits" render={() => <Deposits />} />
+          <Route exact path="/bonuses" render={() => <Bonuses />} />
           <Route exact path="/settings" render={() => <Settings />} />
           <Route exact path="/referal" render={() => <Referal />} />
         </Switch>
