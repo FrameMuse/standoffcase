@@ -10,7 +10,7 @@ import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
 
 export default function GoUp() {
   return (
-    <div className="go-up">
+    <div className="go-up" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
       <div className="go-up__icon">
         <SVGArrow />
       </div>

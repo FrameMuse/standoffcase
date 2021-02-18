@@ -3,10 +3,20 @@
 ** Full License is in the root directory
 */
 
-import GoUp from "./GoUp"
-import Statistics from "./Statistics"
 // SCSS
 import "../../assets/scss/views/footer.scss"
+// IMAGES
+import visaImage from "../../assets/images/pay_systems/visa.png"
+import mastercardImage from "../../assets/images/pay_systems/mastercard.png"
+import qiwiImage from "../../assets/images/pay_systems/qiwi.png"
+import yandexImage from "../../assets/images/pay_systems/yandex.png"
+import webmoneyImage from "../../assets/images/pay_systems/webmoney.png"
+// STAFF
+import GoUp from "./GoUp"
+import Statistics from "./Statistics"
+import Logo from "../../app/components/UI/Logo"
+import SocialNets from "./SocialNets"
+import { Link } from "react-router-dom"
 
 export default function Footer() {
   return (
@@ -16,11 +26,32 @@ export default function Footer() {
         <GoUp />
       </section>
       <section>
-        
+        <Logo />
+        <SocialNets />
       </section>
-      <section></section>
-      <section></section>
-      <section></section>
+      <section>
+        <p className="footer__desc">
+          На нашем сайте вы можете открыть различные кейсы по игре Standoff 2 и самым выгодным ценам
+        </p>
+      </section>
+      <section>
+        <div className="footer-links">
+          <Link className="footer-links__link" to="/terms">Пользовательское соглашение</Link>
+          <Link className="footer-links__link" to="/contacts">Контакты</Link>
+        </div>
+        <div className="footer-logos">
+          <img src={visaImage} alt="pay system logo" className="footer-logos__logo"/>
+          <img src={mastercardImage} alt="pay system logo" className="footer-logos__logo"/>
+          <img src={qiwiImage} alt="pay system logo" className="footer-logos__logo"/>
+          <img src={yandexImage} alt="pay system logo" className="footer-logos__logo"/>
+          <img src={webmoneyImage} alt="pay system logo" className="footer-logos__logo"/>
+        </div>
+      </section>
+      <section>
+        <p className="footer__desc">
+          Copyright © 2019 - 2020 StandoffCase.ru
+        </p>
+      </section>
     </footer>
   )
 }

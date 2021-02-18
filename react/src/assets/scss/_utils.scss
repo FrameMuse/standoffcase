@@ -111,6 +111,14 @@
   overflow: hidden;
 }
 
+// Gap
+
+@mixin row-gap($gap) {
+  &:not(:first-child) {
+    margin-left: $gap;
+  }
+}
+
 // Color
 
 @function color($color) {
