@@ -48,6 +48,8 @@ export default function Enhancments() {
     history.listen((location) => {      
       if (!location) return null
       if (location.pathname !== prevLocation.pathname) {
+        // console.log(location);
+        
         window.scrollTo(0, 0)
       }
 

@@ -10,7 +10,7 @@ import "../assets/scss/icons.scss";
 // STAFF
 import React, { StrictMode, Suspense } from "react";
 import { Provider } from "react-redux";
-import { BrowserRouter } from "react-router-dom"
+import { Router as BrowserRouter } from "react-router-dom"
 import combinedReducers from "../resources/reducers/master";
 import WebStore from "../resources/stores/store";
 import Enhancments from "./Enhancments";
@@ -20,6 +20,7 @@ import Preload from "./Preload";
 import Loader from "./components/other/Loader";
 import MiniWheel from "./components/other/MiniWheel";
 import ErrorsStack from "./components/other/ErrorsStack";
+import BrowserHistory from "../resources/stores/BrowserHistory";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -41,7 +42,7 @@ export default function App() {
       <ClientContextProvider client={ClientAPI}>
         <Preload>
           <Provider store={store}>
-            <BrowserRouter>
+            <BrowserRouter history={BrowserHistory}>
               <Enhancments />
               <StandoffCase />
             </BrowserRouter>

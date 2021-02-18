@@ -9,8 +9,8 @@ import VSLogo from "../../../assets/images/vs1.png"
 import "../../../assets/scss/components/battle-box.scss"
 // STAFF
 import { Person } from "../../../resources/interfaces/user";
-import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resources/utils";
-import { useBattleConnection } from "../../../views/battles";
+import BrowserHistory from "../../../resources/stores/BrowserHistory";
+import { classWithModifiers, getCaseImage } from "../../../resources/utils";
 import { BattleItem } from "../../../views/profile/battles";
 import Button from "../UI/Button";
 
@@ -32,7 +32,12 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
   const opponentModifiers: string[] = []
   const [creatorWeapon, opponentWeapon] = items
   
-  const { JoinBattle } = useBattleConnection()
+  function rejoin() {
+    BrowserHistory.push("/battles/playing", {
+      battle_id: id,
+      ownerItem: creatorWeapon
+    })
+  }
 
 
   switch (status) {
@@ -86,7 +91,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
 
       {status === 0 && (
         <div className="battle-box__container">
-          <Button onClick={() => JoinBattle(id)} className="battle-box__join-button">Присоединиться</Button>
+          <Button onClick={rejoin} className="battle-box__join-button">Присоединиться</Button>
         </div>
       )}
 

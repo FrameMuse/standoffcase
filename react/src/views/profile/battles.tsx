@@ -13,6 +13,7 @@ import BattleBox from "../../app/components/Standoff/BattleBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
 import { WeaponProps } from "../../resources/interfaces/weapon";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export interface BattleItem {
   id: number
@@ -31,7 +32,7 @@ export default function Battles() {
       <ProfileContext.Consumer>
         {({ loading, payload: stats }) => (
           <BranchHeader title="Сражения" desc={loading ? <Skeleton width="15em" /> : "Вы участвовали в " + ((stats?.rewards?.battles.win || 0) + (stats?.rewards?.battles.lose || 0)) + " сражениях"}>
-            <Button onClick={() => history.push("/battles")}>Новое сражение</Button>
+            <Button onClick={() => BrowserHistory.push("/battles")}>Новое сражение</Button>
           </BranchHeader>
         )}
       </ProfileContext.Consumer>
