@@ -3,13 +3,14 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent } from "react"
-import { classWithModifiers, easeInOutQuad } from "../../resources/utils"
-import ButtonTool from "../../app/components/UI/ButtonTool"
 // SCSS
 import "../../assets/scss/views/wheel.scss"
 // Wheel Images
 import WheelPodium from "../../assets/images/podium.png"
+// STAFF
+import { PureComponent } from "react"
+import { classWithModifiers, easeInOutQuad } from "../../resources/utils"
+import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangle-top.svg"
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 
