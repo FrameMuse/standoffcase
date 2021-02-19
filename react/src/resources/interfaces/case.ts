@@ -6,7 +6,7 @@
 import Price from "../../app/helpers/Price";
 
 export interface CasePreviewType {
-  id: string | number
+  id: number
   title: string
   image: string
   price: Price

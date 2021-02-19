@@ -6,12 +6,13 @@
 import { Link } from "react-router-dom"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { CasePreviewType } from "../../resources/interfaces/case"
+import { getCaseImage } from "../../resources/utils"
 
 export default function CasePreview(props: CasePreviewType) {
   useTranslation()
   return (
     <div className="case-preview">
-      <img src={props.image} alt={"Case " + props.title} className="case-preview__image" />
+      <img src={getCaseImage(props.id)} alt={"Case " + props.title} className="case-preview__image" />
       <div className="case-preview__title">{props.title}</div>
       <div className="case-preview__bottom">
         <div className="case-preview__price">
