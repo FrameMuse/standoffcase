@@ -178,17 +178,23 @@ export function *getStepGenerator(max: number, callback: (step: number | null) =
 
 /**
  * 
- * @param t current time
- * @param b start value
- * @param c change in value
- * @param d duration
+ * @param p1 current time
+ * @param start start value
+ * @param increment change in value
+ * @param p2 duration
  */
-export function easeInOutQuad(t: number, b: number, c: number, d: number) {
-  t /= d/2;
-  if (t < 1) return c/2*t*t + b;
-  t--;
-  return -c/2 * (t*(t-2) - 1) + b;
+export function easeInOutQuad(p1: number, p2: number, increment = 0, start = 0) {
+  p1 /= p2 / 2
+
+  if (p1 < 1) {
+    return (increment / 2) * (p1 ** 2) + start
+  } else {
+    p1--
+    return (-increment / 2) * (p1 * ( p1 - 2 ) - 1) + start
+  }
 }
+
+// window.easeInOutQuad = easeInOutQuad
 
 
 export const scrollDown = (element: any) => element && element.scrollBy(0, 10 ** 10);

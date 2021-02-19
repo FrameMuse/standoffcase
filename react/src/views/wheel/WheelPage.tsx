@@ -22,8 +22,6 @@ interface WheelPagePoprs {
 
 interface WheelPageState {
   status: WheelPageStatus
-  duration: number
-  increment: number
   currentInterTriangle: number | null
 }
 
@@ -31,9 +29,13 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
 
   initialState: WheelPageState = {
     status: "waiting",
-    duration: 5000, // Mileseconds,
-    increment: 50, // Increment Step
     currentInterTriangle: null
+  }
+
+  settings = {
+    iterations: 50,
+    baseDelay: 100,
+    cubicBezier: [0.5, 0, 0, 1],
   }
 
   constructor(props: any) {
@@ -74,16 +76,21 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
     this.setState({ currentInterTriangle })
   }
 
-  animateWheelSite(callback: () => void) {
+  animateWheelSite(callback: (iteration: number) => void) {
+    // const ease = (t: number) => (1 + Math.sin(Math.PI*(2*t - 1))) / 2
+    // const ease = (t: number) => 3*t**2 - 2*t**3
+    // const ease = (t: number, ...[a, c, b, d]: number[]) => a*t**3 + b*t**2 + c*t + d
+    // const ease = (t: number) => 1/t
+    const ease = (t: number, ...[P1, P2, P3, P4]: number[]) => (1-t)**3*P1 + 3*(1-t)**2*t*P2 + (3*(1-t)*t**2*P3) + (t**3*P4)
     return new Promise<void>((resolve => {
-      const { duration, increment } = this.state
-      let currentTime = 0
+      const { iterations, baseDelay, cubicBezier } = this.settings
+      let iteration = 0
 
       function animate() {
-        if (currentTime < duration) {
-          currentTime += easeInOutQuad(currentTime, 0, increment, duration) + increment
-          setTimeout(animate, increment)
-          callback()
+        if (iteration < iterations) {
+          const delay = baseDelay * ease(iteration / iterations, ...cubicBezier)
+          setTimeout(animate, delay)
+          callback(iteration++)
         } else {
           resolve()
         }
