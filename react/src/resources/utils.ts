@@ -54,11 +54,11 @@ export function scrollIntoView(string: string, smooth: boolean = true): void {
     }
 }
 
-export function getlast(list: Array<any> | string, getIndex: boolean = false): any {
+export function getlast<A = unknown>(list: A[]) {
     const lastIndex = list.length - 1
     const lastElement = list[lastIndex]
 
-    return getIndex ? lastIndex : lastElement
+    return lastElement
 }
 
 export function stopBubbling(event: any) {
