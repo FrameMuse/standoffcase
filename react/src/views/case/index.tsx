@@ -13,21 +13,27 @@ import useTranslation from "../../resources/hooks/useTranslation";
 // SCSS
 import "../../assets/scss/views/case.scss"
 import useCacheQuery from "../../resources/hooks/useCacheQuery";
+import QueryWithCover from "../../app/components/other/QueryWithCover";
+import { Fragment } from "react";
 
 
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
-  const { payload } = useCacheQuery(getCasePage(caseId))
+  // const { payload } = useCacheQuery(getCasePage(caseId))
   const translation = useTranslation()
   const casePageTranslation = (translation.cases as any)[caseId] || {}
   return (
-    <main>
-      <Article title={casePageTranslation.title} type="center">
-        {casePageTranslation.desc}
-      </Article>
-      {payload && <CasePage {...payload} />}
-      <Inventory items={payload?.items} />
-    </main>
+    <QueryWithCover action={getCasePage(caseId)}>
+      {({ payload }) => (
+        <Fragment>
+          <Article title={casePageTranslation.title} type="center">
+            {casePageTranslation.desc}
+          </Article>
+          {payload && <CasePage {...payload} />}
+          <Inventory items={payload?.items} />
+        </Fragment>
+      )}
+    </QueryWithCover>
   );
 }
