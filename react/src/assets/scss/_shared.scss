@@ -58,6 +58,8 @@
     @include font(1.25em, 600, 1.35);
     color: color(Blue-2);
 
+    white-space: pre-line;
+
     em {
       color: color(Blue-1);
     }
@@ -120,5 +122,7 @@
 @mixin Perfomance($tag: "transform") {
   perspective: 1000px;
   backface-visibility: hidden;
+  transform: translateZ(0);
+  transform: translate3d(0,0,0);
   will-change: #{$tag};
 }
