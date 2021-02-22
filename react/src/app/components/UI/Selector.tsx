@@ -53,7 +53,7 @@ function Selector(props: SelectorChildrenProps | SelectorOptionsProps) {
     if (props.onSelect && chosenOption) {
       props.onSelect(chosenOption, choice);
     }
-  }, [choice, options, chosenOption, props.onSelect]);
+  }, [choice, props.onSelect]);
 
   return (
     <div className={classAssign(["selector", props.className])}>
