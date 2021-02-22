@@ -16,7 +16,7 @@ import { Article } from "../../app/components/formatting/article"
 import { Link } from "react-router-dom"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
-import { classWithModifiers } from "../../resources/utils"
+import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import CaseScrolling from "./CaseScrolling"
 import FinalDrop from "./FinalDrop"
 import { GetCasePageRequest } from "../../app/api/requests"
@@ -166,7 +166,7 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
   renderPreview() {
     return (
       <div className="case-page-preview">
-        <img src="/assets/images/case.png" alt="case" className="case-page-preview__image" />
+        <img src={getCaseImage(this.props.case.id)} alt="case" className="case-page-preview__image" />
         <div className="case-page-preview__buttons">
           <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
           <ButtonTool padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</ButtonTool>
