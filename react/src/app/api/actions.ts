@@ -120,6 +120,23 @@ export const fetchBattleJoin = (case_id: number) => ({
   userItem: Drop
 }>
 
+// Withdraw
+
+export const fetchWithdrawItems: Action<WeaponProps[]> = {
+  method: "GET",
+  endpoint: "/withdraw/items",
+}
+
+export const fetchWithdrawCreate = (id: number, item_id: number, randomPrice: number) => ({
+  method: "POST",
+  endpoint: "/withdraw/create",
+  body: {
+    id,
+    item_id,
+    randomPrice
+  }
+}) as Action
+
 // Image
 
 export const fetchUploadAvatar = (file: Blob) => ({
@@ -325,14 +342,6 @@ export const postSellItem = (ids: number[] | null, type: "all" | "ids") => ({
     type
   },
 } as Action<SellItemRequest>);
-
-export const fetchWithdrawItem = (id: number) => ({
-  method: "POST",
-  endpoint: "/item/withdraw",
-  body: {
-    id
-  },
-}) as Action<{ success: boolean }>
 
 
 
