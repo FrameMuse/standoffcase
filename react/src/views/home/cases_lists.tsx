@@ -10,14 +10,6 @@ import { CasePreviewType, CasesListProps } from "../../resources/interfaces/case
 // SCSS
 import "../../assets/scss/views/cases-lists.scss"
 
-const TestCasePreview: CasePreviewType = {
-  id: "vagina",
-  title: "Спасение",
-  image: "/assets/images/case.png",
-  price: new Price(190),
-  oldPrice: new Price(590)
-}
-
 function CasesLists({ lists }: { lists?: CasesListProps[] }) {
   return (
     <div className="cases-lists">
