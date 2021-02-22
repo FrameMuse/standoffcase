@@ -3,52 +3,76 @@
 ** Full License is in the root directory
 */
 
-import { RegularObject } from '../../resources/interfaces/Object'
 // SCSS
 import '../../assets/scss/popup.scss'
-import WebStore from '../../resources/stores/store'
+// STAFF
+import { RegularObject } from '../../resources/interfaces/Object'
+import { FunctionComponent } from 'react'
+import { PopupProviderState } from '../components/popup/PopupProvider'
 
 // Types & Interfaces
 
-type PopupComponent = (props?: any) => JSX.Element
-interface PopupParams extends RegularObject {
+export type PopupComponent<P = {}> = FunctionComponent<P>
+
+export interface PopupParams {
   id: any,
   title: any,
-  closable: boolean
+  desc: any,
+  closable: boolean,
+
+  // [K: string]: any
 }
 
-interface PopupQueue {
-  Component: PopupComponent,
-  Params: Partial<PopupParams>,
+export interface LocalPopup extends PopupParams {
+  thisResolve: PopupQueue["Resolve"]
+}
+
+export interface PopupQueue<P = {}> {
+  Component: PopupComponent<P>,
+  Params: Partial<PopupParams> & P,
   Resolve: (value?: any) => void
-}
-type PopupState = {
-  display: boolean,
-  current: number,
-  queue: Array<PopupQueue>,
-  update: Function
-}
-type PopupLocal = {
-  id: number,
-  seize: () => void
 }
 
 class Popup {
-  public static queue: PopupQueue[] = []
-  public static open(Component: PopupComponent, Params: Partial<PopupParams> = {}) {
-    return new Promise(function (Resolve) {
-      Popup.queue.push({ Component, Params, Resolve })
+  public static update: (state: PopupProviderState | ((prevState: Readonly<PopupProviderState>, props: Readonly<{}>) => PopupProviderState | null) | null, callback?: (() => void) | undefined) => void
+  public static open<P = {}>(Component: PopupComponent<P>, Params: Partial<PopupParams> & Omit<P, keyof LocalPopup>) {
+    return new Promise<void>(function (resolve) {
+      const popupWindow = { Component, Params, Resolve }
+      Popup.push(popupWindow)
+      function Resolve() {
+        resolve()
+        Popup.delete(popupWindow)
+      }
+    })
+  }
+  private static push(popupWindow: PopupQueue<any>) {
+    // @ts-ignore
+    Popup.update(state => ({
+      display: true,
+      queue: [...state.queue, popupWindow]
+    }))
+  }
+  private static delete(popupWindow: PopupQueue<any>) {
+    Popup.update(state => {
+      const queue = state.queue.filter(pw => pw !== popupWindow)
+      return {
+        display: !!queue.length,
+        queue
+      }
     })
   }
   public static resolveAll() {
-    // Resolve all Popup Promises
-    Popup.queue.forEach(({ Resolve }) => {
-      Popup.queue.shift()
-      Resolve()
+    Popup.update(state => {
+      state.queue.forEach(popup => popup.Resolve())
+      return {
+        display: false,
+        queue: []
+      }
     })
-    // Dispatch clean queue
-    WebStore.store.dispatch({ type: "POPUP" })
   }
 }
+
+// @ts-ignore
+window.Popup = Popup
 
 export default Popup

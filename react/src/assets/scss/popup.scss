@@ -3,74 +3,53 @@
 ** Full License is in the root directory
 */
 
-@import "utils";
-
-// @import "popups/top-up";
-// @import "components/pay-systems";
-
-@mixin PopupIndent {
-  padding-top: 30px;
-  padding-bottom: 30px;
-}
-
-@keyframes PopupAnimation {
-  0% {
-    display: none;
-  }
-  1% {
-    opacity: 0;
-  }
-
-  99% {
-    opacity: 1;
-  }
-
-  100% {
-    display: block;
-  }
-}
+@import "shared";
 
 .popup {
-  @include fullscreen(12);
+  @include fullscreen(10);
   opacity: 0;
   pointer-events: none;
   
-  @at-root &--deployed {
-    opacity: 0;
-    pointer-events: none;
+  &--display {
+    opacity: 1;
+    pointer-events: unset;
   }
   
-  transition: 175ms opacity ease-in-out;
+  // transition: 175ms opacity ease-in-out;
+  // @include Perfomance("opacity");
+}
 
-  @at-root &__cover {
-    filter: blur(2px);
-    background: hsla(200, 25%, 10%, 0.75);
-  }
+.popup__container {
+  display: grid;
+  place-content: center;
+  margin: 5vh auto;
+}
+
+.popup__cover {
+  @include fullscreen;
+  background: hsla(200, 25%, 10%, 0.75);
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  @include Perfomance;
 }
 
 .popup__inner {
-  @include flex-centered;
-
-  max-height: 80vh;
-  margin: 10vh auto;
+  max-height: 90vh;
+  background: #15191f;
+  // background: mediumpurple;
+  // background: color(Blue-2);
+  border-radius: 1em;
+  // overflow: auto;
 }
 
 .popup-content {
-  display: grid;
-
-  padding-left: 60px;
-  padding-right: 60px;
-  
-  background: #15191f;
-  border-radius: 6px;
-  overflow: auto;
+  padding: 2.5em 5em;
 }
 
 .popup-content__header {
-  @include PopupIndent;
   border-bottom: 1px solid #29333d;
 }
 
 .popup-content__body {
-  @include PopupIndent;
+  
 }

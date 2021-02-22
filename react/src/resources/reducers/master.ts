@@ -12,11 +12,13 @@ import viewport from "./viewport"
 import liveFeed from "./live-feed"
 import localInventory from "./localInventory"
 import errorsStack from "./errors-stack"
+import popup from "./popup"
 
 export const reducers = {
   user,
-  translation,
+  popup,
   viewport,
+  translation,
   statistics,
   upgrade,
   liveFeed,

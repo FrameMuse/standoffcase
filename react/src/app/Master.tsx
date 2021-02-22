@@ -21,12 +21,13 @@ import Loader from "./components/other/Loader";
 import MiniWheel from "./components/other/MiniWheel";
 import ErrorsStack from "./components/other/ErrorsStack";
 import BrowserHistory from "../resources/stores/BrowserHistory";
+import PopupProvider from "./components/popup/PopupProvider";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
 // const Preload = React.lazy(() => import("./Preload"))
-const PopupModal = React.lazy(() => import("../views/PopupModal"))
+const PopupModal = React.lazy(() => import("./components/popup/PopupProvider"))
 
 // Store
 const store = WebStore.create(combinedReducers)
@@ -62,7 +63,7 @@ function StandoffCase() {
       </main>
       <Footer />
       <MiniWheel />
-      <PopupModal />
+      <PopupProvider />
       <ErrorsStack />
     </Suspense>
   )

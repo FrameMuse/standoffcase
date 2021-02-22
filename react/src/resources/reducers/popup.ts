@@ -3,23 +3,40 @@
 ** Full License is in the root directory
 */
 
-type Action = { type: string, payload: { lang: string } }
+import { PopupQueue } from "../../app/controllers/Popup"
 
-export const QUEUE_UPDATE = 'POPUP/QUEUE_UPDATE'
+type Action = { type: string, payload: typeof initState }
 
-export default (state = [], { type, payload }: Action) => {
+export const POPUP_CLEAR = "POPUP/CLEAR"
+export const POPUP_PUSH = "POPUP/PUSH"
+export const POPUP_POP = "POPUP/POP"
+
+const initState = {
+  queue: [] as PopupQueue[]
+} as const
+
+export default (state = initState, { type, payload }: Action) => {
   switch (type) {
 
-  case QUEUE_UPDATE:
-    return { ...state, ...payload }
+  case POPUP_CLEAR:
+    return {
+      ...state,
+      queue: []
+    }
+
+  case POPUP_PUSH:
+    return {
+      ...state,
+      queue: [...state.queue, ...payload.queue]
+    }
+
+  case POPUP_POP:
+    return {
+      ...state,
+      queue: state.queue.filter(d => d !== (payload as unknown as PopupQueue))
+    }
 
   default:
     return state
   }
 }
-
-export const popupQueueUpdate = (payload: any) => ({
-  type: QUEUE_UPDATE,
-  payload
-})
-
