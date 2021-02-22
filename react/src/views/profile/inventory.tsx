@@ -89,7 +89,7 @@ export default function Inventory() {
           <BranchContainer>
             {error && <Error code={6} />}
             {inventoryLoading && <Loader />}
-            {inventory && (
+            {inventory?.items?.data && (
               <InventoryContainer withdraw onWithdraw={withdrawWeapon} exept={exept} action={["Продать", sellWeapon]} drops={inventory.items.data} />
             )}
           </BranchContainer>
