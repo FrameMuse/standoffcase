@@ -39,6 +39,15 @@ export interface GameStats {
   battles_draw: number
 }
 
+export interface VKStats {
+  vkgroup: number
+  vksms: number
+}
+
+export interface OtherGeneralInfo {
+  wheel_type: number
+}
+
 export interface Client {
   authed: boolean
   balance: number
@@ -47,4 +56,4 @@ export interface Client {
   standoff_photo: string | null
 }
 
-export interface User extends Person, Client, UserEnhancments, ReferalInfo, GameStats {}
+export interface User extends Person, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo {}
