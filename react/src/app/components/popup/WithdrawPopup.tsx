@@ -31,24 +31,12 @@ export class Skin {
 }
 
 
-const getRandomFloat = () => Math.floor(Math.random() * 100) / 100
-function RandomPrice({ price }: { price: number }) {
-  const [value, setValue] = useState(getRandomFloat())
-  useEffect(() => {
-    const interval = setInterval(() => setValue(getRandomFloat()), 10)
-
-    return () => {
-      clearInterval(interval)
-    }
-  }, [])
-  return <span className="green-color">{price + value}</span>
-}
-
+const getRandomFloat = () => Math.random()
 
 export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (skin: Skin, randomPrice: number) => void } & LocalPopup) {
+  const [randomPrice] = useState(getRandomFloat())
   const [skin, setSkin] = useState<Skin>()
   const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
-  const randomPrice = Math.floor(Math.random() * 100) / 100
   // const { payload: } = useCacheQuery(fetchWithdrawCreate(props.id, props.item_id))
   if (error) {
     return <Error text="An error occured" />
@@ -67,7 +55,7 @@ export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (s
               </p>
               <p title="Выбрать любой скин">
                 Из списка ниже и выставить его на продажу
-                на рынок по цене <RandomPrice price={props.weapon.price} /> <span className="white-color">голды</span>. Если у вас 
+                на рынок по цене <span className="yellow-color">{((skin?.weapon?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас 
                 нет ни одного из представленных
                 предметов, рекомендуем приобрести
                 его на рынке Standoff 2.
