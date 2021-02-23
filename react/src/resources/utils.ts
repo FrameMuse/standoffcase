@@ -11,6 +11,10 @@ export function getWeaponImage(id: number) {
     return "/assets/images/weapon/" + id + ".png"
 }
 
+export function getBonusImage(id: number) {
+    return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+}
+
 export function getCaseImage(id: number) {
     return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
 }
