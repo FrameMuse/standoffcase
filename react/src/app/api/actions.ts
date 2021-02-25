@@ -122,19 +122,19 @@ export const fetchBattleJoin = (case_id: number) => ({
 
 // Wheel
 
-export const fetchWheelItems: Action<WeaponProps[]> = {
+export const fetchWheelItems: Action<number[]> = {
   method: "GET",
   endpoint: "/wheel/items",
 }
 
-export const fetchWheelSpin = (id: number, promocode: string | number) => ({
+export const fetchWheelSpin = (id: number, promocode?: string | number) => ({
   method: "POST",
   endpoint: "/wheel/spin",
   body: {
     id,
     promocode
   }
-})
+}) as Action
 
 // Withdraw
 
