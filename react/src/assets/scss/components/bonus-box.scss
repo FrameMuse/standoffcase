@@ -7,7 +7,7 @@
 
 .bonus-box {
   @include grid(2.5em);
-  width: 17.5em;
+  max-width: 25.5em;
   padding: 1.5em;
   background: color(Dark);
   border-radius: 0.75em;
