@@ -3,16 +3,18 @@
 ** Full License is in the root directory
 */
 
-// SCSS
-import "../../assets/scss/views/wheel.scss"
 // Wheel Images
 import WheelPodium from "../../assets/images/podium.png"
-// STAFF
-import { PureComponent } from "react"
-import { classWithModifiers, easeInOutQuad } from "../../resources/utils"
-import ButtonTool from "../../app/components/UI/ButtonTool"
+// SVG
 import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangle-top.svg"
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
+// STAFF
+import { Fragment, PureComponent } from "react"
+import { classWithModifiers, getBonusImage } from "../../resources/utils"
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import { WheelContext } from "./WheelContext"
+import { ClientAPI } from "../../app/api/client"
+import { fetchWheelSpin } from "../../app/api/actions"
 
 type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -25,7 +27,86 @@ interface WheelPageState {
   currentInterTriangle: number | null
 }
 
-class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
+abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
+  abstract run(): void
+  abstract reset(): void
+
+  static contextType = WheelContext
+
+  context!: React.ContextType<typeof WheelContext>
+
+  render() {
+    const { status } = this.state
+    return (
+      <div className="wheel-container">
+        <ButtonTool
+          type="magic"
+          color="yellow"
+          onClick={() => status === "waiting" ? this.run() : this.reset()}
+          disabled={status === "running"}
+          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+        />
+        {this.state.status === "finished" && (
+          <Fragment>
+            
+          </Fragment>
+        )}
+        {this.state.status !== "finished" && (
+          <div className="wheel-site">
+            <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
+            {this.renderSite()}
+            {this.renderBonuses()}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  renderSite() {
+    const { status, currentInterTriangle } = this.state
+    const layout = [
+      SVGTriangleTop,
+      SVGTriangleBottom,
+      SVGTriangleTop,
+      SVGTriangleBottom,
+      SVGTriangleTop,
+      SVGTriangleBottom
+    ]
+    return (
+      <div className="wheel-site__inner">
+        {layout.map((SVGTriangle, index) => {
+          const modifiers: Array<string | number> = []
+
+          // modifiers.push(index)
+
+          if (currentInterTriangle === index) {
+            if (status === "finished") {
+              modifiers.push("final")
+            } else {
+              modifiers.push("inter")
+            }
+          }
+
+          return (
+            <SVGTriangle key={index} className={classWithModifiers("wheel-site__triangle", modifiers)} />
+          )
+        })}
+      </div>
+    )
+  }
+  renderBonuses() {
+    const bonuses = this.context?.payload || []
+    return (
+      <div className="wheel-bonuses">
+        {bonuses.map((bonusId, index) => (
+          <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index}/>
+        ))}
+      </div>
+    )
+  }
+}
+
+class WheelPage extends WheelTemplate {
 
   initialState: WheelPageState = {
     status: "waiting",
@@ -56,12 +137,19 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
   }
 
   run() {
-    this.setStatus("running")
-    this.animateWheelSite(() => {
-      this.nextTriangle()
-    }).then(() => {
-      this.setStatus("finished")
-    })
+    ClientAPI
+      .query(fetchWheelSpin(1))
+      .then(payload => {
+        this.setState({
+          status: "running",
+          
+        })
+        this.animateWheelSite(() => {
+          this.nextTriangle()
+        }).then(() => {
+          this.setStatus("finished")
+        })
+      })
   }
 
   nextTriangle() {
@@ -98,58 +186,6 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
 
       animate()
     }))
-  }
-
-  render() {
-    const { status } = this.state
-    return (
-      <div className="wheel-container">
-        <ButtonTool
-          type="magic"
-          color="yellow"
-          onClick={() => status === "waiting" ? this.run() : this.reset()}
-          disabled={status === "running"}
-          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-        />
-        <div className="wheel-site">
-        <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
-          {this.renderWheelSite()}
-        </div>
-      </div>
-    )
-  }
-
-  renderWheelSite() {
-    const { status, currentInterTriangle } = this.state
-    const layout = [
-      SVGTriangleTop,
-      SVGTriangleBottom,
-      SVGTriangleTop,
-      SVGTriangleBottom,
-      SVGTriangleTop,
-      SVGTriangleBottom
-    ]
-    return (
-      <div className="wheel-site__inner">
-        {layout.map((SVGTriangle, index) => {
-          const modifiers: Array<string | number> = []
-
-          modifiers.push(index)
-
-          if (currentInterTriangle === index) {
-            if (status === "finished") {
-              modifiers.push("final")
-            } else {
-              modifiers.push("inter")
-            }
-          }
-
-          return (
-            <SVGTriangle key={index} className={classWithModifiers("wheel-site__triangle", modifiers)} />
-          )
-        })}
-      </div>
-    )
   }
 }
 
