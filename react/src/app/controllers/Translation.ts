@@ -6,11 +6,6 @@
 import TranslationSettings from "../../assets/lang/settings.json"
 import _lang from "../../assets/lang/ru.json" // Must be used as a type
 
-// type TranslationJSON = {
-//   lang: string,
-//   langCode: Uppercase<string>
-// }
-
 export type TranslationJSON = typeof _lang
 
 class Translation {
@@ -37,7 +32,6 @@ class Translation {
   }
   
   public static get() {
-    // Resolve currrent language, save and return
     return Translation.ResolveAndSave(Translation.lang)
   }
 
@@ -46,14 +40,12 @@ class Translation {
   }
 
   public static ResolveAndSave(lang: Lowercase<string>): TranslationJSON {
-    // If has not cache
     if (!Translation.cache.has(lang)) {
-      // Save language
-      Translation.lang = lang
-      // Require lang, cache it
       Translation.cache.set(lang, Translation.require(lang))
     }
-    // Return from cache
+
+    Translation.lang = lang
+
     return Translation.cache.get(lang)
   }
 }
