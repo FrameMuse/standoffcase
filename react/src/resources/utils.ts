@@ -165,10 +165,10 @@ export function qsort(array: number[]): number[] {
     return [...qsort(left), pivot, ...qsort(right)];
 }
 
-export function *getStepGenerator(max: number, callback: (step: number | null) => void) {
+export function *getStepGenerator(max: number, callback: (step: number | null) => void): Generator<any, any, any> {
     while (true) {
         for (let step = 0; step <= max; step++) {
-            if ((yield) === "rewind") {
+            if ((yield null) === "rewind") {
                 step = 0
                 callback(null)
                 break
