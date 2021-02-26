@@ -4,12 +4,10 @@
 */
 
 import { Article } from "../../app/components/formatting/article"
-import Branch, { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import { FAQ, FAQClause } from "../../app/components/other/FAQ"
-import { ViewProps } from "../../resources/interfaces/router"
 import Bonuses from "./bonuses"
 
-export default (props: ViewProps) => {
+export default () => {
   return (
     <>
       <Article title="Бонусы">
