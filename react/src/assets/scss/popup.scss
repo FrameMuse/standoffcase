@@ -24,9 +24,11 @@
 }
 
 .popup__container {
+  $indent: 5vh;
   display: grid;
   place-content: center;
-  margin: 5vh auto;
+  height: calc(100% - #{$indent * 2});
+  margin: $indent auto;
 }
 
 .popup__cover {
@@ -43,11 +45,21 @@
   // background: mediumpurple;
   // background: color(Blue-2);
   border-radius: 1em;
-  // overflow: auto;
+  overflow: var(--popup-overflow);
 }
 
 .popup-content {
   padding: 2.5em 5em;
+}
+
+.popup-article {
+  @include Article;
+}
+
+.popup-content__text {
+  @include font(1.25em, 600, 1.25) {
+    color: color(Blue-1);
+  }
 }
 
 .popup-content__header {
@@ -55,5 +67,12 @@
 }
 
 .popup-content__body {
-  
+  display: grid;
+  justify-items: baseline;
+}
+
+.popup-content__footer {
+  padding-top: 2.5em;
+  margin-top: 2.5em;
+  border-top: 1px solid color(hr);
 }
