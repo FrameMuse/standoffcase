@@ -8,7 +8,6 @@
 .wheel-page {
   @include indent(3.5em 0, 2.5em);
   background: #15191f url("../../images/bg/wheel.png") top/cover;
-  background-position-y: -20em;
   border-top: 1px solid color(hr);
 }
 
