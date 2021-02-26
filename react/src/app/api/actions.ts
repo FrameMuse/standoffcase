@@ -134,7 +134,7 @@ export const fetchWheelSpin = (id: number, promocode?: string | number) => ({
     id,
     promocode
   }
-}) as Action
+}) as Action<{ id: number }>
 
 // Withdraw
 
