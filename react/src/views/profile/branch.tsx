@@ -10,6 +10,7 @@ import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSid
 import ButtonTool from "../../app/components/UI/ButtonTool";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
 import Battles from "./battles";
 import Bonuses from "./bonuses";
 import Contracts from "./contracts";
@@ -30,7 +31,7 @@ export default function ProfileBranch() {
       <BrowserRouter basename="/profile">
         <BranchSidebar>
           <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Баланс:">
-            <ButtonTool padding="1.5em 2.5em" color="green">Пополнить баланс</ButtonTool>
+            <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </BranchHeader>
           <ProfileContext.Consumer>
             {({ payload }) => (
