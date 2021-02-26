@@ -71,4 +71,9 @@ export function PopupText({ children }: { children: any }) {
     </p>
   )
 }
+export function PopupArticle(props: { title: string, children: any }) {
+  return (
+    <Article prefix="popup-article" {...props} />
+  )
+}
 export default PopupProvider
