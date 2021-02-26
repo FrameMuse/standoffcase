@@ -5,6 +5,10 @@
 
 @import "shared";
 
+:root {
+  --popup-overflow: auto;
+}
+
 .popup {
   @include fullscreen(10);
   opacity: 0;

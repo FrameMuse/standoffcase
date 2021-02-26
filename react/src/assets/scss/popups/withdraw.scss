@@ -5,6 +5,10 @@
 
 @import "../shared";
 
+:root {
+  --popup-overflow: unset;
+}
+
 .withdraw {
   display: flex;
 }
