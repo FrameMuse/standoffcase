@@ -82,7 +82,7 @@
   &__glow {
     position: absolute;
     @include Image(6em) {
-      filter: blur(2em) saturate(2.5) brightness(2.5);
+      filter: blur(2em) brightness(2.5);
     }
     background-color: var(--live-feed-element-rarity);
     border-radius: 100%;
