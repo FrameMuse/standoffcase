@@ -35,7 +35,7 @@ export interface PopupQueue<P = {}> {
 
 class Popup {
   public static update: (state: PopupProviderState | ((prevState: Readonly<PopupProviderState>, props: Readonly<{}>) => PopupProviderState | null) | null, callback?: (() => void) | undefined) => void
-  public static open<P = {}>(Component: PopupComponent<P>, Params: Partial<PopupParams> & Omit<P, keyof LocalPopup>) {
+  public static open<P = {}>(Component: PopupComponent<P>, Params?: Partial<PopupParams> & Omit<P, keyof LocalPopup>) {
     return new Promise<void>(function (resolve) {
       const popupWindow = { Component, Params, Resolve }
       Popup.push(popupWindow)
