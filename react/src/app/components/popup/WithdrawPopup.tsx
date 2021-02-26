@@ -3,22 +3,20 @@
 ** Full License is in the root directory
 */
 
-// SCSS
-import "../../../assets/scss/popups/withdraw.scss"
 // IMAGES
 import Snayper from "../../../assets/images/snayper.png"
 // STAFF
-import { Fragment, ReactElement, useEffect, useState } from "react";
+import { useState } from "react";
 import { Article } from "../formatting/article";
 import Button from "../UI/Button";
 import Selector from "../UI/Selector";
 import useCacheQuery from "../../../resources/hooks/useCacheQuery";
-import { fetchWithdrawCreate, fetchWithdrawItems } from "../../api/actions";
+import { fetchWithdrawItems } from "../../api/actions";
 import { WeaponProps } from "../../../resources/interfaces/weapon";
 import Error from "../other/Error";
 import Skeleton from "../../skeletons/skeleton";
-import { ComplicatedString } from "../../../resources/interfaces/Class";
 import { LocalPopup } from "../../controllers/Popup";
+import { BulletPointsContainer } from "./BulletPointsContainer";
 
 export class Skin {
   weapon: WeaponProps
