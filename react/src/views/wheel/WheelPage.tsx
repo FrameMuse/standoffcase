@@ -9,12 +9,14 @@ import WheelPodium from "../../assets/images/podium.png"
 import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangle-top.svg"
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 // STAFF
-import { Fragment, PureComponent } from "react"
+import { PureComponent } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
+import Popup from "../../app/controllers/Popup"
+import WheelBonusPopup from "../../app/components/popup/WheelBonusPopup"
 
 type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -24,6 +26,7 @@ interface WheelPagePoprs {
 
 interface WheelPageState {
   status: WheelPageStatus
+  winBonusId: number | null
   currentInterTriangle: number | null
 }
 
@@ -46,18 +49,11 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           disabled={status === "running"}
           children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
         />
-        {this.state.status === "finished" && (
-          <Fragment>
-            
-          </Fragment>
-        )}
-        {this.state.status !== "finished" && (
-          <div className="wheel-site">
-            <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
-            {this.renderSite()}
-            {this.renderBonuses()}
-          </div>
-        )}
+        <div className="wheel-site">
+          <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
+          {this.renderSite()}
+          {this.renderBonuses()}
+        </div>
       </div>
     )
   }
@@ -99,7 +95,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
     return (
       <div className="wheel-bonuses">
         {bonuses.map((bonusId, index) => (
-          <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index}/>
+          <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
         ))}
       </div>
     )
@@ -110,12 +106,13 @@ class WheelPage extends WheelTemplate {
 
   initialState: WheelPageState = {
     status: "waiting",
+    winBonusId: null,
     currentInterTriangle: null
   }
 
   settings = {
-    iterations: 50,
-    baseDelay: 100,
+    iterations: 6 * 25,
+    baseDelay: 150,
     cubicBezier: [0.5, 0, 0, 1],
   }
 
@@ -127,6 +124,23 @@ class WheelPage extends WheelTemplate {
       ...this.initialState
     }
   }
+  
+  componentDidUpdate() {
+    if (this.state.status === "finished") {
+      Popup.open(WheelBonusPopup, { id: this.state.winBonusId })
+    }
+  }
+
+  get items() {
+    return this.context?.payload || []
+  }
+
+  get indexOfWinBonus() {
+    if (!this.state.winBonusId) {
+      throw new Error("winBonusId is null")
+    }
+    return this.items.indexOf(this.state.winBonusId)
+  }
 
   setStatus(status: WheelPageStatus) {
     this.setState({ status })
@@ -134,15 +148,18 @@ class WheelPage extends WheelTemplate {
 
   reset() {
     this.setState(this.initialState)
+    this.context?.reload()
   }
 
   run() {
     ClientAPI
       .query(fetchWheelSpin(1))
-      .then(payload => {
+      .then(({ error, payload }) => {
+        if (error || !payload) return
+
         this.setState({
           status: "running",
-          
+          winBonusId: payload.id
         })
         this.animateWheelSite(() => {
           this.nextTriangle()
@@ -169,14 +186,15 @@ class WheelPage extends WheelTemplate {
     // const ease = (t: number) => 3*t**2 - 2*t**3
     // const ease = (t: number, ...[a, c, b, d]: number[]) => a*t**3 + b*t**2 + c*t + d
     // const ease = (t: number) => 1/t
-    const ease = (t: number, ...[P1, P2, P3, P4]: number[]) => (1-t)**3*P1 + 3*(1-t)**2*t*P2 + (3*(1-t)*t**2*P3) + (t**3*P4)
+    const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
     return new Promise<void>((resolve => {
-      const { iterations, baseDelay, cubicBezier } = this.settings
+      const { iterations: baseIterations, baseDelay, cubicBezier } = this.settings
+      const iterations = baseIterations + this.indexOfWinBonus
       let iteration = 0
 
       function animate() {
         if (iteration < iterations) {
-          const delay = baseDelay * ease(iteration / iterations, ...cubicBezier)
+          const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
           setTimeout(animate, delay)
           callback(iteration++)
         } else {
