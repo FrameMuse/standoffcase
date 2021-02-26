@@ -96,7 +96,7 @@
   @include grid(1em) {
     align-content: baseline;
   }
-  margin-top: 1.25em;
+  margin-top: 0.75em;
   margin-left: 1em;
 }
 
@@ -105,7 +105,7 @@
 }
 
 .bullet-points__desc {
-  @include font(1.25em, 600, 1.25) {
+  @include font(14px, null, 1.35) {
     color: color(Blue-1);
   }
 }
