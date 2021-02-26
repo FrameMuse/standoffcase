@@ -1,3 +1,8 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
 import { useCallback } from "react"
 import { useDispatch } from "react-redux"
 
