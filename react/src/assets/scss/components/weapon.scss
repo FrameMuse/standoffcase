@@ -9,12 +9,12 @@
 // $weaponPurple:
 
 :root {
-  --rarity-common: #c2c2c2;
-  --rarity-uncommon: color(Green-2);
+  --rarity-common: #67747a;
+  --rarity-uncommon: #579EFF;
   --rarity-rare: hsl(230, 65%, 50%);
-  --rarity-epic: hsl(10, 65%, 50%);
-  --rarity-legendary: hsl(0, 45%, 40%);
-  --rarity-arcane: hsl(300, 100%, 30%);
+  --rarity-epic: #8120ef;
+  --rarity-legendary: #d3318d;
+  --rarity-arcane: #d33131;
 }
 
 .weapon {
