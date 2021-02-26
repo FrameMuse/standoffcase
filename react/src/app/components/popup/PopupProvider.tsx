@@ -64,4 +64,11 @@ export function PopupDefaultLayout({ children }: { children: any }) {
   )
 }
 
+export function PopupText({ children }: { children: any }) {
+  return (
+    <p className="popup-content__text">
+      {children}
+    </p>
+  )
+}
 export default PopupProvider
