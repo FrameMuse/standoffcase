@@ -6,4 +6,7 @@
 import { createContext } from "react";
 import { QueryResponse } from "react-fetching-library";
 
-export const WheelContext = createContext<QueryResponse<number[]> | null>(null);
+export const WheelContext = createContext<{
+  loading: boolean;
+  reload: Function;
+} & Required<QueryResponse<number[]>> | null>(null);
