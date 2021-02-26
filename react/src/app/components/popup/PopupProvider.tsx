@@ -3,10 +3,11 @@
 ** Full License is in the root directory
 */
 
-import { createContext, PureComponent, useContext } from "react"
-import { Article } from "../formatting/article"
-import Popup, { PopupQueue } from "../../controllers/Popup"
+import { createContext, PureComponent } from "react"
+import usePopupContext from "../../../resources/hooks/usePopupContext"
 import { classWithModifiers, getlast } from "../../../resources/utils"
+import Popup, { PopupQueue } from "../../controllers/Popup"
+import { Article } from "../formatting/article"
 
 export const PopupContext = createContext<PopupQueue | null>(null)
 
@@ -24,16 +25,16 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   constructor(props: any) {
     super(props)
     // Setup Popup updater
-    Popup.update = (p, c) => this.setState(p, c)
+    Popup.update = (prevState, callback) => this.setState(prevState, callback)
   }
-  
+
   render() {
     const { display, queue } = this.state
     const { Component, Params, Resolve } = getlast(queue) || {}
     return (
       <div className={classWithModifiers("popup", [display ? "display" : null])}>
         <div className="popup__container">
-          <div className="popup__cover" onMouseDown={Resolve} />
+          <div className="popup__cover" onClick={Resolve} />
           <div className="popup__inner">
             <PopupContext.Provider value={getlast(queue)}>
               {/* @ts-ignore */}
@@ -46,19 +47,18 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   }
 }
 
-export function PopupDefaultLayout({ children }: { children: any }) {
-  const popupContext = useContext(PopupContext)
-  if (!popupContext) return null
-
-  const { Component, Params, Resolve } = popupContext
+export function PopupDefaultLayout({ children, title, desc, rowGap, width }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any }) {
+  const { Params } = usePopupContext()
   return (
-    <div className="popup-content">
-      {(Params.title && Params.desc) && <Article title={Params.title} children={Params.desc} />}
-      <div className="popup-content__body">{children}</div>
+    <div className="popup-content" style={{ width }}>
+      {((Params?.title || Params?.desc) || (title || desc)) && (
+        <Article prefix="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
+      )}
+      <div className="popup-content__body" style={{ rowGap }}>{children}</div>
       <div className="popup-content__footer">
-        <p className="popup-content__text">
+        <PopupText>
           Есть вопросы? Пишите в группу поддержки ВКонтакте
-        </p>
+        </PopupText>
       </div>
     </div>
   )
@@ -71,9 +71,11 @@ export function PopupText({ children }: { children: any }) {
     </p>
   )
 }
+
 export function PopupArticle(props: { title: string, children: any }) {
   return (
     <Article prefix="popup-article" {...props} />
   )
 }
+
 export default PopupProvider
