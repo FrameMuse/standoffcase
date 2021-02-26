@@ -86,21 +86,3 @@ export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (s
     </div>
   )
 }
-
-function BulletPointsContainer({ children }: { children: ReactElement<HTMLElement>[] }) {
-  return (
-    <div className="bullet-points">
-      {children.map((child, index) => (
-        <div className="bullet-points__point">
-          <div className="bullet-points__circle">
-            <span className="bullet-points__index">{index}</span>
-          </div>
-          <div className="bullet-points__container">
-            <div className="bullet-points__title">{child.props.title}</div>
-            <p className="bullet-points__desc">{child.props.children}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
