@@ -253,6 +253,10 @@ export const fetchUserProfile = (userId: number) => ({
   exp: number
 }>
 
+export const fetchUserBonuses = (userId: number) => ({
+  method: "GET",
+  endpoint: "/user/" + userId + "/bonuses",
+}) as Action<PaginationType<Array<{ item_id: number; status: number }>>>
 
 export const getUserStats = (userId: number) => ({
   method: "GET",
