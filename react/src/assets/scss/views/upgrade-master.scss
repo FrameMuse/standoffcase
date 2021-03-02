@@ -323,9 +323,10 @@
   height: 100%;
 
   @include Perfomance;
+  transform: rotate(0deg);
 
   &--running {
-    transform: rotate(calc((var(--circle-pos) * 3.6deg) + 2160deg));
+    transform: rotate(calc(var(--circle-pos) * 3.6deg + 2160deg));
     transition: transform 12s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
