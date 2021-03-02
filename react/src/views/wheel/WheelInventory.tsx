@@ -14,7 +14,7 @@ export default function WheelInventory() {
   return (
     <>
       <Article title="Инвентарь" type="center">
-        asd
+        Может выпасить
       </Article>
       <div className="wheel-inventory">
         {bonuses.map((bonusId, index) => (
