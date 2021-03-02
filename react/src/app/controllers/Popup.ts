@@ -6,9 +6,9 @@
 // SCSS
 import '../../assets/scss/popup.scss'
 // STAFF
-import { RegularObject } from '../../resources/interfaces/Object'
 import { FunctionComponent } from 'react'
 import { PopupProviderState } from '../components/popup/PopupProvider'
+import { AnyIfEmpty } from 'react-redux'
 
 // Types & Interfaces
 
@@ -35,7 +35,7 @@ export interface PopupQueue<P = {}> {
 
 class Popup {
   public static update: (state: PopupProviderState | ((prevState: Readonly<PopupProviderState>, props: Readonly<{}>) => PopupProviderState | null) | null, callback?: (() => void) | undefined) => void
-  public static open<P = {}>(Component: PopupComponent<P>, Params?: Partial<PopupParams> & Omit<P, keyof LocalPopup>) {
+  public static open<P extends object = {}, AP extends object = Omit<P, keyof LocalPopup>, AC extends Partial<PopupParams> & AP = Partial<PopupParams> & AP>(Component: PopupComponent<P>, ...[Params]: (AnyIfEmpty<AP> extends object ? [AC] : [AC?])): Promise<void> {
     return new Promise<void>(function (resolve) {
       const popupWindow = { Component, Params, Resolve }
       Popup.push(popupWindow)
