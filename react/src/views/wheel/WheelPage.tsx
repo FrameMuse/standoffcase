@@ -16,7 +16,7 @@ import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
 import Popup from "../../app/controllers/Popup"
-import WheelBonusPopup from "../../app/components/popup/WheelBonusPopup"
+import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 
 type WheelPageStatus = "waiting" | "running" | "finished"
 

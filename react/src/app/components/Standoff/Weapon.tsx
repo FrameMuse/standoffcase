@@ -15,7 +15,7 @@ import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 import { ClientAPI } from '../../api/client'
 import { fetchWithdrawCreate } from '../../api/actions'
 import Popup from '../../controllers/Popup'
-import WithdrawPopup, { Skin } from '../popup/WithdrawPopup'
+import WithdrawPopup, { Skin } from '../popup/common/WithdrawPopup'
 // import SvgUse from '../formatting/svg'
 const SVGTriangle = memo(TriangleSVG)
 
