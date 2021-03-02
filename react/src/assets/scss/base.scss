@@ -37,6 +37,13 @@ header {
   padding-top: 2.5em;
 }
 
+.flex {
+  display: flex;
+  & > * {
+    @include row-gap(var(--flex-rowGap));
+  }
+}
+
 .red-color {
   color: color(Red-1);
 }
