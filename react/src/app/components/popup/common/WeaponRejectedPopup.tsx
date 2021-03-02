@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import { LocalPopup } from "../../controllers/Popup";
-import Button from "../UI/Button";
-import { BulletPointsContainer } from "./BulletPointsContainer";
-import { PopupArticle, PopupDefaultLayout } from "./PopupProvider";
+import { LocalPopup } from "../../../controllers/Popup";
+import Button from "../../UI/Button";
+import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 
 export default function WeaponRejectedPopup({ thisResolve }: LocalPopup) {
   return (
