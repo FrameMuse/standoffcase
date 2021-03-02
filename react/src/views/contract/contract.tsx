@@ -69,10 +69,10 @@ export default function Contract() {
       .then(({ error, payload }) => {
         if (error || !payload) return
 
-        setSession( s => s + 1 )
-        setSlots([])
-        setDrops(drops => drops.filter(drop => !ids.includes(drop.id)))
-        setDrops(drops => [payload, ...drops])
+        setSession(session + 1)
+        clear()
+        setDrops(drops.filter(drop => !ids.includes(drop.id)))
+        setDrops([payload, ...drops])
         setStatus("finished")
         setPayload(payload)
       })
@@ -121,7 +121,7 @@ export default function Contract() {
                   <If state={!slot}>
                     <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
                   </If>
-                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", () => remove(slot)]} />}
+                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", remove]} />}
                 </div>
               ))}
             </div>
