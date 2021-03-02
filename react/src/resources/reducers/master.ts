@@ -13,6 +13,7 @@ import liveFeed from "./live-feed"
 import localInventory from "./localInventory"
 import errorsStack from "./errors-stack"
 import popup from "./popup"
+import contracts from "./contracts"
 
 export const reducers = {
   user,
@@ -24,6 +25,7 @@ export const reducers = {
   liveFeed,
   localInventory,
   errorsStack,
+  contracts,
 }
 
 export default combineReducers(reducers)
