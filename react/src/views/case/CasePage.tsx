@@ -6,10 +6,10 @@
 // Images
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { PureComponent } from "react"
+import { Component, useState } from "react"
+import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
-import Selector, { OnSelectOption } from "../../app/components/UI/Selector"
-import Price from "../../app/helpers/Price"
+import Selector from "../../app/components/UI/Selector"
 import { ClientAPI } from "../../app/api/client"
 import { openCase, postSellItem } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
@@ -17,48 +17,58 @@ import { Link } from "react-router-dom"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
-import CaseScrolling from "./CaseScrolling"
 import FinalDrop from "./FinalDrop"
 import { GetCasePageRequest } from "../../app/api/requests"
 import Loader from "../../app/components/other/Loader";
 import Error from "../../app/components/other/Error";
+import CaseContext from "./CaseContext";
+import CaseScrolling from "./CaseScrolling";
+import WebStore from "../../resources/stores/store";
+import { useSelector } from "react-redux";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
-interface CasePagePoprs extends GetCasePageRequest {
+interface CasePageProps extends GetCasePageRequest {
   title?: string
 }
 
 export interface CasePageState {
-  error?: number
-  status: CasePageStatus
-  indent: string | null
+  error?: string | number
+  loading?: boolean
+
+  status: CasePageStatus | null
+  // indent: string | null
   multiplier: number
-  prizeDrops: Drop[]
+  finalDrops: Drop[]
   scrollWeapons: Array<WeaponProps[]>
   currentScrollIndex: number
   currentDropIndex: number
 }
 
-class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
-
-  initialState: CasePageState = {
+abstract class CaseTemplate extends Component<CasePageProps, CasePageState> {
+  state: CasePageState = {
     status: "waiting",
-    indent: null,
+    // indent: null,
     multiplier: 1,
-    prizeDrops: [],
+    finalDrops: [],
     scrollWeapons: [],
     currentScrollIndex: 0,
     currentDropIndex: 30
   }
 
-  constructor(props: any) {
-    super(props)
+  abstract run(fast?: boolean): void
+  abstract reset(): void
 
-    this.state = {
-      ...this.state,
-      ...this.initialState
-    }
+  abstract sellDrop(id: number): void
+  abstract sellAllDrops(): void
+
+  abstract onScrollingEnd(): void
+
+  static contextType = CaseContext
+  context!: React.ContextType<typeof CaseContext>
+
+  shouldComponentUpdate(nextProps: CasePageProps, nextState: CasePageState) {
+    return this.state.status !== nextState.status
   }
 
   // componentDidUpdate(props: any, state: any) {
@@ -71,16 +81,156 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
   //   }
   // }
 
-  setOpenAmount(option: OnSelectOption) {
-    this.setState({ multiplier: Number(option.children) })
+  render() {
+    return (
+      <div className="case-page">
+        {this.state.loading && this.renderLoading()}
+        {this.state.status === "waiting" && this.renderPreview()}
+        {this.state.status === "running" && this.renderScrolling()}
+        {this.state.status === "finished" && this.renderFinal()}
+      </div>
+    )
   }
 
-  setStatus(status: CasePageStatus) {
-    this.setState({ status })
+  renderLoading() {
+    if (this.state.error) {
+      return <Error text={"Nope with " + this.state.error} onClick={() => this.run()} />
+    }
+
+    return <Loader />
+  }
+
+  renderPreview() {
+    const setMultiplier = (multiplier: number) => this.setState({ multiplier })
+    return (
+      <div className="case-page-preview">
+        <img src={getCaseImage(this.props.case.id)} alt="case" className="case-page-preview__image" />
+        <div className="case-page-preview__buttons">
+          <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
+          <Button padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</Button>
+          <ButtonTool padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
+        </div>
+        <div className="case-page__multiple">
+          <em>Сколько открываем?</em>
+          <Selector onSelect={option => setMultiplier(option.children)}>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </Selector>
+        </div>
+      </div>
+    )
+  }
+
+  renderScrolling() {
+    return <CaseScrolling onScrollingEnd={() => this.onScrollingEnd()} {...this.state} />
+  }
+
+  renderFinal() {
+    const finalDrops = this.state.finalDrops
+    const priceOfAll = finalDrops.reduce((result, drop) => result + drop.item.price, 0)
+
+    return (
+      <div className="case-final">
+        <Article title="Ваш дроп" type="center">Вы выиграли следующие скины</Article>
+        {this.renderFinalDrops()}
+        <div className="case-final__bottom">
+          <div className="case-final-info">
+            <div className="case-final-info__circle">
+              <div className="case-final-info__icon">!</div>
+            </div>
+            <div className="case-final-info__text">
+              Все выигранные предметы можно вывести <br />
+              в вашем <Link to="/profile">в профиле</Link>
+            </div>
+          </div>
+          <div className="case-final-info__buttons">
+            <ButtonTool padding="1.5em 3.5em" keyPress="Enter" onClick={() => this.reset()}>Попробовать еще</ButtonTool>
+            <Button padding="1.5em 3.5em" color="yellow" onClick={() => this.sellAllDrops()}>Продать всё за {priceOfAll.toPrice()}</Button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  renderFinalDrops() {
+    const { sellDrop } = this
+    const finalDrops = this.state.finalDrops
+
+    function FinalDrops() {
+      const [activeDrop, setActiveDrop] = useState(0)
+      const contracts = useSelector(state => state.contracts)
+      const drop = finalDrops[activeDrop]
+      
+      function shiftActiveDrop(value: -1 | 1) {
+        return setActiveDrop(activeDrop + value);
+      }
+
+      function addToContract() {
+        WebStore.store.dispatch({
+          type: "CONTRACT/ADD",
+          payload: [drop]
+        });
+      }
+
+      return (
+        <div className={classWithModifiers("case-final-drop", [drop.item.class_name?.toLowerCase()])}>
+          <div className="case-final-drop__container">
+
+            <div className="case-final-drop__inner">
+              <div className="case-final-drop__scroll" style={{ "--drop-scroll-index": activeDrop } as any}>
+
+                {finalDrops.map((item, index) => (
+                  <FinalDrop weapon={item.item} hidden={activeDrop !== index} key={"prize_drop" + item.id} />
+                ))}
+
+              </div>
+              <div className="case-final-drop__buttons">
+                <Button className="case-final-drop__button" onClick={() => sellDrop(drop.item.id)}>Продать за {drop.item.price.toPrice()}</Button>
+                <Button className="case-final-drop__button" onClick={addToContract} disabled={contracts.includes(drop)}>
+                  {contracts.includes(drop) ? "Уже в контракте" : "В контракт"}
+                </Button>
+              </div>
+            </div>
+
+            {activeDrop > 0 && (
+              <div className="case-final-arrow case-final-arrow--left" onClick={() => shiftActiveDrop(-1)}>
+                <div className="case-final-arrow__icon">
+                  <SVGArrow />
+                </div>
+              </div>
+            )}
+            {activeDrop < (finalDrops.length - 1) && (
+              <div className="case-final-arrow case-final-arrow--right" onClick={() => shiftActiveDrop(1)}>
+                <div className="case-final-arrow__icon">
+                  <SVGArrow />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )
+    }
+
+    return <FinalDrops />
+  }
+}
+
+class CasePage extends CaseTemplate {
+  initialState: CasePageState
+
+  constructor(props: any) {
+    super(props)
+
+    this.initialState = { ...this.state }
   }
 
   reset() {
     this.setState(this.initialState)
+    // CONTEXT
+    this.context.setPageArticle(true)
     // document.querySelector(".page-article")?.scrollIntoView({
     //   block: "start",
     //   behavior: "smooth"
@@ -88,27 +238,39 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
   }
 
   run(fast?: boolean) {
-    this.setStatus(fast ? "finished" : "running")
+    this.setState({
+      status: null,
+      loading: true
+    })
 
     ClientAPI
       .query(openCase(this.props.case.id, this.state.multiplier))
-      .then(response => {
-        if (response.error) {
+      .then(({ error, payload }) => {
+        if (error || !payload) {
           this.setState({
-            // @ts-ignore
-            error: response?.payload?.error
+            error: payload?.error || "Empty response",
+            loading: false
           })
 
           return
         }
-        if (response?.payload?.items && this.props.items) {
-          this.setState({
-            currentDropIndex: this.props.items.length * 2,
-            prizeDrops: response.payload.items,
-            scrollWeapons: this.getScrollItems(response.payload.items)
-          })
+
+        this.setState({
+          status: "running",
+          loading: false,
+          finalDrops: payload.items,
+          scrollWeapons: this.getScrollItems(payload.items),
+          currentDropIndex: this.props.items.length * 2,
+        })
+
+        if (fast) {
+          this.onScrollingEnd()
         }
       })
+  }
+
+  setStatus(status: CasePageStatus) {
+    this.setState({ status })
   }
 
   shufflePrizeItems(item: WeaponProps): WeaponProps[] {
@@ -130,144 +292,29 @@ class CasePage extends PureComponent<CasePagePoprs, CasePageState> {
 
   onScrollingEnd() {
     this.setStatus("finished")
+    // CONTEXT
+    this.context.setPageArticle(false)
   }
 
-  sellItem(id: number) {
+  sellDrop(id: number) {
     ClientAPI
       .query(postSellItem([id], "ids"))
       .then(() => {
-        if (this.state.prizeDrops.length === 1) {
+        if (this.state.finalDrops.length === 1) {
           this.reset()
         } else {
           this.setState(state => ({
-            prizeDrops: state.prizeDrops.filter(item => item.id !== id),
-            currentScrollIndex: (state.prizeDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
+            finalDrops: state.finalDrops.filter(item => item.id !== id),
+            currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
           }))
         }
       })
   }
 
-  sellAllItems() {
+  sellAllDrops() {
     ClientAPI
-      .query(postSellItem(this.state.prizeDrops.map(drop => drop.id), "ids"))
+      .query(postSellItem(this.state.finalDrops.map(drop => drop.id), "ids"))
       .then(() => this.reset())
-  }
-
-  render() {
-    return (
-      <div className="case-page">
-        {this.state.status === "waiting" && this.renderPreview()}
-        {this.state.status === "running" && this.renderScrolling()}
-        {this.state.status === "finished" && this.renderFinal()}
-      </div>
-    )
-  }
-
-  renderPreview() {
-    return (
-      <div className="case-page-preview">
-        <img src={getCaseImage(this.props.case.id)} alt="case" className="case-page-preview__image" />
-        <div className="case-page-preview__buttons">
-          <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
-          <ButtonTool padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</ButtonTool>
-          <ButtonTool padding="1.25em" color="yellow" keyPress="f" onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
-        </div>
-        <div className="case-page__multiple">
-          <em>Сколько открываем?</em>
-          <Selector onSelect={option => this.setOpenAmount(option)}>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-          </Selector>
-        </div>
-      </div>
-    )
-  }
-
-  renderLoading() {
-    if (this.state.error) {
-      return <Error code={this.state.error} onClick={() => this.run()} />
-    }
-
-    if (this.state.scrollWeapons.length === 0) {
-      return <Loader />
-    }
-  }
-
-  renderScrolling() {
-    return this.renderLoading() || <CaseScrolling onScrollingEnd={() => this.onScrollingEnd()} {...this.state} />
-  }
-
-  renderFinal() {
-    const { prizeDrops: prizeItems } = this.state
-    const priceOfAll = new Price(prizeItems.reduce((result, item) => result + item.item.price, 0))
-
-    return this.renderLoading() || (
-      <div className="case-final">
-        <Article title="Ваш дроп" type="center">Вы выиграли следующие скины</Article>
-        {this.renderPrizeItems()}
-        <div className="case-final__bottom">
-          <div className="case-final-info">
-            <div className="case-final-info__circle">
-              <div className="case-final-info__icon">!</div>
-            </div>
-            <div className="case-final-info__text">
-              Все выигранные предметы можно вывести <br />
-              в вашем <Link to="/profile">в профиле</Link>
-            </div>
-          </div>
-          <div className="case-final-info__buttons">
-            <ButtonTool padding="1.5em 3.5em" onClick={() => this.reset()}>Попробовать еще</ButtonTool>
-            <ButtonTool padding="1.5em 3.5em" color="yellow" onClick={() => this.sellAllItems()}>Продать всё за {priceOfAll.toString()}</ButtonTool>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  renderPrizeItems() {
-    const { prizeDrops: prizeItems, currentScrollIndex: scrollCurrnetIndex } = this.state
-    const item = prizeItems[scrollCurrnetIndex]
-    const drop = item.item
-    const price = new Price(drop.price)
-    const shiftIndex = (shift: -1 | 1) => this.setState({ currentScrollIndex: scrollCurrnetIndex + shift })
-    return (
-      <div className={classWithModifiers("case-final-drop", [drop.class_name?.toLowerCase()])}>
-        <div className="case-final-drop__container">
-
-          <div className="case-final-drop__inner">
-            <div className="case-final-drop__scroll" style={{ "--drop-scroll-index": this.state.currentScrollIndex } as any}>
-
-              {prizeItems.map((item, index) => (
-                <FinalDrop weapon={item.item} hidden={scrollCurrnetIndex !== index} key={"prize_drop" + item.id + index} />
-              ))}
-
-            </div>
-            <div className="case-final-drop__buttons">
-              <ButtonTool className="case-final-drop__button" onClick={() => this.sellItem(item.id)}>Продать за {price.toString()}</ButtonTool>
-              <ButtonTool className="case-final-drop__button">В контракт</ButtonTool>
-            </div>
-          </div>
-
-          {scrollCurrnetIndex > 0 && (
-            <div className="case-final-arrow case-final-arrow--left" onClick={() => shiftIndex(-1)}>
-              <div className="case-final-arrow__icon">
-                <SVGArrow />
-              </div>
-            </div>
-          )}
-          {scrollCurrnetIndex < (this.state.prizeDrops.length - 1) && (
-            <div className="case-final-arrow case-final-arrow--right" onClick={() => shiftIndex(1)}>
-              <div className="case-final-arrow__icon">
-                <SVGArrow />
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    )
   }
 }
 

@@ -340,7 +340,7 @@ export const getCasePage = (caseId: number) => ({
 export const openCase = (caseId: number, multiplier: number) => ({
   method: "POST",
   endpoint: "/case/open/" + caseId + "/" + multiplier,
-} as Action<OpenCaseRequest>)
+} as Action<OpenCaseRequest & { error?: number }>)
 
 
 
