@@ -9,15 +9,16 @@ import "../../../assets/scss/components/mini-account.scss"
 // STAFF
 import useTranslation from "../../../resources/hooks/useTranslation"
 import { User } from "../../../resources/interfaces/user"
+import Popup from "../../controllers/Popup"
+import WhatIsBonusPopup from "../popup/common/WhatIsBonusPopup"
 import Button from "../UI/Button"
-import ButtonTool from "../UI/ButtonTool"
 
 function MiniAccount(user: User) {
   useTranslation()
   const history = useHistory()
   return (
     <div className="mini-account">
-      <div className="mini-account__label">
+      <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
         <span className="mini-account__text">{user.bonus_balance.toLocaleString()} Б</span>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
