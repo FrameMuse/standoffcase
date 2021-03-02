@@ -3,6 +3,9 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "../../assets/scss/views/contract.scss"
+// STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import RaritySelector from "../../app/components/Standoff/RaritySelector"
 import Button from "../../app/components/UI/Button"
@@ -12,8 +15,6 @@ import { Drop} from "../../resources/interfaces/weapon"
 import { useState } from "react"
 import { ClientAPI } from "../../app/api/client"
 import If from "../../app/components/UI/If"
-// SCSS
-import "../../assets/scss/views/contract.scss"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
 import Skeleton from "../../app/skeletons/skeleton"
