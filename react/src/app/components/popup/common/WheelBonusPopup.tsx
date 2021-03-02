@@ -3,8 +3,8 @@
 ** Full License is in the root directory
 */
 
-import { getBonusImage } from "../../../resources/utils";
-import { PopupDefaultLayout, PopupText } from "./PopupProvider";
+import { getBonusImage } from "../../../../resources/utils";
+import { PopupDefaultLayout, PopupText } from "../PopupProvider";
 
 export default function WheelBonusPopup(props: { id: number }) {
   return (
