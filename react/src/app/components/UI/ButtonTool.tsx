@@ -45,7 +45,7 @@ function ButtonTool(props: ButtonDefaultProps | ButtonActionProps) {
       const { key, repeat, ctrlKey, shiftKey, isTrusted } = event
       if (!repeat && isTrusted) {
         // if (ctrlKey && shiftKey) {        
-          if (key === props.keyPress) {
+          if (props.keyPress?.includes(key)) {
             // alert(props.keyPress)
             // console.log(buttonRef.current);
             
