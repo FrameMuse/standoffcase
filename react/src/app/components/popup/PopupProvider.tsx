@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { createContext, PureComponent } from "react"
+import { createContext, memo, PureComponent } from "react"
 import usePopupContext from "../../../resources/hooks/usePopupContext"
 import { classWithModifiers, getlast } from "../../../resources/utils"
 import Popup, { PopupQueue } from "../../controllers/Popup"
@@ -47,7 +47,7 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   }
 }
 
-export function PopupDefaultLayout({ children, title, desc, rowGap, width }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any }) {
+function PopupDefaultLayoutExp({ children, title, desc, rowGap, width }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any }) {
   const { Params } = usePopupContext()
   return (
     <div className="popup-content" style={{ width }}>
@@ -63,6 +63,8 @@ export function PopupDefaultLayout({ children, title, desc, rowGap, width }: { c
     </div>
   )
 }
+
+export const PopupDefaultLayout = memo(PopupDefaultLayoutExp)
 
 export function PopupText({ children }: { children: any }) {
   return (
