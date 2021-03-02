@@ -72,7 +72,10 @@ export default function Inventory() {
         <BranchSection>
           <BranchHeader title="Ваши предметы" desc={loading ? <Skeleton width="10em" /> : "Всего " + ((payload?.items || 0) - exept.length) + " предметов"}>
             <Row>
-              <Button onClick={() => sellAllWeapons()}>Продать все предметы <em className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</em></Button>
+              <Button onClick={() => sellAllWeapons()}>
+                <span>Продать все предметы </span>
+                <span className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</span>
+              </Button>
               <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
             </Row>
           </BranchHeader>
