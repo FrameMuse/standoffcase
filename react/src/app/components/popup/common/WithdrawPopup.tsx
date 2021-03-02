@@ -4,19 +4,19 @@
 */
 
 // IMAGES
-import Snayper from "../../../assets/images/snayper.png"
+import Snayper from "../../../../assets/images/snayper.png"
 // STAFF
 import { useState } from "react";
-import { Article } from "../formatting/article";
-import Button from "../UI/Button";
-import Selector from "../UI/Selector";
-import useCacheQuery from "../../../resources/hooks/useCacheQuery";
-import { fetchWithdrawItems } from "../../api/actions";
-import { WeaponProps } from "../../../resources/interfaces/weapon";
-import Error from "../other/Error";
-import Skeleton from "../../skeletons/skeleton";
-import { LocalPopup } from "../../controllers/Popup";
-import { BulletPointsContainer } from "./BulletPointsContainer";
+import { Article } from "../../formatting/article";
+import Button from "../../UI/Button";
+import Selector from "../../UI/Selector";
+import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
+import { fetchWithdrawItems } from "../../../api/actions";
+import { WeaponProps } from "../../../../resources/interfaces/weapon";
+import Error from "../../other/Error";
+import Skeleton from "../../../skeletons/skeleton";
+import { LocalPopup } from "../../../controllers/Popup";
+import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 
 export class Skin {
   weapon: WeaponProps
