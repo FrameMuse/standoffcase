@@ -47,8 +47,9 @@
   text-align: center;
 
   em {
+    color: color(Blue-1);
     @include font(null, 600);
-    margin-left: 0.25em;
+    // margin-left: 0.25em;
   }
 }
 

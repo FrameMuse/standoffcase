@@ -32,7 +32,7 @@ export function ReusableButton(props: ButtonProps & ButtonHTMLAttributes<any>) {
       {...props}
       style={{ ...props.style, padding: props.padding }}
       children={(
-        <span className="button__text">{props.children}</span>
+        <div className="button__text">{props.children}</div>
       )}
       className={classAssign([classWithModifiers("button", modifiers), props.className])}
     />
