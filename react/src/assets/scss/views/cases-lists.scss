@@ -53,6 +53,7 @@ $case-width: 20em;
     background: hsla(216, 29%, 25%, 0.2);
     .case-preview__price {
       background: color(Broom);
+      box-shadow: 0 0 12px -2px color(Broom);
     }
 
     .case-preview__text {
@@ -65,10 +66,19 @@ $case-width: 20em;
   }
 }
 
+.case-preview__image-section {
+  display: grid;
+  justify-items: center;
+}
+
 .case-preview__image {
   max-width: 90%;
   object-fit: contain;
 }
+
+// .case-preview__image {
+//   height: 20em;
+// }
 
 .case-preview__title {
   @include font(1.25em, 600);
@@ -91,10 +101,34 @@ $case-width: 20em;
 }
 
 .case-preview__text {
-  @include font(16px, 600);
+  @include font(1.25em, 700);
   transition: 300ms color;
 
   &--dark {
     color: #445868;
   }
+}
+
+/* Free */
+
+.case-preview-free {
+  position: absolute;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0.5em 1em;
+  background: color(Blue-3);
+  border-radius: 0.5em;
+}
+
+.case-preview-free__icon {
+  padding: 0.5em;
+  margin-right: 0.5em;
+  background-image: url("../../images/icons/timer-flash-line.png");
+}
+
+.case-preview-free__text {
+  @include font(1.25em, 600);
 }
