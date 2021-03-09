@@ -11,7 +11,7 @@ import RaritySelector from "../../app/components/Standoff/RaritySelector"
 import Button from "../../app/components/UI/Button"
 import Weapon from "../../app/components/Standoff/Weapon"
 import { getUserInventory, postCreateContract } from "../../app/api/actions"
-import { Drop} from "../../resources/interfaces/weapon"
+import { Drop } from "../../resources/interfaces/weapon"
 import { useState } from "react"
 import { ClientAPI } from "../../app/api/client"
 import If from "../../app/components/UI/If"
@@ -58,7 +58,7 @@ export default function Contract() {
   const [session, setSession] = useState(0)
   const [payload, setPayload] = useState<CreateContractRequest>()
   const { slots, add, remove, clear } = useSlots()
-  
+
   const DropPrice = slots.reduce((result, slot) => result + slot.item.price, 0)
 
   function createContract() {
@@ -121,7 +121,7 @@ export default function Contract() {
                   <If state={!slot}>
                     <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
                   </If>
-                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", remove]} />}
+                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", () => remove(slot)]} />}
                 </div>
               ))}
             </div>
