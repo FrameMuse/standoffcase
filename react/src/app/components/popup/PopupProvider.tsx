@@ -47,7 +47,7 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   }
 }
 
-function PopupDefaultLayoutExp({ children, title, desc, rowGap, width }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any }) {
+function PopupDefaultLayoutExp({ children, title, desc, rowGap, width, nofooter }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
   const { Params } = usePopupContext()
   return (
     <div className="popup-content" style={{ width }}>
@@ -55,11 +55,13 @@ function PopupDefaultLayoutExp({ children, title, desc, rowGap, width }: { child
         <Article prefix="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
       )}
       <div className="popup-content__body" style={{ rowGap }}>{children}</div>
-      <div className="popup-content__footer">
-        <PopupText>
-          Есть вопросы? Пишите в группу поддержки ВКонтакте
+      {!nofooter && (
+        <div className="popup-content__footer">
+          <PopupText>
+            Есть вопросы? Пишите в группу поддержки ВКонтакте
         </PopupText>
-      </div>
+        </div>
+      )}
     </div>
   )
 }
