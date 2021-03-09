@@ -11,6 +11,7 @@ export interface CasePreviewType {
   image: string
   price: Price
   oldPrice: Price
+  free: { count: number } | null
 }
 
 export interface CasesListProps {
