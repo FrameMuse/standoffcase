@@ -14,7 +14,7 @@ export interface LevelInfo {
   lvl: number
 }
 
-export interface Person extends LevelInfo {
+export interface Person {
   id: number
   photo: string
   firstname: string
@@ -56,4 +56,4 @@ export interface Client {
   standoff_photo: string | null
 }
 
-export interface User extends Person, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo {}
+export interface User extends Person, LevelInfo, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo {}
