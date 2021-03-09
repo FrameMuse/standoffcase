@@ -22,8 +22,27 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.getFullName()}</div>
-          <Link className="mini-user__link" to="//google.com">Профиль ВК</Link>
-        </div>
+        <Link className="mini-user__link" to="//google.com">Профиль ВК</Link>
+      </div>
+    </div>
+  )
+}
+
+interface MiniUserTemplateProps {
+  user: Person
+  status: string
+}
+
+export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
+  return (
+    <div className="mini-user">
+      <div className="mini-user__image">
+        <img src={user.photo} alt="avatar" className="mini-user__photo" />
+      </div>
+      <div className="mini-user__info">
+        <div className="mini-user__name">{user.firstname} {user.lastname}</div>
+        <div className="mini-user__status">{status}</div>
+      </div>
     </div>
   )
 }
