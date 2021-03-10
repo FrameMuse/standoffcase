@@ -46,6 +46,7 @@ export interface VKStats {
 
 export interface OtherGeneralInfo {
   wheel_type: number
+  wheelCount: number
 }
 
 export interface Client {

@@ -16,10 +16,9 @@ export default function MiniWheel() {
     <div className="mini-wheel">
       <div className="mini-wheel__content">
         <div className="mini-wheel__shadow" />
-        {/* @ts-ignore */}
-        <span className="mini-wheel__count">{user.upgradesCount}</span>
+        <span className="mini-wheel__count">{user.wheelCount}</span>
         <p className="mini-wheel__desc">Доступно вращений</p>
-        <img src={WheelImage} alt="wheel image" className="mini-wheel__image"/>
+        <img src={WheelImage} alt="wheel image" className="mini-wheel__image" />
       </div>
       <Link className="ghost" to="/wheel/free" />
     </div>
