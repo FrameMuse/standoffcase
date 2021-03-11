@@ -18,6 +18,12 @@
     background: color(Red-1);
   }
 
+  &--blue {
+    .button__text {
+      color: color(Blue-1);
+    }
+  }
+
   &--green {
     background: gradient(Green);
     --button-shadow-color: #{color(Green-1)};
