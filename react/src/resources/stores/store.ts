@@ -6,8 +6,13 @@
 // Import
 import { DefaultReducers } from 'react-redux'
 import { createStore, applyMiddleware, compose, combineReducers, Store, ReducersMapObject, Reducer } from 'redux'
+import combinedReducers from "../reducers/master";
 import thunk from 'redux-thunk'
-// Compositing
+
+declare module "react-redux" {
+  type DefaultReducers = ReturnType<typeof combinedReducers>
+  interface DefaultRootState extends DefaultReducers {}
+}
 
 class WebStore {
   public static store: Store<DefaultReducers>
@@ -35,5 +40,8 @@ class WebStore {
     })
   }
 }
+
+// Create new store
+WebStore.create(combinedReducers)
 
 export default WebStore
