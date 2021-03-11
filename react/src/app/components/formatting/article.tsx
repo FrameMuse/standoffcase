@@ -8,7 +8,7 @@ import { classWithModifiers } from "../../../resources/utils"
 import "../../../assets/scss/components/article.scss"
 
 interface ArticleProps {
-  title: string
+  title: any
   type?: "left" | "center" | "dependent"
   prefix?: string
   children?: any
