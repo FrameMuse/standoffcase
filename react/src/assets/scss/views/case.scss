@@ -8,8 +8,34 @@
 $case-open-gap: 1.5em;
 
 .case-page {
-  @include display(grid, items, null, center);
-  row-gap: 2.5em;
+  display: flex;
+  justify-content: center;
+}
+
+.case-page__content {
+  @include grid(2.5em) {
+    justify-items: center;
+  }
+
+  &:only-child {
+    flex: 1;
+  }
+}
+
+.case-page__sidebar {
+  @include grid(2.5em) {
+    align-content: baseline;
+  }
+
+  width: 20em;
+
+  &--left {
+    margin-left: auto;
+  }
+
+  &--right {
+    margin-right: auto;
+  }
 }
 
 .case-page-preview {
@@ -19,8 +45,19 @@ $case-open-gap: 1.5em;
   background: url("../../svg/pieces.svg") no-repeat top/contain;
 }
 
+.case-page-preview__preview {
+  display: grid;
+  place-items: center;
+  // align-items: center;
+  // justify-items: center;
+}
+
 .case-page-preview__image {
   width: 25em;
+
+  &--dark {
+    @include DarkFilter;
+  }
 }
 
 .case-page-preview__buttons {
@@ -34,6 +71,38 @@ $case-open-gap: 1.5em;
     }
   }
 }
+
+/* Lock */
+
+.case-page-lock {
+  position: absolute;
+
+  padding: 1em;
+  background: #3e4f5d;
+  border-radius: 100%;
+  box-shadow: 0 4px 16px rgba($color: black, $alpha: 0.5);
+}
+
+.case-page-lock__icon {
+  --icon-size: 5em;
+  background-image: url("../../images/icons/lock.png");
+}
+
+/* Exception */
+
+.case-page-exception {
+  // @include grid(2.5em);
+}
+
+.case-page-exception-article {
+  width: 20em;
+  @include Article {
+    text-align: center;
+  }
+  margin-bottom: 2.5em;
+}
+
+// Other
 
 .case-page__multiple {
   @include display(grid, items, null, center);
