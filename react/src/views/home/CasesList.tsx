@@ -3,13 +3,50 @@
 ** Full License is in the root directory
 */
 
+import { useSelector } from "react-redux";
 import useTranslation from "../../resources/hooks/useTranslation";
-import { CasesListProps } from "../../resources/interfaces/case";
+import { CasePreviewType, CasesListProps } from "../../resources/interfaces/case";
 import CasePreview from "./CasePreview";
 
 export default function CasesList(props: CasesListProps) {
   const { themes, cases } = useTranslation()
-  const themeTranslation = (themes as any)[props.theme] || {}
+  const { fromToRange, search } = useSelector(state => state.filters)
+  const themeTranslation = themes[props.theme]
+
+  function casePriceRange(caseProps: CasePreviewType, index: number): boolean {
+    if (!fromToRange) {
+      return true
+    }
+
+    if (caseProps.price < fromToRange.from) {
+      return false
+    }
+
+    if (fromToRange.to && (caseProps.price > fromToRange.to)) {
+      return false
+    }
+
+    return true
+  }
+
+  function caseNameSearch(caseProps: CasePreviewType): boolean {
+    const themeTitle = cases[caseProps.id]["title"].toLowerCase()
+
+    for (const letter of search.toLowerCase()) {
+      if (!themeTitle.includes(letter)) {
+        return false
+      }
+    }
+
+    return true
+  }
+
+  const filteredCases = props.cases.filter(casePriceRange).filter(caseNameSearch)
+
+  if (filteredCases.length === 0) {
+    return null
+  }
+
   return (
     <div className="cases-list">
       <div className="cases-list__header">
@@ -17,8 +54,8 @@ export default function CasesList(props: CasesListProps) {
         <p className="cases-list__desc">{themeTranslation.desc}</p>
       </div>
       <div className="cases-list__container">
-        {props.cases.map((caseProps, key) => {
-          const caseTranslation = (cases as any)[caseProps.id]
+        {filteredCases.map((caseProps, key) => {
+          const caseTranslation = cases[caseProps.id]
           return (
             <CasePreview key={"case_preview_" + key} {...caseTranslation} {...caseProps} />
           )

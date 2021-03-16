@@ -3,42 +3,29 @@
 ** Full License is in the root directory
 */
 
-import Price from "../../app/helpers/Price"
-import CasesList from "./CasesList"
-import { CasePreviewType, CasesListProps } from "../../resources/interfaces/case"
-// import { CasePreviewType } from "./CasePreview"
 // SCSS
 import "../../assets/scss/views/cases-lists.scss"
+// STAFF
+import CasesList from "./CasesList"
+import { CasesListProps } from "../../resources/interfaces/case"
+import { useSelector } from "react-redux"
 
 function CasesLists({ lists }: { lists?: CasesListProps[] }) {
+  const filters = useSelector(state => state.filters)
+
+  function listsFilter(list: CasesListProps): boolean {
+    if (filters.menuChoice && (list.theme !== filters.menuChoice)) {
+      return false
+    }
+
+    return true
+  }
+
   return (
     <div className="cases-lists">
-      {lists?.map(list => <CasesList key={"cases_list_id_" + list.id} {...list} />)}
-      {/* <CasesList
-        title="Летняя серия"
-        desc="Получай дополнительный опыт за открытие весенней коллекции"
-        cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      />
-      <CasesList
-        title="Летняя серия"
-        desc="Получай дополнительный опыт за открытие весенней коллекции"
-        cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      />
-      <CasesList
-        title="Летняя серия"
-        desc="Получай дополнительный опыт за открытие весенней коллекции"
-        cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      />
-      <CasesList
-        title="Летняя серия"
-        desc="Получай дополнительный опыт за открытие весенней коллекции"
-        cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      />
-      <CasesList
-        title="Летняя серия"
-        desc="Получай дополнительный опыт за открытие весенней коллекции"
-        cases={[TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview, TestCasePreview]}
-      /> */}
+      {lists?.filter(listsFilter).map(list => (
+        <CasesList key={"cases_list_id_" + list.id} {...list} />
+      ))}
     </div>
   )
 }

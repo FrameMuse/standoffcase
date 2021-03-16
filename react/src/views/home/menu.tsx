@@ -3,40 +3,40 @@
 ** Full License is in the root directory
 */
 
-import useTranslation from "../../resources/hooks/useTranslation"
-import { RegularObject } from "../../resources/interfaces/Object"
-import { classWithModifiers } from "../../resources/utils"
 // SCSS
+import { useDispatch, useSelector } from "react-redux"
 import "../../assets/scss/views/home-menu.scss"
+// STAFF
+import useTranslation from "../../resources/hooks/useTranslation"
+import { setFilter } from "../../resources/reducers/filters"
+import { classWithModifiers } from "../../resources/utils"
 
 interface MenuProps {
-  themes?: string[]
+  themes: string[]
   defaultTopic: string
 }
 
-export default function Menu({ defaultTopic, themes }: MenuProps) {
-  const translation = useTranslation()
-  const menu = translation.views.home.menu
+export default function Menu({ themes }: MenuProps) {
+  const dispatch = useDispatch()
+  const filters = useSelector(state => state.filters)
+  const { themes: themesTranslation } = useTranslation()
+
   return (
     <div className="home-menu">
       <div className="home-menu__inner">
-        {themes?.map(topic => {
-          const active = defaultTopic === topic ? ["active"] : []
+        {themes.map(topic => {
+          const modifiers: string[] = []
+
+          if (filters.menuChoice === topic) {
+            modifiers.push("active")
+          }
+
           return (
-            <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", active)}>
-              <span className="home-menu__text">{(menu as RegularObject)[topic]}</span>
+            <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", modifiers)} onClick={() => dispatch(setFilter("menuChoice", filters.menuChoice === topic ? null : topic))}>
+              <span className="home-menu__text">{themesTranslation[topic].title}</span>
             </div>
           )
         })}
-        {/* {menuKeys.map(key => {
-          const item = (menu as RegularObject)[key]
-          const active = defaultTopic === key ? ["active"] : []
-          return (
-            <div key={key} className={classWithModifiers("home-menu__item", active)}>
-              <span className="home-menu__text">{item}</span>
-            </div>
-          )
-        })} */}
       </div>
     </div>
   )

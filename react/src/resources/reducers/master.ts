@@ -14,6 +14,7 @@ import localInventory from "./localInventory"
 import errorsStack from "./errors-stack"
 import popup from "./popup"
 import contracts from "./contracts"
+import filters from "./filters"
 
 export const reducers = {
   user,
@@ -26,6 +27,7 @@ export const reducers = {
   localInventory,
   errorsStack,
   contracts,
+  filters,
 }
 
 export default combineReducers(reducers)
