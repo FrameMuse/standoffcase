@@ -19,14 +19,6 @@
   },
   "views": {
     "home": {
-      "menu": {
-        "summer_pack": "Summer pack",
-        "unique_pack": "Unique pack",
-        "custom_pack": "Custom pack",
-        "youtubers_pack": "Youtubers pack",
-        "regular_pack": "Regular pack",
-        "bonus_pack": "Bonus pack"
-      },
       "banners": [
         {
           "title": "Battle pass",
@@ -59,7 +51,6 @@
       "title": "Murder",
       "desc": "penis",
       "image": "/assets/images/case.png"
-
     }
   },
   "battles": {},
