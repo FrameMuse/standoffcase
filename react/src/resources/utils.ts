@@ -15,6 +15,15 @@ export function getBonusImage(id: number) {
     return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
 }
 
+export function getBonusInfo(id: number) {
+    const { bonuses } = Translation.get()
+
+    const image = getBonusImage(id)
+    const title = bonuses[id]
+
+    return [image, title]
+}
+
 export function getCaseImage(id: number) {
     return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
 }
