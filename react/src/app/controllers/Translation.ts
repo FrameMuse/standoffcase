@@ -5,8 +5,16 @@
 
 import TranslationSettings from "../../assets/lang/settings.json"
 import _lang from "../../assets/lang/ru.json" // Must be used as a type
+import { ValueOf } from "../../resources/interfaces/Object"
 
-export type TranslationJSON = typeof _lang
+/**
+ * Loop in object deeply and make it accessible with variables of types: string | number
+ */
+ type P<O extends string | number | object | undefined> = {
+  [K in keyof O]: O[K] extends object ? P<O[K]> & { [x in string | number]: ValueOf<O[K]> } : O[K]
+}
+
+export type TranslationJSON = P<typeof _lang>
 
 class Translation {
   private static cache = new Map()
@@ -30,7 +38,7 @@ class Translation {
       throw new Error("TranslationError: lang is not presented in settings.json")
     }
   }
-  
+
   public static get() {
     return Translation.ResolveAndSave(Translation.lang)
   }
