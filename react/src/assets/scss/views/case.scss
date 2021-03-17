@@ -415,3 +415,42 @@ $case-open-gap: 1.5em;
   padding: 1.5em 0;
   background: rgba($color: #9dc1e6, $alpha: 0.15);
 }
+
+/* Benefits */
+
+.case-benefits {
+  @include indent(0, 0, 2.5em);
+}
+
+.case-benefits__container {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 2.5em;
+  border-bottom: 1px solid color(hr);
+}
+
+.case-benefits__benefit {
+  display: flex;
+  align-items: center;
+
+  padding: 0.5em 0.75em;
+  background: color(Blue-3);
+  border-radius: 0.5em;
+
+  @include row-gap(0.5em);
+}
+
+.case-benefits__circle {
+  @include CaseBenefitCircle(2.5em);
+  margin-right: 0.5em;
+}
+
+.case-benefits__symbol {
+  @include font($weight: 500);
+}
+
+.case-benefits__desc {
+  @include font(1.25em, 500) {
+    color: color(Blue-2);
+  }
+}

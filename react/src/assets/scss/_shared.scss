@@ -126,3 +126,24 @@
   transform: translate3d(0,0,0);
   will-change: #{$tag};
 }
+
+// -----------------
+
+@mixin CaseBenefitCircle($size) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include Image($size) {
+    background: color(Blue-2);
+    border-radius: 100%;
+
+    &--green {
+      background: color(Green-2);
+    }
+
+    &--orange {
+      background: color(Orange-2);
+    }
+  }
+}

@@ -9,8 +9,10 @@ export interface CasePreviewType {
   id: number
   title: string
   image: string
-  price: Price
-  oldPrice: Price
+  cashback: number
+  is_bonus: number // Boolean
+  is_cashback: number // Boolean
+
   free: { count: number } | null
 }
 
