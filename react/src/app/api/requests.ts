@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { CasesListProps } from "../../resources/interfaces/case"
+import { CaseOpenState, CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
 import { PaginationType } from "../../resources/interfaces/Object"
 import { User } from "../../resources/interfaces/user"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
@@ -42,7 +42,8 @@ export interface GetCasePageRequest {
 export interface GetCasesRequest {
   themes: string[]
   lists: CasesListProps[]
-} 
+  bonusCase: CasePreviewProps
+}
 
 export interface getInventoryRequest {
   items: PaginationType<Drop[]>

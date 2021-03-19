@@ -7,12 +7,22 @@
 import "../../assets/scss/views/cases-lists.scss"
 // STAFF
 import CasesList from "./CasesList"
-import { CasesListProps } from "../../resources/interfaces/case"
+import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
 import { useSelector } from "react-redux"
+import { getRandomNumber } from "../../resources/utils"
 
-function CasesLists({ lists }: { lists?: CasesListProps[] }) {
+interface CasesListsProps {
+  lists: CasesListProps[]
+  bonusCase: CasePreviewProps
+}
+
+function CasesLists(props: CasesListsProps) {
   const filters = useSelector(state => state.filters)
 
+  /**
+   * + Predicate for filter function
+   * + Should filter themes that is chosen
+   */
   function listsFilter(list: CasesListProps): boolean {
     if (filters.menuChoice && (list.theme !== filters.menuChoice)) {
       return false
@@ -21,10 +31,32 @@ function CasesLists({ lists }: { lists?: CasesListProps[] }) {
     return true
   }
 
+  const randomNumber1 = getRandomNumber(0, props.lists.length) // Should generate a number for all lists to fit at least one
+
+  /**
+   * Add bonus case at a random place in a random list
+   */
+  function AddBonusToArray(listArray: CasesListProps["cases"], listIndex: number): CasesListProps["cases"] {
+
+    // Check if this list fit
+    if (listIndex !== randomNumber1) {
+      return listArray
+    }
+
+    // Then place item in the array 
+
+    const randomNumber2 = getRandomNumber(0, listArray.length)
+
+    const arrayChunk1 = listArray.slice(0, randomNumber2)
+    const arrayChunk2 = listArray.slice(randomNumber2, -1)
+
+    return [...arrayChunk1, props.bonusCase, ...arrayChunk2]
+  }
+
   return (
     <div className="cases-lists">
-      {lists?.filter(listsFilter).map(list => (
-        <CasesList key={"cases_list_id_" + list.id} {...list} />
+      {props.lists.filter(listsFilter).map((list, index) => (
+        <CasesList key={"cases_list_id_" + list.id} {...list} cases={AddBonusToArray(list.cases, index)} />
       ))}
     </div>
   )
