@@ -3,14 +3,11 @@
 ** Full License is in the root directory
 */
 
-import { WeaponProps } from "../interfaces/weapon"
+import { LiveFeedElementProps } from "../../views/header/live_feed"
 
 type Action = { type: string, payload: typeof initState }
 
-const initState: Array<{
-  id: number
-  item: WeaponProps
-}> = []
+const initState: Array<LiveFeedElementProps> = []
 
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {

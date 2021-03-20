@@ -26,21 +26,21 @@ export default function ErrorsStack() {
 export interface ErrorsStackErrorProps {
   id: number
   text: string
-  type?: string
+  type?: "error"
 }
 
 function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
   const dispatch = useDispatch()
-  const RemoveError = () => dispatch({
-    type: "ERRORS_STACK/REMOVE",
+  const RemoveNotify = () => dispatch({
+    type: "NOTIFY_STACK/REMOVE",
     payload: {
       id
     }
   })
   return (
-    <div className={classWithModifiers("errors-stack__error", [type])}>
-      <span className="errors-stack__text">Произогла ошибка: <em className="color-yellow">{text}</em></span>
-      <div className="errors-stack__bar" onAnimationEnd={RemoveError} />
+    <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
+      <span className="errors-stack__text">{type === "error" && "Произошла ошибка:"} {text}</span>
+      <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
   )
 }

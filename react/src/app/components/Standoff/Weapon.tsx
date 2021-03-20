@@ -3,9 +3,7 @@
 ** Full License is in the root directory
 */
 
-import Price from '../../helpers/Price'
 import Button from '../UI/Button'
-import ButtonTool from '../UI/ButtonTool'
 import { memo, PureComponent } from 'react'
 import { WeaponParams, WeaponProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
@@ -15,7 +13,9 @@ import '../../../assets/scss/components/weapon.scss'
 // SVG
 import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 import { ClientAPI } from '../../api/client'
-import { fetchBattleCreate, fetchWithdrawItem } from '../../api/actions'
+import { fetchWithdrawCreate } from '../../api/actions'
+import Popup from '../../controllers/Popup'
+import WithdrawPopup, { Skin } from '../popup/common/WithdrawPopup'
 // import SvgUse from '../formatting/svg'
 const SVGTriangle = memo(TriangleSVG)
 
@@ -40,12 +40,17 @@ class Weapon extends PureComponent<WeaponProps & WeaponParams> {
   requestWithdraw() {
 
     const promise = new Promise<boolean>(resolve => {
-      ClientAPI
-        .query(fetchWithdrawItem(this.props.id))
-        .then(({ payload }) => {
-          const success = payload?.success || false
-          resolve(success)
-        })
+      Popup.open(WithdrawPopup, {
+        weapon: this.props,
+        onSubmit: (skin: Skin, randomPrice: number) => {
+          ClientAPI
+            .query(fetchWithdrawCreate(this.props.id, skin.weapon.id, randomPrice))
+            .then(({ payload }) => {
+              const success = payload?.success || false
+              resolve(success)
+            })
+        }
+      })
     })
 
     this.props.onWithdraw && this.props.onWithdraw(this.props, promise)

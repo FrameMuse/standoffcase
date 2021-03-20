@@ -72,10 +72,8 @@ export interface BattleCase {
   battles_count: number
 }
 
-function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
+export function useBattleConnection() {
   const history = useHistory()
-  const translation = useTranslation()
-  const cases = translation.cases as any
 
   function CreateBattle(caseId: number) {
     ClientAPI
@@ -88,6 +86,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
         history.push("/battles/playing", payload)
       })
   }
+
   function JoinBattle(id: number) {
     ClientAPI
       .query(fetchBattleJoin(id))
@@ -101,6 +100,17 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
         history.push("/battles/playing", payload)
       })
   }
+
+  return {
+    CreateBattle,
+    JoinBattle
+  }
+}
+
+function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
+  const { CreateBattle, JoinBattle } = useBattleConnection()
+  const translation = useTranslation()
+  const cases = translation.cases as any
 
   return (
     <Table thead="Кейс, Активные комнаты, Стоимость, Действие">

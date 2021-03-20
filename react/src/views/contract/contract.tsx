@@ -3,41 +3,51 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "../../assets/scss/views/contract.scss"
+// STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import RaritySelector from "../../app/components/Standoff/RaritySelector"
 import Button from "../../app/components/UI/Button"
 import Weapon from "../../app/components/Standoff/Weapon"
 import { getUserInventory, postCreateContract } from "../../app/api/actions"
-import { Drop} from "../../resources/interfaces/weapon"
+import { Drop } from "../../resources/interfaces/weapon"
 import { useState } from "react"
 import { ClientAPI } from "../../app/api/client"
 import If from "../../app/components/UI/If"
-// SCSS
-import "../../assets/scss/views/contract.scss"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
 import Skeleton from "../../app/skeletons/skeleton"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers } from "../../resources/utils"
 import FinalDrop from "../case/FinalDrop"
 import { CreateContractRequest } from "../../app/api/requests"
 import Standoff from "../../app/controllers/Standoff"
 
 function useSlots() {
-  const [slots, setSlots] = useState<Drop[]>([])
+  const dispatch = useDispatch()
+  const slots = useSelector(state => state.contracts)
 
   function add(drop: Drop) {
-    if (slots.length < 8) {
-      setSlots(state => [...state, drop])
-    }
+    dispatch({
+      type: "CONTRACT/ADD",
+      payload: [drop]
+    })
   }
 
   function remove(drop: Drop) {
-    setSlots(state => state.filter(slot => slot.id !== drop.id))
+    dispatch({
+      type: "CONTRACT/REMOVE",
+      payload: [drop]
+    })
   }
 
-  return { slots, setSlots, add, remove }
+  function clear() {
+    dispatch({ type: "CONTRACT/CLEAR", })
+  }
+
+  return { slots, add, remove, clear }
 }
 
 export default function Contract() {
@@ -47,8 +57,8 @@ export default function Contract() {
   const [drops, setDrops] = useState<Drop[]>([])
   const [session, setSession] = useState(0)
   const [payload, setPayload] = useState<CreateContractRequest>()
-  const { slots, setSlots, add, remove } = useSlots()
-  
+  const { slots, add, remove, clear } = useSlots()
+
   const DropPrice = slots.reduce((result, slot) => result + slot.item.price, 0)
 
   function createContract() {
@@ -59,10 +69,10 @@ export default function Contract() {
       .then(({ error, payload }) => {
         if (error || !payload) return
 
-        setSession( s => s + 1 )
-        setSlots([])
-        setDrops(drops => drops.filter(drop => !ids.includes(drop.id)))
-        setDrops(drops => [payload, ...drops])
+        setSession(session + 1)
+        clear()
+        setDrops(drops.filter(drop => !ids.includes(drop.id)))
+        setDrops([payload, ...drops])
         setStatus("finished")
         setPayload(payload)
       })

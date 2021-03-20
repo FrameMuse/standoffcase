@@ -28,6 +28,14 @@
   @content;
 }
 
+@mixin fontGradient {
+  @content;
+  background-clip: text;
+  // text-fill-color: transparent;
+  // -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 @mixin display($display, $content, $align: null, $justify: null) {
   display: $display;
   @if ($align == $justify) {
@@ -111,7 +119,19 @@
   overflow: hidden;
 }
 
+// Gap
+
+@mixin row-gap($gap) {
+  &:not(:first-child) {
+    margin-left: $gap;
+  }
+}
+
 // Color
+
+@mixin DarkFilter {
+  filter: opacity(0.75) brightness(20%) contrast(80%) sepia(1) hue-rotate(150deg) saturate(100%);
+}
 
 @function color($color) {
   @return var(--hsl- + $color);

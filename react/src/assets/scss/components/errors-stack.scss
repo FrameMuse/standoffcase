@@ -9,6 +9,7 @@
   position: fixed;
   top: 5em;
   left: calc(50% - 20em);
+  z-index: 20;
 }
 
 .errors-stack__inner {
@@ -26,6 +27,15 @@
   background: color(Blue-2);
   border-radius: 0.5em 0.5em 0.25em 0.25em;
   overflow: hidden;
+  cursor: pointer;
+
+  &--error {
+    background: color(Red-2);
+
+    .errors-stack__text {
+      color: color(White);
+    }
+  }
 }
 
 .errors-stack__text {

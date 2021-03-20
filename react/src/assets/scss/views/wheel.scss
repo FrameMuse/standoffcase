@@ -8,7 +8,6 @@
 .wheel-page {
   @include indent(3.5em 0, 2.5em);
   background: #15191f url("../../images/bg/wheel.png") top/cover;
-  background-position-y: 35%;
   border-top: 1px solid color(hr);
 }
 
@@ -32,6 +31,13 @@
   display: grid;
   justify-items: center;
   margin-top: 2.5em;
+}
+
+.wheel-inventory {
+  @include indent;
+  @include grid(2em, $columns: repeat(auto-fit, 20em)) {
+    justify-items: baseline;
+  }
 }
 
 // Wheel Site
@@ -60,13 +66,15 @@ $wheelSiteSize: 75em;
   }
 }
 
+
+
 .wheel-site__podium {
   display: block;
   width: inherit;
   // z-index: 2;
 }
 
-.wheel-site__inner {
+.wheel-site__inner, .wheel-bonuses {
   position: absolute;
   top: 0;
   left: 0;
@@ -115,25 +123,68 @@ $wheelSiteSize: 75em;
     }
   }
 
-  &--1 {
+  &:nth-child(2) {
     left: 30.5%;
   }
 
-  &--2 {
+  &:nth-child(3) {
     right: 8.8%;
   }
 
-  &--3 {
+  &:nth-child(4) {
     right: 8.8%;
     bottom: 26%;
   }
 
-  &--4 {
+  &:nth-child(5) {
     right: 30.5%;
     bottom: 26%;
   }
 
-  &--5 {
+  &:nth-child(6) {
     bottom: 26%;
+  }
+}
+
+/* Bonuses */
+
+.wheel-bonuses {
+  z-index: 2;
+}
+
+.wheel-bonuses__bonus {
+  position: absolute;
+
+  width: 12em;
+  height: 7em;
+  object-fit: contain;
+
+  &:nth-child(1) {
+    top: 13%;
+    left: 20%;
+  }
+
+  &:nth-child(2) {
+    left: 41.5%;
+  }
+
+  &:nth-child(3) {
+    top: 13%;
+    right: 20%;
+  }
+
+  &:nth-child(4) {
+    right: 20%;
+    bottom: 35%;
+  }
+
+  &:nth-child(5) {
+    right: 41.5%;
+    bottom: 28%;
+  }
+
+  &:nth-child(6) {
+    left: 20%;
+    bottom: 35%;
   }
 }

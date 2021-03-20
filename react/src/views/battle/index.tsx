@@ -5,6 +5,7 @@
 
 import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
+import BonusLevel from "../../app/components/other/BonusLevel"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import WeaponsList from "../../app/components/Standoff/WeaponsList"
 import useTranslation from "../../resources/hooks/useTranslation"
@@ -31,6 +32,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
               {caseTranslation?.title || "Unknown"}
             </Article>
             <Battle {...payload} />
+            <BonusLevel />
             <div className="battle-inventory">
               <Article type="center" title="Ты можешь получить" />
               <div className="case-inventory__container">

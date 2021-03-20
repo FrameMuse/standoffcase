@@ -22,6 +22,11 @@
     --hsl-Red-1: hsl(var(--hue-Red), 65%, 50%);
     --hsl-Red-2: hsl(var(--hue-Red), 50%, 50%);
     --hsl-Red-3: hsl(var(--hue-Red), 35%, 35%);
+    /* Orange */
+    --hue-Orange: 25;
+    --hsl-Orange-1: hsl(var(--hue-Orange), 90%, 60%);
+    --hsl-Orange-2: hsl(var(--hue-Orange), 75%, 50%);
+    --hsl-Orange-3: hsl(var(--hue-Orange), 35%, 35%);
     /* White */
     --hue-White: 255;
     --hsl-White: hsl(var(--hue-White), 0%, 100%);

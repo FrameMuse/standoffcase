@@ -15,6 +15,7 @@ import ButtonTool from "../../app/components/UI/ButtonTool";
 import Skeleton from "../../app/skeletons/skeleton";
 import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import { User } from "../../resources/interfaces/user";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
   // import contract from "../contract";
 
 export default function Contracts({ user }: { user: User }) {
@@ -23,7 +24,7 @@ export default function Contracts({ user }: { user: User }) {
   return (
     <BranchSection>
       <BranchHeader title="Контракты" desc={payload?.total ? payload.total + " созданных контракта" : <Skeleton width="15em" />}>
-        <Button onClick={() => history.push("/contract")}>Новый контракт</Button>
+        <Button onClick={() => BrowserHistory.push("/contract")}>Новый контракт</Button>
       </BranchHeader>
       <BranchContainer>
         <div className="contract-container">

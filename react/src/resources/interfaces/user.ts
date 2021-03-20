@@ -7,7 +7,11 @@ export interface UserEnhancments {
   getFullName(): string
   getStandoffPhoto(): string
   getLevelProgress(): number
+}
 
+export interface LevelInfo {
+  exp: number
+  lvl: number
 }
 
 export interface Person {
@@ -35,14 +39,22 @@ export interface GameStats {
   battles_draw: number
 }
 
+export interface VKStats {
+  vkgroup: number
+  vksms: number
+}
+
+export interface OtherGeneralInfo {
+  wheel_type: number
+  wheelCount: number
+}
+
 export interface Client {
   authed: boolean
   balance: number
   bonus_balance: number
   access_level: "default" | "admin" | "moderator"
-  exp: number
-  lvl: number
   standoff_photo: string | null
 }
 
-export interface User extends Person, Client, UserEnhancments, ReferalInfo, GameStats {}
+export interface User extends Person, LevelInfo, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo {}

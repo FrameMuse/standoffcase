@@ -13,3 +13,23 @@
 .icon--double-arrow {
   @include icon("double-arrow");
 }
+
+.icon--vk {
+  @include icon("vk");
+}
+
+.icon--tg {
+  @include icon("tg");
+}
+
+.icon--inst {
+  @include icon("inst");
+}
+
+.icon--steam {
+  @include icon("steam");
+}
+
+.icon--yt {
+  @include icon("yt");
+}

@@ -43,3 +43,13 @@
   margin-top: 1.5em;
   margin-bottom: auto;
 }
+
+//// Faq
+
+.faq-container {
+  margin-bottom: 10em;
+}
+
+.faq-container__container {
+  @include indent;
+}

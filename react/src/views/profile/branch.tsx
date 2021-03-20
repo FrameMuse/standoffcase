@@ -10,11 +10,14 @@ import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSid
 import ButtonTool from "../../app/components/UI/ButtonTool";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
 import Battles from "./battles";
+import Bonuses from "./bonuses";
 import Contracts from "./contracts";
 import Deposits from "./deposits";
 // Pages
 import Inventory from "./inventory";
+import Referal from "./referal";
 import Settings from "./settings";
 import Upgrades from "./upgrades";
 // SCCS
@@ -28,7 +31,7 @@ export default function ProfileBranch() {
       <BrowserRouter basename="/profile">
         <BranchSidebar>
           <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Баланс:">
-            <ButtonTool padding="1.5em 2.5em" color="green">Пополнить баланс</ButtonTool>
+            <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </BranchHeader>
           <ProfileContext.Consumer>
             {({ payload }) => (
@@ -37,7 +40,7 @@ export default function ProfileBranch() {
                   <BranchLink to="/" status={payload?.items}>Предметы</BranchLink>
                   <BranchLink to="contracts" status={payload?.rewards?.contracts}>Контракты</BranchLink>
                   <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>Сражения</BranchLink>
-                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.win || 0)}>Апгрейды</BranchLink>
+                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>Апгрейды</BranchLink>
                   <BranchLink to="bonuses">Бонусы</BranchLink>
                   <BranchLink to="deposits">История пополнений</BranchLink>
                   <BranchLink to="withdraws">История выводов</BranchLink>
@@ -62,7 +65,9 @@ export default function ProfileBranch() {
           <Route exact path="/battles" render={() => <Battles />} />
           <Route exact path="/upgrades" render={() => <Upgrades />} />
           <Route exact path="/deposits" render={() => <Deposits />} />
+          <Route exact path="/bonuses" render={() => <Bonuses />} />
           <Route exact path="/settings" render={() => <Settings />} />
+          <Route exact path="/referal" render={() => <Referal />} />
         </Switch>
       </BrowserRouter>
     </Branch>

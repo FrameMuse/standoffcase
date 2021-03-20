@@ -10,8 +10,7 @@ import "../assets/scss/icons.scss";
 // STAFF
 import React, { StrictMode, Suspense } from "react";
 import { Provider } from "react-redux";
-import { BrowserRouter } from "react-router-dom"
-import combinedReducers from "../resources/reducers/master";
+import { Router as BrowserRouter } from "react-router-dom"
 import WebStore from "../resources/stores/store";
 import Enhancments from "./Enhancments";
 import { ClientContextProvider } from "react-fetching-library";
@@ -20,28 +19,20 @@ import Preload from "./Preload";
 import Loader from "./components/other/Loader";
 import MiniWheel from "./components/other/MiniWheel";
 import ErrorsStack from "./components/other/ErrorsStack";
+import BrowserHistory from "../resources/stores/BrowserHistory";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
-// const Preload = React.lazy(() => import("./Preload"))
-const PopupModal = React.lazy(() => import("../views/PopupModal"))
-
-// Store
-const store = WebStore.create(combinedReducers)
-
-declare module "react-redux" {
-  type DefaultReducers = ReturnType<typeof combinedReducers>
-  interface DefaultRootState extends DefaultReducers {}
-}
+const PopupProvider = React.lazy(() => import("./components/popup/PopupProvider"))
 
 export default function App() {
   return (
     <StrictMode>
       <ClientContextProvider client={ClientAPI}>
         <Preload>
-          <Provider store={store}>
-            <BrowserRouter>
+          <Provider store={WebStore.store}>
+            <BrowserRouter history={BrowserHistory}>
               <Enhancments />
               <StandoffCase />
             </BrowserRouter>
@@ -61,7 +52,7 @@ function StandoffCase() {
       </main>
       <Footer />
       <MiniWheel />
-      <PopupModal />
+      <PopupProvider />
       <ErrorsStack />
     </Suspense>
   )

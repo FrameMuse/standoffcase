@@ -5,13 +5,16 @@
 
 import TranslationSettings from "../../assets/lang/settings.json"
 import _lang from "../../assets/lang/ru.json" // Must be used as a type
+import { ValueOf } from "../../resources/interfaces/Object"
 
-// type TranslationJSON = {
-//   lang: string,
-//   langCode: Uppercase<string>
-// }
+/**
+ * Loop in object deeply and make it accessible with variables of types: string | number
+ */
+ type P<O extends string | number | object | undefined> = {
+  [K in keyof O]: O[K] extends object ? P<O[K]> & { [x in string | number]: ValueOf<O[K]> } : O[K]
+}
 
-export type TranslationJSON = typeof _lang
+export type TranslationJSON = P<typeof _lang>
 
 class Translation {
   private static cache = new Map()
@@ -35,9 +38,8 @@ class Translation {
       throw new Error("TranslationError: lang is not presented in settings.json")
     }
   }
-  
+
   public static get() {
-    // Resolve currrent language, save and return
     return Translation.ResolveAndSave(Translation.lang)
   }
 
@@ -46,14 +48,12 @@ class Translation {
   }
 
   public static ResolveAndSave(lang: Lowercase<string>): TranslationJSON {
-    // If has not cache
     if (!Translation.cache.has(lang)) {
-      // Save language
-      Translation.lang = lang
-      // Require lang, cache it
       Translation.cache.set(lang, Translation.require(lang))
     }
-    // Return from cache
+
+    Translation.lang = lang
+
     return Translation.cache.get(lang)
   }
 }

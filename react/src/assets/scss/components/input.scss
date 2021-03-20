@@ -40,6 +40,11 @@
 .input__input {
   @include font(1.25em, 600);
   color: #445868;
+  color: white;
+
+  &::placeholder {
+    color: #445868;
+  }
 
   &--white {
     color: color(White);

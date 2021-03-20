@@ -27,7 +27,7 @@ function TopPlace({ user, place }: TopPlaceProps) {
         <div className="top-place__bg">
           <SVGBG color="currentColor" />
         </div>
-        <img src={user.photo} alt="user's avatar" className="top-place__image" />
+        <img src={user.photo} alt="avatar" className="top-place__image" />
       </div>
       <div className="top-place__user">
         <div className="top-place__name">{user.firstname} {user.lastname}</div>

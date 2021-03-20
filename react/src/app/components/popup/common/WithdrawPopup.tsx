@@ -1,0 +1,86 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+// IMAGES
+import Snayper from "../../../../assets/images/snayper.png"
+// STAFF
+import { useState } from "react";
+import { Article } from "../../formatting/article";
+import Button from "../../UI/Button";
+import Selector from "../../UI/Selector";
+import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
+import { fetchWithdrawItems } from "../../../api/actions";
+import { WeaponProps } from "../../../../resources/interfaces/weapon";
+import Error from "../../other/Error";
+import Skeleton from "../../../skeletons/skeleton";
+import { LocalPopup } from "../../../controllers/Popup";
+import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
+
+export class Skin {
+  weapon: WeaponProps
+  constructor(weapon: WeaponProps) {
+    this.weapon = weapon
+  }
+  toString() {
+    return [this.weapon.name, " ", this.weapon.subname, <span className="green-color"> {" > "} {this.weapon.price.toPrice()}</span>]
+  }
+}
+
+
+const getRandomFloat = () => Math.random()
+
+export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (skin: Skin, randomPrice: number) => void } & LocalPopup) {
+  const [randomPrice] = useState(getRandomFloat())
+  const [skin, setSkin] = useState<Skin>()
+  const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
+  // const { payload: } = useCacheQuery(fetchWithdrawCreate(props.id, props.item_id))
+  if (error) {
+    return <Error text="An error occured" />
+  }
+  return (
+    <div className="withdraw">
+      <div className="withdraw__inner">
+        <div className="withdraw__content">
+          <Article prefix="withdraw-article" title="Вывод предмета">
+            <em>Для вывода предмета в виде голды необходимо:</em>
+          </Article>
+          <div className="withdraw__section">
+            <BulletPointsContainer>
+              <p title="Установить одинаковые аватарки">
+                В профиле на сайте и  в игре Standoff 2.
+              </p>
+              <p title="Выбрать любой скин">
+                Из списка ниже и выставить его на продажу
+                на рынок по цене <span className="yellow-color">{((skin?.weapon?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас 
+                нет ни одного из представленных
+                предметов, рекомендуем приобрести
+                его на рынке Standoff 2.
+              </p>
+            </BulletPointsContainer>
+          </div>
+          <div className="withdraw__section">
+            <div className="withdraw-selector">
+              <div className="withdraw-selector__title">Выбрать любой скин</div>
+              <div className="withdraw-selector__selector">
+                {loading && <Skeleton width="25em" height="2em" />}
+                {!loading && skins && (
+                  // @ts-ignore
+                  <Selector type="list" options={skins.filter(skin => skin.price <= props.weapon.price).sort((skinA, skinB) => skinA.price + skinB.price).map(skin => new Skin(skin))} onSelect={setSkin} />
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="withdraw__section">
+            <Button className="withdraw__button" onClick={() => skin && props.onSubmit(skin, randomPrice)}>Я конечно всё понял</Button>
+            <Button className="withdraw__button" onClick={() => props.thisResolve()}>Resolve</Button>
+          </div>
+        </div>
+      </div>
+      <div className="withdraw-sidebar">
+        <img src={Snayper} alt="Snayperman" className="withdraw-sidebar__snayper"/>
+      </div>
+    </div>
+  )
+}

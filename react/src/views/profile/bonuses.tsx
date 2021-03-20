@@ -3,37 +3,32 @@
 ** Full License is in the root directory
 */
 
+// STAFF
 import { useSelector } from "react-redux"
-import { useHistory } from "react-router-dom"
-import { ProfileContext } from "."
-import { fetchBattles } from "../../app/api/actions"
+import { fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
-import BattleBox from "../../app/components/Standoff/BattleBox"
 import Button from "../../app/components/UI/Button"
-import Skeleton from "../../app/skeletons/skeleton"
-import { WeaponProps } from "../../resources/interfaces/weapon"
+import { BonusBox } from "../../app/components/Standoff/BonusBox"
 
 export default function Bonuses() {
   const user = useSelector(state => state.user)
-  const history = useHistory()
-  return null
-  // return (
-  //   <BranchSection>
-  //     <BranchHeader title="Сражения" desc={123 ? <Skeleton width="15em" /> : "Вы участвовали в " + ((stats?.rewards?.battles.win || 0) + (stats?.rewards?.battles.lose || 0)) + " сражениях"}>
-  //       <Button onClick={() => history.push("/battles")}>Новое сражение</Button>
-  //     </BranchHeader>
-  //     <QueryWithCover action={fetchBattles(user.id)}>
-  //       {({ payload }) => (
-  //         <BranchContainer>
-  //           <div className="battles-container">
-  //             {payload.data.map((battle, index) => (
-  //               <BattleBox key={"battle_" + index} {...battle} />
-  //             ))}
-  //           </div>
-  //         </BranchContainer>
-  //       )}
-  //     </QueryWithCover>
-  //   </BranchSection>
-  // )
+  return (
+    <BranchSection>
+      <BranchHeader title="Сражения" desc={"Гражданин, Вы имеете при себе " + 3 + " бонуса"}>
+        <Button>Получить бонус</Button>
+      </BranchHeader>
+      <BranchContainer>
+        <QueryWithCover action={fetchUserBonuses(user.id)}>
+          {({ payload }) => (
+            <div className="bonuses-container">
+              {payload.data.map((bonus, index) => (
+                <BonusBox id={bonus.item_id} key={"bonus_box_" + index} />
+              ))}
+            </div>
+          )}
+        </QueryWithCover>
+      </BranchContainer>
+    </BranchSection>
+  )
 }

@@ -48,6 +48,8 @@ export default function Enhancments() {
     history.listen((location) => {      
       if (!location) return null
       if (location.pathname !== prevLocation.pathname) {
+        // console.log(location);
+        
         window.scrollTo(0, 0)
       }
 
@@ -86,7 +88,7 @@ const log = console.log
 
 console.log = function (...args: any) {
   if (process.env.NODE_ENV === "development") {
-    log(...args)
+    log.apply(this, args)
   }
 }
 

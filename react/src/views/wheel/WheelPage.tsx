@@ -3,15 +3,20 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent } from "react"
-import { classWithModifiers, easeInOutQuad } from "../../resources/utils"
-import ButtonTool from "../../app/components/UI/ButtonTool"
-// SCSS
-import "../../assets/scss/views/wheel.scss"
 // Wheel Images
 import WheelPodium from "../../assets/images/podium.png"
+// SVG
 import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangle-top.svg"
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
+// STAFF
+import { PureComponent } from "react"
+import { classWithModifiers, getBonusImage } from "../../resources/utils"
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import { WheelContext } from "./WheelContext"
+import { ClientAPI } from "../../app/api/client"
+import { fetchWheelSpin } from "../../app/api/actions"
+import Popup from "../../app/controllers/Popup"
+import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 
 type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -21,76 +26,17 @@ interface WheelPagePoprs {
 
 interface WheelPageState {
   status: WheelPageStatus
-  duration: number
-  increment: number
+  winBonusId: number | null
   currentInterTriangle: number | null
 }
 
-class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
+abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
+  abstract run(): void
+  abstract reset(): void
 
-  initialState: WheelPageState = {
-    status: "waiting",
-    duration: 5000, // Mileseconds,
-    increment: 50, // Increment Step
-    currentInterTriangle: null
-  }
+  static contextType = WheelContext
 
-  constructor(props: any) {
-    super(props)
-
-    this.state = {
-      ...this.state,
-      ...this.initialState
-    }
-  }
-
-  setStatus(status: WheelPageStatus) {
-    this.setState({ status })
-  }
-
-  reset() {
-    this.setState(this.initialState)
-  }
-
-  run() {
-    this.setStatus("running")
-    this.animateWheelSite(() => {
-      this.nextTriangle()
-    }).then(() => {
-      this.setStatus("finished")
-    })
-  }
-
-  nextTriangle() {
-    let currentInterTriangle = this.state.currentInterTriangle || 0
-
-    if (currentInterTriangle > 4) {
-      currentInterTriangle = 0
-    } else {
-      currentInterTriangle++
-    }
-
-    this.setState({ currentInterTriangle })
-  }
-
-  animateWheelSite(callback: () => void) {
-    return new Promise<void>((resolve => {
-      const { duration, increment } = this.state
-      let currentTime = 0
-
-      function animate() {
-        if (currentTime < duration) {
-          currentTime += easeInOutQuad(currentTime, 0, increment, duration) + increment
-          setTimeout(animate, increment)
-          callback()
-        } else {
-          resolve()
-        }
-      }
-
-      animate()
-    }))
-  }
+  context!: React.ContextType<typeof WheelContext>
 
   render() {
     const { status } = this.state
@@ -104,14 +50,15 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
           children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
         />
         <div className="wheel-site">
-        <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
-          {this.renderWheelSite()}
+          <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
+          {this.renderSite()}
+          {this.renderBonuses()}
         </div>
       </div>
     )
   }
 
-  renderWheelSite() {
+  renderSite() {
     const { status, currentInterTriangle } = this.state
     const layout = [
       SVGTriangleTop,
@@ -126,7 +73,7 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
         {layout.map((SVGTriangle, index) => {
           const modifiers: Array<string | number> = []
 
-          modifiers.push(index)
+          // modifiers.push(index)
 
           if (currentInterTriangle === index) {
             if (status === "finished") {
@@ -142,6 +89,121 @@ class WheelPage extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
         })}
       </div>
     )
+  }
+  renderBonuses() {
+    const bonuses = this.context?.payload || []
+    return (
+      <div className="wheel-bonuses">
+        {bonuses.map((bonusId, index) => (
+          <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
+        ))}
+      </div>
+    )
+  }
+}
+
+class WheelPage extends WheelTemplate {
+
+  initialState: WheelPageState = {
+    status: "waiting",
+    winBonusId: null,
+    currentInterTriangle: null
+  }
+
+  settings = {
+    iterations: 6 * 25,
+    baseDelay: 150,
+    cubicBezier: [0.5, 0, 0, 1],
+  }
+
+  constructor(props: any) {
+    super(props)
+
+    this.state = {
+      ...this.state,
+      ...this.initialState
+    }
+  }
+  
+  componentDidUpdate() {
+    if (this.state.status === "finished") {
+      Popup.open(WheelBonusPopup, { id: this.state.winBonusId })
+    }
+  }
+
+  get items() {
+    return this.context?.payload || []
+  }
+
+  get indexOfWinBonus() {
+    if (!this.state.winBonusId) {
+      throw new Error("winBonusId is null")
+    }
+    return this.items.indexOf(this.state.winBonusId)
+  }
+
+  setStatus(status: WheelPageStatus) {
+    this.setState({ status })
+  }
+
+  reset() {
+    this.setState(this.initialState)
+    this.context?.reload()
+  }
+
+  run() {
+    ClientAPI
+      .query(fetchWheelSpin(1))
+      .then(({ error, payload }) => {
+        if (error || !payload) return
+
+        this.setState({
+          status: "running",
+          winBonusId: payload.id
+        })
+        this.animateWheelSite(() => {
+          this.nextTriangle()
+        }).then(() => {
+          this.setStatus("finished")
+        })
+      })
+  }
+
+  nextTriangle() {
+    let currentInterTriangle = this.state.currentInterTriangle || 0
+
+    if (currentInterTriangle > 4) {
+      currentInterTriangle = 0
+    } else {
+      currentInterTriangle++
+    }
+
+    this.setState({ currentInterTriangle })
+  }
+
+  animateWheelSite(callback: (iteration: number) => void) {
+    // const ease = (t: number) => (1 + Math.sin(Math.PI*(2*t - 1))) / 2
+    // const ease = (t: number) => 3*t**2 - 2*t**3
+    // const ease = (t: number, ...[a, c, b, d]: number[]) => a*t**3 + b*t**2 + c*t + d
+    // const ease = (t: number) => 1/t
+    const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
+    return new Promise<void>((resolve => {
+      const { iterations: baseIterations, baseDelay, cubicBezier } = this.settings
+      const iterations = baseIterations + this.indexOfWinBonus
+      let iteration = 0
+
+      function animate() {
+        if (iteration < iterations) {
+          const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
+          setTimeout(animate, delay)
+          callback(iteration++)
+        } else {
+          resolve()
+        }
+      }
+
+      animate()
+    }))
   }
 }
 

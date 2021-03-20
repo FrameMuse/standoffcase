@@ -3,25 +3,35 @@
 ** Full License is in the root directory
 */
 
-import { PriceRange } from '../../app/helpers/PriceRange'
-import Input from '../../app/components/UI/Input'
-import Selector from '../../app/components/UI/Selector'
-import Checkbox from '../../app/components/UI/Checkbox'
-import useTranslation from '../../resources/hooks/useTranslation'
 // SCSS
 import '../../assets/scss/views/filters.scss'
 // SVG
 import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
+// STAFF
+import { PriceRange } from '../../app/helpers/PriceRange'
+import Input from '../../app/components/UI/Input'
+import Selector from '../../app/components/UI/Selector'
+import useTranslation from '../../resources/hooks/useTranslation'
+import { useDispatch, useSelector } from 'react-redux'
+import { setFilter } from '../../resources/reducers/filters'
 
 function Filters() {
+  const dispatch = useDispatch()
+  const filters = useSelector(state => state.filters)
   const { views } = useTranslation()
   return (
     <div className="filters">
       <div className="filters__inner">
-        <Input icon={<SVGSearch />} className="filters__filter" placeholder={views.home.filters.search} />
-        <Selector
+        <Input
+          icon={<SVGSearch />}
           className="filters__filter"
-          defaultOption={2}
+          value={filters.search}
+          onChange={event => dispatch(setFilter("search", event.target.value))}
+          placeholder={views.home.filters.search} />
+        <Selector
+          nulish
+          className="filters__filter"
+          onSelect={option => dispatch(setFilter("fromToRange", option))}
           options={[
             new PriceRange(1, 19),
             new PriceRange(20, 49),
@@ -29,10 +39,10 @@ function Filters() {
             new PriceRange(100)
           ]}
         />
-        <Checkbox
+        {/* <Checkbox
           className="filters__filter"
           label={views.home.filters.checkbox}
-        />
+        /> */}
       </div>
     </div>
   )

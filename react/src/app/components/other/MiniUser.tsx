@@ -9,11 +9,11 @@ import "../../../assets/scss/components/mini-user.scss"
 import React from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { User } from '../../../resources/interfaces/user'
+import { LevelInfo, Person } from '../../../resources/interfaces/user'
 import { classWithModifiers } from '../../../resources/utils'
 
-export default function MiniUser({ user: EUser }: { user?: User }) {
-  const user = useSelector(state => EUser || state.user)
+export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
+  const user = useSelector(state => ({ ...state.user, ...EUser }))
   return (
     <div className="mini-user">
       <div className="mini-user__image">
@@ -22,8 +22,27 @@ export default function MiniUser({ user: EUser }: { user?: User }) {
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.getFullName()}</div>
-          <Link className="mini-user__link" to="//google.com">Профиль ВК</Link>
-        </div>
+        <Link className="mini-user__link" to="//google.com">Профиль ВК</Link>
+      </div>
+    </div>
+  )
+}
+
+interface MiniUserTemplateProps {
+  user: Person
+  status: string
+}
+
+export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
+  return (
+    <div className="mini-user">
+      <div className="mini-user__image">
+        <img src={user.photo} alt="avatar" className="mini-user__photo" />
+      </div>
+      <div className="mini-user__info">
+        <div className="mini-user__name">{user.firstname} {user.lastname}</div>
+        <div className="mini-user__status">{status}</div>
+      </div>
     </div>
   )
 }

@@ -42,18 +42,26 @@ interface SelectorOptionsProps extends SelectorBasicProps {
 
 function Selector(props: SelectorChildrenProps | SelectorOptionsProps) {
   const [displayMenu, setDisplayMenu] = useState(false)
-  const [choice, Choose] = useState(props.defaultOption || 0);
+  const [choice, setChoice] = useState(props.defaultOption || 0);
   const options = props.children ? props.children.map(child => child.props) : props.options
   const chosenOption = options && options[choice];
   const modifiers: Array<string | undefined> = []
 
   modifiers.push(props.type)
 
-  useEffect(() => {
-    if (props.onSelect && chosenOption) {
-      props.onSelect(chosenOption, choice);
-    }
-  }, [choice, options, chosenOption, props.onSelect]);
+  function Choose(value: number) {
+    setChoice(value);
+
+    (async () => {
+      if (props.onSelect && options) {
+        props.onSelect(options[value], value);
+      }
+    })()
+  }
+
+  // useEffect(() => {
+
+  // }, [])
 
   return (
     <div className={classAssign(["selector", props.className])}>

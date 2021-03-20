@@ -11,6 +11,19 @@ export function getWeaponImage(id: number) {
     return "/assets/images/weapon/" + id + ".png"
 }
 
+export function getBonusImage(id: number) {
+    return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+}
+
+export function getBonusInfo(id: number) {
+    const { bonuses } = Translation.get()
+
+    const image = getBonusImage(id)
+    const title = bonuses[id]
+
+    return [image, title]
+}
+
 export function getCaseImage(id: number) {
     return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
 }
@@ -54,11 +67,11 @@ export function scrollIntoView(string: string, smooth: boolean = true): void {
     }
 }
 
-export function getlast(list: Array<any> | string, getIndex: boolean = false): any {
+export function getlast<A = unknown>(list: A[]) {
     const lastIndex = list.length - 1
     const lastElement = list[lastIndex]
 
-    return getIndex ? lastIndex : lastElement
+    return lastElement
 }
 
 export function stopBubbling(event: any) {
@@ -161,10 +174,10 @@ export function qsort(array: number[]): number[] {
     return [...qsort(left), pivot, ...qsort(right)];
 }
 
-export function *getStepGenerator(max: number, callback: (step: number | null) => void) {
+export function *getStepGenerator(max: number, callback: (step: number | null) => void): Generator<any, any, any> {
     while (true) {
         for (let step = 0; step <= max; step++) {
-            if ((yield) === "rewind") {
+            if ((yield null) === "rewind") {
                 step = 0
                 callback(null)
                 break
@@ -178,17 +191,23 @@ export function *getStepGenerator(max: number, callback: (step: number | null) =
 
 /**
  * 
- * @param t current time
- * @param b start value
- * @param c change in value
- * @param d duration
+ * @param p1 current time
+ * @param start start value
+ * @param increment change in value
+ * @param p2 duration
  */
-export function easeInOutQuad(t: number, b: number, c: number, d: number) {
-  t /= d/2;
-  if (t < 1) return c/2*t*t + b;
-  t--;
-  return -c/2 * (t*(t-2) - 1) + b;
+export function easeInOutQuad(p1: number, p2: number, increment = 0, start = 0) {
+  p1 /= p2 / 2
+
+  if (p1 < 1) {
+    return (increment / 2) * (p1 ** 2) + start
+  } else {
+    p1--
+    return (-increment / 2) * (p1 * ( p1 - 2 ) - 1) + start
+  }
 }
+
+// window.easeInOutQuad = easeInOutQuad
 
 
 export const scrollDown = (element: any) => element && element.scrollBy(0, 10 ** 10);

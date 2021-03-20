@@ -3,14 +3,17 @@
 ** Full License is in the root directory
 */
 
-import { Person } from "../../../resources/interfaces/user";
-import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resources/utils";
-import { BattleItem } from "../../../views/profile/battles";
-
 // IMAGES
 import VSLogo from "../../../assets/images/vs1.png"
 // SCSS
 import "../../../assets/scss/components/battle-box.scss"
+// STAFF
+import { Person } from "../../../resources/interfaces/user";
+import BrowserHistory from "../../../resources/stores/BrowserHistory";
+import { classWithModifiers, getCaseImage } from "../../../resources/utils";
+import { BattleItem } from "../../../views/profile/battles";
+import Button from "../UI/Button";
+
 import Weapon from "./Weapon";
 
 export interface BattleBoxProps {
@@ -24,16 +27,40 @@ export interface BattleBoxProps {
   items: [BattleItem, BattleItem]
 }
 
-export default function BattleBox({ case_id, status, creator, opponent, items }: BattleBoxProps) {
-  const modifiers: string[] = []
+export default function BattleBox({ id, case_id, status, creator, opponent, items }: BattleBoxProps) {
+  const creatorModifiers: string[] = []
+  const opponentModifiers: string[] = []
   const [creatorWeapon, opponentWeapon] = items
-
-  if (status === 0) {
-    modifiers.push("red")
+  
+  function rejoin() {
+    BrowserHistory.push("/battles/playing", {
+      battle_id: id,
+      ownerItem: creatorWeapon
+    })
   }
 
-  if (status === 1) {
-    modifiers.push("green")
+
+  switch (status) {
+    case 1:
+      
+      creatorModifiers.push("win")
+      opponentModifiers.push("lose")
+      break;
+
+    case 2:
+
+      creatorModifiers.push("lose")
+      opponentModifiers.push("win")
+      break;
+    
+    case 3:
+
+      creatorModifiers.push("draw")
+      opponentModifiers.push("draw")
+      break;
+  
+    default:
+      break;
   }
 
   return (
@@ -43,7 +70,7 @@ export default function BattleBox({ case_id, status, creator, opponent, items }:
         <div className="battle-box-user">
           <img src={creator.photo} alt="creator's avatar" className="battle-box-user__image"/>
           <div className="battle-box-user__name">{creator.firstname}</div>
-          <div className={classWithModifiers("battle-box-user__circle", modifiers)} />
+          <div className={classWithModifiers("battle-box-user__circle", creatorModifiers)} />
         </div>
 
         <div className="battle-box-header__logo">
@@ -57,19 +84,27 @@ export default function BattleBox({ case_id, status, creator, opponent, items }:
         <div className="battle-box-user" style={{ direction: "rtl" }}>
           <img src={opponent?.photo} alt="opponent's avatar" className="battle-box-user__image"/>
           <div className="battle-box-user__name">{opponent?.firstname}</div>
-          <div className={classWithModifiers("battle-box-user__circle", modifiers)} />
+          <div className={classWithModifiers("battle-box-user__circle", opponentModifiers)} />
         </div>
 
       </div>
 
-      <div className="battle-box__container">
-        <div className="battle-box__weapon">
-          {creatorWeapon?.item && <Weapon {...creatorWeapon.item} />}
+      {status === 0 && (
+        <div className="battle-box__container">
+          <Button onClick={rejoin} className="battle-box__join-button">Присоединиться</Button>
         </div>
-        <div className="battle-box__weapon">
-          {opponentWeapon?.item && <Weapon {...opponentWeapon.item} />}
+      )}
+
+      {status > 0 && (
+        <div className="battle-box__container">
+          <div className="battle-box__weapon">
+            {creatorWeapon && <Weapon {...creatorWeapon.item} />}
+          </div>
+          <div className="battle-box__weapon">
+            {opponentWeapon && <Weapon {...opponentWeapon.item} />}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

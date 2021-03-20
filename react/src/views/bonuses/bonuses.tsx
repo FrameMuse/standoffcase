@@ -3,9 +3,14 @@
 ** Full License is in the root directory
 */
 
-import ButtonTool from "../../app/components/UI/ButtonTool";
 // SCSS
 import "../../assets/scss/views/bonuses.scss"
+// STAFF
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import Popup from "../../app/controllers/Popup"
+import WeaponRejectedPopup from "../../app/components/popup/common/WeaponRejectedPopup"
+import WithdrawErrorPopup from "../../app/components/popup/errors/WithdrawErrorPopup"
+import WhatIsBonusPopup from "../../app/components/popup/common/WhatIsBonusPopup"
 
 export default function Bonuses() {
   return (
@@ -19,7 +24,7 @@ export default function Bonuses() {
             и повышайте свой бонус.
           </p>
         </div>
-        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
+        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WhatIsBonusPopup)}>Получить бонус</ButtonTool>
       </div>
       <div className="bonuses__bonus">
         <div className="bonuses__info">
@@ -30,7 +35,7 @@ export default function Bonuses() {
             его можно только один раз.
           </p>
         </div>
-        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
+        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WeaponRejectedPopup)}>Получить бонус</ButtonTool>
       </div>
       <div className="bonuses__bonus">
         <div className="bonuses__info">
@@ -40,7 +45,7 @@ export default function Bonuses() {
             сайта! Участвуй и побеждай!
           </p>
         </div>
-        <ButtonTool type="magic" color="yellow">Получить бонус</ButtonTool>
+        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WithdrawErrorPopup, { value: 25 })}>Получить бонус</ButtonTool>
       </div>
     </div>
   )

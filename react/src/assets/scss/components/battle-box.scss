@@ -79,12 +79,16 @@
     border-radius: 100%;
   }
 
-  &--red {
+  &--win {
+    background: color(Green-2);
+  }
+
+  &--lose {
     background: color(Red-2);
   }
 
-  &--green {
-    background: color(Green-2);
+  &--draw {
+    background: color(Broom);
   }
 }
 
@@ -92,6 +96,11 @@
 
 .battle-box__container {
   display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: ($weaponSize * 2) + 1.5em;
+  height: 15em;
   margin-top: 1.5em;
 }
 
@@ -101,4 +110,8 @@
   &:first-child {
     margin-left: unset;
   }
+}
+
+.battle-box__join-button {
+  
 }

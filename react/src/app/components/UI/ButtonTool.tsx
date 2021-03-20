@@ -14,7 +14,7 @@ interface ButtonProps {
   iconLeft?: any
   iconRight?: any
   padding?: string
-  keyPress?: string
+  keyPress?: string | string[]
   children: any
   disabled?: boolean
   className?: string
@@ -44,8 +44,9 @@ function ButtonTool(props: ButtonDefaultProps | ButtonActionProps) {
     function handle(event: KeyboardEvent) {
       const { key, repeat, ctrlKey, shiftKey, isTrusted } = event
       if (!repeat && isTrusted) {
-        // if (ctrlKey && shiftKey) {        
-          if (key === props.keyPress) {
+        // if (ctrlKey && shiftKey) {
+          const keys = props.keyPress instanceof Array ? props.keyPress : [props.keyPress]
+          if (keys.includes(key)) {
             // alert(props.keyPress)
             // console.log(buttonRef.current);
             
@@ -58,7 +59,9 @@ function ButtonTool(props: ButtonDefaultProps | ButtonActionProps) {
 
     const handler = (event: KeyboardEvent) => handle(event)
 
-    window.addEventListener("keydown", handler)
+    if (props.keyPress) {
+      window.addEventListener("keydown", handler)
+    }
     return () => {
       window.removeEventListener("keydown", handler)
     }

@@ -1,0 +1,85 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import { createContext, memo, PureComponent } from "react"
+import usePopupContext from "../../../resources/hooks/usePopupContext"
+import { classWithModifiers, getlast } from "../../../resources/utils"
+import Popup, { PopupQueue } from "../../controllers/Popup"
+import { Article } from "../formatting/article"
+
+export const PopupContext = createContext<PopupQueue | null>(null)
+
+export interface PopupProviderState {
+  display: boolean
+  queue: PopupQueue[]
+}
+
+export class PopupProvider extends PureComponent<{}, PopupProviderState> {
+  state: PopupProviderState = {
+    display: false,
+    queue: []
+  }
+
+  constructor(props: any) {
+    super(props)
+    // Setup Popup updater
+    Popup.update = (prevState, callback) => this.setState(prevState, callback)
+  }
+
+  render() {
+    const { display, queue } = this.state
+    const { Component, Params, Resolve } = getlast(queue) || {}
+    return (
+      <div className={classWithModifiers("popup", [display ? "display" : null])}>
+        <div className="popup__container">
+          <div className="popup__cover" onClick={Resolve} />
+          <div className="popup__inner">
+            <PopupContext.Provider value={getlast(queue)}>
+              {/* @ts-ignore */}
+              {Component && <Component thisResolve={Resolve} {...Params} />}
+            </PopupContext.Provider>
+          </div>
+        </div>
+      </div>
+    )
+  }
+}
+
+function PopupDefaultLayoutExp({ children, title, desc, rowGap, width, nofooter }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
+  const { Params } = usePopupContext()
+  return (
+    <div className="popup-content" style={{ width }}>
+      {((Params?.title || Params?.desc) || (title || desc)) && (
+        <Article prefix="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
+      )}
+      <div className="popup-content__body" style={{ rowGap }}>{children}</div>
+      {!nofooter && (
+        <div className="popup-content__footer">
+          <PopupText>
+            Есть вопросы? Пишите в группу поддержки ВКонтакте
+        </PopupText>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export const PopupDefaultLayout = memo(PopupDefaultLayoutExp)
+
+export function PopupText({ children }: { children: any }) {
+  return (
+    <p className="popup-content__text">
+      {children}
+    </p>
+  )
+}
+
+export function PopupArticle(props: { title: string, children: any }) {
+  return (
+    <Article prefix="popup-article" {...props} />
+  )
+}
+
+export default PopupProvider

@@ -6,11 +6,14 @@
 import Price from "../../app/helpers/Price";
 
 export interface CasePreviewType {
-  id: string | number
+  id: number
   title: string
   image: string
-  price: Price
-  oldPrice: Price
+  cashback: number
+  is_bonus: number // Boolean
+  is_cashback: number // Boolean
+
+  free: { count: number } | null
 }
 
 export interface CasesListProps {

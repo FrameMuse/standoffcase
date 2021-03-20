@@ -37,12 +37,23 @@ header {
   padding-top: 2.5em;
 }
 
+.flex {
+  display: flex;
+  & > * {
+    @include row-gap(var(--flex-rowGap));
+  }
+}
+
 .red-color {
   color: color(Red-1);
 }
 
 .green-color {
   color: color(Green-1);
+}
+
+.white-color {
+  color: color(White);
 }
 
 .yellow-color {
@@ -81,6 +92,12 @@ header {
 
 .battles-container {
   @include grid(2em, null, repeat(auto-fit, 38em)) {
+    justify-items: baseline;
+  }
+}
+
+.bonuses-container {
+  @include grid(2em, null, repeat(auto-fit, 17.5em)) {
     justify-items: baseline;
   }
 }

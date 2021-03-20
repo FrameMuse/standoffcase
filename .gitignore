@@ -34,3 +34,5 @@ package-lock.json
 .eslintcache
 build*
 *.log
+react/core*
+*.swp

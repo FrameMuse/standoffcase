@@ -3,7 +3,9 @@
 ** Full License is in the root directory
 */
 
+import { Fragment } from "react"
 import { getCases } from "../../app/api/actions"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
 import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import Banners from "./banners"
 import CasesLists from "./cases_lists"
@@ -11,16 +13,18 @@ import Filters from "./filters"
 import Menu from "./menu"
 
 export default () => {
-  const { loading, error, payload } = useCacheQuery(getCases);
-  
-  if (error || !payload) return null
-
   return (
-    <main>
+    <Fragment>
       <Banners />
       <Filters />
-      <Menu themes={payload?.themes} defaultTopic="summer_pack" />
-      <CasesLists lists={payload?.lists} />
-    </main>
+      <QueryWithCover action={getCases}>
+        {({ payload }) => (
+          <Fragment>
+            <Menu themes={payload.themes} defaultTopic="summer_pack" />
+            <CasesLists {...payload} />
+          </Fragment>
+        )}
+      </QueryWithCover>
+    </Fragment>
   )
 }

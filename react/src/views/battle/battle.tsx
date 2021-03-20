@@ -12,18 +12,18 @@ import { PureComponent } from 'react'
 import { User } from '../../resources/interfaces/user'
 import { classWithModifiers, getCaseImage } from '../../resources/utils'
 import BattleUser from "./BattleUser"
-import CaseSkeletonScrolling from "../case/CaseSkeletonScrolling"
 import Translation from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
 import ClientSocket from "../../app/socket/ClientSocket"
 import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
 import { ClientAPI } from "../../app/api/client"
-import { fetchBattleCancel, fetchBattleJoin, postSellItem } from "../../app/api/actions"
+import { fetchBattleCancel, postSellItem } from "../../app/api/actions"
 import shuffleArray from "../../resources/utils/shufle"
 import Error from "../../app/components/other/Error"
 import FinalDrop from "../case/FinalDrop"
 import CaseScrolling from "../case/CaseScrolling"
 import { connect } from "react-redux"
+import Weapon from "../../app/components/Standoff/Weapon"
 
 type BattleStatus = "searching" | "running" | "finish"
 export type BattleWinner = "host" | "opponent" | "draw"
@@ -52,7 +52,7 @@ export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDro
   error?: number
   status: BattleStatus
   winner: BattleWinner | null
-  
+
   soldHost?: boolean
   soldOpponent?: boolean
   soldAll?: boolean
@@ -83,7 +83,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
       case 2:
         return "opponent"
-    
+
       case 3:
       default:
         return "draw"
@@ -187,9 +187,9 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         </div>
         <div className="battle-top__logo">
           <div className="battle-top__pieces" />
-          <img src={VSLogo} alt="versus logo" className="battle-top__vs-logo"/>
+          <img src={VSLogo} alt="versus logo" className="battle-top__vs-logo" />
           <div className="battle-top-case">
-            <img src={getCaseImage(id)} alt="weapon image" className="battle-top-case__image"/>
+            <img src={getCaseImage(id)} alt="weapon image" className="battle-top-case__image" />
             <div className="battle-top-case__price">{price.toPrice()}</div>
           </div>
         </div>
@@ -215,7 +215,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         <div className="battle-bottom-info">
           <div className="battle-bottom-info__title">{caseTranslation?.title}</div>
           <p className="battle-bottom-info__text">
-            Вы открывайте кейс {caseTranslation?.title} 
+            Вы открывайте кейс {caseTranslation?.title}
           </p>
         </div>
         <div className="battle-bottom__buttons">
@@ -231,11 +231,11 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         return (
           <div className="battle-content">
             <div className="battle-content__scrolling">
-              <CaseSkeletonScrolling />
+              {this.renderSkeletonScrolling()}
             </div>
             <div className="battle-content__splitter" />
             <div className="battle-content__scrolling">
-              <CaseSkeletonScrolling />
+              {this.renderSkeletonScrolling()}
             </div>
           </div>
         )
@@ -255,10 +255,25 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
       case "finish":
         return this.renderPrizeItems()
-    
+
       default:
         return <Error text="Неизвестная ошибка: 69" />
     }
+  }
+
+  renderSkeletonScrolling() {
+    const scrollFormula = (count: number) => (count * 17) + (count * 2.5)
+    return (
+      <div className="case-page-scroll" style={{ "--weapon-scroll-x": "-" + scrollFormula(this.props.items.length) + "em" }}>
+        <div className="case-page-scroll__section">
+          <div className="case-page-scroll__inner case-page-scroll__inner--animation" style={{ animationDuration: "20s" }}>
+            {[...this.props.items, ...this.props.items].map((weapon, index) => (
+              <Weapon key={index} {...weapon} />
+            ))}
+          </div>
+        </div>
+      </div>
+    )
   }
 
   renderPrizeItems() {
@@ -285,20 +300,20 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     return (
       <div className="battle-content">
         {/* <div className="battle-content__drop"> */}
-          <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
-            <FinalDrop hidden={false} weapon={ownerDrop.item} />
-            {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
-              <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
-            )}
-          </div>
+        <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
+          <FinalDrop hidden={false} weapon={ownerDrop.item} />
+          {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
+            <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
+          )}
+        </div>
         {/* </div> */}
         {/* <div className="battle-content__drop"> */}
-          <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
-            <FinalDrop hidden={false} weapon={opponentDrop.item} />
-            {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
-              <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
-            )}
-          </div>
+        <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
+          <FinalDrop hidden={false} weapon={opponentDrop.item} />
+          {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
+            <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
+          )}
+        </div>
         {/* </div> */}
       </div>
     )
