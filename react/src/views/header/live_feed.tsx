@@ -11,12 +11,13 @@ import { ReactComponent as TriangleSVG } from '../../assets/svg/triangle.svg'
 // STAFF
 import { useSelector } from 'react-redux'
 import { WeaponProps } from '../../resources/interfaces/weapon'
-import { classWithModifiers, getWeaponImage } from '../../resources/utils'
+import { classWithModifiers, getCaseImage, getWeaponImage } from '../../resources/utils'
 import TimeAgo from 'timeago-react';
-import { register } from 'timeago.js';
+import useTranslation from '../../resources/hooks/useTranslation'
+import { MiniUserTemplate } from '../../app/components/other/MiniUser'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
-import useTranslation from '../../resources/hooks/useTranslation'
+import { register } from 'timeago.js';
 register("ru", Ru)
 
 function LiveFeed() {
@@ -47,13 +48,15 @@ function LiveFeedElement(props: LiveFeedElementProps) {
   const translation = useTranslation()
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
-      <div className="live-feed-element__pieces" />
       <div className="live-feed-element__inner">
         <div className="live-feed-element__info">
-          <p className="live-feed-element__title">
+          <p className="live-feed-element__title live-feed-hover__hide">
             {props.item.name} - <br />
             {props.item.subname}
           </p>
+          <div className="live-feed-element__user live-feed-hover__show">
+            <MiniUserTemplate user={{ id: 0, firstname: "Valera", lastname: "\nZinchenko", photo: "/assets/images/avatar.jpg" }} />
+          </div>
           <time className="live-feed-element__timeago" dateTime={props.created_at}>
             <TimeAgo
               datetime={props.created_at}
@@ -61,12 +64,15 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             />
           </time>
         </div>
-        <div className="live-feed-element__image">
-          <div className="live-feed-element__glow" />
-          <div className="live-feed-element__triangle">
-            <TriangleSVG />
+        <div className="live-feed-element__imager">
+          <div className="live-feed-element__image live-feed-hover__hide">
+            <div className="live-feed-element__glow" />
+            <div className="live-feed-element__triangle">
+              <TriangleSVG />
+            </div>
+            <img src={getWeaponImage(props.item.id)} alt="weapon" className="live-feed-element__weapon-image" />
           </div>
-          <img src={getWeaponImage(props.item.id)} alt="weapon" className="live-feed-element__weapon-image"/>
+          <img src={getCaseImage(125)} alt="case" className="live-feed-element__case-image live-feed-hover__show" />
         </div>
       </div>
     </div>
