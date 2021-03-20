@@ -35,3 +35,4 @@ package-lock.json
 build*
 *.log
 react/core*
+*.swp
