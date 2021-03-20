@@ -25,3 +25,5 @@ Route.path("/profile", view("profile"))
 Route.path("/battles/:battleHash", view("battle"))
 Route.path("/battles", view("battles"), ["ExactPath"])
 
+Route.path("/terms-contacts", view("terms-contacts"))
+
