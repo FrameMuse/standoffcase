@@ -68,7 +68,7 @@
 .live-feed-element {
   --live-feed-element-rarity: null;
   flex-shrink: 0;
-  width: 28em;
+  width: 25em;
   padding: 1.5em;
   @include row-gap(0.5em);
   @include Rarity("--live-feed-element-rarity");
