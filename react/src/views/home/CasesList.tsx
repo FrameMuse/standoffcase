@@ -14,7 +14,7 @@ export default function CasesList(props: CasesListProps) {
   const themeTranslation = themes[props.theme]
 
   function casePriceRange(caseProps: CasePreviewProps): boolean {
-    if (!fromToRange) {
+    if (!fromToRange || caseProps.price <= 0) {
       return true
     }
 
