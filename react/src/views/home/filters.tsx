@@ -35,7 +35,7 @@ function Filters() {
           options={[
             new PriceRange(1, 19),
             new PriceRange(20, 49),
-            new PriceRange(59, 99),
+            new PriceRange(50, 99),
             new PriceRange(100)
           ]}
         />

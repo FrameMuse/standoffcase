@@ -3,12 +3,19 @@
 ** Full License is in the root directory
 */
 
-@import "utils";
+@import "shared";
 
 /* Default */
 
+body {
+  background-image: url("../images/bg/bg.png");
+  background-position-x: 65%;
+  background-position-y: -555px;
+  background-attachment: fixed;
+}
+
 header {
-  background: linear-gradient(to bottom, hsl(213deg 20% 15%), transparent);
+  background: linear-gradient(to bottom, hsl(213deg, 20%, 15%), transparent);
 }
 
 // Text
@@ -62,6 +69,10 @@ header {
 
 .yellow-color {
   color: color(Broom);
+}
+
+.blue-color {
+  color: color(Blue-2);
 }
 
 :root {

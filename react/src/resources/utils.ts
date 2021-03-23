@@ -28,6 +28,14 @@ export function getCaseImage(id: number) {
     return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
 }
 
+export function getRankImage(rank: number) {
+    return require("../assets/images/ranks/" + rank + ".png").default
+}
+
+export function getRandomNumber(min: number, max: number) {
+    return Math.floor(Math.random() * max) + min
+}
+
 /*
 
 * Use URL.createObjectURL()
@@ -35,7 +43,7 @@ export function getCaseImage(id: number) {
 */
 
 export function delay(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms))
+    return new Promise(resolve => setTimeout(resolve, ms))
 }
 
 export function isVideo(file: string): boolean {
@@ -174,7 +182,7 @@ export function qsort(array: number[]): number[] {
     return [...qsort(left), pivot, ...qsort(right)];
 }
 
-export function *getStepGenerator(max: number, callback: (step: number | null) => void): Generator<any, any, any> {
+export function* getStepGenerator(max: number, callback: (step: number | null) => void): Generator<any, any, any> {
     while (true) {
         for (let step = 0; step <= max; step++) {
             if ((yield null) === "rewind") {
@@ -197,14 +205,14 @@ export function *getStepGenerator(max: number, callback: (step: number | null) =
  * @param p2 duration
  */
 export function easeInOutQuad(p1: number, p2: number, increment = 0, start = 0) {
-  p1 /= p2 / 2
+    p1 /= p2 / 2
 
-  if (p1 < 1) {
-    return (increment / 2) * (p1 ** 2) + start
-  } else {
-    p1--
-    return (-increment / 2) * (p1 * ( p1 - 2 ) - 1) + start
-  }
+    if (p1 < 1) {
+        return (increment / 2) * (p1 ** 2) + start
+    } else {
+        p1--
+        return (-increment / 2) * (p1 * (p1 - 2) - 1) + start
+    }
 }
 
 // window.easeInOutQuad = easeInOutQuad
@@ -229,7 +237,7 @@ export function unescapeHTMLEnteries(chars: string) {
  * @param className - origin class
  * @param modifiers - class modifiers
  */
-export function classWithModifiers(className: string, modifiers: Array<string | number | null | undefined> | undefined) {    
+export function classWithModifiers(className: string, modifiers: Array<string | number | null | undefined> | undefined) {
     if (!modifiers || !modifiers.length) {
         return className
     }

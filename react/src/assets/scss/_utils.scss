@@ -130,7 +130,7 @@
 // Color
 
 @mixin DarkFilter {
-  filter: opacity(0.75) brightness(20%) contrast(80%) sepia(1) hue-rotate(150deg) saturate(100%);
+  filter: opacity(0.75) brightness(20%) contrast(80%) sepia(1) hue-rotate(175deg) saturate(100%);
 }
 
 @function color($color) {

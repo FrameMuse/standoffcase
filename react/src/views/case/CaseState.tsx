@@ -6,9 +6,11 @@
 // SCSS
 import "../../assets/scss/components/case-state.scss"
 // STAFF
-import { memo } from "react"
+import { Fragment, memo } from "react"
 import { classAssign, classWithModifiers } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
+import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
+import useTranslation from "../../resources/hooks/useTranslation"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
   return (
@@ -22,12 +24,11 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-function CaseProgressBar({ values, text }: { values: [number, number], text: string }) {
+export function CaseProgressBar({ values }: { values: [number, number] }) {
   return (
     <div className="case-progress-bar">
       <div className="case-progress-bar__line" style={{ "--progress": values[0] / values[1] }} />
       <div className="case-progress-bar__counter">{values[0]} из {values[1]}</div>
-      {/* <div className="case-progress-bar__text">{text}</div> */}
     </div>
   )
 }
@@ -43,25 +44,58 @@ export function CaseStateFulfilled() {
   )
 }
 
-export function CaseStateLimitation() {
+export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>) {
   return (
     <CaseStateTemplate title="Ограниченная серия!" icon="timer">
-      <CaseProgressBar text="Кейсов осталось" values={[50, 100]} />
+      <CaseProgressBar values={[props.value, props.limit]} />
       <p className="case-state__text">Кейсов осталось</p>
     </CaseStateTemplate>
   )
 }
 
-export function CaseStateCondition() {
+export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
+  const { caseStates } = useTranslation()
+
+  function ConditionFragment() {
+    switch (type) {
+      case 1: {
+        const caseCondition = caseStates.conditions[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition.text}</p>
+            <Button>{caseCondition.button}</Button>
+          </Fragment>
+        )
+      }
+
+      case 2: {
+        const caseCondition = caseStates.conditions[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition.text}</p>
+            <Button>{caseCondition.button}</Button>
+          </Fragment>
+        )
+      }
+
+      case 3: {
+        const caseCondition = caseStates.conditions[type]
+        return (
+          <Fragment>
+            <CaseProgressBar values={[value, threshold]} />
+            <p className="case-state__text">{caseCondition.text}</p>
+          </Fragment>
+        )
+      }
+
+      default:
+        return <>unknown condition type</>
+    }
+  }
+
   return (
     <CaseStateTemplate title="Условия открытия" icon="warning">
-      <p className="case-state__text">
-        Для открытия кейса необохдимо подписаться
-        на сообщество и рассылку ВК.
-      </p>
-      <br />
-      <br />
-      <Button padding="1.5em 3.5em">Подписаться</Button>
+      <ConditionFragment />
     </CaseStateTemplate>
   )
 }

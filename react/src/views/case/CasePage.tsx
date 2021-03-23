@@ -6,7 +6,7 @@
 // Images
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { Component, useState } from "react"
+import { Component, PureComponent, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Selector from "../../app/components/UI/Selector"
@@ -26,6 +26,7 @@ import CaseScrolling from "./CaseScrolling";
 import { connect, useDispatch, useSelector } from "react-redux";
 import { User } from "../../resources/interfaces/user";
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
+import If from "../../app/components/UI/If";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -38,7 +39,8 @@ export interface CasePageState {
   error?: string | number
   loading?: boolean
 
-  status: CasePageStatus | null
+  status: CasePageStatus
+  openCount: number
   // indent: string | null
   multiplier: number
   finalDrops: Drop[]
@@ -49,7 +51,7 @@ export interface CasePageState {
 
 export abstract class CaseModel extends Component<CasePageProps, CasePageState> {
   abstract run(fast?: boolean): void
-  // abstract reset(): void
+  abstract reset(): void
 
   abstract sellDrop(id: number): void
   abstract sellAllDrops(): void
@@ -59,23 +61,10 @@ export abstract class CaseModel extends Component<CasePageProps, CasePageState> 
   static contextType = CaseContext
   context!: React.ContextType<typeof CaseContext>
 
-  abstract initialState: CasePageState
-
-  shouldComponentUpdate(nextProps: CasePageProps, nextState: CasePageState) {
-    return (
-      this.state.status !== nextState.status ||
-      this.state.multiplier !== nextState.multiplier
-    )
-  }
+  abstract resetState: Partial<CasePageState>
 
   setStatus(status: CasePageStatus) {
     this.setState({ status })
-  }
-
-  reset() {
-    this.setState(this.initialState)
-    // CONTEXT
-    this.context.setPageArticle(true)
   }
 }
 
@@ -83,7 +72,7 @@ class CasePage extends CaseModel {
 
   state: CasePageState = {
     status: "waiting",
-    // indent: null,
+    openCount: 0,
     multiplier: 1,
     finalDrops: [],
     scrollWeapons: [],
@@ -91,19 +80,22 @@ class CasePage extends CaseModel {
     currentDropIndex: 30
   }
 
-  initialState: CasePageState
+  resetState: Partial<CasePageState> = {
+    status: "waiting",
+    finalDrops: [],
+    scrollWeapons: [],
+    currentScrollIndex: 0,
+    currentDropIndex: 30
+  }
 
-  constructor(props: any) {
-    super(props)
-
-    this.initialState = { ...this.state }
+  reset() {
+    this.setState(this.resetState as CasePageState)
+    // CONTEXT
+    this.context.setPageArticle(true)
   }
 
   run(fast?: boolean) {
-    this.setState({
-      status: null,
-      loading: true
-    })
+    this.setState({ loading: true })
 
     ClientAPI
       .query(openCase(this.props.case.id, this.state.multiplier))
@@ -150,7 +142,10 @@ class CasePage extends CaseModel {
   }
 
   onScrollingEnd() {
-    this.setStatus("finished")
+    this.setState({
+      status: "finished",
+      openCount: this.state.openCount + this.state.multiplier
+    })
     // CONTEXT
     this.context.setPageArticle(false)
   }
@@ -164,7 +159,7 @@ class CasePage extends CaseModel {
           currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
         }))
 
-        if (this.state.finalDrops.length <= 1) {
+        if (this.state.finalDrops.length < 1) {
           this.reset()
         }
       })
@@ -177,76 +172,97 @@ class CasePage extends CaseModel {
   }
 
   render() {
+    const { case: Case } = this.props
+
+    if (this.state.error) {
+      return (
+        <div className="case-page">
+          <Error text={"Nope has " + this.state.error} onClick={() => this.run()} />
+        </div>
+      )
+    }
+
     return (
       <div className="case-page">
-        {!this.state.loading && this.state.status === "waiting" && (
+        {this.state.status === "waiting" && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            <CaseStateFulfilled />
+            {/* {Case.conditions?.reduce<boolean>((result, condition) => result && Boolean(condition.data.done), true) && (
+              <CaseStateFulfilled />
+            )} */}
+            {Case.conditions?.map(condition => {
+
+              if (Boolean(condition.data.done)) {
+                return (
+                  <CaseStateFulfilled />
+                )
+              }
+
+              return (
+                <CaseStateCondition {...condition.data} key={condition.id} />
+              )
+            })}
           </div>
         )}
         <div className="case-page__content">
-          {this.state.loading && this.renderLoading()}
+          {/* {this.state.loading && this.renderLoading()} */}
           {this.state.status === "waiting" && this.renderPreview()}
           {this.state.status === "running" && this.renderScrolling()}
           {this.state.status === "finished" && this.renderFinal()}
         </div>
-        {!this.state.loading && this.state.status === "waiting" && (
+        {this.state.status === "waiting" && (
           <div className="case-page__sidebar case-page__sidebar--right">
-            <CaseStateLimitation />
-            <CaseStateCondition />
+            {Case.limit && <CaseStateLimitation {...Case.limit} value={Case.limit.value + this.state.openCount} />}
           </div>
         )}
       </div>
     )
   }
 
-  renderLoading() {
-    if (this.state.error) {
-      return <Error text={"Nope with " + this.state.error} onClick={() => this.run()} />
-    }
-
-    return <Loader />
-  }
-
   renderPreview() {
     const setMultiplier = (multiplier: number) => this.setState({ multiplier })
 
-    const { user } = this.props
-    const totalCost = this.props.case.price * this.state.multiplier
+    const { user, case: Case } = this.props
+    const { loading, openCount, multiplier } = this.state
+
+    const totalCost = Case.price * this.state.multiplier
+    const outOfLimit = Case.limit && ((Case.limit.value + openCount) >= Case.limit.limit)
 
     const modifiers: string[] = []
-    if (!user.authed || user.balance < totalCost) {
-      modifiers.push("dark")
+    if (!user.authed || user.balance < totalCost || outOfLimit) {
+      modifiers.push("locked")
     }
+
     return (
       <div className="case-page-preview">
         <div className="case-page-preview__preview">
           <img src={getCaseImage(this.props.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
-          {(!user.authed || user.balance < totalCost) && (
+          {modifiers.includes("locked") && (
             <div className="case-page-lock">
               <span className="case-page-lock__icon icon" />
             </div>
           )}
         </div>
-        {user.authed && (
+        <If state={!modifiers.includes("locked")}>
           <div className="case-page-preview__buttons">
-            <ButtonTool padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
-            <Button padding="1.25em" color="green">{(this.props.case.price * this.state.multiplier).toPrice()}</Button>
-            <ButtonTool padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
+            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.run()}>Открыть [Enter]</ButtonTool>
+            {Case.price > 0 && (
+              <Button disabled padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
+            )}
+            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
           </div>
-        )}
-        {user.authed && (
-          <div className="case-page__multiple">
-            <em>Сколько открываем?</em>
-            <Selector onSelect={option => setMultiplier(option.children)}>
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-            </Selector>
-          </div>
-        )}
+          {!Case.limit && (
+            <div className="case-page__multiple">
+              <em>Сколько открываем?</em>
+              <Selector defaultOption={0} onSelect={option => setMultiplier(Number(option?.children || 1))}>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </Selector>
+            </div>
+          )}
+        </If>
         {/* When unauthed */}
         {!user.authed && (
           <div className="case-page-exception">
@@ -254,7 +270,7 @@ class CasePage extends CaseModel {
               <em>
                 Открывать кейсы могут только
                 авторизованные пользователи!
-                </em>
+              </em>
             </Article>
             <Button color="yellow" padding="1.5em 5em">Авторизоваться</Button>
           </div>
@@ -266,9 +282,19 @@ class CasePage extends CaseModel {
               <em>
                 У вас недостаточно средств для
                 получения предметов!
-                </em>
+              </em>
             </Article>
             <Button color="green" padding="1.5em 5em">Пополнить баланс</Button>
+          </div>
+        )}
+        {/* When out of limit */}
+        {outOfLimit && (
+          <div className="case-page-exception">
+            <Article prefix="case-page-exception-article" title="Лимит">
+              <em>
+                Подождите 60 секунд
+              </em>
+            </Article>
           </div>
         )}
       </div>

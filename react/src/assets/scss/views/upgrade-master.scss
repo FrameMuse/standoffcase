@@ -182,6 +182,7 @@
   transition: 200ms filter;
 
   &--filled {
+    top: -4.5em;
     filter: unset;
   }
 }

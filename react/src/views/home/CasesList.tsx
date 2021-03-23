@@ -5,7 +5,7 @@
 
 import { useSelector } from "react-redux";
 import useTranslation from "../../resources/hooks/useTranslation";
-import { CasePreviewType, CasesListProps } from "../../resources/interfaces/case";
+import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case";
 import CasePreview from "./CasePreview";
 
 export default function CasesList(props: CasesListProps) {
@@ -13,8 +13,13 @@ export default function CasesList(props: CasesListProps) {
   const { fromToRange, search } = useSelector(state => state.filters)
   const themeTranslation = themes[props.theme]
 
-  function casePriceRange(caseProps: CasePreviewType, index: number): boolean {
-    if (!fromToRange) {
+  /**
+   * 
+   * Filter predicate
+   * + Drop all cases which aren't in price range
+   */
+  function casePriceRange(caseProps: CasePreviewProps): boolean {
+    if (!fromToRange || caseProps.price <= 0) {
       return true
     }
 
@@ -29,11 +34,11 @@ export default function CasesList(props: CasesListProps) {
     return true
   }
 
-  function caseNameSearch(caseProps: CasePreviewType): boolean {
-    const themeTitle = cases[caseProps.id]["title"].toLowerCase()
+  function caseNameSearch(caseProps: CasePreviewProps): boolean {
+    const caseTitle = cases[caseProps.id]["title"].toLowerCase()
 
     for (const letter of search.toLowerCase()) {
-      if (!themeTitle.includes(letter)) {
+      if (!caseTitle.includes(letter)) {
         return false
       }
     }

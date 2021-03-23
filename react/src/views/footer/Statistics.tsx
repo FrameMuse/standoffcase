@@ -4,30 +4,39 @@
 */
 
 // SCSS
-import { useSelector } from "react-redux"
 import "../../assets/scss/components/statistics.scss"
+// STAFF
+import { useSelector } from "react-redux"
+import Icon from "../../app/components/UI/Icon"
+import useTranslation from "../../resources/hooks/useTranslation"
 
-export type stat = "battles" | "cases" | "contracts" | "online" | "users"
+export type stat = "battles" | "cases" | "contracts" | "online" | "users" | "upgrades"
 
 export default function Statistics() {
-  const stats = useSelector(state => state.statistics)
-
   return (
     <div className="statistics">
-      <StatisticsEntry name="Открыто кейсов" value={stats?.cases} />
-      <StatisticsEntry name="Контрактов" value={stats?.contracts} />
-      <StatisticsEntry name="Пользователей" value={stats?.users} />
-      <StatisticsEntry name="Сражения" value={stats?.battles} />
-      <StatisticsEntry name="Онлайн" value={stats?.online} />
+      <StatisticsEntry icon="case-open" name="cases" />
+      <StatisticsEntry icon="contract" name="contracts" />
+      <StatisticsEntry icon="battle" name="battles" />
+      <StatisticsEntry icon="upgrade" name="upgrades" />
+      <StatisticsEntry icon="smile" name="users" />
+      <StatisticsEntry icon="users" name="online" />
     </div>
   )
 }
 
-function StatisticsEntry({ value = 12, name = "analing" }) {
+function StatisticsEntry({ icon, name }: { icon: string; name: stat }) {
+  const stats = useSelector(state => state.statistics)
+  const { statistics: statsTrans } = useTranslation()
   return (
-    <div className="statistics__entry">
-      <span className="statistics__value">{value.toLocaleString()}</span>
-      <span className="statistics__key">{name}</span>
+    <div className="statistics__element">
+      <div className="statistics__circle">
+        <Icon name={icon} />
+      </div>
+      <div className="statistics__entry">
+        <span className="statistics__value">{stats[name].toLocaleString()}</span>
+        <span className="statistics__key">{statsTrans[name]}</span>
+      </div>
     </div>
   )
 }

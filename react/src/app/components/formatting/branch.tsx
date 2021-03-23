@@ -47,7 +47,7 @@ export function BranchHeader({ title, desc, children, type, reverse }: BranchHea
         <div className="branch-header__title">{title}</div>
         <div className="branch-header__desc">{desc}</div>
       </div>
-        <div className="branch-header__content">{children}</div>
+      <div className="branch-header__content">{children}</div>
     </div>
   )
 }
@@ -56,15 +56,15 @@ export function BranchSidebar(props: BranchElement) {
   return <div className="branch__sidebar" {...props} />
 }
 
-export function BranchSection({ children, flex }: BranchElement & { flex?: string }) {
+export function BranchSection({ children, style, flex }: BranchElement & { flex?: string }) {
   return (
-    <div className="branch__section" style={{ flex }}>{children}</div>
+    <div className="branch__section" style={{ ...style, flex }}>{children}</div>
   )
 }
 
-export function BranchContainer({ children }: BranchElement) {
+export function BranchContainer({ children, style }: BranchElement) {
   return (
-    <div className="branch__container">{children}</div>
+    <div className="branch__container" style={style}>{children}</div>
   )
 }
 

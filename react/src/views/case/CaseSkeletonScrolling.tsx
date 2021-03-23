@@ -8,7 +8,7 @@ import { classWithModifiers } from "../../resources/utils";
 
 export default function CaseSkeletonScrolling({ multiply, type }: { multiply?: number, type?: "flat" }) {
   return (
-    <div className={classWithModifiers("case-page-scroll", [type])} style={{ "--weapon-scroll-x": "-19.5em" } as any}>
+    <div className={classWithModifiers("case-page-scroll", [type])} style={{ "--weapon-scroll-x": "-19.5em" }}>
       {[...Array(multiply)].map((_, index) => (
         <CaseSection key={"CaseSection_" + index} />
       ))}

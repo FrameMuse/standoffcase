@@ -8,7 +8,9 @@
 .contract {}
 
 .contract-slots {
-  @include grid(2em, null, repeat(4, 1fr));
+  @include grid(2em, null, repeat(4, auto)) {
+    justify-content: center;
+  }
 }
 
 .contract-slots__slot {

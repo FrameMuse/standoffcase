@@ -99,10 +99,6 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   finish() {
     this.setStatus("finished")
-    // this.reset()
-    // console.log('====================================');
-    // console.log(this.state);
-    // console.log('====================================');
   }
 
   setStatus(status: CasePageStatus) {
@@ -113,7 +109,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     this.setState(this.initialState)
   }
 
-  getWeaponError() {
+  get weaponError() {
     if (!this.props.drop) {
       return "Выберите предмет, который хотите проебать"
     }
@@ -162,7 +158,11 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         <div className="upgrade__container">
           {this.renderUpgradeFrom()}
           {this.renderCircle()}
-          <UpgradeWeapon title="Вы получаете" error={this.getWeaponError()} weapon={this.props.weapon} />
+          <UpgradeWeapon
+            title="Вы получаете"
+            error={this.weaponError}
+            weapon={this.props.weapon}
+          />
         </div>
         <div className="upgrade__actions">
           <Tumbler first="Использовать баланс" last="Использовать скины" value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
@@ -179,7 +179,11 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       const wprice = (weapon?.price || 0) * 0.75
       return (
         <div>
-          <UpgradeWeapon title="Вы отдаёте" error={this.getWeaponError()} />
+          <UpgradeWeapon
+            title="Вы отдаёте"
+            filler={this.state.upgradeBy === "amount" ? "Максимальная цена " + ((this.props.weapon?.price || 0) * 0.75).toPrice() : "...Пусто"}
+            error={this.weaponError}
+          />
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
             <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onChange={e => this.rangeInput(e)} />
@@ -189,7 +193,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
 
     return (
-      <UpgradeWeapon title="Вы отдаёте" error={this.getWeaponError()} weapon={this.props.drop?.item} />
+      <UpgradeWeapon title="Вы отдаёте" error={this.weaponError} weapon={this.props.drop?.item} />
     )
   }
 
@@ -231,7 +235,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   }
 }
 
-function UpgradeWeapon({ title, weapon, error }: { title: string, weapon?: WeaponProps, error: string | null }) {
+function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponProps, error: string | null; filler?: string }) {
   const image = "/assets/images/weapon/" + weapon?.id + ".png"
   return (
     <div className="upgrade-weapon">
@@ -242,7 +246,7 @@ function UpgradeWeapon({ title, weapon, error }: { title: string, weapon?: Weapo
           <SVGTriangle />
         </div>
         <img src={weapon?.id ? image : "/assets/images/weapon.png"} alt="upgrade weapon to give" className={classWithModifiers("upgrade-weapon__image", [weapon?.name && "filled"])} />
-        <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || "Пусто..."}</div>
+        <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>
       </div>
       {error && <p className="upgrade-weapon__text">{error}</p>}
     </div>

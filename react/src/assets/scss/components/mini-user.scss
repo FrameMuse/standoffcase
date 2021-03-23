@@ -19,7 +19,9 @@
 }
 
 .mini-user__name {
-  @include font(1.75em, 700);
+  @include font(1.75em, 700, 1.25) {
+    white-space: break-spaces;
+  }
 }
 
 .mini-user__link {

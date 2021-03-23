@@ -12,7 +12,7 @@ export function BulletPointsContainer({ children }: { children: ReactElement<HTM
   return (
     <div className="bullet-points">
       {children.map((child, index) => (
-        <div className="bullet-points__point">
+        <div className="bullet-points__point" key={index}>
           <div className="bullet-points__circle">
             <span className="bullet-points__index">{index}</span>
           </div>

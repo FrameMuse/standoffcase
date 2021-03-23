@@ -35,7 +35,7 @@ export interface GetCasePageRequest {
   case: {
     id: number
     price: number
-  }
+  } & CaseOpenState
   items: WeaponProps[]
 }
 

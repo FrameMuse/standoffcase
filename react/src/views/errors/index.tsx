@@ -4,9 +4,24 @@
 */
 
 import Table from "../../app/components/formatting/table";
+import BonusContestPopup from "../../app/components/popup/common/BonusContestPopup";
+import WeaponRejectedPopup from "../../app/components/popup/common/WeaponRejectedPopup";
+import WhatIsBonusPopup from "../../app/components/popup/common/WhatIsBonusPopup";
+import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup";
+import WithdrawPopup from "../../app/components/popup/common/WithdrawPopup";
+import Button from "../../app/components/UI/Button";
+import Popup from "../../app/controllers/Popup";
 
 export default () => (
   <div style={{ padding: "2.5em 25%" }}>
+    <Table thead="Название окна, Открыть окно">
+      <tr><td>BonusContestPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(BonusContestPopup)}>Открыть</Button></td></tr>
+      <tr><td>WeaponRejectedPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WeaponRejectedPopup)}>Открыть</Button></td></tr>
+      <tr><td>WhatIsBonusPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WhatIsBonusPopup)}>Открыть</Button></td></tr>
+      <tr><td>WheelBonusPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WheelBonusPopup, { id: 10 })}>Открыть</Button></td></tr>
+      {/* <tr><td>WithdrawPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WithdrawPopup)}>Открыть</Button></td></tr> */}
+      {/* <tr><td>BonusContestPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(BonusContestPopup)}>Открыть</Button></td></tr> */}
+    </Table>
     <Table thead="Код ошибки, Описание">
       <tr><td>100</td><td>Данный кейс не доступен.</td></tr>
       <tr><td>101</td><td>Открыть за 1 раз можно только от 1-го до 5-ти кейсов.</td></tr>
@@ -17,6 +32,9 @@ export default () => (
       <tr><td>106</td><td>Разрешите сообщения от нашей группы Вконтакте, чтобы открыть кейс.</td></tr>
       <tr><td>107</td><td>Данный кейс могут открыть только пользователи которые авторизовались через Вконтакте.</td></tr>
       <tr><td>108</td><td>У вас доступно только data открытий данного кейса.</td></tr>
+      <tr><td>109</td><td>У данного кейса осталось data открытий.</td></tr>
+      <tr><td>110</td><td>Ошибка проверки.</td></tr>
+      <tr><td>111</td><td>Выполните условия для данного кейса.</td></tr>
 
       <tr><td>200</td><td>Недостаточно средств.</td></tr>
       <tr><td>201</td><td>Ошибка при продаже вещи 1.</td></tr>
@@ -39,10 +57,10 @@ export default () => (
       <tr><td>218</td><td>Минимальная сумма пополнения data руб.</td></tr>
       <tr><td>219</td><td>Не выбран способ пополнения</td></tr>
       <tr><td>220</td><td>Вы уже активировали реферальный код.</td></tr>
-      
+
       <tr><td>300</td><td>Сражение не найдено.</td></tr>
       <tr><td>301</td><td>Сражение уже началось.</td></tr>
-      
+
       <tr><td>303</td><td>Вы не можете отклонить не своё сражение.</td></tr>
 
       <tr><td>400</td><td>В контракте можно использовать только от 3-х до 8-ми предметов.</td></tr>

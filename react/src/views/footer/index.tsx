@@ -36,15 +36,14 @@ export default function Footer() {
       </section>
       <section>
         <div className="footer-links">
-          <Link className="footer-links__link" to="/terms">Пользовательское соглашение</Link>
-          <Link className="footer-links__link" to="/contacts">Контакты</Link>
+          <Link className="footer-links__link" to="/terms-contacts">Пользовательское соглашение и контакты</Link>
         </div>
         <div className="footer-logos">
-          <img src={visaImage} alt="pay system logo" className="footer-logos__logo"/>
-          <img src={mastercardImage} alt="pay system logo" className="footer-logos__logo"/>
-          <img src={qiwiImage} alt="pay system logo" className="footer-logos__logo"/>
-          <img src={yandexImage} alt="pay system logo" className="footer-logos__logo"/>
-          <img src={webmoneyImage} alt="pay system logo" className="footer-logos__logo"/>
+          <img src={visaImage} alt="pay system logo" className="footer-logos__logo" />
+          <img src={mastercardImage} alt="pay system logo" className="footer-logos__logo" />
+          <img src={qiwiImage} alt="pay system logo" className="footer-logos__logo" />
+          <img src={yandexImage} alt="pay system logo" className="footer-logos__logo" />
+          <img src={webmoneyImage} alt="pay system logo" className="footer-logos__logo" />
         </div>
       </section>
       <section>

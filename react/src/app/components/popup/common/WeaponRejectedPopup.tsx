@@ -7,8 +7,10 @@ import { LocalPopup } from "../../../controllers/Popup";
 import Button from "../../UI/Button";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
+import usePopupContext from "../../../../resources/hooks/usePopupContext";
 
-export default function WeaponRejectedPopup({ thisResolve }: LocalPopup) {
+export default function WeaponRejectedPopup() {
+  const { Resolve } = usePopupContext()
   return (
     <PopupDefaultLayout width="65em" rowGap="3.5em">
       <PopupArticle title="Ваш предмет возвращён!">
@@ -25,7 +27,7 @@ export default function WeaponRejectedPopup({ thisResolve }: LocalPopup) {
           на сайте и в самой игре Standoff 2, если нет, то установите иили замените её.
         </p>
       </BulletPointsContainer>
-      <Button color="green" onClick={thisResolve}>Я всё прочитал и понял</Button>
+      <Button color="green" onClick={Resolve}>Я всё прочитал и понял</Button>
     </PopupDefaultLayout>
   )
 }
