@@ -41,3 +41,85 @@
     }
   }
 }
+
+/// Detail bonus
+
+.detail-bonus {
+  width: 25em;
+  padding: 1.25em;
+  background: color(Dark);
+  border-radius: 0.75em;
+}
+
+.detail-bonus__container {
+  @include grid(1.5em);
+}
+
+.detail-bonus__header {
+  position: absolute;
+  z-index: 1;
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-bonus__button {
+  padding: 10px 12px;
+  background: color(Green-1);
+  border-radius: 6px;
+}
+
+.detail-bonus-terms {
+  z-index: 1;
+}
+
+.detail-bonus-terms__link {
+  @include font(1.25em, 500) {
+    color: color(Blue-2);
+  }
+}
+
+.detail-bonus-terms__list {
+  position: absolute;
+  top: 0;
+  transform: translate(5em, calc(-100% - 1em));
+
+  @include grid(1em);
+  width: 15em;
+  padding: 0.75em;
+  background: color(Dark);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.5em;
+}
+
+.detail-bonus-terms__term {
+  display: flex;
+  @include font(1.25em, 500, 1.25) {
+    color: color(Blue-1);
+  }
+
+  &::before {
+    content: "\2022"; 
+    display: block;
+
+    width: 1em;
+    margin-right: 0.5em;
+
+    @include font($weight: 600) {
+      color: color(Broom);
+    }
+  }
+}
+
+.detail-bonus__image {
+  height: 10em;
+  justify-self: center;
+}
+
+.detail-bonus__text {
+  @include font(1.25em, 600) {
+    text-align: center;
+  }
+}

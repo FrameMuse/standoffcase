@@ -30,7 +30,7 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
 
 interface MiniUserTemplateProps {
   user: Person
-  status: string
+  status?: string
 }
 
 export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
@@ -41,7 +41,7 @@ export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.firstname} {user.lastname}</div>
-        <div className="mini-user__status">{status}</div>
+        {status && <div className="mini-user__status">{status}</div>}
       </div>
     </div>
   )

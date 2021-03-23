@@ -33,3 +33,18 @@
 .icon--yt {
   @include icon("yt");
 }
+
+// -------------------------------
+
+@mixin HandleIcon($name) {
+  #{".icon--" + $name} {
+    @include icon($name)
+  }
+}
+
+@include HandleIcon("case-open");
+@include HandleIcon("contract");
+@include HandleIcon("battle");
+@include HandleIcon("upgrade");
+@include HandleIcon("users");
+@include HandleIcon("smile");

@@ -9,13 +9,27 @@
   display: flex;
 }
 
+.statistics__element {
+  display: flex;
+  align-items: center;
+  @include row-gap(2em);
+}
+
+.statistics__circle {
+  padding: 1em;
+  margin-right: 1em;
+  background: color(Dark);
+  border-radius: 100%;
+
+  // --icon-size: 1.5em;
+}
+
+.statistics__icon {
+  font-variant-alternates: 
+}
+
 .statistics__entry {
   @include grid(0.5em);
-  margin-left: 2em;
-
-  &:first-child {
-    margin-left: unset;
-  }
 }
 
 .statistics__key {

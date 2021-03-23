@@ -6,7 +6,7 @@
 @import "../shared";
 
 $list-indent: 2.5em;
-$case-width: 20em;
+$case-width: 25em;
 
 .cases-lists {
   @include grid($list-indent 0);
@@ -36,21 +36,29 @@ $case-width: 20em;
 }
 
 .cases-list__container {
-  @include grid(2em, null, repeat(auto-fill, min($case-width)));
+  @include grid(1em, null, repeat(auto-fill, minmax($case-width, 1fr)));
   @include indent;
 }
 
 .case-preview {
-  @include display(grid, items, null, center);
-  row-gap: 2em;
-  padding: 2em 0;
+  display: grid;
+  align-content: baseline;
+  justify-items: center;
+
   width: $case-width;
+  
+  padding: 2em;
   border-radius: 0.75em;
-  cursor: pointer;
   transition: 300ms background-color;
+  cursor: pointer;
 
   &:hover {
-    background: hsla(216, 29%, 25%, 0.2);
+    background: hsla(210deg, 18%, 8%, 0.5);
+
+    .case-preview__image {
+      top: -1em;
+    }
+
     .case-preview__price {
       background: color(Broom);
       box-shadow: 0 0 12px -2px color(Broom);
@@ -69,31 +77,36 @@ $case-width: 20em;
 .case-preview__image-section {
   display: grid;
   justify-items: center;
+  height: 25em;
+  margin-bottom: 1.75em;
 }
 
 .case-preview__image {
-  max-width: 90%;
-  object-fit: contain;
+  top: 0em;
+
+  width: 100%;
+  /* height: 22em; */
+  /* object-fit: contain; */
+  margin-top: auto;
+  transition: 200ms top;
 }
 
-// .case-preview__image {
-//   height: 20em;
-// }
-
 .case-preview__title {
-  @include font(1.25em, 600);
-  color: color(Blue-1);
+  @include font(1.25em, 600) {
+    color: color(Blue-1);
+  }
 }
 
 .case-preview__bottom {
   @include display(flex, items, center);
+  margin-top: 1.75rem;
 }
 
 .case-preview__price {
   padding: 1.25em 1.75em;
   background: color(Blue-3);
   border-radius: 0.75em;
-  transition: 300ms background-color;
+  transition: 500ms background-color, 500ms box-shadow;
 }
 
 .case-preview__old-price {
@@ -106,12 +119,13 @@ $case-width: 20em;
 
   &--dark {
     color: #445868;
+    text-decoration: line-through;
   }
 }
 
-/* Free */
+/* Limit */
 
-.case-preview-free {
+.case-preview-limit {
   position: absolute;
   bottom: 0;
 
@@ -123,12 +137,66 @@ $case-width: 20em;
   border-radius: 0.5em;
 }
 
-.case-preview-free__icon {
+.case-preview-limit__icon {
   padding: 0.5em;
   margin-right: 0.5em;
   background-image: url("../../images/icons/timer-flash.png");
 }
 
-.case-preview-free__text {
+.case-preview-limit__text {
   @include font(1.25em, 600);
+}
+
+/* Benefits */
+
+.case-preview-benefits {
+  position: absolute;
+  left: 0;
+
+  display: flex;
+  z-index: 1;
+
+  & > * {
+    @include row-gap(0.5em);
+  }
+}
+
+.case-preview-benefits__circle {
+  $size: 2.5em;
+
+  @include CaseBenefitCircle($size);
+
+  &:hover ~ .case-preview-benefits__field {
+    transition: 200ms transform, 200ms opacity, 0s 0s visibility;
+    transform: translateY(calc(#{-$size} - 0.5em));
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.case-preview-benefits__symbol {
+  @include font($weight: 500);
+}
+
+.case-preview-benefits__field {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  
+  padding: 1em 1.25em;
+  background: color(Blue-4);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.5em;
+  
+  transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.case-preview-benefits__desc {
+  @include font(1.25em, 500) {
+    color: color(Blue-1);
+    white-space: nowrap;
+  }
 }

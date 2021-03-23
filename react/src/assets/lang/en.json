@@ -7,58 +7,347 @@
     "convertion": 0.0135
   },
   "navigation": {
-    "home": "Home",
-    "contract": "Contract",
-    "upgrade": "Upgrade",
+    "home": "Cases",
+    "contract": "Contracts",
+    "upgrade": "Upgrades",
     "bonuses": "Bonuses",
     "top": "Top",
     "battles": "Battles",
-    "faq": "FAQ",
     "support": "Support",
-    "battle_pass": "Battle Pass"
+    "battle_pass": "Season Pass"
   },
   "views": {
     "home": {
       "banners": [
         {
-          "title": "Battle pass",
-          "desc": "Earn extra experience points opening cases from spring collection"
+          "title": "Season Pass",
+          "desc": "Complete tasks and get super prizes"
         },
         {
-          "title": "Demo-mode",
-          "desc": "Try all the fetures of our website just for free"
+          "title": "Demo Mode",
+          "desc": "Try all the features of our site absolutely free"
         }
       ],
       "filters": {
-        "search": "Search for case name...",
-        "checkbox": "Only cases with bonuses"
+        "search": "Case name",
+        "checkbox": "Only with bonuses for opening"
       }
     }
   },
   "themes": {
     "unique": {
-      "title": "Summer pack",
-      "desc": "fuck off dude"
+      "title": "Unique series",
+      "desc": "Exclusive boxes from StandoffCase"
+    },
+    "bonus": {
+      "title": "Free series",
+      "desc": "Gift boxes from StandoffCase"
+    },
+    "rank": {
+      "title": "Competitive mode",
+      "desc": "Matchmaking title boxes"
+    },
+    "maps": {
+      "title": "Bonus boxes",
+      "desc": "Boxes with favorite cards from the game"
+    },
+    "sborki": {
+      "title": "Our builds",
+      "desc": "Boxes assembled by the project team"
+    },
+    "farms": {
+      "title": "Farm boxes",
+      "desc": "Boxes from which you can cheaply knock out expensive skins"
+    }
+  },
+  "caseStates": {
+    "message": "To open the case, you need",
+    "conditions": {
+      "1": {
+        "text": "subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "2": {
+        "text": "enable VK mailing.",
+        "button": "Enable"
+      },
+      "3": {
+        "text": "top up the balance on"
+      },
+      "4": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "5": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "6": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "7": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "8": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "9": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "10": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "11": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "12": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "13": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "14": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "15": {
+        "text": "To open a case, you need to subscribe to the community.",
+        "button": "Subscribe"
+      },
+      "16": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      },
+      "17": {
+        "text": " enable VK mailing.",
+        "button": "Enable"
+      }
     }
   },
   "cases": {
     "1": {
-      "title": "Amon",
-      "desc": "belarusia",
+      "title": "Emulator",
+      "desc": "A box for those who like to play with an emulator!",
       "image": "/assets/images/case.png"
     },
+    "2": {
+      "title": "Champion",
+      "desc": "A box for those who love competitive mode!"
+    },
+    "3": {
+      "title": "Phoenix",
+      "desc": "A box for those who love competitive mode!"
+    },
+    "4": {
+      "title": "Silver",
+      "desc": "A box for those who love competitive mode!"
+    },
+    "5": {
+      "title": "Bronze",
+      "desc": "A box for those who love competitive mode!"
+    },
+    "6": {
+      "title": "Star",
+      "desc": "A box for those who love competitive mode!"
+    },
     "18": {
-      "title": "Murder",
-      "desc": "penis",
+      "title": "The rescue",
+      "desc": "anal",
       "image": "/assets/images/case.png"
+    },
+    "125": {
+      "title": "Free every 24 hours",
+      "desc": "Gift every 24 hours, you must subscribe \n to the StandoffCase community on VKontakte and allow messages!"
+    },
+    "126": {
+      "title": "Free every hour",
+      "desc": "Free every hour when replenishing the balance from 200 rubles!"
+    },
+    "127": {
+      "title": "Free every 2 days",
+      "desc": "Gift every 2 days if you invited more than 15 people to the site using the referral link!"
+    },
+    "128": {
+      "title": "Free every 3 days",
+      "desc": "Gift every 3 days from level 10 on the site!"
+    },
+    "129": {
+      "title": "Free once a day",
+      "desc": "Gift once a day if you have fulfilled a random condition!"
+    },
+    "131": {
+      "title": "Legend",
+      "desc": "A box for those who love competitive mode!"
+    },
+    "132": {
+      "title": "Telephone",
+      "desc": "A box for those who like to play from the phone!"
+    },
+    "133": {
+      "title": "Cybersport",
+      "desc": "A box in honor of the development of esports in the game!"
+    },
+    "134": {
+      "title": "The tablet",
+      "desc": "A box for those who like to play with a tablet!"
+    },
+    "135": {
+      "title": "Clan battle",
+      "desc": "Clan Membership Box!"
+    },
+    "136": {
+      "title": "Cheater",
+      "desc": "A box for those who do not want to play with cheaters!"
+    },
+    "137": {
+      "title": "Swindler",
+      "desc": "A box for those who do not want to deal with scammers!"
+    },
+    "138": {
+      "title": "MVP",
+      "desc": "A box that attracts luck to become the best player!"
+    },
+    "139": {
+      "title": "Bombshell",
+      "desc": "A box so as not to forget the bomb code!"
+    },
+    "140": {
+      "title": "Axlebolt",
+      "desc": "A box for Standoff 2 to release more updates!"
+    },
+    "141": {
+      "title": "Lags",
+      "desc": "A box so that the game never lags!"
+    },
+    "142": {
+      "title": "Veteran",
+      "desc": "A box for those who want to become or are already a veteran of the game!"
+    },
+    "143": {
+      "title": "Province",
+      "desc": "A box for those who like to play on Province!"
+    },
+    "144": {
+      "title": "Bonus",
+      "desc": "Appears every 2 hours with random skins, have time to open!"
+    },
+    "145": {
+      "title": "SandStone",
+      "desc": "A box for those who like to play on SandStone!"
+    },
+    "146": {
+      "title": "Rust",
+      "desc": "A box for those who like to play on Rust!"
+    },
+    "148": {
+      "title": "Zone 9",
+      "desc": "A box for those who like to play on Zone 9!"
+    },
+    "149": {
+      "title": "Arena",
+      "desc": "A box for those who like to play on Arena!"
+    },
+    "150": {
+      "title": "Training outside",
+      "desc": "A box for those who like to play on Training outside!"
+    },
+    "151": {
+      "title": "Rare",
+      "desc": "A box in which all items of rare quality are collected!"
+    },
+    "152": {
+      "title": "Legendary",
+      "desc": "A box containing all the items of legendary quality!"
+    },
+    "153": {
+      "title": "Epic",
+      "desc": "A box containing all epic quality items!"
+    },
+    "154": {
+      "title": "Arcane",
+      "desc": "A box in which all items of secret quality are collected!"
+    },
+    "155": {
+      "title": "USP",
+      "desc": "A box in which all weapon skins are collected USP!"
+    },
+    "156": {
+      "title": "G22",
+      "desc": "A box in which all weapon skins are collected G22!"
+    },
+    "157": {
+      "title": "FnFal",
+      "desc": "A box in which all weapon skins are collected FnFal!"
+    },
+    "158": {
+      "title": "Famas",
+      "desc": "A box in which all weapon skins are collected Famas!"
+    },
+    "159": {
+      "title": "AKR",
+      "desc": "A box in which all weapon skins are collected AKR!"
+    },
+    "160": {
+      "title": "M4",
+      "desc": "A box in which all weapon skins are collected M4!"
+    },
+    "161": {
+      "title": "AWM",
+      "desc": "A box in which all weapon skins are collected AWM!"
+    },
+    "162": {
+      "title": "UMP45",
+      "desc": "A box in which all weapon skins are collected UMP45!"
+    },
+    "163": {
+      "title": "Farm knifes",
+      "desc": "A box in which all knife skins are collected!"
+    },
+    "164": {
+      "title": "Farm gloves",
+      "desc": "A box in which all the skins of gloves are collected!"
+    },
+    "165": {
+      "title": "Farm USP Genesis",
+      "desc": "A box in which you can knock out cheaply USP Genesis!"
+    },
+    "166": {
+      "title": "Farm AWM Sport V2",
+      "desc": "A box in which you can knock out cheaply AWM Sport V2!"
+    },
+    "167": {
+      "title": "Farm M9 Bayonet Dragon Glass",
+      "desc": "A box in which you can knock out cheaply M9 Bayonet Dragon Glass!"
+    },
+    "168": {
+      "title": "Farm Butterfly Legacy",
+      "desc": "A box in which you can knock out cheaply Butterfly Legacy!"
+    },
+    "169": {
+      "title": "Farm G22 Relic",
+      "desc": "A box in which you can knock out cheaply G22 Relic!"
+    },
+    "170": {
+      "title": "Farm Gloves Neuro",
+      "desc": "A box in which you can knock out cheaply Gloves Neuro!"
     }
   },
-  "battles": {},
+  "bonuses": {
+    "10": "pizdec 100 rubley nado vkinut'"
+  },
   "battle": {
     "user_status": {
-      "host": "Host",
-      "opponent": "Opponent",
-      "searching": "Searching..."
+      "host": "The creator",
+      "opponent": "Enemy",
+      "searching": "Search for an enemy..."
     }
   }
 }

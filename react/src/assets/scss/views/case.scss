@@ -14,6 +14,7 @@ $case-open-gap: 1.5em;
 
 .case-page__content {
   @include grid(2.5em) {
+    align-content: baseline;
     justify-items: center;
   }
 
@@ -43,6 +44,7 @@ $case-open-gap: 1.5em;
   row-gap: $case-open-gap;
   width: 60em;
   background: url("../../svg/pieces.svg") no-repeat top/contain;
+  background-position-y: 3em;
 }
 
 .case-page-preview__preview {
@@ -55,7 +57,7 @@ $case-open-gap: 1.5em;
 .case-page-preview__image {
   width: 25em;
 
-  &--dark {
+  &--locked {
     @include DarkFilter;
   }
 }

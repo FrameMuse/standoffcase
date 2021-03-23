@@ -12,6 +12,7 @@ const initState: Record<stat, number> = {
   battles: 0,
   cases: 0,
   contracts: 0,
+  upgrades: 0,
   online: 0,
   users: 0
 }
@@ -19,7 +20,7 @@ const initState: Record<stat, number> = {
 // eslint-disable-next-line
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
-    
+
     case "STATISTIC_UPDATE":
       return { ...state, ...payload }
 

@@ -17,8 +17,10 @@ import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
 import Popup from "../../app/controllers/Popup"
 import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
+import Button from "../../app/components/UI/Button"
+import { Ttrace } from "../../resources/utils/trace"
 
-type WheelPageStatus = "waiting" | "running" | "finished"
+export type WheelPageStatus = "waiting" | "running" | "finished"
 
 interface WheelPagePoprs {
   title: string
@@ -35,25 +37,28 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   abstract reset(): void
 
   static contextType = WheelContext
-
   context!: React.ContextType<typeof WheelContext>
 
   render() {
     const { status } = this.state
+
+    if (status === "finished") {
+      return this.renderFinished()
+    }
+
     return (
       <div className="wheel-container">
-        <ButtonTool
-          type="magic"
-          color="yellow"
-          onClick={() => status === "waiting" ? this.run() : this.reset()}
-          disabled={status === "running"}
-          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-        />
         <div className="wheel-site">
           <img src={WheelPodium} alt="wheel podium" className="wheel-site__podium" />
           {this.renderSite()}
           {this.renderBonuses()}
         </div>
+        <ButtonTool
+          className="wheel-container__button"
+          disabled={status === "running"}
+          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+          onClick={() => status === "waiting" ? this.run() : this.reset()}
+        />
       </div>
     )
   }
@@ -100,6 +105,29 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
       </div>
     )
   }
+
+  renderFinished() {
+    return (
+      <div className="wheel-container">
+        <div className="wheel-finish">
+          <div className="wheel-finish__sidebar"></div>
+          <div className="wheel-finish__content">
+
+            <div className="wheel-finish-bonus">
+              <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
+              <div className="wheel-finish-bonus__title">Рандомный кейс при пополнении от 200 ₽</div>
+            </div>
+
+            <div className="wheel-finish__buttons">
+              <Button padding="1.5em 4em">Крутить ещё</Button>
+              <Button padding="1.5em 4em" color="yellow">Использовать</Button>
+            </div>
+          </div>
+          <div className="wheel-finish__sidebar"></div>
+        </div>
+      </div>
+    )
+  }
 }
 
 class WheelPage extends WheelTemplate {
@@ -124,11 +152,9 @@ class WheelPage extends WheelTemplate {
       ...this.initialState
     }
   }
-  
+
   componentDidUpdate() {
-    if (this.state.status === "finished") {
-      Popup.open(WheelBonusPopup, { id: this.state.winBonusId })
-    }
+    this.context?.state.setStatus(this.state.status)
   }
 
   get items() {
@@ -143,7 +169,10 @@ class WheelPage extends WheelTemplate {
   }
 
   setStatus(status: WheelPageStatus) {
-    this.setState({ status })
+    Ttrace("Popup", () => {
+
+      this.setState({ status })
+    })
   }
 
   reset() {
@@ -164,6 +193,9 @@ class WheelPage extends WheelTemplate {
         this.animateWheelSite(() => {
           this.nextTriangle()
         }).then(() => {
+          Ttrace("Popup", () => {
+            Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
+          })
           this.setStatus("finished")
         })
       })

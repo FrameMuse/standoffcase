@@ -5,11 +5,12 @@
 
 import { ComplicatedString } from "../../resources/interfaces/Class"
 import { Currency } from "../../resources/interfaces/price"
+import Translation from "../controllers/Translation"
 
 
 class Price extends ComplicatedString {
   public value: number
-  public static currency: Currency
+  public static currency: Currency = Translation.settings.defaultCurrency
   public constructor(amount: number) {
     super()
 

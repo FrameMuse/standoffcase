@@ -11,7 +11,7 @@ import thunk from 'redux-thunk'
 
 declare module "react-redux" {
   type DefaultReducers = ReturnType<typeof combinedReducers>
-  interface DefaultRootState extends DefaultReducers {}
+  interface DefaultRootState extends DefaultReducers { }
 }
 
 class WebStore {

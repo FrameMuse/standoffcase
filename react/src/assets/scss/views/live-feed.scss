@@ -104,7 +104,7 @@ $transition: 200ms ease-in opacity;
     transition: $transition;
   }
 
-  &:hover {    
+  &:hover:not(:active) {    
     .live-feed-hover__show {
       opacity: 1;
       transition: $transition;
@@ -114,6 +114,10 @@ $transition: 200ms ease-in opacity;
       transition: unset;
     }
   }
+  
+  // &:active {
+  //   cursor: pointer;
+  // }
 }
 
 .live-feed-element__inner {

@@ -30,15 +30,16 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
 
   render() {
     const { display, queue } = this.state
-    const { Component, Params, Resolve } = getlast(queue) || {}
+    const lastPopup = getlast(queue) || {}
+    const { Component, Params, Resolve } = lastPopup
     return (
       <div className={classWithModifiers("popup", [display ? "display" : null])}>
         <div className="popup__container">
           <div className="popup__cover" onClick={Resolve} />
           <div className="popup__inner">
-            <PopupContext.Provider value={getlast(queue)}>
+            <PopupContext.Provider value={lastPopup}>
               {/* @ts-ignore */}
-              {Component && <Component thisResolve={Resolve} {...Params} />}
+              {Component && <Component {...Params} />}
             </PopupContext.Provider>
           </div>
         </div>

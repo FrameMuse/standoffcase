@@ -3,14 +3,15 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useState } from 'react';
-import { classAssign, classWithModifiers } from '../../../resources/utils';
-import { ComplicatedString } from '../../../resources/interfaces/Class';
-import If from './If';
 // SCSS
 import '../../../assets/scss/components/selector.scss'
 // SVG
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
+// STAFF
+import { useState } from 'react';
+import { classAssign, classWithModifiers } from '../../../resources/utils';
+import { ComplicatedString } from '../../../resources/interfaces/Class';
+import If from './If';
 
 export type SelectorType = "radio" | "list"
 export type SelectorOptions = ComplicatedString[]
@@ -21,7 +22,7 @@ export interface SelectorChildren {
   [other: string]: any
 }
 
-export interface SelectorBasicProps {
+export interface SelectorBasicProps<T = any> {
   type?: SelectorType
   nulish?: boolean
   minWidth?: string
@@ -29,7 +30,7 @@ export interface SelectorBasicProps {
   children?: Array<JSX.Element>
   className?: string
   defaultOption?: number
-  onSelect?: (option: OnSelectOption, index: number) => void | undefined
+  onSelect?: (option: T | null, index: number | null) => void
 }
 
 interface SelectorChildrenProps extends SelectorBasicProps {
@@ -42,26 +43,22 @@ interface SelectorOptionsProps extends SelectorBasicProps {
 
 function Selector(props: SelectorChildrenProps | SelectorOptionsProps) {
   const [displayMenu, setDisplayMenu] = useState(false)
-  const [choice, setChoice] = useState(props.defaultOption || 0);
+  const [choice, setChoice] = useState<number | null>(props.defaultOption ?? null);
   const options = props.children ? props.children.map(child => child.props) : props.options
-  const chosenOption = options && options[choice];
+  const chosenOption = choice && options && options[choice];
   const modifiers: Array<string | undefined> = []
 
   modifiers.push(props.type)
 
   function Choose(value: number) {
-    setChoice(value);
+    const newValue = (value === choice && props.nulish) ? null : value
 
-    (async () => {
-      if (props.onSelect && options) {
-        props.onSelect(options[value], value);
-      }
-    })()
+    setChoice(newValue);
+
+    if (props.onSelect && options) {
+      props.onSelect(newValue !== null ? options[newValue] : newValue, newValue);
+    }
   }
-
-  // useEffect(() => {
-
-  // }, [])
 
   return (
     <div className={classAssign(["selector", props.className])}>

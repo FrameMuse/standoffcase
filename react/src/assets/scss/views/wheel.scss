@@ -6,31 +6,189 @@
 @import "../shared";
 
 .wheel-page {
-  @include indent(3.5em 0, 2.5em);
+  @include indent(5em 0, 2.5em);
   background: #15191f url("../../images/bg/wheel.png") top/cover;
   border-top: 1px solid color(hr);
+  overflow: hidden;
 }
 
-.wheel-page-header {
+.wheel-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  & > * {
+    flex: 1;
+  }
+
+  @include indent;
+}
+
+.wheel-page-article {
+  @include Article {
+    &__title {
+      @include font(3em, 800);
+    }
+  }
+}
+
+/* Open counter */
+
+.wheel-open-counter {
   display: grid;
-  row-gap: 2em;
+  justify-items: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+
+    @include Image(5em) {
+      background: color(Blue-1);
+      border-radius: 100%;
+      filter: blur(3.5em);
+    }
+  }
+}
+
+.wheel-open-counter__icon {
+  --icon-size: 9em;
+  background-image: url("../../images/wheel-triagle.png");
+}
+
+.wheel-open-counter__inner {
+  position: absolute;
+  top: -20px;
+
+  display: grid;
   justify-items: center;
 }
 
-.wheel-page-header__title {
-  @include font(3em, 800);
+.wheel-open-counter__value {
+  @include font(5em, 700) {
+    text-shadow: 0 0 15px rgba($color: #b9d5f1, $alpha: 0.5);
+    @include fontGradient {
+      background: linear-gradient(45deg, color(Blue-1), transparent);
+    }
+  }
 }
 
-.wheel-page-header__desc {
-  @include font(14px, 600, 1.25);
-  color: color(Blue-1);
-  text-align: center;
+.wheel-open-counter__text {
+  @include font(1.25em, 500) {
+    color: color(Blue-1);
+  }
+  margin-top: 1rem;
 }
+
+/* Promocode */
+
+.wheel-promocode {
+  @include grid(1em);
+  width: 25em;
+  margin: 0 auto;
+}
+
+.wheel-promocode__text {
+  @include Paragraph {
+    text-align: center;
+  }
+}
+
+// Bonuses
+
+.wheel-bonuses-section {
+  @include indent(5em, 3.5em);
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid color(hr);
+
+  & > * {
+    @include row-gap(5em);
+  }
+}
+
+/* Your bonuses */
+
+.wheel-your-bonuses {
+  display: flex;
+  align-items: flex-start;
+}
+
+.wheel-your-bonuses__counter {
+  display: flex;
+  justify-content: center;
+  margin-right: 1em;
+}
+
+.wheel-your-bonuses__image {
+  width: 9em;
+}
+
+.wheel-your-bonuses__bonuses {
+  position: absolute;
+  top: 1rem;
+  @include font(2.5em, 700);
+}
+
+.wheel-your-bonuses__content {
+  @include grid(1.5em) {
+    justify-items: baseline;
+  }
+}
+
+.wheel-your-bonuses__title {
+  @include font(1.5em, 600);
+}
+
+.wheel-your-bonuses__text {
+  @include Paragraph;
+  width: 27.5em;
+}
+
+/* Wheel last bonus */
+
+.wheel-last-bonus {
+  @include grid(1.5em)
+}
+
+.wheel-last-bonus__title {
+  @include font(1.5em, 600);
+}
+
+.wheel-last-bonus__content {
+  width: 20em;
+}
+
+/// Question mark
+
+.question-mark {
+  padding: 1px 6px;
+  background: color(Blue-4);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.25em;
+}
+
+.question-mark__mark {
+  @include font();
+}
+
+/* Container */
 
 .wheel-container {
   display: grid;
   justify-items: center;
   margin-top: 2.5em;
+}
+
+.wheel-container__button {
+  padding: 2em 7.5em;
+  background: color(Broom);
+  box-shadow: 0 0 12px -2px color(Broom);
+
+  .button__text {
+    @include font($weight: 800) {
+      color: color(Dark);
+    }
+  }
 }
 
 .wheel-inventory {
@@ -40,7 +198,7 @@
   }
 }
 
-// Wheel Site
+/* Wheel site */
 
 $wheelSiteSize: 75em;
 

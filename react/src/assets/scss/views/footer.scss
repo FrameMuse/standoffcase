@@ -42,7 +42,7 @@ footer {
     object-fit: contain;
     transition: 200ms filter;
     cursor: pointer;
-    filter: contrast(0.5) opacity(0.5) grayscale(1);
+    filter: brightness(30%) contrast(80%) sepia(1) hue-rotate(175deg) saturate(100%);
 
     &:hover {
       filter: unset;

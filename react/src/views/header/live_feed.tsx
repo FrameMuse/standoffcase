@@ -18,6 +18,8 @@ import { MiniUserTemplate } from '../../app/components/other/MiniUser'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
 import { register } from 'timeago.js';
+import { Person } from '../../resources/interfaces/user'
+import { Link } from 'react-router-dom'
 register("ru", Ru)
 
 function LiveFeed() {
@@ -38,14 +40,26 @@ function LiveFeed() {
 }
 
 export interface LiveFeedElementProps {
-  id: number
   item: WeaponProps
-  created_at: string
+  user: Person
+
   user_id: number
+  case_id?: number
+  contract_id?: number
+  upgrade_id?: number
+
+  id: number
+  created_at: string
 }
 
 function LiveFeedElement(props: LiveFeedElementProps) {
   const translation = useTranslation()
+
+  const caseImage = getCaseImage(props.case_id || 0)
+  const contractImage = getCaseImage(props.contract_id || 0)
+  const upgradeImage = getCaseImage(props.upgrade_id || 0)
+
+  const dropImage = caseImage || contractImage || upgradeImage
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
@@ -55,7 +69,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             {props.item.subname}
           </p>
           <div className="live-feed-element__user live-feed-hover__show">
-            <MiniUserTemplate user={{ id: 0, firstname: "Valera", lastname: "\nZinchenko", photo: "/assets/images/avatar.jpg" }} />
+            <MiniUserTemplate user={props.user || {}} />
           </div>
           <time className="live-feed-element__timeago" dateTime={props.created_at}>
             <TimeAgo
@@ -63,6 +77,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
               locale={translation.langCode}
             />
           </time>
+          <Link className="ghost" to={"/profile/" + props.user_id} />
         </div>
         <div className="live-feed-element__imager">
           <div className="live-feed-element__image live-feed-hover__hide">
@@ -72,7 +87,8 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             </div>
             <img src={getWeaponImage(props.item.id)} alt="weapon" className="live-feed-element__weapon-image" />
           </div>
-          <img src={getCaseImage(125)} alt="case" className="live-feed-element__case-image live-feed-hover__show" />
+          <img src={dropImage} alt="drop" className="live-feed-element__case-image live-feed-hover__show" />
+          <Link className="ghost" to={"/case/" + (props.case_id || props.contract_id || props.upgrade_id)} />
         </div>
       </div>
     </div>

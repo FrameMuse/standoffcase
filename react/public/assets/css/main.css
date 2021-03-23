@@ -45,7 +45,7 @@
     /* Gradients */
     --gradient-Green: linear-gradient(to right, var(--hsl-Green-1), var(--hsl-Green-2));
     /* hr */
-    --hsl-hr: hsl(var(--hue-Blue), 20%, 15%);
+    --hsl-hr: hsl(var(--hue-Blue), 20%, 17%);
     /* rest */
     --icon-size: 2rem;
     --scrollbar-size: 4px;

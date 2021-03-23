@@ -35,7 +35,9 @@ export interface PopupQueue<P = {}> {
 
 class Popup {
   public static update: (state: PopupProviderState | ((prevState: Readonly<PopupProviderState>, props: Readonly<{}>) => PopupProviderState | null) | null, callback?: (() => void) | undefined) => void
-  public static open<P extends object = {}, AP extends object = Omit<P, keyof LocalPopup>, AC extends Partial<PopupParams> & AP = Partial<PopupParams> & AP>(Component: PopupComponent<P>, ...[Params]: (AnyIfEmpty<AP> extends object ? [AC] : [AC?])): Promise<void> {
+  public static open
+    <P extends object = {}, AC extends Partial<PopupParams> & P = Partial<PopupParams> & P>
+    (Component: PopupComponent<P>, ...[Params]: (AnyIfEmpty<P> extends object ? [AC] : [AC?])): Promise<void> {
     return new Promise<void>(function (resolve) {
       const popupWindow = { Component, Params, Resolve }
       Popup.push(popupWindow)
@@ -46,7 +48,6 @@ class Popup {
     })
   }
   private static push(popupWindow: PopupQueue<any>) {
-    // @ts-ignore
     Popup.update(state => ({
       display: true,
       queue: [...state.queue, popupWindow]
@@ -56,7 +57,7 @@ class Popup {
     Popup.update(state => {
       const queue = state.queue.filter(pw => pw !== popupWindow)
       return {
-        display: !!queue.length,
+        display: Boolean(queue.length),
         queue
       }
     })
@@ -71,8 +72,5 @@ class Popup {
     })
   }
 }
-
-// @ts-ignore
-window.Popup = Popup
 
 export default Popup

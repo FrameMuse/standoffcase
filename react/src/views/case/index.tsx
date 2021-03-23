@@ -32,14 +32,14 @@ export default (props: ViewProps<{ caseId: number }>) => {
               {casePageTranslation.desc}
             </Article>
           )}
-          {(Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
+          {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
             <div className="case-benefits">
               <div className="case-benefits__container">
                 {Boolean(payload.case.is_cashback) && (
                   <CaseBenefit symbol="B" color="green" desc={"+" + payload.case.cashback.toPrice() + " Б за открытие этого кейса"} />
                 )}
                 {Boolean(payload.case.is_bonus) && (
-                  <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1) + " за открытие этого кейса"} />
+                  <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1).toFixed(2) + " за открытие этого кейса"} />
                 )}
               </div>
             </div>

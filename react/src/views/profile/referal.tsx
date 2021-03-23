@@ -40,7 +40,7 @@ export default function Referal() {
               <div className="referal-levels">
                 {payload.lvls.map((lvl, index) => (
                   <div className="referal-levels__level" key={"level_" + index}>
-                    <img src={getRankImage(index + 1)} alt="level image" className="referal-levels__image"/>
+                    <img src={getRankImage(index + 1)} alt="level image" className="referal-levels__image" />
                     <div className="referal-levels__point">{lvl.exp} рефералов</div>
                     <p className="referal-levels__bonus">
                       {lvl.percent}% от пополнения <br />
@@ -94,7 +94,7 @@ function ReferalMain(props: {
       if (["granted", "prompt"].includes(result.state)) {
         navigator.clipboard.writeText(clip).then(() => {
           addNotify("Скопировано")
-        }, function() {
+        }, function () {
           addNotify("Некопируется", "error")
         });
       } else {
@@ -123,7 +123,7 @@ function ReferalMain(props: {
       <div className="referal-main">
         <div className="referal-flag">
           <div className="referal-flag__title">Ваш уровень</div>
-          <img src={"https://standoffcase.ru/assets/img/rank/" + props.user.level + ".png"} alt="rang flag image" className="referal-flag__image"/>
+          <img src={getRankImage(props.user.level)} alt="rang flag image" className="referal-flag__image" />
           <div className="referal-flag__completion">
             <div className="referal-flag__title">{props.user.exp} из {nextRefLvl.exp}</div>
             <div className="referal-flag__text">до уровня {props.user.level + 1}</div>

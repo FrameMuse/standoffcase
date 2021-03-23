@@ -11,6 +11,7 @@
   "dependencies": {
     "css-loader": "^5.0.1",
     "i": "^0.3.6",
+    "md5": "^2.3.0",
     "node-sass": "^4.14.1",
     "npm": "^7.5.4",
     "react": "^17.0.1",
@@ -40,6 +41,7 @@
     "@testing-library/react": "^11.2.2",
     "@testing-library/user-event": "^12.6.0",
     "@types/jest": "^26.0.19",
+    "@types/md5": "^2.3.0",
     "@types/node": "^14.14.16",
     "@types/react": "^17.0.0",
     "@types/react-dom": "^17.0.0",

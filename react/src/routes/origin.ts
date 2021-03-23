@@ -7,7 +7,7 @@ import { Route, view } from "../app/Router"
 
 Route.path("/", view("home"), ["ExactPath"])
 Route.path("/case/:caseId", view("case"), ["ExactPath"])
-Route.path("/wheel/:wheelId", view("wheel"), ["ExactPath"])
+Route.path("/wheel/:wheelId", view("wheel"))
 Route.path("/upgrade", view("upgrade"), ["ExactPath"])
 Route.path("/contract", view("contract"), ["ExactPath"])
 Route.path("/bonuses", view("bonuses"), ["ExactPath"])
