@@ -13,6 +13,11 @@ export default function CasesList(props: CasesListProps) {
   const { fromToRange, search } = useSelector(state => state.filters)
   const themeTranslation = themes[props.theme]
 
+  /**
+   * 
+   * Filter predicate
+   * + Drop all cases which aren't in price range
+   */
   function casePriceRange(caseProps: CasePreviewProps): boolean {
     if (!fromToRange || caseProps.price <= 0) {
       return true

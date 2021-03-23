@@ -21,7 +21,7 @@ function CasesLists(props: CasesListsProps) {
 
   /**
    * + Predicate for filter function
-   * + Should filter themes that is chosen
+   * + Should filter themes that isn't chosen
    */
   function listsFilter(list: CasesListProps): boolean {
     if (filters.menuChoice && (list.theme !== filters.menuChoice)) {
