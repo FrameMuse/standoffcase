@@ -37,6 +37,28 @@ class Weapon extends PureComponent<WeaponProps & WeaponParams> {
     }
   }
 
+  /**
+   * @returns a number which refers to rarity
+   */
+  get trianglesCount() {
+    switch (this.props.class_name.toLowerCase()) {
+      case "common":
+      case "uncommon":
+        return 1
+
+      case "rare":
+      case "epic":
+        return 2
+
+      case "legendary":
+      case "arcane":
+        return 3
+
+      default:
+        return 0
+    }
+  }
+
   requestWithdraw() {
 
     const promise = new Promise<boolean>(resolve => {
@@ -118,11 +140,17 @@ class Weapon extends PureComponent<WeaponProps & WeaponParams> {
           <span className="weapon__skin">{this.props.subname}</span>
         </div>
         <div className="weapon__rarity">
-          {[...Array(getRarityIndex(this.props.class_name))].map((_, index) => (
-            <SVGTriangle key={"TriangleSVG_" + index} />
-          ))}
+          {this.renderTriangles()}
         </div>
       </div>
+    )
+  }
+
+  renderTriangles() {
+    return (
+      [...Array(this.trianglesCount)].map((_, index) => (
+        <SVGTriangle key={"TriangleSVG_" + index} />
+      ))
     )
   }
 }

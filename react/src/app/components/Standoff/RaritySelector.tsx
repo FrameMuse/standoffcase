@@ -31,7 +31,7 @@ export function getRarityIndex(rarity: WeaponRarity) {
 
     case "common":
       return 1
-    
+
     case "rare":
       return 2
 
@@ -43,9 +43,9 @@ export function getRarityIndex(rarity: WeaponRarity) {
 
     case "arcane":
       return 5
-  
+
     default:
-      return null
+      return 0
   }
 }
 

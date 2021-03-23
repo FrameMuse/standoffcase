@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-export type WeaponRarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | "arcane" | null
+export type WeaponRarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | "arcane"
 export type WeaponType = "status" | "action" | "real"
 
 export type WeaponChooseEvent = (weapon: WeaponProps) => void
