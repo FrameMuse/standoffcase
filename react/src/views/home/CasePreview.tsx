@@ -4,6 +4,7 @@
 */
 
 import { Link } from "react-router-dom"
+import Hint from "../../app/components/UI/Hint"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { CasePreviewProps } from "../../resources/interfaces/case"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
@@ -57,13 +58,13 @@ interface BenefitCirlceProps {
 
 function BenefitCirlce(props: BenefitCirlceProps) {
   return (
-    <div className="case-preview-benefits__inner">
+    <div className="case-preview-benefits__benefit">
       <div className={classWithModifiers("case-preview-benefits__circle", [props.color])}>
         <span className="case-preview-benefits__symbol">{props.symbol}</span>
       </div>
-      <div className="case-preview-benefits__field">
-        <p className="case-preview-benefits__desc">{props.desc}</p>
-      </div>
+      <Hint indent="2.5em">
+        <p>{props.desc}</p>
+      </Hint>
     </div>
   )
 }

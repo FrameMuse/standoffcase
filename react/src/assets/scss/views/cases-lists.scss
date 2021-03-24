@@ -177,26 +177,3 @@ $case-width: 25em;
 .case-preview-benefits__symbol {
   @include font($weight: 500);
 }
-
-.case-preview-benefits__field {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  
-  padding: 1em 1.25em;
-  background: color(Blue-4);
-  border: 1px solid color(Blue-3);
-  border-radius: 0.5em;
-  
-  transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
-  transform: translateY(-100%);
-  opacity: 0;
-  visibility: hidden;
-}
-
-.case-preview-benefits__desc {
-  @include font(1.25em, 500) {
-    color: color(Blue-1);
-    white-space: nowrap;
-  }
-}
