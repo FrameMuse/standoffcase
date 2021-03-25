@@ -4,7 +4,7 @@
 */
 
 import Button from '../UI/Button'
-import { memo, PureComponent } from 'react'
+import { memo, PureComponent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { WeaponParams, WeaponProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
 import { getRarityIndex } from './RaritySelector'
@@ -137,7 +137,7 @@ class Weapon extends PureComponent<WeaponProps & WeaponParams> {
       <div className="weapon__bottom">
         <div className="weapon__label">
           <span className="weapon__name">{this.props.name}</span>
-          <span className="weapon__skin">{this.props.subname}</span>
+          <TextOverflow className="weapon-subname">{this.props.subname}</TextOverflow>
         </div>
         <div className="weapon__rarity">
           {this.renderTriangles()}
@@ -153,6 +153,26 @@ class Weapon extends PureComponent<WeaponProps & WeaponParams> {
       ))
     )
   }
+}
+
+function TextOverflow({ className, children }: { className: string; children: string }) {
+  const [inner, setInner] = useState<HTMLSpanElement | null>(null)
+  const [isOutOfLine, setIsOutOfLine] = useState(false)
+  useLayoutEffect(() => {
+    if (inner) {
+      const childWidth = inner.offsetWidth
+      const parrent = inner.parentElement
+      if (parrent) {
+        const parrentWidth = parrent.offsetWidth
+        setIsOutOfLine(childWidth > parrentWidth)
+      }
+    }
+  }, [inner])
+  return (
+    <div className={className}>
+      <span className={classWithModifiers(className + "__inner", [isOutOfLine && "out-of-line"])} ref={setInner}>{isOutOfLine ? children + " " + children : children}</span>
+    </div>
+  )
 }
 
 export default Weapon
