@@ -6,10 +6,9 @@
 // Images
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { Component, PureComponent, useState } from "react"
+import { Component, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
-import Selector from "../../app/components/UI/Selector"
 import { ClientAPI } from "../../app/api/client"
 import { openCase, postSellItem } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
@@ -19,7 +18,6 @@ import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import FinalDrop from "./FinalDrop"
 import { GetCasePageRequest } from "../../app/api/requests"
-import Loader from "../../app/components/other/Loader";
 import Error from "../../app/components/other/Error";
 import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
@@ -27,6 +25,7 @@ import { connect, useDispatch, useSelector } from "react-redux";
 import { User } from "../../resources/interfaces/user";
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
 import If from "../../app/components/UI/If";
+import SelectorPoints from "../../app/components/UI/SelectorPoints";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -253,13 +252,10 @@ class CasePage extends CaseModel {
           {!Case.limit && (
             <div className="case-page__multiple">
               <em>Сколько открываем?</em>
-              <Selector defaultOption={0} onSelect={option => setMultiplier(Number(option?.children || 1))}>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-              </Selector>
+              <SelectorPoints
+                options={[1, 2, 3, 4, 5]}
+                onSelect={option => setMultiplier(option || 1)}
+              />
             </div>
           )}
         </If>

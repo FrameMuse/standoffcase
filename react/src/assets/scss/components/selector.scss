@@ -5,9 +5,7 @@
 
 @import "../shared";
 
-.selector {
-
-}
+.selector {}
 
 .selector__menu {
   display: inline-flex;
@@ -17,10 +15,13 @@
 
   &--list {
     position: absolute;
-
+    visibility: hidden;
     display: grid;
-
     z-index: 9;
+  }
+
+  &--display {
+    visibility: visible;
   }
 }
 
@@ -39,13 +40,14 @@
   background: color(Blue-3);
   cursor: pointer;
   transition: 200ms background-color;
-  
+
   &:first-child {
     margin-left: unset;
   }
 
   @at-root &--active {
     background: color(Broom);
+
     .selector__text {
       color: color(Blue-4);
       transition: 200ms color;

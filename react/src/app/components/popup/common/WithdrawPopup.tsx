@@ -9,15 +9,14 @@ import Snayper from "../../../../assets/images/snayper.png"
 import { useState } from "react";
 import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
-import Selector from "../../UI/Selector";
 import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
 import { fetchWithdrawItems } from "../../../api/actions";
 import { WeaponProps } from "../../../../resources/interfaces/weapon";
 import Error from "../../other/Error";
 import Skeleton from "../../../skeletons/skeleton";
-import { LocalPopup } from "../../../controllers/Popup";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
+import SelectorList from "../../UI/SelectorList";
 
 export class Skin {
   weapon: WeaponProps
@@ -25,7 +24,7 @@ export class Skin {
     this.weapon = weapon
   }
   toString() {
-    return [this.weapon.name, " ", this.weapon.subname, <span className="green-color"> {" > "} {this.weapon.price.toPrice()}</span>]
+    return [this.weapon.name, " ", this.weapon.subname]
   }
 }
 
@@ -68,8 +67,7 @@ export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (s
               <div className="withdraw-selector__selector">
                 {loading && <Skeleton width="25em" height="2em" />}
                 {!loading && skins && (
-                  // @ts-ignore
-                  <Selector type="list" options={skins.filter(skin => skin.price <= props.weapon.price).sort((skinA, skinB) => skinA.price + skinB.price).map(skin => new Skin(skin))} onSelect={setSkin} />
+                  <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
                 )}
               </div>
             </div>

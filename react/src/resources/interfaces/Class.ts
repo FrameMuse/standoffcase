@@ -5,8 +5,8 @@
 
 export abstract class ComplicatedString {
   [extra: string]: any;
-  public constructor() {}
-  public abstract toString(): string
+  public constructor() { }
+  public abstract toString(): any
 }
 
 ComplicatedString.prototype.toString = function () {
