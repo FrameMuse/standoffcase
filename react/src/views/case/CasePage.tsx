@@ -26,6 +26,7 @@ import { User } from "../../resources/interfaces/user";
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
 import If from "../../app/components/UI/If";
 import SelectorPoints from "../../app/components/UI/SelectorPoints";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -153,13 +154,13 @@ class CasePage extends CaseModel {
     ClientAPI
       .query(postSellItem([id], "ids"))
       .then(() => {
-        this.setState(state => ({
-          finalDrops: state.finalDrops.filter(item => item.id !== id),
-          currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
-        }))
-
-        if (this.state.finalDrops.length < 1) {
+        if (this.state.finalDrops.length <= 1) {
           this.reset()
+        } else {
+          this.setState(state => ({
+            finalDrops: state.finalDrops.filter(item => item.id !== id),
+            currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
+          }))
         }
       })
   }
@@ -365,7 +366,7 @@ class CasePage extends CaseModel {
               </div>
               <div className="case-final-drop__buttons">
                 <Button className="case-final-drop__button" onClick={() => sellDrop(drop.id)}>Продать за {drop.item.price.toPrice()}</Button>
-                <Button className="case-final-drop__button" onClick={addToContract} disabled={contracts.includes(drop)}>
+                <Button className="case-final-drop__button" onClick={contracts.includes(drop) ? (() => BrowserHistory.push("/contract")) : addToContract}>
                   {contracts.includes(drop) ? "Уже в контракте" : "В контракт"}
                 </Button>
               </div>
