@@ -31,7 +31,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
   const creatorModifiers: string[] = []
   const opponentModifiers: string[] = []
   const [creatorWeapon, opponentWeapon] = items
-  
+
   function rejoin() {
     BrowserHistory.push("/battles/playing", {
       battle_id: id,
@@ -42,7 +42,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
 
   switch (status) {
     case 1:
-      
+
       creatorModifiers.push("win")
       opponentModifiers.push("lose")
       break;
@@ -52,13 +52,13 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
       creatorModifiers.push("lose")
       opponentModifiers.push("win")
       break;
-    
+
     case 3:
 
       creatorModifiers.push("draw")
       opponentModifiers.push("draw")
       break;
-  
+
     default:
       break;
   }
@@ -68,21 +68,21 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
       <div className="battle-box-header">
 
         <div className="battle-box-user">
-          <img src={creator.photo} alt="creator's avatar" className="battle-box-user__image"/>
+          <img src={creator.photo} alt="creator's avatar" className="battle-box-user__image" />
           <div className="battle-box-user__name">{creator.firstname}</div>
           <div className={classWithModifiers("battle-box-user__circle", creatorModifiers)} />
         </div>
 
         <div className="battle-box-header__logo">
-          <img src={VSLogo} alt="versus logo" className="battle-box-header__vs-logo"/>
+          <img src={VSLogo} alt="versus logo" className="battle-box-header__vs-logo" />
           <div className="battle-box-case">
-            <img src={getCaseImage(case_id)} alt="weapon image" className="battle-box-case__image"/>
+            <img src={getCaseImage(case_id)} alt="weapon image" className="battle-box-case__image" />
             <div className="battle-box-case__price">{(123).toPrice()}</div>
           </div>
         </div>
 
         <div className="battle-box-user" style={{ direction: "rtl" }}>
-          <img src={opponent?.photo} alt="opponent's avatar" className="battle-box-user__image"/>
+          <img src={opponent?.photo} alt="opponent's avatar" className="battle-box-user__image" />
           <div className="battle-box-user__name">{opponent?.firstname}</div>
           <div className={classWithModifiers("battle-box-user__circle", opponentModifiers)} />
         </div>
@@ -98,10 +98,10 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
       {status > 0 && (
         <div className="battle-box__container">
           <div className="battle-box__weapon">
-            {creatorWeapon && <Weapon {...creatorWeapon.item} />}
+            {creatorWeapon && <Weapon {...creatorWeapon} />}
           </div>
           <div className="battle-box__weapon">
-            {opponentWeapon && <Weapon {...opponentWeapon.item} />}
+            {opponentWeapon && <Weapon {...opponentWeapon} />}
           </div>
         </div>
       )}

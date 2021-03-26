@@ -4,14 +4,14 @@
 */
 
 import { PureComponent } from "react"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { classWithModifiers } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
 import "../../assets/scss/views/upgrade-master.scss"
 // Images
-import { ReactComponent as SVGTriangle } from "../../assets/svg/triangle.svg"
+import TriangleSVG from '../../assets/svg/triangle'
 import PNGPodium from "../../assets/images/podium.png"
 import { ClientAPI } from "../../app/api/client"
 import { postUpgradeWeapon } from "../../app/api/actions"
@@ -26,8 +26,8 @@ type CasePageStatus = "waiting" | "running" | "finished"
 
 interface UpgradeMasterProps {
   user: User
-  drop: Drop
-  weapon: WeaponProps
+  drop: WeaponDropProps
+  weapon: WeaponItemProps
 }
 
 interface UpgradeMasterState {
@@ -36,7 +36,7 @@ interface UpgradeMasterState {
   chance: number
   upgradeBy: "id" | "amount"
 
-  item: Drop | null
+  item: WeaponDropProps | null
   amount?: number
   winNum?: number
 }
@@ -235,7 +235,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   }
 }
 
-function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponProps, error: string | null; filler?: string }) {
+function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponItemProps, error: string | null; filler?: string }) {
   const image = "/assets/images/weapon/" + weapon?.id + ".png"
   return (
     <div className="upgrade-weapon">
@@ -243,7 +243,7 @@ function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { tit
       <div className="upgrade-weapon__container">
         <img src={PNGPodium} alt="upgrade podium" className="upgrade-weapon__podium" />
         <div className={classWithModifiers("upgrade-weapon__rarity", [weapon?.class_name?.toLowerCase()])}>
-          <SVGTriangle />
+          <TriangleSVG />
         </div>
         <img src={weapon?.id ? image : "/assets/images/weapon.png"} alt="upgrade weapon to give" className={classWithModifiers("upgrade-weapon__image", [weapon?.name && "filled"])} />
         <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>

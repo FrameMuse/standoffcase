@@ -1,0 +1,43 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.hint {
+  --hint-indent: 0;
+  $indent: var(--hint-indent);
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+
+  @at-root *:hover~& {
+    transition: 200ms transform, 200ms opacity, 0s 0s visibility;
+    transform: translateY(calc((#{$indent} * -1) - 0.5em));
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.hint__field {
+  padding: 1em 1.25em;
+  background: color(Blue-4);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.5em;
+}
+
+.hint__content {
+  p {
+    @include font(1.25em, 500) {
+      color: color(Blue-1);
+      white-space: nowrap;
+    }
+  }
+}

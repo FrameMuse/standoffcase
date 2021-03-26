@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import React, { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
@@ -11,23 +11,24 @@ import Error from "../../app/components/other/Error"
 import Loader from "../../app/components/other/Loader"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
-import WeaponsList from "../../app/components/Standoff/WeaponsList"
+import Weapon, { WeaponProps } from "../../app/components/Standoff/Weapon"
+import WeaponList from "../../app/components/Standoff/WeaponList"
 import PriceFromTo from "../../app/components/UI/PriceFromTo"
 import Search from "../../app/components/UI/Search"
 import Skeleton from "../../app/skeletons/skeleton"
 import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 
-const UpgradeContext = createContext<Drop | null>(null)
+const UpgradeContext = createContext<WeaponDropProps | null>(null)
 
 export default () => {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
-  
-  const [drop, setDrop] = useState<Drop | null>(null)
 
-  function setInventoryDrop(drop: Drop) {
+  const [drop, setDrop] = useState<WeaponDropProps | null>(null)
+
+  function setInventoryDrop(drop: WeaponDropProps) {
     setDrop(drop)
     dispatch({
       type: "UPDATE/SET",
@@ -61,7 +62,7 @@ function Upgrades() {
 
   const drop = useContext(UpgradeContext)
 
-  const [weapon, setWeapon] = useState<WeaponProps | null>(null)
+  const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
 
   const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
@@ -69,11 +70,11 @@ function Upgrades() {
   // const upToPercent = payload?.items?.data?.filter(item => UpgradeChanceFormula(drop?.item?.price || 0, item.price)).map(item => item.id) || []
 
   function setUpgradeWeapon(weapon: WeaponProps) {
-    setWeapon(weapon)
+    setWeapon(weapon.item)
     dispatch({
       type: "UPDATE/SET",
       payload: {
-        weapon
+        weapon: weapon.item
       }
     })
   }
@@ -100,7 +101,7 @@ function Upgrades() {
         {loading && <Loader />}
         {error && <Error code={payload?.error} />}
         {!error && !loading && payload && (
-          <WeaponsList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} type="action" action={["Выбрать", setUpgradeWeapon]} items={payload.items.data} />
+          <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={["Выбрать", setUpgradeWeapon]} items={payload.items.data} />
         )}
       </BranchContainer>
     </BranchSection>

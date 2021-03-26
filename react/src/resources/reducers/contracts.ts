@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import { Drop } from "../interfaces/weapon"
+import { WeaponDropProps } from "../interfaces/weapon"
 
 type Action = { type: string, payload: typeof initState }
 
-const initState: Drop[] = []
+const initState: WeaponDropProps[] = []
 
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {

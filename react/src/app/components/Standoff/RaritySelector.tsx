@@ -5,14 +5,29 @@
 
 import { WeaponRarity } from "../../../resources/interfaces/weapon";
 import { classWithModifiers } from "../../../resources/utils";
-import Selector, { Option } from "../UI/Selector";
+import { PriceRange } from "../../helpers/PriceRange";
+import { Option } from "../UI/SelectorComponent";
+import SelectorList from "../UI/SelectorList";
+
+// const asd = (
+//   <Option title="123">
+//         <RarityCircle />
+//         <span>Любое качество</span>
+//       </Option>
+// )
+
+// asd.props.
 
 export default function RaritySelector() {
   return (
-    <Selector minWidth="16em" type="list" className="rarity-selector">
-      <Option>
+    <SelectorList<React.ReactElement<{ rarityIndex: number }>> className="rarity-selector" minWidth="16em">
+      <Option title="123">
         <RarityCircle />
-        <span>Любое качество</span>
+        <span className="selector__text">Любое качество</span>
+      </Option>
+      <Option title="123">
+        <RarityCircle />
+        <span className="selector__text">Любое качество</span>
       </Option>
       <Option>Алло</Option>
       <Option>Алло</Option>
@@ -20,7 +35,7 @@ export default function RaritySelector() {
       <Option>Алло</Option>
       <Option>Алло</Option>
       <Option>Алло</Option>
-    </Selector>
+    </SelectorList>
   )
 }
 

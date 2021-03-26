@@ -15,7 +15,7 @@ import BattleUser from "./BattleUser"
 import Translation from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
 import ClientSocket from "../../app/socket/ClientSocket"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { ClientAPI } from "../../app/api/client"
 import { fetchBattleCancel, postSellItem } from "../../app/api/actions"
 import shuffleArray from "../../resources/utils/shufle"
@@ -33,8 +33,8 @@ export interface BattleJoin {
   id: number
   status: number
   owner: BattleUser
-  ownerDrop: Drop
-  opponentDrop?: Drop
+  ownerDrop: WeaponDropProps
+  opponentDrop?: WeaponDropProps
   opponent?: BattleUser
 }
 export interface BattleResponse extends BattleJoin {
@@ -46,7 +46,7 @@ export interface BattleResponse extends BattleJoin {
 interface BattleProps {
   user: User
   battle: BattleResponse
-  items: Array<WeaponProps>
+  items: Array<WeaponItemProps>
 }
 export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDrop" | "opponent"> {
   error?: number
@@ -104,7 +104,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
   }
 
-  getScrollingItems(item: WeaponProps): WeaponProps[] {
+  getScrollingItems(item: WeaponItemProps): WeaponItemProps[] {
     return [
       ...shuffleArray(this.props.items),
       item,
@@ -267,8 +267,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       <div className="case-page-scroll" style={{ "--weapon-scroll-x": "-" + scrollFormula(this.props.items.length) + "em" }}>
         <div className="case-page-scroll__section">
           <div className="case-page-scroll__inner case-page-scroll__inner--animation" style={{ animationDuration: "20s" }}>
-            {[...this.props.items, ...this.props.items].map((weapon, index) => (
-              <Weapon key={index} {...weapon} />
+            {[...this.props.items, ...this.props.items].map((item, index) => (
+              <Weapon key={"case-page-scroll_" + index} item={item} />
             ))}
           </div>
         </div>

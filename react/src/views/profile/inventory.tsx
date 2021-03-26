@@ -21,7 +21,7 @@ import Button from "../../app/components/UI/Button";
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserInventory } from "../../app/api/actions";
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
 import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
@@ -30,7 +30,7 @@ import Loader from "../../app/components/other/Loader";
 export default function Inventory() {
   useTranslation()
 
-  
+
   const user = useSelector(state => state.user)
   // const dispatch = useDispatch()
   const [exept, setExept] = useState<number[]>([])
@@ -40,7 +40,7 @@ export default function Inventory() {
 
   const { error, loading: inventoryLoading, payload: inventory, reload } = useCacheQuery(getUserInventory(user.id, "active", filters))
 
-  function sellWeapon({ id, item }: Drop) {
+  function sellWeapon({ id, item }: WeaponDropProps) {
     Standoff.sell(id)
 
     setExept([...exept, id])
@@ -59,7 +59,7 @@ export default function Inventory() {
     }
   }
 
-  async function withdrawWeapon(weapon: WeaponProps, pending: PromiseLike<boolean>) {
+  async function withdrawWeapon(weapon: WeaponItemProps, pending: PromiseLike<boolean>) {
     await pending
 
     setExept([...exept, weapon.id])
@@ -93,7 +93,7 @@ export default function Inventory() {
             {error && <Error code={6} />}
             {inventoryLoading && <Loader />}
             {inventory?.items?.data && (
-              <InventoryContainer withdraw onWithdraw={withdrawWeapon} exept={exept} action={["Продать", sellWeapon]} drops={inventory.items.data} />
+              <InventoryContainer exept={exept} action={["Продать", sellWeapon]} drops={inventory.items.data} />
             )}
           </BranchContainer>
         </BranchSection>

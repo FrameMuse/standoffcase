@@ -6,7 +6,7 @@
 import { CaseOpenState, CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
 import { PaginationType } from "../../resources/interfaces/Object"
 import { User } from "../../resources/interfaces/user"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { TicketChatMessage } from "../../views/support/Tickets"
 
 export interface DefaultPostRequest {
@@ -16,7 +16,7 @@ export interface DefaultPostRequest {
 export interface CreateContractRequest {
   created_at: string
   id: number
-  item: WeaponProps
+  item: WeaponItemProps
   item_id: number
   status: number
   type: number
@@ -28,7 +28,7 @@ export interface SellItemRequest {
 }
 
 export interface OpenCaseRequest {
-  items: Drop[]
+  items: WeaponDropProps[]
 }
 
 export interface GetCasePageRequest {
@@ -36,7 +36,7 @@ export interface GetCasePageRequest {
     id: number
     price: number
   } & CaseOpenState
-  items: WeaponProps[]
+  items: WeaponItemProps[]
 }
 
 export interface GetCasesRequest {
@@ -46,7 +46,7 @@ export interface GetCasesRequest {
 }
 
 export interface getInventoryRequest {
-  items: PaginationType<Drop[]>
+  items: PaginationType<WeaponDropProps[]>
   sum: number
 }
 

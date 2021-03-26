@@ -9,7 +9,13 @@ import useCacheQuery from "../../../resources/hooks/useCacheQuery"
 import Error from "./Error"
 import Loader from "./Loader"
 
-function QueryWithCover<C = any, T = any>({ deps, action, children }: { deps?: any[], action: Action<T, C>, children: (response: ReturnType<typeof useCacheQuery> & Required<QueryResponse<T>>) => any }) {
+interface QueryWithCoverProps<T = any, C = any> {
+  deps?: any[]
+  action: Action<T, C>
+  children: (response: ReturnType<typeof useCacheQuery> & Required<QueryResponse<T>>) => any
+}
+
+function QueryWithCover<C = any, T = any>({ children, action, deps }: QueryWithCoverProps<T, C>) {
   const response = useCacheQuery(action)
 
   useEffect(() => {
@@ -26,7 +32,7 @@ function QueryWithCover<C = any, T = any>({ deps, action, children }: { deps?: a
   if (response.error || !response.payload) {
     // return null
     return <Error code={response.payload?.error} onClick={() => response.reload()} />
-  }  
+  }
 
   return children(response as Required<typeof response>)
 }

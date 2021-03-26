@@ -9,17 +9,15 @@ import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 import { Component, PureComponent, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
-import Selector from "../../app/components/UI/Selector"
 import { ClientAPI } from "../../app/api/client"
 import { openCase, postSellItem } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import { Link } from "react-router-dom"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import FinalDrop from "./FinalDrop"
 import { GetCasePageRequest } from "../../app/api/requests"
-import Loader from "../../app/components/other/Loader";
 import Error from "../../app/components/other/Error";
 import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
@@ -27,6 +25,9 @@ import { connect, useDispatch, useSelector } from "react-redux";
 import { User } from "../../resources/interfaces/user";
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
 import If from "../../app/components/UI/If";
+import SelectorPoints from "../../app/components/UI/SelectorPoints";
+import BrowserHistory from "../../resources/stores/BrowserHistory";
+import Loader from "../../app/components/other/Loader";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -43,13 +44,13 @@ export interface CasePageState {
   openCount: number
   // indent: string | null
   multiplier: number
-  finalDrops: Drop[]
-  scrollWeapons: Array<WeaponProps[]>
+  finalDrops: WeaponDropProps[]
+  scrollWeapons: Array<WeaponItemProps[]>
   currentScrollIndex: number
   currentDropIndex: number
 }
 
-export abstract class CaseModel extends Component<CasePageProps, CasePageState> {
+export abstract class CaseModel extends PureComponent<CasePageProps, CasePageState> {
   abstract run(fast?: boolean): void
   abstract reset(): void
 
@@ -95,36 +96,42 @@ class CasePage extends CaseModel {
   }
 
   run(fast?: boolean) {
-    this.setState({ loading: true })
+    // If request isn't done less then a second, display loading bar
+    const loadingTimeout = setTimeout(() => {
+      this.setState({ loading: true })
+    }, 1000)
 
     ClientAPI
       .query(openCase(this.props.case.id, this.state.multiplier))
       .then(({ error, payload }) => {
         // Catch error
         if (error || !payload) {
-          this.setState({
-            error: payload?.error || "Empty response",
-            loading: false
-          })
+          clearTimeout(loadingTimeout)
+          this.setState({ error: payload?.error || "Empty response", })
 
           return
         }
-        // Render next part
-        this.setState({
-          status: "running",
-          loading: false,
-          finalDrops: payload.items,
-          scrollWeapons: this.getScrollItems(payload.items),
-          currentDropIndex: this.props.items.length * 2,
-        })
-        // Instantly finish scrolling
+
         if (fast) {
-          this.onScrollingEnd()
+          // Skip scrolling
+          this.onScrollingEnd({
+            finalDrops: payload.items,
+            scrollWeapons: this.getScrollItems(payload.items),
+            currentDropIndex: this.props.items.length * 2,
+          }, () => clearTimeout(loadingTimeout))
+        } else {
+          // Normally render scrolling
+          this.setState({
+            status: "running",
+            finalDrops: payload.items,
+            scrollWeapons: this.getScrollItems(payload.items),
+            currentDropIndex: this.props.items.length * 2,
+          }, () => clearTimeout(loadingTimeout))
         }
       })
   }
 
-  shufflePrizeItems(item: WeaponProps): WeaponProps[] {
+  shufflePrizeItems(item: WeaponItemProps): WeaponItemProps[] {
     if (this.props.items) {
       return [
         ...shuffleArray(this.props.items),
@@ -137,15 +144,16 @@ class CasePage extends CaseModel {
     }
   }
 
-  getScrollItems(items: Drop[]) {
+  getScrollItems(items: WeaponDropProps[]) {
     return items.map(item => this.shufflePrizeItems(item.item))
   }
 
-  onScrollingEnd() {
+  onScrollingEnd(extra?: {}, callback?: () => void) {
     this.setState({
       status: "finished",
-      openCount: this.state.openCount + this.state.multiplier
-    })
+      openCount: this.state.openCount + this.state.multiplier,
+      ...extra
+    }, callback)
     // CONTEXT
     this.context.setPageArticle(false)
   }
@@ -154,13 +162,13 @@ class CasePage extends CaseModel {
     ClientAPI
       .query(postSellItem([id], "ids"))
       .then(() => {
-        this.setState(state => ({
-          finalDrops: state.finalDrops.filter(item => item.id !== id),
-          currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
-        }))
-
-        if (this.state.finalDrops.length < 1) {
+        if (this.state.finalDrops.length <= 1) {
           this.reset()
+        } else {
+          this.setState(state => ({
+            finalDrops: state.finalDrops.filter(item => item.id !== id),
+            currentScrollIndex: (state.finalDrops.length - 1) === state.currentScrollIndex ? state.currentScrollIndex - 1 : state.currentScrollIndex
+          }))
         }
       })
   }
@@ -178,6 +186,14 @@ class CasePage extends CaseModel {
       return (
         <div className="case-page">
           <Error text={"Nope has " + this.state.error} onClick={() => this.run()} />
+        </div>
+      )
+    }
+
+    if (this.state.loading) {
+      return (
+        <div className="case-page">
+          <Loader />
         </div>
       )
     }
@@ -204,7 +220,6 @@ class CasePage extends CaseModel {
           </div>
         )}
         <div className="case-page__content">
-          {/* {this.state.loading && this.renderLoading()} */}
           {this.state.status === "waiting" && this.renderPreview()}
           {this.state.status === "running" && this.renderScrolling()}
           {this.state.status === "finished" && this.renderFinal()}
@@ -253,13 +268,10 @@ class CasePage extends CaseModel {
           {!Case.limit && (
             <div className="case-page__multiple">
               <em>Сколько открываем?</em>
-              <Selector defaultOption={0} onSelect={option => setMultiplier(Number(option?.children || 1))}>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-              </Selector>
+              <SelectorPoints
+                options={[1, 2, 3, 4, 5]}
+                onSelect={option => setMultiplier(option || 1)}
+              />
             </div>
           )}
         </If>
@@ -369,7 +381,7 @@ class CasePage extends CaseModel {
               </div>
               <div className="case-final-drop__buttons">
                 <Button className="case-final-drop__button" onClick={() => sellDrop(drop.id)}>Продать за {drop.item.price.toPrice()}</Button>
-                <Button className="case-final-drop__button" onClick={addToContract} disabled={contracts.includes(drop)}>
+                <Button className="case-final-drop__button" onClick={contracts.includes(drop) ? (() => BrowserHistory.push("/contract")) : addToContract}>
                   {contracts.includes(drop) ? "Уже в контракте" : "В контракт"}
                 </Button>
               </div>

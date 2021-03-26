@@ -157,11 +157,11 @@ function ReferalMain(props: {
             </div>
 
             <div className="referal-invite__section">
-              <div className="referal-invite__title">Ваш инвайт-ссылка</div>
+              <div className="referal-invite__title">Ваша инвайт-ссылка</div>
               <div className="referal-invite__invite" onClick={() => Copy(inviteHref)}>
                 <Input
                   readOnly
-                  value={"https://standoff-case.ru/invite/" + code}
+                  value={window.location.origin + "/invite/" + code}
                   width="100%"
                   className="referal-invite__input"
                   icon={<img className="referal-invite__copy icon" src={CopyImage} alt="copy icon" />}

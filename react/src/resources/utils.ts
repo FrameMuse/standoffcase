@@ -237,7 +237,7 @@ export function unescapeHTMLEnteries(chars: string) {
  * @param className - origin class
  * @param modifiers - class modifiers
  */
-export function classWithModifiers(className: string, modifiers: Array<string | number | null | undefined> | undefined) {
+export function classWithModifiers(className: string, modifiers: Array<string | number | false | null | undefined> | undefined) {
     if (!modifiers || !modifiers.length) {
         return className
     }

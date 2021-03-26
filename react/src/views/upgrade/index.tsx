@@ -12,7 +12,7 @@ import UpgradeMaster from "./UpgradeMaster"
 // SVG
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import { useState } from "react"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 
 export default (props: ViewProps) => {
   return (

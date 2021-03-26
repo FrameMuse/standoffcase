@@ -4,17 +4,17 @@
 */
 
 import { User } from "../../resources/interfaces/user";
-import { WeaponProps } from "../../resources/interfaces/weapon";
+import { WeaponItemProps } from "../../resources/interfaces/weapon";
 import { BattleJoin } from "../../views/battle/battle";
 import { stat } from "../../views/footer/Statistics";
 
 export interface SocketActions {
-  LIVE: WeaponProps[],
+  LIVE: WeaponItemProps[],
   USER_INFO_UPDATE: User,
   STATISTIC_UPDATE: Record<stat, number>,
   BATTLES_JOIN: BattleJoin
 }
-  
+
 // ClientSocket.set("USER_INFO_UPDATE", (type) => {
 //   // WebStore.store.dispatch("USER_INFO_UPDATE")
 // })

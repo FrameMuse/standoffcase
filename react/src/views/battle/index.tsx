@@ -7,7 +7,7 @@ import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import BonusLevel from "../../app/components/other/BonusLevel"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
-import WeaponsList from "../../app/components/Standoff/WeaponsList"
+import WeaponList from "../../app/components/Standoff/WeaponList"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { RegularObject } from "../../resources/interfaces/Object"
 import { ViewProps } from "../../resources/interfaces/router"
@@ -37,7 +37,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
               <Article type="center" title="Ты можешь получить" />
               <div className="case-inventory__container">
                 {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
-                <WeaponsList items={payload.items} />
+                <WeaponList items={payload.items} />
               </div>
             </div>
           </div>

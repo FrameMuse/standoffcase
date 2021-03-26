@@ -10,10 +10,10 @@ import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
 // STAFF
 import { PriceRange } from '../../app/helpers/PriceRange'
 import Input from '../../app/components/UI/Input'
-import Selector from '../../app/components/UI/Selector'
 import useTranslation from '../../resources/hooks/useTranslation'
 import { useDispatch, useSelector } from 'react-redux'
 import { setFilter } from '../../resources/reducers/filters'
+import SelectorPoints from '../../app/components/UI/SelectorPoints'
 
 function Filters() {
   const dispatch = useDispatch()
@@ -28,7 +28,7 @@ function Filters() {
           value={filters.search}
           onChange={event => dispatch(setFilter("search", event.target.value))}
           placeholder={views.home.filters.search} />
-        <Selector
+        <SelectorPoints
           nulish
           className="filters__filter"
           onSelect={option => dispatch(setFilter("fromToRange", option))}

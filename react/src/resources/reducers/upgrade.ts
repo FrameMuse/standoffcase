@@ -3,23 +3,23 @@
 ** Full License is in the root directory
 */
 
-import { Drop, WeaponProps } from "../interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../interfaces/weapon"
 
 // export const UPGRADE_SET = 'UPDATE/SET'
 
 interface payload {
-  drop?: Drop
-  weapon?: WeaponProps
+  drop?: WeaponDropProps
+  weapon?: WeaponItemProps
 }
 
 export default (state: payload = {}, { type, payload }: { type: string, payload: payload }) => {
   switch (type) {
 
-  case "UPDATE/SET":
-    return { ...state, ...payload }
+    case "UPDATE/SET":
+      return { ...state, ...payload }
 
-  default:
-    return state
+    default:
+      return state
   }
 }
 

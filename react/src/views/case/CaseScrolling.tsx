@@ -57,11 +57,11 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
 
   return (
     <div className="case-page-scroll" ref={setClientContainer}>
-      {scrollWeapons.map((weapons, key) => (
+      {scrollWeapons.map((weaponItemList, key) => (
         <div className="case-page-scroll__section" style={{ "--weapon-scroll-x": indent ? indent + randomInt(-100, 100) + "px" : null } as any} key={"scroll_section" + key}>
           <div className="case-page-scroll__inner" ref={setInnerRef} onTransitionEnd={onScrollingEnd}>
-            {weapons.map((weapon, index) => (
-              <Weapon key={"scroll_weapon_" + weapon.id + index} {...weapon} />
+            {weaponItemList.map((item, index) => (
+              <Weapon key={"scroll_weapon_" + item.id + index} item={item} />
             ))}
           </div>
         </div>

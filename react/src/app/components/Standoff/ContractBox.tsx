@@ -3,17 +3,17 @@
 ** Full License is in the root directory
 */
 
-import { WeaponProps } from "../../../resources/interfaces/weapon"
+import { WeaponItemProps } from "../../../resources/interfaces/weapon"
 import Weapon from "./Weapon"
 // SCSS
 import "../../../assets/scss/components/contract-box.scss"
 
-export default function ContractBox(props: { weapon: WeaponProps, price: number, list: number[] }) {
+export default function ContractBox(props: { weapon: WeaponItemProps, price: number, list: number[] }) {
   return (
     <div className="contract-box">
       <div className="contract-box__inner">
         <div className="contract-box__weapon">
-          <Weapon {...props.weapon} />
+          <Weapon item={props.weapon} />
         </div>
         <div className="contract-box__list">
           {[...props.list, ...Array(8 - props.list.length)].map((id, index) => (

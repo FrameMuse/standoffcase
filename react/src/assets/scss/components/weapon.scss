@@ -19,10 +19,10 @@
 
 .weapon {
   width: $weaponSize;
-  height: 15em;
+  // height: 15em;
   // height: $weaponSize * 0.75;
 
-  background: #111519 url("../../svg/shape-bg.svg") no-repeat center/300%;
+  background: #111519 url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 0.5em;
 
   --rariry-color: purple;
@@ -38,13 +38,11 @@
 // Top
 
 .weapon-top {
-  display: flex;
-  align-items: center;
-  
-  &--grid {
-    display: grid;
-    row-gap: 1em;
+  @include grid(1em) {
+    align-items: center;
   }
+
+  z-index: 1;
 }
 
 .weapon-top__info {
@@ -94,7 +92,7 @@
   padding: 1em 1.25em;
   background: color(Broom);
   border-radius: 0.75em;
-  
+
   .button__text {
     @include font(1em, 700) {
       color: color(Blue-4);
@@ -115,12 +113,12 @@
   filter: drop-shadow(0 4px 8px);
   will-change: filter;
 
-  
+
 }
 
 .weapon-image__image {
   position: absolute;
-  width: 90%;
+  width: 100%;
 }
 
 // Bottom
@@ -132,7 +130,7 @@
 
 .weapon__label {
   @include grid(0.5em);
-  
+
 }
 
 .weapon__name {
@@ -140,8 +138,35 @@
   color: color(Blue-2);
 }
 
-.weapon__skin {
-  @include font(1.25em, 600);
+.weapon-subname {
+  @include font(1.25em, 600) {
+    overflow: hidden;
+    // text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__inner {
+    display: inline-block;
+
+    &--out-of-line {
+      animation: 5s linear shift infinite;
+      animation-play-state: paused;
+
+      &:hover {
+        animation-play-state: running;
+      }
+    }
+  }
+}
+
+@keyframes shift {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .weapon__rarity {

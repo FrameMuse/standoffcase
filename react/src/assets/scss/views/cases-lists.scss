@@ -26,9 +26,7 @@ $case-width: 25em;
   background-position-x: -3.76em;
 }
 
-.cases-list__title {
-  
-}
+.cases-list__title {}
 
 .cases-list__desc {
   @include font(14px, 600);
@@ -46,7 +44,7 @@ $case-width: 25em;
   justify-items: center;
 
   width: $case-width;
-  
+
   padding: 2em;
   border-radius: 0.75em;
   transition: 300ms background-color;
@@ -155,48 +153,16 @@ $case-width: 25em;
 
   display: flex;
   z-index: 1;
+}
 
-  & > * {
-    @include row-gap(0.5em);
-  }
+.case-preview-benefits__benefit {
+  @include row-gap(0.5em);
 }
 
 .case-preview-benefits__circle {
-  $size: 2.5em;
-
-  @include CaseBenefitCircle($size);
-
-  &:hover ~ .case-preview-benefits__field {
-    transition: 200ms transform, 200ms opacity, 0s 0s visibility;
-    transform: translateY(calc(#{-$size} - 0.5em));
-    opacity: 1;
-    visibility: visible;
-  }
+  @include CaseBenefitCircle(2.5em);
 }
 
 .case-preview-benefits__symbol {
   @include font($weight: 500);
-}
-
-.case-preview-benefits__field {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  
-  padding: 1em 1.25em;
-  background: color(Blue-4);
-  border: 1px solid color(Blue-3);
-  border-radius: 0.5em;
-  
-  transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
-  transform: translateY(-100%);
-  opacity: 0;
-  visibility: hidden;
-}
-
-.case-preview-benefits__desc {
-  @include font(1.25em, 500) {
-    color: color(Blue-1);
-    white-space: nowrap;
-  }
 }

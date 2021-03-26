@@ -4,16 +4,16 @@
 */
 
 import { Article } from "../../app/components/formatting/article";
-import WeaponsList from "../../app/components/Standoff/WeaponsList";
-import { WeaponProps } from "../../resources/interfaces/weapon";
+import WeaponList from "../../app/components/Standoff/WeaponList";
+import { WeaponItemProps } from "../../resources/interfaces/weapon";
 
-export default function Inventory({ items }: { items?: WeaponProps[] }) {
+export default function Inventory({ items }: { items?: WeaponItemProps[] }) {
   return (
     <div className="case-inventory">
       <Article type="center" title="Ты можешь получить" />
       <div className="case-inventory__container">
         {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
-        {items && <WeaponsList items={items} />}
+        {items && <WeaponList items={items} />}
       </div>
     </div>
   )
