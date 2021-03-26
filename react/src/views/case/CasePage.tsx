@@ -27,6 +27,7 @@ import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./C
 import If from "../../app/components/UI/If";
 import SelectorPoints from "../../app/components/UI/SelectorPoints";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
+import Loader from "../../app/components/other/Loader";
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -95,13 +96,17 @@ class CasePage extends CaseModel {
   }
 
   run(fast?: boolean) {
-    this.setState({ loading: true })
+    // If request isn't done less then a second, display loading bar
+    const loadingTimeout = setTimeout(() => {
+      this.setState({ loading: true })
+    }, 1000)
 
     ClientAPI
       .query(openCase(this.props.case.id, this.state.multiplier))
       .then(({ error, payload }) => {
         // Catch error
         if (error || !payload) {
+          clearTimeout(loadingTimeout)
           this.setState({
             error: payload?.error || "Empty response",
             loading: false
@@ -116,7 +121,7 @@ class CasePage extends CaseModel {
           finalDrops: payload.items,
           scrollWeapons: this.getScrollItems(payload.items),
           currentDropIndex: this.props.items.length * 2,
-        })
+        }, () => clearTimeout(loadingTimeout))
         // Instantly finish scrolling
         if (fast) {
           this.onScrollingEnd()
@@ -182,6 +187,14 @@ class CasePage extends CaseModel {
       )
     }
 
+    if (this.state.loading) {
+      return (
+        <div className="case-page">
+          <Loader />
+        </div>
+      )
+    }
+
     return (
       <div className="case-page">
         {this.state.status === "waiting" && (
@@ -204,7 +217,6 @@ class CasePage extends CaseModel {
           </div>
         )}
         <div className="case-page__content">
-          {/* {this.state.loading && this.renderLoading()} */}
           {this.state.status === "waiting" && this.renderPreview()}
           {this.state.status === "running" && this.renderScrolling()}
           {this.state.status === "finished" && this.renderFinal()}
