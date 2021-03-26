@@ -7,7 +7,7 @@ import { Action } from "react-fetching-library";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
 import { Person, User } from "../../resources/interfaces/user";
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon";
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
 import { CreateQuery } from "../../resources/utils";
 import { BattleResponse } from "../../views/battle/battle";
 import { BattleCase } from "../../views/battles";
@@ -62,7 +62,7 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
 }) as Action<{
   count: number
-  items: PaginationType<WeaponProps[]>
+  items: PaginationType<WeaponItemProps[]>
 }>
 
 // Battle
@@ -88,7 +88,7 @@ export const fetchBattleInfo = (case_id: number) => ({
   endpoint: "/battle/get/" + case_id,
 }) as Action<{
   battle: BattleResponse
-  items: Array<WeaponProps>
+  items: Array<WeaponItemProps>
 }>
 
 export const fetchBattleCreate = (case_id: number) => ({
@@ -116,8 +116,8 @@ export const fetchBattleJoin = (case_id: number) => ({
 }) as Action<{
   battle_id: number
   status: number
-  ownerItem: Drop
-  userItem: Drop
+  ownerItem: WeaponDropProps
+  userItem: WeaponDropProps
 }>
 
 // Wheel
@@ -138,7 +138,7 @@ export const fetchWheelSpin = (id: number, promocode?: string | number) => ({
 
 // Withdraw
 
-export const fetchWithdrawItems: Action<WeaponProps[]> = {
+export const fetchWithdrawItems: Action<WeaponItemProps[]> = {
   method: "GET",
   endpoint: "/withdraw/items",
 }
@@ -271,7 +271,7 @@ export const getUserContracts = (userId: number) => ({
     contract_id: number
     item_id: number
   }>
-  win_item: WeaponProps
+  win_item: WeaponItemProps
   price: number
 }>>>)
 
@@ -322,7 +322,7 @@ export const postUpgradeWeapon = (selectItem: number, bodyOverload: { amount?: n
     ...bodyOverload
   }
 } as Action<{
-  item: Drop
+  item: WeaponDropProps
   // success: boolean
   winNum: number
 }>)
@@ -399,5 +399,5 @@ export const fetchCaseOpen = (id: number) => ({
   method: "GET",
   endpoint: "/case/open/" + id,
 } as Action<{
-  ownerAsd: Array<WeaponProps>
+  ownerAsd: Array<WeaponItemProps>
 }>);

@@ -4,7 +4,7 @@
 */
 
 import { PureComponent } from "react"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { classWithModifiers } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
@@ -26,8 +26,8 @@ type CasePageStatus = "waiting" | "running" | "finished"
 
 interface UpgradeMasterProps {
   user: User
-  drop: Drop
-  weapon: WeaponProps
+  drop: WeaponDropProps
+  weapon: WeaponItemProps
 }
 
 interface UpgradeMasterState {
@@ -36,7 +36,7 @@ interface UpgradeMasterState {
   chance: number
   upgradeBy: "id" | "amount"
 
-  item: Drop | null
+  item: WeaponDropProps | null
   amount?: number
   winNum?: number
 }
@@ -235,7 +235,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   }
 }
 
-function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponProps, error: string | null; filler?: string }) {
+function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponItemProps, error: string | null; filler?: string }) {
   const image = "/assets/images/weapon/" + weapon?.id + ".png"
   return (
     <div className="upgrade-weapon">

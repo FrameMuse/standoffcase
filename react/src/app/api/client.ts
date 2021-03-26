@@ -21,7 +21,7 @@ export const requestHostInterceptor = (host: string) => () => async (action: Act
 }
 
 export const responseInterceptor = () => async (action: Action, response: QueryResponse) => {
-  
+
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
       throw response.errorObject
@@ -36,7 +36,7 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
         text: response.payload.error
       }
     })
-    
+
     return {
       ...response,
       // ...response.payload.error,
@@ -53,7 +53,7 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
       }
     })
   }
-  
+
   return response
 }
 

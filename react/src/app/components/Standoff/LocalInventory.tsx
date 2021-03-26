@@ -3,26 +3,19 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useMemo } from "react"
-import { useQuery } from "react-fetching-library"
-import { useDispatch, useSelector } from "react-redux"
-import useCacheQuery from "../../../resources/hooks/useCacheQuery"
+import { useSelector } from "react-redux"
 import { Filters } from "../../../resources/interfaces/game"
-import { RegularObject } from "../../../resources/interfaces/Object"
-import { Drop, DropChooseEvent, WeaponProps } from "../../../resources/interfaces/weapon"
-import { CreateQuery } from "../../../resources/utils"
+import { WeaponDropProps, WeaponItemProps } from "../../../resources/interfaces/weapon"
 import { getUserInventory } from "../../api/actions"
-import Standoff from "../../controllers/Standoff"
 import QueryWithCover from "../other/QueryWithCover"
-import If from "../UI/If"
-import Weapon from "./Weapon"
+import Weapon, { WeaponDrop } from "./Weapon"
 
 interface InventoryProps {
   type?: "active" | "history"
   exept?: number[]
   filters?: Partial<Filters>
   maxHeight?: string
-  onChoose?: DropChooseEvent
+  onChoose?: () => {}
   // children(inventory: JSX.Element, controller: Standoff): any
   setSum?(sum: number | (() => number)): void
   setCount?(count: number | (() => number)): void
@@ -48,7 +41,7 @@ function ConnnectLocalInventory(props: InventoryProps) {
     <QueryWithCover deps={[props.filters]} action={getUserInventory(user.id, props.type || "active", props.filters)}>
       {function ({ payload }) {
         // const inventoryContainer = useMemo(() => <InventoryContainer {...props} drops={payload.items.data} />, [props, payload])
-        
+
         return <InventoryContainer {...props} drops={payload.items.data} />
         // return props.children(inventoryContainer, new Standoff)
       }}
@@ -56,13 +49,20 @@ function ConnnectLocalInventory(props: InventoryProps) {
   )
 }
 
-export function InventoryContainer({ drops, exept, maxHeight, action, withdraw, onWithdraw }: { withdraw?: boolean, onWithdraw?: (weapon: WeaponProps, pending: PromiseLike<boolean>) => void, drops: Drop[], exept?: number[], maxHeight?: string, action?: [string, (weapon: Drop) => void] }) {
+interface InventoryContainerProps {
+  drops: WeaponDropProps[]
+  exept?: number[]
+  maxHeight?: string
+  action?: WeaponDrop["props"]["action"]
+}
+
+export function InventoryContainer({ drops, exept, maxHeight, action }: InventoryContainerProps) {
   const pikachu = "42.5em"
   return (
     <div className="weapons-list" style={{ height: maxHeight || pikachu }}>
       {drops.map(drop => !exept?.includes(drop.id) && (
         <div className="weapons-list__weapon" key={"drop_key_" + drop.id}>
-          <Weapon withdraw={withdraw} action={action && [action[0], () => action[1](drop)]} type="action" onWithdraw={onWithdraw} {...drop.item} />
+          <Weapon {...drop} action={action} />
         </div>
       ))}
     </div>

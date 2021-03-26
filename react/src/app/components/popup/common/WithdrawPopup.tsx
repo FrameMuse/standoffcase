@@ -11,32 +11,42 @@ import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
 import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
 import { fetchWithdrawItems } from "../../../api/actions";
-import { WeaponProps } from "../../../../resources/interfaces/weapon";
+import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon";
 import Error from "../../other/Error";
 import Skeleton from "../../../skeletons/skeleton";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import SelectorList from "../../UI/SelectorList";
+import Standoff from "../../../controllers/Standoff";
 
 export class Skin {
-  weapon: WeaponProps
-  constructor(weapon: WeaponProps) {
-    this.weapon = weapon
+  item: WeaponItemProps
+  constructor(weapon: WeaponItemProps) {
+    this.item = weapon
   }
   toString() {
-    return [this.weapon.name, " ", this.weapon.subname]
+    return [this.item.name, " ", this.item.subname]
   }
 }
 
 
 const getRandomFloat = () => Math.random()
 
-export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (skin: Skin, randomPrice: number) => void }) {
+export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWithdraw: () => void }) {
   const { Resolve } = usePopupContext()
   const [randomPrice] = useState(getRandomFloat())
   const [skin, setSkin] = useState<Skin>()
   const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
-  // const { payload: } = useCacheQuery(fetchWithdrawCreate(props.id, props.item_id))
+
+  function submit() {
+    Standoff
+      .sell(props.weaponDrop.id)
+      .then(() => {
+        props.onWithdraw()
+        Resolve()
+      })
+  }
+
   if (error) {
     return <Error text="An error occured" />
   }
@@ -54,7 +64,7 @@ export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (s
               </p>
               <p title="Выбрать любой скин">
                 Из списка ниже и выставить его на продажу
-                на рынок по цене <span className="yellow-color">{((skin?.weapon?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
+                на рынок по цене <span className="yellow-color">{((skin?.item?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
                 нет ни одного из представленных
                 предметов, рекомендуем приобрести
                 его на рынке Standoff 2.
@@ -73,8 +83,7 @@ export default function WithdrawPopup(props: { weapon: WeaponProps, onSubmit: (s
             </div>
           </div>
           <div className="withdraw__section">
-            <Button className="withdraw__button" onClick={() => skin && props.onSubmit(skin, randomPrice)}>Я конечно всё понял</Button>
-            <Button className="withdraw__button" onClick={Resolve}>Resolve</Button>
+            <Button className="withdraw__button" onClick={submit}>Я конечно всё понял</Button>
           </div>
         </div>
       </div>

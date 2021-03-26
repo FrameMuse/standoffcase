@@ -12,7 +12,7 @@ import QueryWithCover from "../../app/components/other/QueryWithCover";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
-import { WeaponProps } from "../../resources/interfaces/weapon";
+import { WeaponItemProps } from "../../resources/interfaces/weapon";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export interface BattleItem {
@@ -21,7 +21,7 @@ export interface BattleItem {
   status: number
   user_id: number
   item_id: number
-  item: WeaponProps
+  item: WeaponItemProps
 }
 
 export default function Battles() {

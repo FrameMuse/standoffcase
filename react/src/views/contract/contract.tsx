@@ -11,7 +11,7 @@ import RaritySelector from "../../app/components/Standoff/RaritySelector"
 import Button from "../../app/components/UI/Button"
 import Weapon from "../../app/components/Standoff/Weapon"
 import { getUserInventory, postCreateContract } from "../../app/api/actions"
-import { Drop } from "../../resources/interfaces/weapon"
+import { WeaponDropProps } from "../../resources/interfaces/weapon"
 import { useState } from "react"
 import { ClientAPI } from "../../app/api/client"
 import If from "../../app/components/UI/If"
@@ -29,14 +29,14 @@ function useSlots() {
   const dispatch = useDispatch()
   const slots = useSelector(state => state.contracts)
 
-  function add(drop: Drop) {
+  function add(drop: WeaponDropProps) {
     dispatch({
       type: "CONTRACT/ADD",
       payload: [drop]
     })
   }
 
-  function remove(drop: Drop) {
+  function remove(drop: WeaponDropProps) {
     dispatch({
       type: "CONTRACT/REMOVE",
       payload: [drop]
@@ -44,7 +44,7 @@ function useSlots() {
   }
 
   function clear() {
-    dispatch({ type: "CONTRACT/CLEAR", })
+    dispatch({ type: "CONTRACT/CLEAR" })
   }
 
   return { slots, add, remove, clear }
@@ -54,7 +54,7 @@ export default function Contract() {
   useTranslation()
   const user = useSelector(state => state.user)
   const [status, setStatus] = useState<"waiting" | "running" | "finished">("waiting")
-  const [drops, setDrops] = useState<Drop[]>([])
+  const [drops, setDrops] = useState<WeaponDropProps[]>([])
   const [session, setSession] = useState(0)
   const [payload, setPayload] = useState<CreateContractRequest>()
   const { slots, add, remove, clear } = useSlots()
@@ -116,12 +116,12 @@ export default function Contract() {
           <BranchHeader type="small" reverse title={<>{slots.length} предметов, <em>{DropPrice.toPrice()}</em></>} desc="Выбрано для обмена:" />
           <BranchContainer>
             <div className="contract-slots">
-              {[...slots, ...Array(8 - slots.length)].map((slot, index) => (
+              {[...slots, ...Array(8 - slots.length)].map((slot: WeaponDropProps | null, index) => (
                 <div className="contract-slots__slot" key={"slot_" + index}>
                   <If state={!slot}>
                     <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
                   </If>
-                  {slot && <Weapon {...slot.item} type="action" action={["Удалить", () => remove(slot)]} />}
+                  {slot && <Weapon {...slot} action={["Удалить", () => remove(slot)]} />}
                 </div>
               ))}
             </div>

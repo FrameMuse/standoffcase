@@ -6,10 +6,10 @@
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import Weapon from "../../app/components/Standoff/Weapon";
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import { WeaponProps } from "../../resources/interfaces/weapon";
+import { WeaponItemProps } from "../../resources/interfaces/weapon";
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from "../../app/api/actions";
-import WeaponsList from "../../app/components/Standoff/WeaponsList";
+import WeaponList from "../../app/components/Standoff/WeaponList";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 
@@ -19,7 +19,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
       <SwitchContentRoute path="Предметы">
         <QueryWithCover action={getUserInventory(userId, "active")}>
           {({ payload }) => (
-            <WeaponsList items={payload.items.data.map(item => item.item)} />
+            <WeaponList items={payload.items.data.map(item => item.item)} />
           )}
         </QueryWithCover>
       </SwitchContentRoute>

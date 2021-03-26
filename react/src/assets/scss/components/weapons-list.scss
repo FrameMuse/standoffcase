@@ -11,10 +11,11 @@
 
   @include grid($listIndent, null, repeat(auto-fill, $weaponSize)) {
     align-content: baseline;
+    justify-content: space-between;
   }
 
   // width: 100%;
-  min-width: $weaponSize * $listMin + $listIndent * ($listMin - 1);
+  min-width: $weaponSize * $listMin+$listIndent * ($listMin - 1);
   // max-height: 75vh;
   overflow: auto;
 }

@@ -13,7 +13,7 @@ import { ClientAPI } from "../../app/api/client"
 import { openCase, postSellItem } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import { Link } from "react-router-dom"
-import { Drop, WeaponProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import FinalDrop from "./FinalDrop"
@@ -43,8 +43,8 @@ export interface CasePageState {
   openCount: number
   // indent: string | null
   multiplier: number
-  finalDrops: Drop[]
-  scrollWeapons: Array<WeaponProps[]>
+  finalDrops: WeaponDropProps[]
+  scrollWeapons: Array<WeaponItemProps[]>
   currentScrollIndex: number
   currentDropIndex: number
 }
@@ -124,7 +124,7 @@ class CasePage extends CaseModel {
       })
   }
 
-  shufflePrizeItems(item: WeaponProps): WeaponProps[] {
+  shufflePrizeItems(item: WeaponItemProps): WeaponItemProps[] {
     if (this.props.items) {
       return [
         ...shuffleArray(this.props.items),
@@ -137,7 +137,7 @@ class CasePage extends CaseModel {
     }
   }
 
-  getScrollItems(items: Drop[]) {
+  getScrollItems(items: WeaponDropProps[]) {
     return items.map(item => this.shufflePrizeItems(item.item))
   }
 

@@ -6,18 +6,18 @@
 // SCSS
 import "../../../assets/scss/components/upgrade-box.scss"
 // STAFF
-import { WeaponProps } from "../../../resources/interfaces/weapon"
+import { WeaponItemProps } from "../../../resources/interfaces/weapon"
 import Icon from "../UI/Icon"
 import Weapon from "./Weapon"
 
 export interface UpgradeProps {
   price: number,
   result: number,
-  upgrade_to: WeaponProps,
+  upgrade_to: WeaponItemProps,
   for_upgrade: {
     item_id: number,
     upgrade_id: number,
-    item: WeaponProps
+    item: WeaponItemProps
   } | null
 }
 
@@ -25,10 +25,10 @@ export default function UpgradeBox(props: UpgradeProps) {
   return (
     <div className="upgrade-box">
       <div className="upgrade-box__weapon">
-        {props.for_upgrade?.item ? <Weapon {...props.for_upgrade.item} /> : props.price}
+        {props.for_upgrade?.item ? <Weapon {...props.for_upgrade} /> : props.price}
       </div>
       <div className="upgrade-box__weapon">
-        <Weapon {...props.upgrade_to} priceColor={props.result ? undefined : "red"} />
+        <Weapon item={props.upgrade_to} priceColor={props.result ? undefined : "red"} />
       </div>
       <div className="upgrade-box__circle">
         {props.result ? (

@@ -3,18 +3,18 @@
 ** Full License is in the root directory
 */
 
-import { Drop } from "../interfaces/weapon"
+import { WeaponDropProps } from "../interfaces/weapon"
 
 type Action = { type: string, payload?: initState & { id: number } }
 
 interface initState {
-  items: Drop[]
+  items: WeaponDropProps[]
   sum: number
 }
 
 export default (state: initState | null = null, { type, payload }: Action) => {
   switch (type) {
-    
+
     case "LOCAL_INVENTORY_UPDATE":
       return { ...payload, ...state } as initState
 
