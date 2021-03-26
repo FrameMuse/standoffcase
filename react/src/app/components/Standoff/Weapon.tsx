@@ -5,15 +5,14 @@
 
 // SCSS
 import '../../../assets/scss/components/weapon.scss'
-// SVG
-import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
 // STAFF
 import Button from '../UI/Button'
-import { memo, PureComponent, useLayoutEffect, useState } from 'react'
+import { PureComponent, useLayoutEffect, useState } from 'react'
 import { WeaponDropProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
+import TriangleSVG from '../../../assets/svg/triangle'
 
-const SVGTriangle = memo(TriangleSVG)
+// const SVGTriangle = memo(TriangleSVG)
 
 type WeaponPropsRequireItemOnly = Partial<Omit<WeaponDropProps, "item">> & Pick<WeaponDropProps, "item">
 
@@ -81,7 +80,7 @@ abstract class WeaponAbstract<P = {}, S = {}, SS = {}> extends PureComponent<Wea
           {this.renderTop()}
           <div className="weapon-image">
             <div className="weapon-image__triangle">
-              <SVGTriangle />
+              <TriangleSVG />
             </div>
             <img src={getWeaponImage(item.id)} alt="weapon image" className="weapon-image__image" />
           </div>
@@ -110,7 +109,7 @@ abstract class WeaponAbstract<P = {}, S = {}, SS = {}> extends PureComponent<Wea
   renderTriangles() {
     return (
       [...Array(this.trianglesCount)].map((_, index) => (
-        <SVGTriangle key={"TriangleSVG_" + index} />
+        <TriangleSVG key={"TriangleSVG_" + index} />
       ))
     )
   }

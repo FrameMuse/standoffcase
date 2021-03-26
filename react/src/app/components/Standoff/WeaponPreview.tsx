@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { WeaponPreviewProps } from '../../../resources/interfaces/weapon'
 // SCSS
 import '../../../assets/scss/components/weapon-preview.scss'
+// STAFF
+import { WeaponPreviewProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'
-// SVG
-import { ReactComponent as TriangleSVG } from '../../../assets/svg/triangle.svg'
+import TriangleSVG from '../../../assets/svg/triangle'
 
 function WeaponPreview(props: WeaponPreviewProps) {
   return (

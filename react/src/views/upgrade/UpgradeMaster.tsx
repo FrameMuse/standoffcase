@@ -11,7 +11,7 @@ import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
 import "../../assets/scss/views/upgrade-master.scss"
 // Images
-import { ReactComponent as SVGTriangle } from "../../assets/svg/triangle.svg"
+import TriangleSVG from '../../assets/svg/triangle'
 import PNGPodium from "../../assets/images/podium.png"
 import { ClientAPI } from "../../app/api/client"
 import { postUpgradeWeapon } from "../../app/api/actions"
@@ -243,7 +243,7 @@ function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { tit
       <div className="upgrade-weapon__container">
         <img src={PNGPodium} alt="upgrade podium" className="upgrade-weapon__podium" />
         <div className={classWithModifiers("upgrade-weapon__rarity", [weapon?.class_name?.toLowerCase()])}>
-          <SVGTriangle />
+          <TriangleSVG />
         </div>
         <img src={weapon?.id ? image : "/assets/images/weapon.png"} alt="upgrade weapon to give" className={classWithModifiers("upgrade-weapon__image", [weapon?.name && "filled"])} />
         <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>
