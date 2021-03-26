@@ -6,7 +6,7 @@
 // Images
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { Component, useState } from "react"
+import { Component, PureComponent, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ClientAPI } from "../../app/api/client"
@@ -50,7 +50,7 @@ export interface CasePageState {
   currentDropIndex: number
 }
 
-export abstract class CaseModel extends Component<CasePageProps, CasePageState> {
+export abstract class CaseModel extends PureComponent<CasePageProps, CasePageState> {
   abstract run(fast?: boolean): void
   abstract reset(): void
 
@@ -107,24 +107,26 @@ class CasePage extends CaseModel {
         // Catch error
         if (error || !payload) {
           clearTimeout(loadingTimeout)
-          this.setState({
-            error: payload?.error || "Empty response",
-            loading: false
-          })
+          this.setState({ error: payload?.error || "Empty response", })
 
           return
         }
-        // Render next part
-        this.setState({
-          status: "running",
-          loading: false,
-          finalDrops: payload.items,
-          scrollWeapons: this.getScrollItems(payload.items),
-          currentDropIndex: this.props.items.length * 2,
-        }, () => clearTimeout(loadingTimeout))
-        // Instantly finish scrolling
+
         if (fast) {
-          this.onScrollingEnd()
+          // Skip scrolling
+          this.onScrollingEnd({
+            finalDrops: payload.items,
+            scrollWeapons: this.getScrollItems(payload.items),
+            currentDropIndex: this.props.items.length * 2,
+          }, () => clearTimeout(loadingTimeout))
+        } else {
+          // Normally render scrolling
+          this.setState({
+            status: "running",
+            finalDrops: payload.items,
+            scrollWeapons: this.getScrollItems(payload.items),
+            currentDropIndex: this.props.items.length * 2,
+          }, () => clearTimeout(loadingTimeout))
         }
       })
   }
@@ -146,11 +148,12 @@ class CasePage extends CaseModel {
     return items.map(item => this.shufflePrizeItems(item.item))
   }
 
-  onScrollingEnd() {
+  onScrollingEnd(extra?: {}, callback?: () => void) {
     this.setState({
       status: "finished",
-      openCount: this.state.openCount + this.state.multiplier
-    })
+      openCount: this.state.openCount + this.state.multiplier,
+      ...extra
+    }, callback)
     // CONTEXT
     this.context.setPageArticle(false)
   }

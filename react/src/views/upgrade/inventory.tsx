@@ -11,7 +11,7 @@ import Error from "../../app/components/other/Error"
 import Loader from "../../app/components/other/Loader"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
-import Weapon from "../../app/components/Standoff/Weapon"
+import Weapon, { WeaponProps } from "../../app/components/Standoff/Weapon"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import PriceFromTo from "../../app/components/UI/PriceFromTo"
 import Search from "../../app/components/UI/Search"
@@ -69,7 +69,7 @@ function Upgrades() {
 
   // const upToPercent = payload?.items?.data?.filter(item => UpgradeChanceFormula(drop?.item?.price || 0, item.price)).map(item => item.id) || []
 
-  function setUpgradeWeapon(weapon: Weapon["props"]) {
+  function setUpgradeWeapon(weapon: WeaponProps) {
     setWeapon(weapon.item)
     dispatch({
       type: "UPDATE/SET",

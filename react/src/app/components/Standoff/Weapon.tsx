@@ -7,7 +7,7 @@
 import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
-import { PureComponent, useLayoutEffect, useState } from 'react'
+import { memo, PureComponent, useLayoutEffect, useState } from 'react'
 import { WeaponDropProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
@@ -116,7 +116,7 @@ abstract class WeaponAbstract<P = {}, S = {}, SS = {}> extends PureComponent<Wea
 }
 
 export interface WeaponComponentProps<WP> {
-  action?: [string, (weapon: WP) => void]
+  action?: [string, (weapon: WeaponDropProps & WeaponPropsRequireItemOnly) => void]
 }
 
 class Weapon<WP extends WeaponPropsRequireItemOnly = WeaponPropsRequireItemOnly> extends WeaponAbstract<WeaponComponentProps<WP>> {
@@ -147,6 +147,8 @@ class Weapon<WP extends WeaponPropsRequireItemOnly = WeaponPropsRequireItemOnly>
   }
 }
 
+export type WeaponProps = Weapon["props"]
+
 export class WeaponDrop extends Weapon<WeaponDropProps> { }
 
 function TextOverflow({ className, children }: { className: string; children: string }) {
@@ -169,4 +171,4 @@ function TextOverflow({ className, children }: { className: string; children: st
   )
 }
 
-export default Weapon
+export default memo(Weapon)

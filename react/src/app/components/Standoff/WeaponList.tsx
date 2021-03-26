@@ -3,13 +3,14 @@
 ** Full License is in the root directory
 */
 
-import { WeaponItemProps } from "../../../resources/interfaces/weapon";
-import Weapon from "./Weapon";
 // SCSS
 import '../../../assets/scss/components/weapons-list.scss'
+// STAFF
+import { WeaponItemProps } from "../../../resources/interfaces/weapon";
+import Weapon, { WeaponProps } from "./Weapon";
 
 interface WeaponsListProps {
-  action?: Weapon["props"]["action"]
+  action?: WeaponProps["action"]
   items: WeaponItemProps[]
   maxHeight?: string
   exept?: number[]

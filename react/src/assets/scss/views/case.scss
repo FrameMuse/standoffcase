@@ -295,7 +295,7 @@ $case-open-gap: 1.5em;
               linear-gradient(to right, transparent 75%, color(Blue-4) 100%),
               radial-gradient(circle 50em at center 250%, $color 50%, transparent 175%),
               radial-gradient(circle 50em at center -175%, $color, transparent 150%),
-              url("../../svg/shape-bg.svg") no-repeat center/200em;
+              url("../../images/shape-bg.png") no-repeat center/200em;
   border-top: 1px solid color(hr);
   border-bottom: 1px solid color(hr);
   overflow: hidden;

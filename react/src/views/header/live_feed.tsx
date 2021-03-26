@@ -5,10 +5,8 @@
 
 // SCSS
 import '../../assets/scss/views/live-feed.scss'
-// IMAGES
-import { ReactComponent as PiecesSVG } from "../../assets/svg/shape-bg.svg"
-import TriangleSVG from '../../assets/svg/triangle'
 // STAFF
+import TriangleSVG from '../../assets/svg/triangle'
 import { useSelector } from 'react-redux'
 import { WeaponItemProps } from '../../resources/interfaces/weapon'
 import { classWithModifiers, getCaseImage, getWeaponImage } from '../../resources/utils'
