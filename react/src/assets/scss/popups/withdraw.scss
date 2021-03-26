@@ -18,7 +18,7 @@
 }
 
 .withdraw__inner {
-  max-height: 90vh;
+  max-height: 85vh;
   overflow: auto;
 }
 
@@ -80,6 +80,7 @@
     background: color(Broom);
     border-radius: 100%;
   }
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,6 +97,7 @@
   @include grid(1em) {
     align-content: baseline;
   }
+
   margin-top: 0.75em;
   margin-left: 1em;
 }

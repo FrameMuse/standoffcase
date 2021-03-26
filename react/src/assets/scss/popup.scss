@@ -13,12 +13,12 @@
   @include fullscreen(10);
   opacity: 0;
   pointer-events: none;
-  
+
   &--display {
     opacity: 1;
     pointer-events: unset;
   }
-  
+
   // transition: 175ms opacity ease-in-out;
   // @include Perfomance("opacity");
 }
@@ -28,7 +28,7 @@
   display: grid;
   place-content: center;
   height: calc(100% - #{$indent * 2});
-  margin: $indent auto;
+  margin: $indent 0;
 }
 
 .popup__cover {
@@ -40,12 +40,9 @@
 }
 
 .popup__inner {
-  max-height: 90vh;
+  margin: auto;
   background: #15191f;
-  // background: mediumpurple;
-  // background: color(Blue-2);
   border-radius: 1em;
-  overflow: var(--popup-overflow);
 }
 
 .popup-content {
