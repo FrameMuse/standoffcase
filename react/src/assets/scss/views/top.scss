@@ -139,9 +139,11 @@
   @include display(flex, items, baseline) {
     justify-content: space-between;
   }
+
   @include indent(5em) {
     margin: 0 auto;
   }
+
   width: 85em;
 }
 

@@ -65,7 +65,7 @@ $case-open-gap: 1.5em;
 .case-page-preview__buttons {
   display: flex;
 
-  & > * {
+  &>* {
     margin-left: 0.5em;
 
     &:first-child {
@@ -98,9 +98,11 @@ $case-open-gap: 1.5em;
 
 .case-page-exception-article {
   width: 20em;
+
   @include Article {
     text-align: center;
   }
+
   margin-bottom: 2.5em;
 }
 
@@ -109,6 +111,7 @@ $case-open-gap: 1.5em;
 .case-page__multiple {
   @include display(grid, items, null, center);
   row-gap: $case-open-gap;
+
   em {
     @include font(14px, 600);
     font-style: italic;
@@ -153,7 +156,7 @@ $case-open-gap: 1.5em;
   @include Perfomance("transform");
   transform: translateX(calc(var(--weapon-scroll-x) * -1));
 
-  > * {
+  >* {
     flex-shrink: 0;
     margin-left: 2.5em;
 
@@ -192,7 +195,7 @@ $case-open-gap: 1.5em;
   }
 }
 
-/* Inventory */ 
+/* Inventory */
 
 .case-inventory {
   margin-bottom: 10em;
@@ -216,9 +219,11 @@ $case-open-gap: 1.5em;
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   @include indent {
     padding-top: 2.5em;
   }
+
   border-top: 1px solid color(hr);
 }
 
@@ -258,7 +263,7 @@ $case-open-gap: 1.5em;
 .case-final-info__buttons {
   display: flex;
 
-  > * {
+  >* {
     margin-left: 1em;
   }
 
@@ -291,11 +296,11 @@ $case-open-gap: 1.5em;
 
   padding: 5em 0;
   background:
-              linear-gradient(to right, color(Blue-4) 1%, transparent 25%),
-              linear-gradient(to right, transparent 75%, color(Blue-4) 100%),
-              radial-gradient(circle 50em at center 250%, $color 50%, transparent 175%),
-              radial-gradient(circle 50em at center -175%, $color, transparent 150%),
-              url("../../images/shape-bg.png") no-repeat center/200em;
+    linear-gradient(to right, color(Blue-4) 1%, transparent 25%),
+    linear-gradient(to right, transparent 75%, color(Blue-4) 100%),
+    radial-gradient(circle 50em at center 250%, $color 50%, transparent 175%),
+    radial-gradient(circle 50em at center -175%, $color, transparent 150%),
+    url("../../images/shape-bg.png") no-repeat center/200em;
   border-top: 1px solid color(hr);
   border-bottom: 1px solid color(hr);
   overflow: hidden;
@@ -352,18 +357,20 @@ $case-open-gap: 1.5em;
   &--hidden {
     transform: scale(0.5);
 
-    .case-final-drop__triangles, .case-final-drop__name {
+    .case-final-drop__triangles,
+    .case-final-drop__name {
       opacity: 0;
       transition: 200ms opacity;
     }
   }
-  
+
 }
 
 .case-final-drop__triangles {
   --icon-size: 1.25em;
   color: var(--drop-rarity-color);
-  > * {
+
+  >* {
     fill: currentColor;
     margin-left: 0.5em;
   }
@@ -383,11 +390,9 @@ $case-open-gap: 1.5em;
   justify-content: center;
   color: var(--drop-rarity-color);
 
-  > svg {
+  >svg {
     stroke-width: 0.5px;
-    filter: drop-shadow(2px 0 2em var(--drop-rarity-color))
-            drop-shadow(2px 0 3em var(--drop-rarity-color))
-            drop-shadow(2px 0 4em var(--drop-rarity-color));
+    filter: drop-shadow(2px 0 2em var(--drop-rarity-color)) drop-shadow(2px 0 3em var(--drop-rarity-color)) drop-shadow(2px 0 4em var(--drop-rarity-color));
   }
 }
 
@@ -401,7 +406,7 @@ $case-open-gap: 1.5em;
   display: flex;
   margin-top: 2em;
 
-  > * {
+  >* {
     margin-left: 1em;
   }
 
@@ -412,7 +417,7 @@ $case-open-gap: 1.5em;
 
 .case-final-drop__button {
   justify-content: center;
-  
+
   width: 17.5em;
   padding: 1.5em 0;
   background: rgba($color: #9dc1e6, $alpha: 0.15);

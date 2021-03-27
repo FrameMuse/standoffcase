@@ -20,6 +20,7 @@
 
 .payment__text {
   margin-top: 2.5rem;
+
   @include font(1.25em, 600, 1.25) {
     color: color(Blue-1);
   }
@@ -45,6 +46,7 @@
 
   &:disabled {
     background: #1b2329;
+
     .button__text {
       color: #7389a3;
     }
@@ -165,7 +167,8 @@
     color: color(Blue-2);
   }
 
-  &:hover, &--active {
+  &:hover,
+  &--active {
     color: color(Blue-1);
     background: color(Blue-3);
   }
@@ -190,7 +193,7 @@
   border-radius: 4px;
 
   color: transparent;
-  
+
   transition: 125ms linear border-color, 125ms linear background-color;
 
   cursor: pointer;
@@ -213,6 +216,7 @@
   padding: 0.75em 1em;
   background: hsla(210, 20%, 21%, 0.8);
   border-radius: 0.5em;
+
   @include font(null, 600) {
     color: color(Blue-1);
   }
@@ -223,5 +227,6 @@
     width: 7em;
     height: 5em;
   }
+
   object-fit: contain;
 }

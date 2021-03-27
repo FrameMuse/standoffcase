@@ -11,6 +11,7 @@
   margin-top: 2.5em;
 
   $border: 1px solid color(hr);
+
   border: {
     top: $border;
     bottom: $border;
@@ -23,10 +24,12 @@
     background: url("../../svg/banner_bg.svg") no-repeat center/cover;
     border-radius: 0.5em;
   }
+
   @at-root &__article {
     @include display(grid, content, space-between);
     // @include grid(1em 0);
   }
+
   // @at-root &__title {
   //   @include font(1.75em, 700);
   // }
@@ -35,6 +38,7 @@
     color: color(Blue-1);
     width: 75%;
   }
+
   @at-root &__preview {
     height: 6em;
     margin-left: auto;

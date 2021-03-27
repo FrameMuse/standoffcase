@@ -84,14 +84,17 @@ $transition: 200ms ease-in opacity;
 
   &__glow {
     position: absolute;
+
     @include Image(6em) {
       filter: blur(2em) brightness(2.5);
     }
+
     background-color: var(--live-feed-element-rarity);
     border-radius: 100%;
   }
 
-  /* On Hover */ // Switch Blocks
+  /* On Hover */
+  // Switch Blocks
 
   .live-feed-hover__show {
     position: absolute;
@@ -99,22 +102,24 @@ $transition: 200ms ease-in opacity;
     opacity: 0;
     transition: unset;
   }
+
   .live-feed-hover__hide {
     opacity: 1;
     transition: $transition;
   }
 
-  &:hover:not(:active) {    
+  &:hover:not(:active) {
     .live-feed-hover__show {
       opacity: 1;
       transition: $transition;
     }
+
     .live-feed-hover__hide {
       opacity: 0;
       transition: unset;
     }
   }
-  
+
   // &:active {
   //   cursor: pointer;
   // }
@@ -160,7 +165,8 @@ $transition: 200ms ease-in opacity;
   height: 6em;
 }
 
-.live-feed-element__weapon-image, .live-feed-element__case-image {
+.live-feed-element__weapon-image,
+.live-feed-element__case-image {
   width: inherit;
   height: inherit;
   object-fit: contain;

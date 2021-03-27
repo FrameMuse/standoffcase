@@ -16,9 +16,10 @@
   height: 100%;
   margin: unset;
 
-  &:checked + {
+  &:checked+ {
     .checkbox__inner {
       background: color(Blue-3);
+
       .checkbox__icon {
         color: color(White);
       }

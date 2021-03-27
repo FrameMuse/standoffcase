@@ -8,14 +8,17 @@
 .usual-table {
   border-spacing: 0 0.5em;
 
-  td, th {
+  td,
+  th {
     padding: 1.5rem;
     background: #111519;
     border-radius: 0.25em;
     @include font(1.25em, 600);
     white-space: nowrap;
   }
-  td:last-child, th:last-child {
+
+  td:last-child,
+  th:last-child {
     text-align: right;
     width: 100%;
   }
@@ -25,6 +28,7 @@
       color: color(Blue-2);
       text-align: left;
     }
+
     padding: 1.5rem;
     background: unset;
   }
@@ -41,7 +45,7 @@
   height: $size;
 
   margin-right: 1em;
-  
+
   border-radius: 100%;
   object-fit: cover;
 }
