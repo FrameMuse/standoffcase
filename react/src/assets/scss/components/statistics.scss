@@ -7,6 +7,7 @@
 
 .statistics {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .statistics__element {
@@ -21,7 +22,7 @@
   background: color(Dark);
   border-radius: 100%;
 
-  // --icon-size: 1.5em;
+  --icon-size: 1.5em;
 }
 
 .statistics__icon {
