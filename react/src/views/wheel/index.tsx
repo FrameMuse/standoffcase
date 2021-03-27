@@ -19,8 +19,8 @@ import { useSelector } from "react-redux";
 import Input from "../../app/components/UI/Input";
 import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
-import { getBonusImage } from "../../resources/utils";
 import { useState } from "react";
+import { DetailBonusBox } from "./DetailBonusBox";
 
 export default () => {
   useTranslation()
@@ -104,41 +104,7 @@ function ExtraSection() {
   )
 }
 
-function DetailBonusBox(props: { id: number }) {
-  return (
-    <div className="detail-bonus">
-      <div className="detail-bonus__container">
-        <div className="detail-bonus__header">
-          <Button className="detail-bonus__button">Получить</Button>
-          <div className="detail-bonus-terms">
-            <div className="detail-bonus-terms__link">
-              <span>Условия </span>
-              <QuestionMark />
-            </div>
-            <div className="detail-bonus-terms__list">
-              <li className="detail-bonus-terms__term">
-                Дроп доступен
-                при минимальном
-                пополнении
-                на 250₽
-            </li>
-              <li className="detail-bonus-terms__term">Мин. цена 50₽</li>
-              <li className="detail-bonus-terms__term">
-                Дроп можно
-                использовать
-                в апгрейдах
-            </li>
-            </div>
-          </div>
-        </div>
-        <img src={getBonusImage(props.id)} alt="bonus" className="detail-bonus__image" />
-        <div className="detail-bonus__text">+10% к пополнению</div>
-      </div>
-    </div>
-  )
-}
-
-function QuestionMark() {
+export function QuestionMark() {
   return (
     <span className="question-mark">
       <span className="question-mark__mark">?</span>

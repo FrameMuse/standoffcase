@@ -62,22 +62,22 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
           <div className="weapon-top__corner">
             <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
               <img src={cornerRightUpSVG} className="icon" />
-              {firstIconModifiers.includes("locked") ? (
-                <Hint y="4.75em" bottom>
-                  <p>Предмет выведен</p>
-                </Hint>
-              ) : (
-                <Hint y="4.75em" bottom>
-                  <p>Продать предмет</p>
-                </Hint>
-              )}
             </button>
+            {firstIconModifiers.includes("locked") ? (
+              <Hint y="4.75em" bottom>
+                <p>Предмет выведен</p>
+              </Hint>
+            ) : (
+              <Hint y="4.75em" bottom>
+                <p>Продать предмет</p>
+              </Hint>
+            )}
             <div className={classWithModifiers("weapon-icon", secondIconModifiers)}>
               <img src={OpenCaseBluePNG} className="icon" />
-              <Hint y="4.75em" right bottom>
-                <p>Выпало из кейса</p>
-              </Hint>
             </div>
+            <Hint y="4.75em" right bottom>
+              <p>Выпало из кейса</p>
+            </Hint>
           </div>
         </div>
       </div>

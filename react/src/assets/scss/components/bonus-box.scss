@@ -71,37 +71,29 @@
   border-radius: 6px;
 }
 
-.detail-bonus-terms {
-  z-index: 1;
-}
+.detail-bonus-terms {}
 
 .detail-bonus-terms__link {
   @include font(1.25em, 500) {
     color: color(Blue-2);
+    cursor: help;
   }
 }
 
 .detail-bonus-terms__list {
-  position: absolute;
-  top: 0;
-  transform: translate(5em, calc(-100% - 1em));
-
   @include grid(1em);
   width: 15em;
-  padding: 0.75em;
-  background: color(Dark);
-  border: 1px solid color(Blue-3);
-  border-radius: 0.5em;
 }
 
 .detail-bonus-terms__term {
   display: flex;
+
   @include font(1.25em, 500, 1.25) {
     color: color(Blue-1);
   }
 
   &::before {
-    content: "\2022"; 
+    content: "\2022";
     display: block;
 
     width: 1em;
