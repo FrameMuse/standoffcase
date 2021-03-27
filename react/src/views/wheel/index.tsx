@@ -97,7 +97,7 @@ function ExtraSection() {
       <div className="wheel-last-bonus">
         <div className="wheel-last-bonus__title">Последний бонус</div>
         <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} onClick={() => { }} />
+          <DetailBonusBox id={10} count={3} onClick={() => { }} />
         </div>
       </div>
     </div>

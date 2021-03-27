@@ -47,6 +47,7 @@
     @include grid(2.5em) {
       align-content: baseline;
     }
+
     @include row-gap(5em);
     width: 36em;
   }
@@ -54,7 +55,8 @@
 
 .bonus-contest-content__application {
   width: 40em;
-  &--hidden > *:not(.bonus-contest-notify) {
+
+  &--hidden>*:not(.bonus-contest-notify) {
     opacity: 0.1;
   }
 }
@@ -112,9 +114,7 @@
   justify-items: center;
 }
 
-.bonus-contest-notify__inner {
-  
-}
+.bonus-contest-notify__inner {}
 
 .bonus-contest-notify__title {}
 

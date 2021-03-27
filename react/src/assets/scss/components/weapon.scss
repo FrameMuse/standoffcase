@@ -18,7 +18,7 @@
 }
 
 .weapon {
-  width: $weaponSize;
+  min-width: $weaponSize;
   // height: 15em;
   // height: $weaponSize * 0.75;
 

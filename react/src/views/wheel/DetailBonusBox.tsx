@@ -11,7 +11,13 @@ import { getBonusImage } from "../../resources/utils";
 import { QuestionMark } from "./index";
 import Hint from "../../app/components/UI/Hint";
 
-function DetailBonusBox(props: { id: number, onClick?: () => void }) {
+interface DetailBonusBoxProps {
+  id: number
+  count?: number
+  onClick?(): void
+}
+
+function DetailBonusBox(props: DetailBonusBoxProps) {
   return (
     <div className="detail-bonus">
       <div className="detail-bonus__container">
@@ -19,9 +25,17 @@ function DetailBonusBox(props: { id: number, onClick?: () => void }) {
           {props.onClick && (
             <Button className="detail-bonus__button" onClick={props.onClick}>Получить</Button>
           )}
+          {props.count && (
+            <div className="detail-bonus-count">
+              <span className="detail-bonus-count__number">x{props.count}</span>
+            </div>
+          )}
+        </div>
+        <img src={getBonusImage(props.id)} alt="bonus" className="detail-bonus__image" />
+        <div className="detail-bonus__bottom">
+          <div className="detail-bonus__text">+10% к пополнению</div>
           <div className="detail-bonus-terms">
             <div className="detail-bonus-terms__link">
-              <span>Условия </span>
               <QuestionMark />
             </div>
             <Hint y="2em">
@@ -29,8 +43,6 @@ function DetailBonusBox(props: { id: number, onClick?: () => void }) {
             </Hint>
           </div>
         </div>
-        <img src={getBonusImage(props.id)} alt="bonus" className="detail-bonus__image" />
-        <div className="detail-bonus__text">+10% к пополнению</div>
       </div>
     </div>
   );
