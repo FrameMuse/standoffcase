@@ -20,7 +20,7 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
   priceColor?: "green" | "red" | null
 }
 
-abstract class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
+export abstract class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
 
   get status() {

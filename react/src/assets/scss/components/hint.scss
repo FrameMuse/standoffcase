@@ -6,23 +6,35 @@
 @import "../shared";
 
 .hint {
-  --hint-indent: 0;
-  $indent: var(--hint-indent);
+  --hint-x: 0;
+  --hint-y: 0;
+  --hint-right: 1; // 1 is no | -1 is yes
+  --hint-bottom: 1; // 1 is no | -1 is yes
+  $x: var(--hint-x);
+  $y: var(--hint-y);
+  $onRight: var(--hint-right);
+  $atBottom: var(--hint-bottom);
 
   position: absolute;
   left: 0;
   bottom: 0;
 
   transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% * #{$atBottom}));
   opacity: 0;
+  z-index: 1;
   visibility: hidden;
 
   @at-root *:hover~& {
     transition: 200ms transform, 200ms opacity, 0s 0s visibility;
-    transform: translateY(calc((#{$indent} * -1) - 0.5em));
+    transform: translateY(calc((#{$y} * (-1 * #{$atBottom})) - 0.5em));
     opacity: 1;
     visibility: visible;
+  }
+
+  &--right {
+    left: unset;
+    right: 0;
   }
 }
 

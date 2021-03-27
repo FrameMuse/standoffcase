@@ -13,7 +13,7 @@ import { ClientAPI } from "../api/client"
 class Standoff {
   /**
    * 
-   * Post a sell request and then dispatch payload to inventory
+   * Post a SellRequest and then dispatch payload to inventory
    * @param arg1 id or ids
    */
   public static async sell(arg1: number | number[]) {
@@ -29,9 +29,9 @@ class Standoff {
 
   /**
    * 
-   * Post a sell all weapons request and then dispatch payload to inventory
+   * Post a SellAllDrops request and then dispatch payload to inventory
    */
-  public static async sellAllWeapons() {
+  public static async sellAll() {
     const { error, payload } = await ClientAPI.query(postSellItem(null, "all"))
     if (!error && payload) {
       WebStore.store.dispatch({
