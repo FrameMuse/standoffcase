@@ -24,7 +24,7 @@
   }
 
   thead th {
-    @include font(14px, 600) {
+    @include font(1.25em, 600) {
       color: color(Blue-2);
       text-align: left;
     }

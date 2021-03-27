@@ -107,7 +107,7 @@
 }
 
 .bullet-points__desc {
-  @include font(14px, null, 1.35) {
+  @include font(1.25em, null, 1.35) {
     color: color(Blue-1);
   }
 }

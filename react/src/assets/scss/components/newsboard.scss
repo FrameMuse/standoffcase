@@ -51,6 +51,6 @@
 }
 
 .news-board__date {
-  @include font(14px, 700);
+  @include font(1.25em, 700);
   color: color(Blue-2);
 }

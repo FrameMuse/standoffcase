@@ -76,7 +76,7 @@
 .top-up-field__notice {
   justify-self: center;
   margin-top: 15px;
-  @include font(14px, 500);
+  @include font(1.25em, 500);
   color: color(Jade);
 }
 

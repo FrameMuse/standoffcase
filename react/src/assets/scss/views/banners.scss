@@ -34,7 +34,7 @@
   //   @include font(1.75em, 700);
   // }
   @at-root &__description {
-    @include font(14px, null, 1.5);
+    @include font(1.25em, null, 1.5);
     color: color(Blue-1);
     width: 75%;
   }

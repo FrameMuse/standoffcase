@@ -27,7 +27,7 @@
 }
 
 .bonus-contest-header__text {
-  @include font(14px, 600) {
+  @include font(1.25em, 600) {
     color: color(Blue-2);
   }
 }
@@ -68,7 +68,7 @@
 .bonus-contest-content__desc {
   margin-top: 2.5rem;
 
-  @include font(14px, 600, 1.5) {
+  @include font(1.25em, 600, 1.5) {
     color: color(Blue-1);
   }
 

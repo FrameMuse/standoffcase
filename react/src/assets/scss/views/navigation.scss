@@ -20,7 +20,7 @@
     border-radius: 0.5em;
 
     color: color(Blue-1);
-    @include font(14px, 600);
+    @include font(1.25em, 600);
 
     transition: 125ms linear border-color;
 

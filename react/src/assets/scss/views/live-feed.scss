@@ -141,7 +141,7 @@ $transition: 200ms ease-in opacity;
 }
 
 .live-feed-element__timeago {
-  @include font(14px, 600) {
+  @include font(1.25em, 600) {
     color: rgba($color: white, $alpha: 0.6);
   }
 }

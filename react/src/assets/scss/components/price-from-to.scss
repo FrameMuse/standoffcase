@@ -15,7 +15,7 @@ $PriceIndent: 1em;
 }
 
 .price-from-to__text {
-  @include font(14px, 600);
+  @include font(1.25em, 600);
   color: color(Blue-2);
 
   margin: 0 $PriceIndent;

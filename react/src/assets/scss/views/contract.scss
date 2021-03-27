@@ -34,7 +34,7 @@
 }
 
 .contract-create__text {
-  @include font(14px, 500);
+  @include font(1.25em, 500);
   color: color(Blue-2);
 
   em {

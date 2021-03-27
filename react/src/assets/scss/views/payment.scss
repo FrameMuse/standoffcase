@@ -163,7 +163,7 @@
   transition: 200ms background-color, 200ms color;
   cursor: pointer;
 
-  @include font(14px, 600) {
+  @include font(1.25em, 600) {
     color: color(Blue-2);
   }
 

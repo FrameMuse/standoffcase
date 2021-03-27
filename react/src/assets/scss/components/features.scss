@@ -42,7 +42,7 @@ $FeaturesPadding: 7.5em;
 }
 
 .features__text {
-  @include font(14px, 600, 1.25);
+  @include font(1.25em, 600, 1.25);
   color: color(Blue-1);
   text-align: center;
 }

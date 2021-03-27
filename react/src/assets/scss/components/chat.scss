@@ -50,14 +50,14 @@
 
 .chat-message__text {
   display: inline;
-  @include font(14px, 600, 1.25);
+  @include font(1.25em, 600, 1.25);
 }
 
 .chat-message__datetime {
   margin-top: 0.5em;
   margin-left: 0.5em;
   float: right;
-  @include font(14px, 600);
+  @include font(1.25em, 600);
   color: #445868;
 }
 

@@ -113,7 +113,7 @@ $case-open-gap: 1.5em;
   row-gap: $case-open-gap;
 
   em {
-    @include font(14px, 600);
+    @include font(1.25em, 600);
     font-style: italic;
     color: color(Blue-2);
   }
