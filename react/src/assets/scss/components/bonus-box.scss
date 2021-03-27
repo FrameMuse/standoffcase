@@ -45,19 +45,18 @@
 /// Detail bonus
 
 .detail-bonus {
-  width: 25em;
   padding: 1.25em;
   background: color(Dark);
   border-radius: 0.75em;
 }
 
 .detail-bonus__container {
-  @include grid(1.5em);
+  display: grid;
 }
 
 .detail-bonus__header {
-  position: absolute;
-  z-index: 1;
+  // position: absolute;
+  // z-index: 1;
 
   width: 100%;
   display: flex;
@@ -71,7 +70,9 @@
   border-radius: 6px;
 }
 
-.detail-bonus-terms {}
+.detail-bonus-terms {
+  margin-left: auto;
+}
 
 .detail-bonus-terms__link {
   @include font(1.25em, 500) {
@@ -114,4 +115,19 @@
   @include font(1.25em, 600) {
     text-align: center;
   }
+
+  margin-top: 1em;
+}
+
+/// Question mark
+
+.question-mark {
+  padding: 1px 6px;
+  background: color(Blue-4);
+  border: 1px solid color(Blue-3);
+  border-radius: 0.25em;
+}
+
+.question-mark__mark {
+  @include font();
 }

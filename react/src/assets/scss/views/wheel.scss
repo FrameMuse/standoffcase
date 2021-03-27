@@ -17,7 +17,7 @@
   align-items: flex-start;
   justify-content: space-between;
 
-  & > * {
+  &>* {
     flex: 1;
   }
 
@@ -66,6 +66,7 @@
 .wheel-open-counter__value {
   @include font(5em, 700) {
     text-shadow: 0 0 15px rgba($color: #b9d5f1, $alpha: 0.5);
+
     @include fontGradient {
       background: linear-gradient(45deg, color(Blue-1), transparent);
     }
@@ -76,6 +77,7 @@
   @include font(1.25em, 500) {
     color: color(Blue-1);
   }
+
   margin-top: 1rem;
 }
 
@@ -101,7 +103,7 @@
   justify-content: center;
   border-top: 1px solid color(hr);
 
-  & > * {
+  &>* {
     @include row-gap(5em);
   }
 }
@@ -158,17 +160,8 @@
   width: 20em;
 }
 
-/// Question mark
-
-.question-mark {
-  padding: 1px 6px;
-  background: color(Blue-4);
-  border: 1px solid color(Blue-3);
-  border-radius: 0.25em;
-}
-
-.question-mark__mark {
-  @include font();
+.wheel-last-bonus__bonus {
+  width: 25em;
 }
 
 /* Container */
@@ -193,6 +186,7 @@
 
 .wheel-inventory {
   @include indent;
+
   @include grid(2em, $columns: repeat(auto-fit, 20em)) {
     justify-items: baseline;
   }
@@ -232,7 +226,8 @@ $wheelSiteSize: 75em;
   // z-index: 2;
 }
 
-.wheel-site__inner, .wheel-bonuses {
+.wheel-site__inner,
+.wheel-bonuses {
   position: absolute;
   top: 0;
   left: 0;
@@ -246,7 +241,7 @@ $wheelSiteSize: 75em;
   position: absolute;
   width: 39%;
   z-index: 1;
-  
+
   .color-1 {
     fill: rgba($color: #161b21, $alpha: 0.5);
     will-change: fill;

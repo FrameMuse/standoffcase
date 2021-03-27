@@ -11,12 +11,14 @@ import { getBonusImage } from "../../resources/utils";
 import { QuestionMark } from "./index";
 import Hint from "../../app/components/UI/Hint";
 
-export function DetailBonusBox(props: { id: number }) {
+function DetailBonusBox(props: { id: number, onClick?: () => void }) {
   return (
     <div className="detail-bonus">
       <div className="detail-bonus__container">
         <div className="detail-bonus__header">
-          <Button className="detail-bonus__button">Получить</Button>
+          {props.onClick && (
+            <Button className="detail-bonus__button" onClick={props.onClick}>Получить</Button>
+          )}
           <div className="detail-bonus-terms">
             <div className="detail-bonus-terms__link">
               <span>Условия </span>
@@ -52,3 +54,5 @@ function BonusTerms() {
     </div>
   )
 }
+
+export default DetailBonusBox

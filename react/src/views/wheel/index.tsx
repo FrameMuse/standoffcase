@@ -20,7 +20,7 @@ import Input from "../../app/components/UI/Input";
 import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { DetailBonusBox } from "./DetailBonusBox";
+import DetailBonusBox from "./DetailBonusBox";
 
 export default () => {
   useTranslation()
@@ -97,7 +97,7 @@ function ExtraSection() {
       <div className="wheel-last-bonus">
         <div className="wheel-last-bonus__title">Последний бонус</div>
         <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} />
+          <DetailBonusBox id={10} onClick={() => { }} />
         </div>
       </div>
     </div>
