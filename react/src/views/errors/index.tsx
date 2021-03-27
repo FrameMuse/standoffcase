@@ -11,6 +11,17 @@ import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup";
 import WithdrawPopup from "../../app/components/popup/common/WithdrawPopup";
 import Button from "../../app/components/UI/Button";
 import Popup from "../../app/controllers/Popup";
+import { WeaponDropProps } from "../../resources/interfaces/weapon";
+
+const weaponDrop: WeaponDropProps = {
+  id: 12,
+  type: 0,
+  status: 0,
+  item: {
+    id: 11,
+    name: "asd", price: 2, subname: "asd", class_name: "uncommon"
+  }
+}
 
 export default () => (
   <div style={{ padding: "2.5em 25%" }}>
@@ -19,7 +30,7 @@ export default () => (
       <tr><td>WeaponRejectedPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WeaponRejectedPopup)}>Открыть</Button></td></tr>
       <tr><td>WhatIsBonusPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WhatIsBonusPopup)}>Открыть</Button></td></tr>
       <tr><td>WheelBonusPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WheelBonusPopup, { id: 10 })}>Открыть</Button></td></tr>
-      {/* <tr><td>WithdrawPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WithdrawPopup)}>Открыть</Button></td></tr> */}
+      <tr><td>WithdrawPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WithdrawPopup, { weaponDrop, onWithdraw() { } })}>Открыть</Button></td></tr>
       {/* <tr><td>BonusContestPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(BonusContestPopup)}>Открыть</Button></td></tr> */}
     </Table>
     <Table thead="Код ошибки, Описание">

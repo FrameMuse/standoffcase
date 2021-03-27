@@ -62,7 +62,7 @@ function BenefitCirlce(props: BenefitCirlceProps) {
       <div className={classWithModifiers("case-preview-benefits__circle", [props.color])}>
         <span className="case-preview-benefits__symbol">{props.symbol}</span>
       </div>
-      <Hint indent="2.5em">
+      <Hint y="2.5em">
         <p>{props.desc}</p>
       </Hint>
     </div>

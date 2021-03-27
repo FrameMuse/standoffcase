@@ -4,73 +4,57 @@
 */
 
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import ButtonTool from "../../app/components/UI/ButtonTool";
 import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import If from "../../app/components/UI/If";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
 import { ProfileContext } from ".";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
-import { InventoryContainer } from "../../app/components/Standoff/LocalInventory";
 import { Filters } from "../../resources/interfaces/game";
 import Button from "../../app/components/UI/Button";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { getUserInventory } from "../../app/api/actions";
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
 import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
 import Loader from "../../app/components/other/Loader";
+import ProfileDrop from "./drop";
 
 export default function Inventory() {
   useTranslation()
 
 
   const user = useSelector(state => state.user)
-  // const dispatch = useDispatch()
-  const [exept, setExept] = useState<number[]>([])
+  const [except, setExcept] = useState<number[]>([])
   const [exeptPrice, setExeptPrice] = useState<number>(0)
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
   const { error, loading: inventoryLoading, payload: inventory, reload } = useCacheQuery(getUserInventory(user.id, "active", filters))
 
-  function sellWeapon({ id, item }: WeaponDropProps) {
-    Standoff.sell(id)
-
-    setExept([...exept, id])
+  function removeDrop({ id, item }: WeaponDropProps) {
+    setExcept([...except, id])
     setExeptPrice(exeptPrice + item.price)
   }
 
   function sellAllWeapons() {
     if (inventory) {
       Standoff
-        .sellAllWeapons()
-        .then(() => {
-          reload()
-          setExept([])
-          setExeptPrice(0)
-        })
+        .sellAll()
+        .then(() => reload())
     }
-  }
-
-  async function withdrawWeapon(weapon: WeaponItemProps, pending: PromiseLike<boolean>) {
-    await pending
-
-    setExept([...exept, weapon.id])
-    setExeptPrice(exeptPrice + weapon.price)
   }
 
   return (
     <ProfileContext.Consumer>
-      {({ loading, payload }) => (
+      {({ loading: profileLoading, payload: profile }) => (
         <BranchSection>
-          <BranchHeader title="Ваши предметы" desc={loading ? <Skeleton width="10em" /> : "Всего " + ((payload?.items || 0) - exept.length) + " предметов"}>
+          <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
             <Row>
               <Button onClick={() => sellAllWeapons()}>
                 <span>Продать все предметы </span>
@@ -90,10 +74,16 @@ export default function Inventory() {
             </BranchContainer>
           </If>
           <BranchContainer>
-            {error && <Error code={6} />}
+            {error && <Error code={inventory?.error} />}
             {inventoryLoading && <Loader />}
             {inventory?.items?.data && (
-              <InventoryContainer exept={exept} action={["Продать", sellWeapon]} drops={inventory.items.data} />
+              <div className="weapons-list">
+                {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
+                  <div className="weapons-list__weapon" key={"weapon_" + index}>
+                    <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} />
+                  </div>
+                ))}
+              </div>
             )}
           </BranchContainer>
         </BranchSection>

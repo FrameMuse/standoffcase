@@ -5,10 +5,11 @@
 
 import { useSelector } from "react-redux"
 import { Filters } from "../../../resources/interfaces/game"
-import { WeaponDropProps, WeaponItemProps } from "../../../resources/interfaces/weapon"
+import { WeaponDropProps } from "../../../resources/interfaces/weapon"
 import { getUserInventory } from "../../api/actions"
 import QueryWithCover from "../other/QueryWithCover"
-import Weapon, { WeaponDrop } from "./Weapon"
+import { WeaponProps } from "./Weapon"
+import Weapon from "./Weapon"
 
 interface InventoryProps {
   type?: "active" | "history"
@@ -53,7 +54,7 @@ interface InventoryContainerProps {
   drops: WeaponDropProps[]
   exept?: number[]
   maxHeight?: string
-  action?: WeaponDrop["props"]["action"]
+  action?: WeaponProps["action"]
 }
 
 export function InventoryContainer({ drops, exept, maxHeight, action }: InventoryContainerProps) {

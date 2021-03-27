@@ -31,10 +31,11 @@ export class Skin {
 
 
 const getRandomFloat = () => Math.random()
+const getMockRandom = (number: number) => Number(String(number ** 1.123).slice(-2)) / 100
 
 export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWithdraw: () => void }) {
   const { Resolve } = usePopupContext()
-  const [randomPrice] = useState(getRandomFloat())
+  const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
   const [skin, setSkin] = useState<Skin>()
   const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
 

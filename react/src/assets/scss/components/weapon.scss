@@ -35,7 +35,32 @@
   padding: $weaponPadding;
 }
 
-// Top
+// Overlap
+
+.weapon-overlap {
+  position: absolute;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: inherit;
+}
+
+.weapon-overlap__withdraw {
+  align-self: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: 1em;
+  background: color(Broom);
+  border-radius: 0.35em;
+
+  .button__text {
+    @include font($weight: 700) {
+      color: color(Dark);
+    }
+  }
+}
+
+/* Weapon top */
 
 .weapon-top {
   @include grid(1em) {
@@ -46,9 +71,8 @@
 }
 
 .weapon-top__info {
-  display: grid;
-  justify-items: baseline;
-  row-gap: 0.5em;
+  display: flex;
+  align-items: center;
 }
 
 .weapon-top__row {
@@ -57,8 +81,9 @@
 
 .weapon__price {
   @include font(14px, 600);
-  padding: 10px 12px;
+  padding: 0.75rem 1rem;
   background: color(Blue-3);
+  border: 1px solid color(Blue-2);
   @include border-radius-coll(0.5rem);
 
   &--green {
@@ -97,6 +122,41 @@
     @include font(1em, 700) {
       color: color(Blue-4);
     }
+  }
+}
+
+.weapon-top__corner {
+  display: flex;
+  margin-left: auto;
+
+  &>* {
+    @include row-gap(0.25em);
+  }
+}
+
+/* Icon buttons */
+
+.weapon-icon {
+  --icon-size: 1.5em;
+
+  display: flex;
+  padding: 0.75em;
+  background: color(Blue-3);
+  border-radius: 0.5em;
+
+  &--locked {
+    background: color(Green-2);
+    cursor: help;
+
+    img {
+      filter: contrast(0) brightness(5);
+    }
+  }
+}
+
+button.weapon-icon {
+  &:not(&--locked):disabled {
+    cursor: initial;
   }
 }
 
