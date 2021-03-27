@@ -20,7 +20,7 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
   priceColor?: "green" | "red" | null
 }
 
-abstract class WeaponAbstract<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
+abstract class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
 
   get status() {
@@ -115,11 +115,11 @@ abstract class WeaponAbstract<P = {}, S = {}, SS = {}> extends PureComponent<Wea
   }
 }
 
-export interface WeaponComponentProps<WP> {
+export interface WeaponComponentProps {
   action?: [string, (weapon: WeaponDropProps & WeaponPropsRequireItemOnly) => void]
 }
 
-class Weapon<WP extends WeaponPropsRequireItemOnly = WeaponPropsRequireItemOnly> extends WeaponAbstract<WeaponComponentProps<WP>> {
+class Weapon extends WeaponComponent<WeaponComponentProps> {
   renderTop() {
     const item = this.props.item
     // const [actionName, actionCallback] = this.props.action || ["", () => { }]
@@ -148,8 +148,6 @@ class Weapon<WP extends WeaponPropsRequireItemOnly = WeaponPropsRequireItemOnly>
 }
 
 export type WeaponProps = Weapon["props"]
-
-export class WeaponDrop extends Weapon<WeaponDropProps> { }
 
 function TextOverflow({ className, children }: { className: string; children: string }) {
   const [inner, setInner] = useState<HTMLSpanElement | null>(null)
