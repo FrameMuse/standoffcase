@@ -9,17 +9,9 @@
   $listMin: 2;
   $listIndent: 2em;
 
-  @include grid($listIndent, null, repeat(auto-fill, $weaponSize)) {
-    align-content: baseline;
-    justify-content: space-between;
-  }
+  @include grid($listIndent, null, repeat(auto-fill, minmax($weaponSize, 1fr)));
 
-  // width: 100%;
   min-width: $weaponSize * $listMin+$listIndent * ($listMin - 1);
-  // max-height: 75vh;
-  overflow: auto;
 }
 
-.weapons-list__weapon {
-  display: flex;
-}
+.weapons-list__weapon {}

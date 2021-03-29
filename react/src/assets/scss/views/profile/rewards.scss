@@ -65,7 +65,7 @@ $rewardIndent: 5em;
 }
 
 .rewards__desc {
-  @include font(14px, 600, 1.35);
+  @include font(1.25em, 600, 1.35);
   color: color(Blue-2);
   text-align: center;
 }

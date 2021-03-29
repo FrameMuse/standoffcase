@@ -8,10 +8,11 @@
 $WheelIndent: 2em;
 
 .mini-wheel {
-
   position: fixed;
   left: $WheelIndent;
   bottom: $WheelIndent;
+
+  z-index: 1;
 }
 
 .mini-wheel__content {

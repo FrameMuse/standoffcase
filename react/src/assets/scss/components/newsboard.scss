@@ -9,7 +9,7 @@
   position: absolute;
   top: 5em;
   left: -17em;
-  
+
   width: 27.5em;
   padding: 2em;
   padding-right: 1em;
@@ -28,7 +28,7 @@
 
 .news-board__element {
   @include grid(1em);
-  
+
   padding-bottom: 1.5em;
   border-bottom: 1px solid color(hr);
 }
@@ -51,6 +51,6 @@
 }
 
 .news-board__date {
-  @include font(14px, 700);
+  @include font(1.25em, 700);
   color: color(Blue-2);
 }

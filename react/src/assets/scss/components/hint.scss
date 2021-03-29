@@ -20,12 +20,12 @@
   bottom: 0;
 
   transition: 200ms transform, 200ms opacity, 0s 200ms visibility;
-  transform: translateY(calc(-100% * #{$atBottom}));
+  transform: translateY(calc(-3.5em * #{$atBottom}));
   opacity: 0;
   z-index: 1;
   visibility: hidden;
 
-  @at-root *:hover~& {
+  @at-root *:hover+& {
     transition: 200ms transform, 200ms opacity, 0s 0s visibility;
     transform: translateY(calc((#{$y} * (-1 * #{$atBottom})) - 0.5em));
     opacity: 1;

@@ -34,7 +34,7 @@
 }
 
 .contract-create__text {
-  @include font(14px, 500);
+  @include font(1.25em, 500);
   color: color(Blue-2);
 
   em {
@@ -58,7 +58,7 @@
   border-bottom: 2px solid color(hr);
 
   .case-final-drop__drop {
-    margin-left: unset;
+    margin-right: unset;
   }
 }
 
@@ -71,7 +71,7 @@
 
 /* Contract Bottom */
 
-.contract-bottom { 
+.contract-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,11 +80,11 @@
 .contract-bottom__buttons {
   display: flex;
 
-  & > * {
+  &>* {
     margin-left: 1em;
   }
 
-  & > :first-child {
+  &> :first-child {
     margin-left: unset;
   }
 }

@@ -8,6 +8,7 @@
 
 @mixin indent($paddingTopBottom: 0, $marginTop: null, $marginBottom: null) {
   padding: $paddingTopBottom 5em;
+
   margin: {
     top: $marginTop;
     bottom: $marginBottom;
@@ -28,9 +29,11 @@
 
 @mixin border-radius-coll($radius) {
   border-radius: $radius;
+
   &--left-coll {
     border-radius: 0 $radius $radius 0;
   }
+
   &--right-coll {
     border-radius: $radius 0 0 $radius;
   }
@@ -67,7 +70,7 @@
 }
 
 @mixin Paragraph {
-  @include font(14px, 600, 1.25);
+  @include font(1.25em, 600, 1.25);
   color: color(Blue-2);
 
   em {
@@ -114,7 +117,7 @@
   width: $size;
   height: $size;
   object-fit: $fit;
-  
+
   @content;
 }
 
@@ -123,7 +126,7 @@
   perspective: 1000px;
   backface-visibility: hidden;
   transform: translateZ(0);
-  transform: translate3d(0,0,0);
+  transform: translate3d(0, 0, 0);
   will-change: #{$tag};
 }
 

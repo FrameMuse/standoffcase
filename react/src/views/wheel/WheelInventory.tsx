@@ -5,7 +5,7 @@
 
 import { useContext } from "react"
 import { Article } from "../../app/components/formatting/article"
-import { BonusBox } from "../../app/components/Standoff/BonusBox"
+import DetailBonusBox from "./DetailBonusBox"
 import { WheelContext } from "./WheelContext"
 
 export default function WheelInventory() {
@@ -18,7 +18,7 @@ export default function WheelInventory() {
       </Article>
       <div className="wheel-inventory">
         {bonuses.map((bonusId, index) => (
-          <BonusBox id={bonusId} key={"bonus_box_" + index} />
+          <DetailBonusBox id={bonusId} key={"bonus_box_" + index} />
         ))}
       </div>
     </>

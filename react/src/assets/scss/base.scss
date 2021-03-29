@@ -37,7 +37,7 @@ h3 {
 }
 
 h4 {
-  @include font(14px, 600);
+  @include font(1.25em, 600);
 }
 
 // .flex {
@@ -50,7 +50,8 @@ header {
 
 .flex {
   display: flex;
-  & > * {
+
+  &>* {
     @include row-gap(var(--flex-rowGap));
   }
 }
@@ -81,12 +82,12 @@ header {
 
 .row {
   @include display(flex, items, stretch);
-  
-  & > * {
+
+  &>* {
     margin-left: var(--row-margin-left);
   }
 
-  & > *:first-child {
+  &>*:first-child {
     margin-left: unset;
   }
 }
@@ -112,7 +113,5 @@ header {
 }
 
 .bonuses-container {
-  @include grid(2em, null, repeat(auto-fit, 17.5em)) {
-    justify-items: baseline;
-  }
+  @include grid(2em, null, repeat(auto-fill, minmax(20em, 1fr)));
 }

@@ -63,7 +63,7 @@ $branchIndent: 2.5em;
 
   &--small {
     .branch-header__title {
-      @include font(14px, 600);
+      @include font(1.25em, 600);
       color: color(Blue-1);
     }
   }
@@ -74,7 +74,7 @@ $branchIndent: 2.5em;
 }
 
 .branch-header__desc {
-  @include font(14px, 600);
+  @include font(1.25em, 600);
   color: color(Blue-2);
 
   em {
@@ -124,6 +124,6 @@ $branchIndent: 2.5em;
   background: color(Blue-3);
   border-radius: 4px;
 
-  @include font(14px, 600);
+  @include font(1.25em, 600);
   color: color(Blue-2);
 }

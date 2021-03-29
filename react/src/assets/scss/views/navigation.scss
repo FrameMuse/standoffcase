@@ -8,6 +8,7 @@
 
 .navigation {
   @include indent;
+
   @at-root &__inner {
     @include flex-align-centered;
   }
@@ -19,13 +20,15 @@
     border-radius: 0.5em;
 
     color: color(Blue-1);
-    @include font(14px, 600);
+    @include font(1.25em, 600);
 
     transition: 125ms linear border-color;
 
-    @at-root &--active, &:hover {
+    @at-root &--active,
+    &:hover {
       border-color: color(Blue-3);
     }
+
     &:last-child {
       margin-right: unset;
     }
