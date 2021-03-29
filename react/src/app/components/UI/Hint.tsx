@@ -39,7 +39,7 @@ export default function Hint({ x, y, right, bottom, children }: HintProps) {
       }
 
     }
-  })
+  }, [])
   return (
     <div className={classWithModifiers("hint", [right && "right"])} style={style} ref={hintRef}>
       <div className="hint__field">
