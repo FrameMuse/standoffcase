@@ -20,13 +20,28 @@ export default function Bonuses() {
       </BranchHeader>
       <BranchContainer>
         <QueryWithCover action={fetchUserBonuses(user.id)}>
-          {({ payload }) => (
-            <div className="bonuses-container">
-              {payload.data.map((bonus, index) => (
-                <DetailBonusBox id={bonus.item_id} count={3} onClick={() => { }} key={"bonus_box_" + index} />
-              ))}
-            </div>
-          )}
+          {({ payload }) => {
+            const bonusesCount: Record<number, number> = {}
+
+            const bonuses = [...payload.data].filter(bonus => {
+              const prevCount = bonusesCount[bonus.item_id]
+              const currCount = bonusesCount[bonus.item_id] = (prevCount || 0) + 1
+
+              if (currCount >= 2) {
+                return false
+              }
+
+              return true
+            })
+
+            return (
+              <div className="bonuses-container">
+                {bonuses.map((bonus, index) => (
+                  <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => { }} key={"bonus_box_" + index} />
+                ))}
+              </div>
+            )
+          }}
         </QueryWithCover>
       </BranchContainer>
     </BranchSection>
