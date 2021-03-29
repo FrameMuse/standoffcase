@@ -185,7 +185,6 @@
 }
 
 .wheel-inventory {
-  @include grid(2em, $columns: repeat(auto-fit, 23%));
   @include indent;
 }
 

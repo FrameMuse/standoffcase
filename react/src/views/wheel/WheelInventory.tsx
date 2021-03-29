@@ -16,7 +16,7 @@ export default function WheelInventory() {
       <Article title="Инвентарь" type="center">
         Может выпасить
       </Article>
-      <div className="wheel-inventory">
+      <div className="wheel-inventory bonuses-container">
         {bonuses.map((bonusId, index) => (
           <DetailBonusBox id={bonusId} key={"bonus_box_" + index} />
         ))}
