@@ -11,6 +11,7 @@ import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { LevelInfo, Person } from '../../../resources/interfaces/user'
 import { classWithModifiers } from '../../../resources/utils'
+import LevelImage from "../UI/LevelImage"
 
 export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
   const user = useSelector(state => ({ ...state.user, ...EUser }))
@@ -18,7 +19,7 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
     <div className="mini-user">
       <div className="mini-user__image">
         <img src={user.photo} alt="user photo" className="mini-user__photo" />
-        <MiniLevel level={user.lvl} color="red" />
+        <MiniLevel level={user.lvl} />
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.getFullName()}</div>
@@ -47,10 +48,12 @@ export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
   )
 }
 
-export function MiniLevel({ relative, color = "blue", level = 0 }: { relative?: true, level: number, color?: "red" | "blue" }) {
+export function MiniLevel({ relative, level }: { relative?: true; level: number }) {
   return (
-    <div className={classWithModifiers("mini-level", [relative && "relative", color])}>
-      <span className="mini-level__level">{level}</span>
+    <div className={classWithModifiers("mini-level", [relative && "relative"])}>
+      <span className="mini-level__level">
+        <LevelImage level={level} />
+      </span>
     </div>
   )
 }
