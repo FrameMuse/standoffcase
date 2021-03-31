@@ -86,7 +86,10 @@ class CasePage extends CaseModel {
     finalDrops: [],
     scrollWeapons: [],
     currentScrollIndex: 0,
-    currentDropIndex: 30
+    currentDropIndex: 30,
+
+    loading: false,
+    error: undefined
   }
 
   reset() {
@@ -98,15 +101,15 @@ class CasePage extends CaseModel {
   run(fast?: boolean) {
     // If request isn't done less then a second, display loading bar
     const loadingTimeout = setTimeout(() => {
-      this.setState({ loading: true })
+      this.setState({ loading: true, error: undefined })
     }, 1000)
 
     ClientAPI
       .query(openCase(this.props.case.id, this.state.multiplier))
       .then(({ error, payload }) => {
+        clearTimeout(loadingTimeout)
         // Catch error
         if (error || !payload) {
-          clearTimeout(loadingTimeout)
           this.setState({ error: payload?.error || "Empty response", })
 
           return
@@ -118,15 +121,17 @@ class CasePage extends CaseModel {
             finalDrops: payload.items,
             scrollWeapons: this.getScrollItems(payload.items),
             currentDropIndex: this.props.items.length * 2,
-          }, () => clearTimeout(loadingTimeout))
+          })
         } else {
           // Normally render scrolling
           this.setState({
             status: "running",
+            loading: false,
+            error: undefined,
             finalDrops: payload.items,
             scrollWeapons: this.getScrollItems(payload.items),
             currentDropIndex: this.props.items.length * 2,
-          }, () => clearTimeout(loadingTimeout))
+          })
         }
       })
   }
@@ -151,6 +156,8 @@ class CasePage extends CaseModel {
   onScrollingEnd(extra?: {}, callback?: () => void) {
     this.setState({
       status: "finished",
+      loading: false,
+      error: undefined,
       openCount: this.state.openCount + this.state.multiplier,
       ...extra
     }, callback)
@@ -185,7 +192,7 @@ class CasePage extends CaseModel {
     if (this.state.error) {
       return (
         <div className="case-page">
-          <Error text={"Nope has " + this.state.error} onClick={() => this.run()} />
+          <Error text={"Error: " + this.state.error} onClick={() => this.run()} />
         </div>
       )
     }
@@ -336,7 +343,7 @@ class CasePage extends CaseModel {
             </div>
           </div>
           <div className="case-final-info__buttons">
-            <ButtonTool padding="1.5em 3.5em" keyPress="Enter" onClick={() => this.reset()}>Попробовать еще</ButtonTool>
+            <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={() => this.reset()}>Попробовать еще</ButtonTool>
             {finalDrops.length > 1 && (
               <Button padding="1.5em 3.5em" color="yellow" onClick={() => this.sellAllDrops()}>Продать всё за {priceOfAll.toPrice()}</Button>
             )}
