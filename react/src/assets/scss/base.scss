@@ -101,9 +101,7 @@ header {
 }
 
 .upgrades-container {
-  @include grid(2em, null, repeat(auto-fit, 38em)) {
-    justify-items: baseline;
-  }
+  @include grid(2em, null, repeat(auto-fit, minmax(38em, 1fr)));
 }
 
 .battles-container {

@@ -39,11 +39,10 @@
   }
 }
 
-@mixin Box($padding: 1.5em, $bg: hsla(210, 20%, 20%, 0.2)) {
+@mixin Box($padding: 1em, $bg: #11171b) {
   padding: $padding;
-  // background: hsla(210, 20%, 20%, 0.2);
   background: $bg;
-  border: 1px solid color(hr);
+  border: 1px solid #2a3949;
   border-radius: 0.5em;
 }
 

@@ -6,27 +6,58 @@
 @import "../shared";
 
 .upgrade-box {
+  display: grid;
+  place-items: center;
   @include Box;
-  @include display(inline-flex, items, center);
-  justify-content: center;
 }
 
-.upgrade-box__weapon {
-  margin-left: 1em;
-  
-  &:first-child {
-    margin-left: unset;
+.upgrade-box__weapons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  &>* {
+    @include row-gap(2em);
   }
 }
 
-.upgrade-box__circle {
+.upgrade-box__splitter {
   position: absolute;
-
-  // padding: 0.25em;
-  background: color(Blue-3);
-  border-radius: 100%;
+  width: 3em;
+  height: 100%;
+  background: url("../../images/figura.png") no-repeat center/100%;
 }
 
-.upgrade-box__icon {
-  --icon-size: 4em;
+.upgrade-box-circle {
+  position: absolute;
+
+  @include grid(0.75em) {
+    justify-items: center;
+  }
+}
+
+.upgrade-box-circle__circle {
+  padding: 0.5em;
+  background: color(Blue-3);
+  border-radius: 100%;
+
+  &--green {
+    background: color(Green-1);
+  }
+
+  &--red {
+    background: color(Red-1);
+  }
+}
+
+.upgrade-box-circle__icon {
+  --icon-size: 2em;
+
+  &--cross {
+    transform: rotate(45deg);
+  }
+}
+
+.upgrade-box-circle__text {
+  @include font(1.25em, 600);
 }

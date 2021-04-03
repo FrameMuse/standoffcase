@@ -7,10 +7,11 @@
 import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
-import { memo, PureComponent, useLayoutEffect, useState } from 'react'
+import { memo, PureComponent } from 'react'
 import { WeaponDropProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
+import TextOverflow from '../formatting/TextOverflow'
 
 // const SVGTriangle = memo(TriangleSVG)
 
@@ -20,7 +21,7 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
   priceColor?: "green" | "red" | null
 }
 
-export abstract class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
+export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
 
   get status() {
@@ -65,17 +66,30 @@ export abstract class WeaponComponent<P = {}, S = {}, SS = {}> extends PureCompo
     }
   }
 
-  abstract renderTop(): JSX.Element
+  renderTop() {
+    const item = this.props.item
+    return (
+      <div className="weapon-top">
+        <div className="weapon-top__info">
+          <div className="weapon-top__row">
+            <div className={classWithModifiers("weapon-price", this.modifiers)}>
+              <span className="weapon-price__text">{item.price.toPrice()}</span>
+            </div>
+          </div>
+        </div>
+        {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>}
+      </div>
+    )
+  }
 
   render() {
     const item = this.props.item
-    const modifiers: Array<string | null | undefined> = [item.class_name.toLowerCase()]
 
     this.modifiers.push(this.props.priceColor) // Price color
     this.modifiers.push(item.class_name.toLowerCase()) // Rariry
 
     return (
-      <div className={classWithModifiers("weapon", modifiers)}>
+      <div className={classWithModifiers("weapon", this.modifiers)}>
         <div className="weapon__layout">
           {this.renderTop()}
           <div className="weapon-image">
@@ -135,7 +149,9 @@ class Weapon extends WeaponComponent<WeaponComponentProps> {
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <div className={classWithModifiers("weapon__price", this.modifiers)}>{item.price.toPrice()}</div>
+            <div className={classWithModifiers("weapon-price", this.modifiers)}>
+              <span className="weapon-price__text">{item.price.toPrice()}</span>
+            </div>
             {this.props.action && (
               <Button className="button--left-coll weapon-top__sell" onClick={() => actionCallback(this.props as any)}>{actionName}</Button>
             )}
@@ -148,25 +164,5 @@ class Weapon extends WeaponComponent<WeaponComponentProps> {
 }
 
 export type WeaponProps = Weapon["props"]
-
-function TextOverflow({ className, children }: { className: string; children: string }) {
-  const [inner, setInner] = useState<HTMLSpanElement | null>(null)
-  const [isOutOfLine, setIsOutOfLine] = useState(false)
-  useLayoutEffect(() => {
-    if (inner) {
-      const childWidth = inner.offsetWidth
-      const parrent = inner.parentElement
-      if (parrent) {
-        const parrentWidth = parrent.offsetWidth
-        setIsOutOfLine(childWidth > parrentWidth)
-      }
-    }
-  }, [inner])
-  return (
-    <div className={className}>
-      <span className={classWithModifiers(className + "__inner", [isOutOfLine && "out-of-line"])} ref={setInner}>{isOutOfLine ? children + " " + children : children}</span>
-    </div>
-  )
-}
 
 export default memo(Weapon)
