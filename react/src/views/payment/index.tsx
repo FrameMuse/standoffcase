@@ -5,9 +5,11 @@
 
 // STAFF
 import { Article } from "../../app/components/formatting/article"
-import { Payment } from "./Payment"
+import useTranslation from "../../resources/hooks/useTranslation"
+import Payment from "./Payment"
 
 export default () => {
+  useTranslation()
   return (
     <>
       <Article title="Пополнение баланса">

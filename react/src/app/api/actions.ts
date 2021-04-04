@@ -258,6 +258,17 @@ export const fetchUserBonuses = (userId: number) => ({
   endpoint: "/user/" + userId + "/bonuses",
 }) as Action<PaginationType<Array<{ item_id: number; status: number }>>>
 
+export const fetchPaymentBonuses: Action<{
+  id: number
+  item: {
+    id: number
+    condition: number
+  }
+}[]> = {
+  method: "GET",
+  endpoint: "/payment/bonuses"
+}
+
 export const getUserStats = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/stats",

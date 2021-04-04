@@ -25,7 +25,7 @@ export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
         </div>
       </div>
       <div className="profile-level__level">
-        <MiniLevel relative level={user.lvl} color="red" />
+        <MiniLevel relative level={user.lvl} />
       </div>
     </div>
   )

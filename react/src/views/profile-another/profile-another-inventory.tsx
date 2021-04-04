@@ -4,9 +4,7 @@
 */
 
 import ContractBox from "../../app/components/Standoff/ContractBox";
-import Weapon from "../../app/components/Standoff/Weapon";
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import { WeaponItemProps } from "../../resources/interfaces/weapon";
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from "../../app/api/actions";
 import WeaponList from "../../app/components/Standoff/WeaponList";
@@ -28,7 +26,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
           {({ payload }) => (
             <div className="contract-container">
               {payload.data.map((contract, index) => (
-                <ContractBox key={"contract_" + index} {...contract} weapon={contract.win_item} list={contract.item_list.map(item => item.item_id)} />
+                <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list.map(item => item.item_id)} />
               ))}
             </div>
           )}

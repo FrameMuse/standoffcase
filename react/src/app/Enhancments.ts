@@ -9,7 +9,7 @@ import { stopBubbling } from "../resources/utils"
 import { ClientAPI } from "./api/client"
 import Viewport from "./controllers/Viewport"
 
-declare global  {
+declare global {
   interface String {
     toLocaleDateTime(onlyDate?: boolean): string
   }
@@ -45,17 +45,17 @@ export default function Enhancments() {
     // History
     let prevLocation = window.location as any
 
-    history.listen((location) => {      
+    history.listen((location) => {
       if (!location) return null
       if (location.pathname !== prevLocation.pathname) {
         // console.log(location);
-        
+
         window.scrollTo(0, 0)
       }
 
       prevLocation = location
     })
-    return () => {}
+    return () => { }
   }, [])
   // NULL
   return null
@@ -80,16 +80,12 @@ if (process.env.NODE_ENV === "development") {
       // 2 - выпало из контракта
       // 3 - выпал из upgrade
     `, "font-size: 1.5em");
-    
+
   }
 }
 
-const log = console.log
-
-console.log = function (...args: any) {
-  if (process.env.NODE_ENV === "development") {
-    log.apply(this, args)
-  }
+if (process.env.NODE_ENV === "production") {
+  console.log = () => { }
 }
 
 

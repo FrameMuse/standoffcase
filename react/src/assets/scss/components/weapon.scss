@@ -18,20 +18,31 @@
 }
 
 .weapon {
+  display: grid;
   min-width: $weaponSize;
-  // height: 15em;
-  // height: $weaponSize * 0.75;
 
   background: #111519 url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 0.5em;
 
-  --rariry-color: purple;
+  --rariry-color: #{color(Blue-3)};
 
   @include Rarity("--rariry-color");
+
+  &--darken {
+    opacity: 0.3;
+  }
+
+  &--upgrade {
+    background: unset;
+
+    .weapon__layout {
+      padding: unset;
+    }
+  }
 }
 
 .weapon__layout {
-  @include display(grid, items, center);
+  display: grid;
   padding: $weaponPadding;
 }
 
@@ -63,54 +74,54 @@
 /* Weapon top */
 
 .weapon-top {
-  @include grid(1em) {
-    align-items: center;
-  }
+  // @include grid(1em) {
+  //   align-items: center;
+  // }
 
   z-index: 1;
+
+  &--align-right {
+    margin-left: auto;
+  }
 }
 
 .weapon-top__info {
   display: flex;
-  align-items: center;
+  // align-items: center;
 }
 
 .weapon-top__row {
   display: flex;
 }
 
-.weapon__price {
-  @include font(1.25em, 600);
-  padding: 0.75rem 1rem;
+.weapon-price {
+  padding: 7px 8px;
   background: color(Blue-3);
-  border: 1px solid color(Blue-2);
-  @include border-radius-coll(0.5rem);
+  border: 1px solid #47525e;
+  @include border-radius-coll(0.35em);
 
   &--green {
     background: color(Green-1);
+    border-color: color(Green-1);
   }
 
   &--red {
     background: color(Red-2);
+    border-color: color(Red-2);
   }
+
+  &--icon {
+    --icon-size: 18px;
+    padding: 5px;
+  }
+}
+
+.weapon-price__text {
+  @include font(14px, 400);
 }
 
 .weapon-top__sell {
   padding: 10px 12px;
-}
-
-.weapon__status {
-  @include font(1.25em, 700);
-  color: color(Blue-2);
-  margin-left: auto;
-
-  &--red {
-    color: color(Red-1);
-  }
-
-  &--green {
-    color: color(Green-1);
-  }
 }
 
 .weapon-top__withdraw {
@@ -164,21 +175,18 @@ button.weapon-icon {
 
 .weapon-image {
   @include display(grid, items, center, center);
-  margin-top: 1em;
+  // margin-top: 1em;
 }
 
 .weapon-image__triangle {
   --icon-size: #{$weaponSize / 3};
   color: var(--rariry-color);
   filter: drop-shadow(0 4px 8px);
-  will-change: filter;
-
-
 }
 
 .weapon-image__image {
   position: absolute;
-  width: 100%;
+  height: 10em;
 }
 
 // Bottom
@@ -191,6 +199,10 @@ button.weapon-icon {
 .weapon__label {
   @include grid(0.5em);
 
+  &--align-right {
+    direction: rtl;
+    margin-left: auto;
+  }
 }
 
 .weapon__name {
@@ -243,4 +255,12 @@ button.weapon-icon {
   }
 
   --icon-size: 1em;
+}
+
+/// Upgrade-weapon balance
+
+.weapon-image__balance {
+  position: absolute;
+  margin-top: -0.75rem;
+  @include font(2em, 800);
 }

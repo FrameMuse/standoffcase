@@ -27,7 +27,7 @@ export default function BonusLevel() {
         <If state={display}>
           <Article prefix="bonus-level-article" title="Уровень">
             Открыв этот кейс ты получешь + <em>300</em> XP
-          </Article>  
+          </Article>
           <div className="bonus-level__idk">
             <div className="bonus-level__inner">
               <div className="bonus-level-bar">
@@ -44,7 +44,7 @@ export default function BonusLevel() {
               </div>
             </div>
             <div className="bonus-level__level">
-              <MiniLevel color="red" relative level={5} />
+              <MiniLevel relative level={5} />
             </div>
           </div>
         </If>
