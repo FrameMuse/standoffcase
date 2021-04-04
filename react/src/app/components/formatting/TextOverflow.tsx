@@ -4,7 +4,7 @@
 */
 
 import { useLayoutEffect, useState } from 'react';
-import { classWithModifiers } from 'resources/utils';
+import { classAssign, classWithModifiers } from 'resources/utils';
 
 
 export default function TextOverflow({ className, children }: { className: string; children: string; }) {
@@ -21,8 +21,8 @@ export default function TextOverflow({ className, children }: { className: strin
     }
   }, [inner]);
   return (
-    <div className={className}>
-      <span className={classWithModifiers(className + "__inner", [isOutOfLine && "out-of-line"])} ref={setInner}>{isOutOfLine ? children + " " + children : children}</span>
+    <div className={classAssign(["text-overflow", className])}>
+      <span className={classWithModifiers("text-overflow__inner", [isOutOfLine && "out-of-line"])} ref={setInner}>{isOutOfLine ? children + " " + children : children}</span>
     </div>
   );
 }

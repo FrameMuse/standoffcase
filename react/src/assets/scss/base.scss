@@ -95,9 +95,7 @@ header {
 // Container
 
 .contract-container {
-  @include grid(2em, null, repeat(auto-fit, 54em)) {
-    justify-items: baseline;
-  }
+  @include grid(2em, null, repeat(auto-fit, minmax(35em, 1fr)));
 }
 
 .upgrades-container {
@@ -112,4 +110,25 @@ header {
 
 .bonuses-container {
   @include grid(2em, null, repeat(auto-fill, minmax(20em, 1fr)));
+}
+
+// TextOverflow
+
+.text-overflow {
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: e-resize;
+
+  &__inner {
+    display: inline-block;
+
+    &--out-of-line {
+      animation: 5s linear shift infinite;
+      animation-play-state: paused;
+
+      &:hover {
+        animation-play-state: running;
+      }
+    }
+  }
 }
