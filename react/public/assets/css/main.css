@@ -18,7 +18,7 @@
 
 :root {
     /* Colors */
-    /* Jade */
+    /* Green */
     --hue-Green: 105;
     --hsl-Green-1: hsl(var(--hue-Green), 60%, 55%);
     --hsl-Green-2: hsl(var(--hue-Green), 50%, 45%);
@@ -61,22 +61,16 @@
     --hsl-hr: hsl(var(--hue-Blue), 20%, 17%);
     /* rest */
     --icon-size: 2rem;
-    --scrollbar-size: 4px;
+    --scrollbar-size: 0.25rem;
 }
 
 html {
-    font: 12px/1 Manrope, serif;
+    font: 0.75em/1 Manrope, serif;
 }
 
 body {
-    margin: 0;
-    position: static;
-    /* font: inherit; */
-    line-height: 1;
+    margin: unset;
     color: white;
-    background: #151a1f;
-    overflow: auto;
-    /* overflow-y: scroll; */
 }
 
 ::-webkit-scrollbar {
