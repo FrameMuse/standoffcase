@@ -38,8 +38,14 @@
 }
 
 .news-board__desc {
-  @include font(1.25em, 700, 1.25);
-  color: color(Blue-1);
+  @include font(1.25em, 700, 1.25) {
+    color: color(Blue-2);
+
+    a,
+    em {
+      color: color(Blue-1);
+    }
+  }
 }
 
 .news-board__button {

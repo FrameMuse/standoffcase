@@ -6,106 +6,25 @@
 // SCSS
 import "../../assets/scss/components/newsboard.scss"
 
-import { useHistory } from "react-router-dom"
+import { Link, useHistory } from "react-router-dom"
 import Button from "../../app/components/UI/Button"
+import QueryWithCover from "app/components/other/QueryWithCover"
+import useTranslation from "resources/hooks/useTranslation"
+import { fetchNewsList } from "app/api/actions"
+import { getlast } from "resources/utils"
 
-export default function Newsboard({ list }: { list: NewsboardElementProps[] }) {
+export default function Newsboard() {
+  const translation = useTranslation()
   return (
     <div className="news-board">
       <div className="news-board__inner">
-        {list.map((element, index) => (
-          <NewsboardElement key={"mewsboardElement_" + index} {...element} />
-        ))}
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
-        <NewsboardElement
-          title='Новый кейс "Разлом" уже доступен!'
-          content="Поспеши опробовать новый кейс первым!"
-          button={{
-            title: "Перейти к кейсу",
-            link: "/profile/contracts"
-          }}
-          created_at="05.09.2020"
-        />
+        <QueryWithCover action={fetchNewsList(translation.langCode)}>
+          {({ payload }) => (
+            payload.map((element, index) => (
+              <NewsboardElement key={"mewsboardElement_" + index} {...element} />
+            ))
+          )}
+        </QueryWithCover>
       </div>
     </div>
   )
@@ -114,13 +33,72 @@ export default function Newsboard({ list }: { list: NewsboardElementProps[] }) {
 
 
 export interface NewsboardElementProps {
+  id: number
   title: string
   content: string
-  button: {
-    title: string
-    link: string
-  }
+  button?: string
   created_at: string
+}
+
+// function ParseContent(content: string) {
+//   let result: {
+//     0: string
+//     groups: {
+//       title: string
+//       link: string
+//     }
+//   }
+//   let newContent: any[] = []
+//   const regex = /\[(?<title>\w+)\]\((?<link>\/\w+)\)/
+
+//   while (result = regex.exec(content) as any) {
+//     if (result) {
+//       const separator = result[0]
+//       const split = content.split(separator)
+//       const { title, link } = result.groups
+
+//       newContent = [
+//         ...newContent,
+//         split[0],
+//         <Link to={link}>{title}</Link>
+//       ]
+//       // Third part of a split
+//       content = split[2]
+//     }
+//   }
+
+//   return [...newContent, content]
+// }
+
+function ParseContent(haystack: string) {
+  const regex = /\[(?<title>(.*?))\]\((?<link>\/(.*?))\)/
+
+  let text = String(haystack)
+  let result: any[] = []
+  let match: {
+    0: string
+    groups: {
+      title: string
+      link: string
+    }
+  }
+
+  while ((match = regex.exec(text) as unknown as typeof match) !== null) {
+    const { title, link } = match.groups
+    const [firstPiece, secondPiece] = text.split(match[0])
+
+    // console.log(link, secondPiece);
+
+    result = [
+      ...result,
+      firstPiece,
+      <Link to={link}>{title}</Link>
+    ]
+
+    text = secondPiece
+  }
+
+  return result
 }
 
 function NewsboardElement({
@@ -130,12 +108,20 @@ function NewsboardElement({
   created_at
 }: NewsboardElementProps) {
   const history = useHistory()
+  const parsedButton: {
+    title: string
+    link: string
+  } | undefined = button && JSON.parse(button.toString())
+  console.log(12, ParseContent(content));
+
   return (
     <div className="news-board__element">
       <div className="news-board__date">{created_at.toLocaleDateTime(true)}</div>
       <div className="news-board__title">{title}</div>
-      <p className="news-board__desc">{content}</p>
-      <Button className="news-board__button" modify="magic" color="yellow" onClick={() => history.push(button.link)}>{button.title}</Button>
+      <p className="news-board__desc">{ParseContent(content)}</p>
+      {parsedButton && (
+        <Button className="news-board__button" modify="magic" color="yellow" onClick={() => history.push(parsedButton.link)}>{parsedButton.title}</Button>
+      )}
     </div>
   )
 }
