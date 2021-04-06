@@ -11,13 +11,10 @@ import { ReactComponent as ExitSVG } from "../../assets/svg/exit.svg"
 // STAFF
 import Status from "../../app/components/UI/Status"
 import { User } from "../../resources/interfaces/user"
-import { MiniLevel } from "../../app/components/other/MiniUser"
 import { Link } from "react-router-dom"
-import Newsboard, { NewsboardElementProps } from "./Newsboard"
-import { useEffect, useState } from "react"
-import { ClientAPI } from "../../app/api/client"
-import { fetchNewsList } from "../../app/api/actions"
-import useTranslation from "../../resources/hooks/useTranslation"
+import Newsboard from "./Newsboard"
+import { useState } from "react"
+import LevelImage from "app/components/UI/LevelImage"
 
 function MiniProfile(user: User) {
   return (
@@ -25,7 +22,9 @@ function MiniProfile(user: User) {
       <ProfileBell />
       <div className="mini-profile__image">
         <img src={user.photo} alt="user avatar" className="mini-profile__avatar" />
-        <MiniLevel level={user.lvl} />
+        <div className="mini-profile__level">
+          <LevelImage type="filled" level={user.lvl} />
+        </div>
         <Link className="ghost" to="/profile" />
       </div>
       <div className="mini-profile__icon" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>
@@ -37,30 +36,13 @@ function MiniProfile(user: User) {
 
 function ProfileBell() {
   const [show, setShow] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const [list, setList] = useState<NewsboardElementProps[]>([])
-
-  const translation = useTranslation()
-
-  useEffect(() => {
-    setLoading(true)
-    ClientAPI
-      .query(fetchNewsList(translation.langCode))
-      .then(({ payload }) => {
-        if (!payload) return
-
-        setLoading(false)
-        setList(payload)
-      })
-  }, [translation])
-
   return (
     <>
       <div className="mini-profile__icon" onClick={() => setShow(!show)}>
         <BellSVG />
-        <Status active={Boolean(list.length)} />
+        <Status active={Boolean(Math.floor(Math.random() * 5))} />
       </div>
-      {show && <Newsboard list={list} />}
+      {show && <Newsboard />}
     </>
   )
 }

@@ -42,40 +42,80 @@
   object-fit: cover;
 }
 
-.mini-level {
-  $size: 2.5em;
+.mini-user__level {
+  --level-image-size: 125%;
 
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: -1em;
+  bottom: -1em;
+}
+
+/// Level image
+
+.level-image {
+  --icon-size: 3em;
+  // --level-image-size: 100%;
 
   display: grid;
   place-items: center;
 
-  font-size: var(--mini-level-size);
+  font-size: var(--level-image-size); // For scalling
+}
 
-  width: $size;
-  height: $size;
-
-  background: color(Blue-3);
-  border: 3px solid var(--mini-level-color);
-  border-radius: 2px;
-  transform: rotate(45deg);
-
-  &--relative {
-    position: relative;
+.level-image__shape {
+  @mixin addSetting($setting-name) {
+    #{"&--" + $setting-name} {
+      @content;
+    }
   }
 
-  &--red  {
-    --mini-level-color: #e42f6f;
+  @mixin addColor($color-name, $hex) {
+    @include addSetting($color-name) {
+      .fill-color-1 {
+        fill: $hex;
+      }
+
+      .fill-color-2 {
+        fill: rgba($color: $hex, $alpha: 0.4);
+      }
+
+      .stroke-color-1 {
+        stroke: $hex;
+      }
+
+      .stroke-color-2 {
+        stroke: rgba($color: $hex, $alpha: 0.4);
+      }
+    }
   }
-  &--blue {
-    --mini-level-color: #2f90e3;
+
+  // Colors
+  @include addColor("gray", #506275);
+  @include addColor("paleblue", #A0C0E2);
+  @include addColor("skyblue", #4B92DF);
+  @include addColor("blue", #234EE6);
+  @include addColor("purple", #6037B1);
+  @include addColor("pink", #D63C86);
+  @include addColor("red", #DD2E33);
+  @include addColor("orange", #FC9042);
+  @include addColor("yellow", #EED929);
+  @include addColor("green", #63C940);
+
+  // Modifiers
+  @include addSetting("filled") {
+    .fill-color-2 {
+      fill: color(Blue-3);
+    }
+
+    .stroke-color-2 {
+      stroke: color(Blue-3);
+    }
   }
 }
 
-.mini-level__level {
+.level-image__level {
   position: absolute;
-  @include font(1.25em, 600);
-  transform: rotate(-45deg);
+  // top: 0;
+  // left: 0;
+  @include font(1em, 700);
 }

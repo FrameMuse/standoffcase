@@ -4,6 +4,7 @@
 */
 
 import { Action } from "react-fetching-library";
+import { NewsboardElementProps } from "views/header/Newsboard";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
 import { Person, User } from "../../resources/interfaces/user";
@@ -168,16 +169,7 @@ export const fetchUploadAvatar = (file: Blob) => ({
 export const fetchNewsList = (lang: string) => ({
   method: "GET",
   endpoint: "/news/get/" + lang,
-}) as Action<Array<{
-  id: number
-  title: string
-  content: string
-  button: {
-    title: string
-    link: string
-  }
-  created_at: string
-}>>
+}) as Action<NewsboardElementProps[]>
 
 
 

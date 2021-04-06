@@ -8,7 +8,8 @@ import { ComponentProps, memo } from 'react'
 export function circle(props: ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <circle cx="70" cy="70" r="65" fill="#2A343F" stroke="#506275" stroke-width="10" />
+      {props.children}
+      <circle cx="70" cy="70" r="65" className="fill-color-2 stroke-color-1" stroke-width="10" />
     </svg>
   )
 }
