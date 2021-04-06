@@ -7,21 +7,21 @@
 
 .profile-level {
   --profile-level-progress: 0.5;
-  --mini-level-size: 125%;
 
-  width: 80em;
-  padding: 1.35em 3.5em;
+  display: flex;
+  align-items: center;
 }
 
 .profile-level__level {
-  position: absolute;
-  top: 0;
-  right: 0;
+  --level-image-size: 150%;
+
+  margin-top: -2rem;
 }
 
 .profile-level-line {
   display: grid;
   row-gap: 1em;
+  width: 60ch;
 }
 
 .profile-level-line__progress {

@@ -6,11 +6,9 @@
 // SCSS
 import "../../../assets/scss/components/mini-user.scss"
 // STAFF
-import React from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { LevelInfo, Person } from '../../../resources/interfaces/user'
-import { classWithModifiers } from '../../../resources/utils'
 import LevelImage from "../UI/LevelImage"
 
 export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
@@ -19,7 +17,9 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
     <div className="mini-user">
       <div className="mini-user__image">
         <img src={user.photo} alt="user photo" className="mini-user__photo" />
-        <MiniLevel level={user.lvl} />
+        <div className="mini-user__level">
+          <LevelImage type="filled" level={user.lvl} />
+        </div>
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.getFullName()}</div>
@@ -44,16 +44,6 @@ export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
         <div className="mini-user__name">{user.firstname} {user.lastname}</div>
         {status && <div className="mini-user__status">{status}</div>}
       </div>
-    </div>
-  )
-}
-
-export function MiniLevel({ relative, level }: { relative?: true; level: number }) {
-  return (
-    <div className={classWithModifiers("mini-level", [relative && "relative"])}>
-      <span className="mini-level__level">
-        <LevelImage level={level} />
-      </span>
     </div>
   )
 }

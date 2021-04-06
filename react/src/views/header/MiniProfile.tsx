@@ -11,13 +11,14 @@ import { ReactComponent as ExitSVG } from "../../assets/svg/exit.svg"
 // STAFF
 import Status from "../../app/components/UI/Status"
 import { User } from "../../resources/interfaces/user"
-import { MiniLevel } from "../../app/components/other/MiniUser"
 import { Link } from "react-router-dom"
 import Newsboard, { NewsboardElementProps } from "./Newsboard"
 import { useEffect, useState } from "react"
 import { ClientAPI } from "../../app/api/client"
 import { fetchNewsList } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
+import LevelImage from "app/components/UI/LevelImage"
+import useCacheQuery from "resources/hooks/useCacheQuery"
 
 function MiniProfile(user: User) {
   return (
@@ -25,7 +26,9 @@ function MiniProfile(user: User) {
       <ProfileBell />
       <div className="mini-profile__image">
         <img src={user.photo} alt="user avatar" className="mini-profile__avatar" />
-        <MiniLevel level={user.lvl} />
+        <div className="mini-profile__level">
+          <LevelImage type="filled" level={user.lvl} />
+        </div>
         <Link className="ghost" to="/profile" />
       </div>
       <div className="mini-profile__icon" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>

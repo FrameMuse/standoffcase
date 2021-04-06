@@ -7,13 +7,9 @@ import { ComponentProps, memo } from 'react'
 
 export function square(props: ComponentProps<"svg">) {
   return (
-    <svg viewBox="0 0 157 157" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* <mask id="path-1-inside-1" fill="white">
-        <rect x="78.3173" y="-3" rx="8" transform="rotate(45 78.3173 -3)" />
-      </mask> */}
-      <rect x="78.3173" y="-3" width="115" height="115" rx="8" transform="rotate(45 78.3173 -3)" fill="#2A343F" stroke="#516275" stroke-width="20" mask="url(#path-1-inside-1)" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 163" {...props}>
+      <rect x="81.3173" y="5.65685" width="107" height="107" rx="4" transform="rotate(45 81.3173 5.65685)" className="fill-color-2 stroke-color-1" stroke-width="10" />
     </svg>
-
   )
 }
 

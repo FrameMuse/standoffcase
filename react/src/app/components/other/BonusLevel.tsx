@@ -11,7 +11,7 @@ import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.s
 import { classWithModifiers } from "../../../resources/utils"
 import { Article } from "../formatting/article"
 import If from "../UI/If"
-import { MiniLevel } from "./MiniUser"
+import LevelImage from "../UI/LevelImage"
 
 export default function BonusLevel() {
   const [display, setDisplay] = useState(true)
@@ -44,7 +44,7 @@ export default function BonusLevel() {
               </div>
             </div>
             <div className="bonus-level__level">
-              <MiniLevel relative level={5} />
+              <LevelImage level={5} />
             </div>
           </div>
         </If>

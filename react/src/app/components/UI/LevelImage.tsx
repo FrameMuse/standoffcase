@@ -17,10 +17,21 @@ class Level {
   ) { }
 
   /**
+   * 
+   * @param number Number to parse
+   * @param multiplier Amount of digits to get
+   * @returns Floored number with [digit] amount of digits.
+   */
+  getDigitFromNumber(number: number, multiplier: number) {
+    // const multiplier = (10 ** digit)
+    return Math.floor((number % (multiplier * 10)) / multiplier) * multiplier
+  }
+
+  /**
    * Define color for every 10 level
    */
   get colorName(): LevelType["colorName"] {
-    switch (Math.floor(this.level % 100 / 10) * 10) {
+    switch (this.getDigitFromNumber(this.level, 10)) {
 
       case 10:
         return "paleblue"
@@ -59,7 +70,7 @@ class Level {
    * Define shape for every 100 level
    */
   get shapeName(): LevelType["shapeName"] {
-    switch (Math.floor(this.level / 100) * 100) {
+    switch (this.getDigitFromNumber(this.level, 100)) {
 
       case 100:
         return "circle"
@@ -92,15 +103,20 @@ class Level {
   }
 }
 
-function LevelImage(props: { level: number }) {
-  const { colorName, shapeName } = new Level(props.level)
-  const { default: Shape } = require("../../../assets/images/levels/" + shapeName)
-  return (
-    <div className="level-image">
-      <Shape id="svg-icon" className={classWithModifiers("level-image__shape", [colorName])} />
-      <span className="level-image__level">{props.level}</span>
-    </div>
-  )
+function LevelImage(props: { level: number; type?: "filled" }) {
+  try {
+    const { colorName, shapeName } = new Level(props.level)
+    const { default: Shape } = require("../../../assets/images/levels/" + shapeName)
+
+    return (
+      <div className="level-image">
+        {Shape && <Shape id="svg-icon" className={classWithModifiers("level-image__shape", [props.type, colorName])} />}
+        <span className="level-image__level">{props.level}</span>
+      </div>
+    )
+  } catch (e) { }
+
+  return null
 }
 
 export default LevelImage
