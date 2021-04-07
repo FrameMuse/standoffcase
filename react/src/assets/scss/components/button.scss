@@ -29,8 +29,14 @@
     --button-shadow-color: #{color(Green-1)};
   }
 
+  &--orange {
+    background: color(Orange-1);
+    --button-shadow-color: #{color(Orange-1)};
+  }
+
   &--yellow {
     background: color(Broom);
+
     .button__text {
       @include font($weight: 800) {
         color: color(Blue-4);
@@ -64,7 +70,7 @@
 .button__icon {
   --icon-size: 1.5em;
   color: color(Blue-1);
-  
+
   &:first-child {
     margin-right: 1em;
   }
