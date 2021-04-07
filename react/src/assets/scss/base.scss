@@ -26,24 +26,20 @@ em {
 }
 
 h1 {
-  @include font(24px, 700);
+  @include font(2rem, 700);
 }
 
 h2 {
-  @include font(20px, 700);
+  @include font(1.9rem, 700);
 }
 
 h3 {
-  @include font(17px, 600);
+  @include font(1.5rem, 600);
 }
 
 h4 {
   @include font(1.25em, 600);
 }
-
-// .flex {
-//   @include display(flex, items, flex-start);
-// }
 
 header {
   padding-top: 2.5em;
@@ -104,9 +100,7 @@ header {
 }
 
 .battles-container {
-  @include grid(2em, null, repeat(auto-fit, 38em)) {
-    justify-items: baseline;
-  }
+  @include grid(2em, null, repeat(auto-fit, minmax(30em, 1fr)));
 }
 
 .bonuses-container {

@@ -10,7 +10,7 @@ import { ButtonHTMLAttributes, memo } from "react"
 import { classAssign, classWithModifiers } from "../../../resources/utils"
 
 interface ButtonProps {
-  color?: "green" | "blue" | "yellow" | "red"
+  color?: "green" | "blue" | "yellow" | "red" | "orange"
   modify?: string
   padding?: string
   children?: any

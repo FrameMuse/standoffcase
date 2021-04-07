@@ -7,7 +7,7 @@ import { createContext, memo, PureComponent } from "react"
 import usePopupContext from "../../../resources/hooks/usePopupContext"
 import { classWithModifiers, getlast } from "../../../resources/utils"
 import Popup, { PopupQueue } from "../../controllers/Popup"
-import { Article } from "../formatting/article"
+import { Article, ArticleProps } from "../formatting/article"
 
 export const PopupContext = createContext<PopupQueue | null>(null)
 
@@ -77,7 +77,7 @@ export function PopupText({ children }: { children: any }) {
   )
 }
 
-export function PopupArticle(props: { title: string, children: any }) {
+export function PopupArticle(props: ArticleProps) {
   return (
     <Article prefix="popup-article" {...props} />
   )

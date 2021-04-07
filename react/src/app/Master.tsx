@@ -20,6 +20,7 @@ import Loader from "./components/other/Loader";
 import MiniWheel from "./components/other/MiniWheel";
 import ErrorsStack from "./components/other/ErrorsStack";
 import BrowserHistory from "../resources/stores/BrowserHistory";
+import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -52,6 +53,7 @@ function StandoffCase() {
       </main>
       <Footer />
       <MiniWheel />
+      <BonusCaseNotify />
       <PopupProvider />
       <ErrorsStack />
     </Suspense>

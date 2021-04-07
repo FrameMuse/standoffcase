@@ -7,7 +7,7 @@ import { classWithModifiers } from "../../../resources/utils"
 
 import "../../../assets/scss/components/article.scss"
 
-interface ArticleProps {
+export interface ArticleProps {
   title: any
   type?: "left" | "center" | "dependent"
   prefix?: string
