@@ -9,6 +9,7 @@ import "../../assets/scss/views/profile/level.scss"
 import { useSelector } from "react-redux"
 import { LevelInfo, Person } from "../../resources/interfaces/user"
 import LevelImage from "app/components/UI/LevelImage"
+import { Link } from "react-router-dom"
 
 export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
   const user = useSelector(state => ({ ...state.user, ...EUser }))
@@ -20,6 +21,7 @@ export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
 
         <div className="profile-level__info">
           <div className="profile-level__current">Уровень {user.lvl}</div>
+          <Link className="profile-level__link" to="/">Подробнее</Link>
           <div className="profile-level__exp"><em>{user.exp} XP</em> из <em>{nextExp.toLocaleString()} XP</em> до</div>
           <div className="profile-level__next">Уровеня {user.lvl + 1}</div>
         </div>
