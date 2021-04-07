@@ -5,9 +5,6 @@
 
 @import "../shared";
 
-// Colors
-// $weaponPurple:
-
 :root {
   --rarity-common: #67747a;
   --rarity-uncommon: #579EFF;
@@ -18,13 +15,12 @@
 }
 
 .weapon {
-  display: grid;
-  min-width: $weaponSize;
+  --rariry-color: #{color(Blue-3)};
 
+  display: grid;
   background: #111519 url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 0.5em;
 
-  --rariry-color: #{color(Blue-3)};
 
   @include Rarity("--rariry-color");
 
@@ -32,7 +28,7 @@
     opacity: 0.3;
   }
 
-  &--upgrade {
+  &--transparent {
     background: unset;
 
     .weapon__layout {
@@ -174,19 +170,23 @@ button.weapon-icon {
 // Image
 
 .weapon-image {
-  @include display(grid, items, center, center);
-  // margin-top: 1em;
+  display: grid;
+  place-items: center;
+  height: 5em;
 }
 
 .weapon-image__triangle {
-  --icon-size: #{$weaponSize / 3};
+  --icon-size: 100%;
+  width: 35%;
   color: var(--rariry-color);
   filter: drop-shadow(0 4px 8px);
 }
 
 .weapon-image__image {
   position: absolute;
-  height: 10em;
+
+  max-width: 100%;
+  max-height: 100%;
 }
 
 // Bottom

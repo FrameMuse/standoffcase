@@ -4,17 +4,39 @@
 */
 
 // IMAGES
-import VSLogo from "../../../assets/images/vs1.png"
+import TriangleSVG from "assets/svg/triangle"
 // SCSS
 import "../../../assets/scss/components/battle-box.scss"
 // STAFF
 import { Person } from "../../../resources/interfaces/user";
 import BrowserHistory from "../../../resources/stores/BrowserHistory";
-import { classWithModifiers, getCaseImage } from "../../../resources/utils";
+import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resources/utils";
 import { BattleItem } from "../../../views/profile/battles";
-import Button from "../UI/Button";
+import { WeaponItemProps } from "resources/interfaces/weapon";
+import Icon from "../UI/Icon";
 
-import Weapon from "./Weapon";
+function BattleWeapon(props: WeaponItemProps) {
+  const modifiers: string[] = []
+
+  modifiers.push("transparent")
+  modifiers.push(props.class_name.toLowerCase())
+
+  return (
+    <div className={classWithModifiers("weapon", modifiers)}>
+      <div className="weapon__layout">
+        <div className="weapon-image">
+          <div className="weapon-image__triangle">
+            <TriangleSVG />
+          </div>
+          <img src={getWeaponImage(props.id)} alt="weapon image" className="weapon-image__image battle-weapon__image" />
+          <div className="battle-box-hint">
+            <div className="battle-box-hint__text">{props.name} - {props.subname}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export interface BattleBoxProps {
   id: number,
@@ -27,10 +49,19 @@ export interface BattleBoxProps {
   items: [BattleItem, BattleItem]
 }
 
+const statuses: any = {
+  1: "creator-win",
+  2: "opponent-win",
+  3: "draw"
+}
+
 export default function BattleBox({ id, case_id, status, creator, opponent, items }: BattleBoxProps) {
-  const creatorModifiers: string[] = []
-  const opponentModifiers: string[] = []
   const [creatorWeapon, opponentWeapon] = items
+  const winner: "creator-win" | "opponent-win" | "draw" = statuses[status]
+
+  if (!creator || !opponent) {
+    return null
+  }
 
   function rejoin() {
     BrowserHistory.push("/battles/playing", {
@@ -39,72 +70,51 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
     })
   }
 
-
-  switch (status) {
-    case 1:
-
-      creatorModifiers.push("win")
-      opponentModifiers.push("lose")
-      break;
-
-    case 2:
-
-      creatorModifiers.push("lose")
-      opponentModifiers.push("win")
-      break;
-
-    case 3:
-
-      creatorModifiers.push("draw")
-      opponentModifiers.push("draw")
-      break;
-
-    default:
-      break;
-  }
-
   return (
-    <div className="battle-box">
-      <div className="battle-box-header">
-
-        <div className="battle-box-user">
-          <img src={creator.photo} alt="creator's avatar" className="battle-box-user__image" />
-          <div className="battle-box-user__name">{creator.firstname}</div>
-          <div className={classWithModifiers("battle-box-user__circle", creatorModifiers)} />
-        </div>
-
-        <div className="battle-box-header__logo">
-          <img src={VSLogo} alt="versus logo" className="battle-box-header__vs-logo" />
-          <div className="battle-box-case">
-            <img src={getCaseImage(case_id)} alt="weapon image" className="battle-box-case__image" />
-            <div className="battle-box-case__price">{(123).toPrice()}</div>
+    <div className={classWithModifiers("battle-box", [winner])}>
+      <div className="battle-box__splitter" />
+      <div className="battle-box__weapons">
+        {opponentWeapon && (
+          <div className="battle-box__weapon battle-box__weapon--creator">
+            <BattleWeapon {...opponentWeapon.item} />
           </div>
+        )}
+        <div className="battle-box-case">
+          <img src={getCaseImage(case_id)} alt="case" className="battle-box-case__image" />
+          <div className="battle-box-case__price">{(123).toPrice()}</div>
         </div>
-
-        <div className="battle-box-user" style={{ direction: "rtl" }}>
-          <img src={opponent?.photo} alt="opponent's avatar" className="battle-box-user__image" />
-          <div className="battle-box-user__name">{opponent?.firstname}</div>
-          <div className={classWithModifiers("battle-box-user__circle", opponentModifiers)} />
-        </div>
-
+        {creatorWeapon && (
+          <div className="battle-box__weapon battle-box__weapon--opponent">
+            <BattleWeapon {...creatorWeapon.item} />
+          </div>
+        )}
       </div>
-
-      {status === 0 && (
-        <div className="battle-box__container">
-          <Button onClick={rejoin} className="battle-box__join-button">Присоединиться</Button>
-        </div>
-      )}
-
-      {status > 0 && (
-        <div className="battle-box__container">
-          <div className="battle-box__weapon">
-            {creatorWeapon && <Weapon {...creatorWeapon} />}
+      <div className="battle-box__users">
+        {/* Creator */}
+        {creator && (
+          <div className="battle-box-user battle-box-user--creator">
+            <img src={creator.photo} alt="creator avatar" className="battle-box-user__avatar" />
+            <div className="battle-box-user__prize">{creatorWeapon?.item?.price?.toPrice()}</div>
+            {winner !== "opponent-win" && (
+              <div className="battle-box-user__win-circle">
+                <Icon name="trophy" />
+              </div>
+            )}
           </div>
-          <div className="battle-box__weapon">
-            {opponentWeapon && <Weapon {...opponentWeapon} />}
+        )}
+        {/* Opponent */}
+        {opponent && (
+          <div className="battle-box-user battle-box-user--opponent battle-box-user--align-right">
+            <img src={opponent.photo} alt="creator avatar" className="battle-box-user__avatar" />
+            <div className="battle-box-user__prize">{opponentWeapon.item.price.toPrice()}</div>
+            {winner !== "creator-win" && (
+              <div className="battle-box-user__win-circle">
+                <Icon name="trophy" />
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

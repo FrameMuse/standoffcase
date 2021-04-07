@@ -6,112 +6,143 @@
 @import "../shared";
 
 .battle-box {
-  @include Box;
+  display: grid;
+  justify-items: center;
+  @include Box(1.5em);
+
+  @function gradient($where: center) {
+    @return radial-gradient(circle at $where, color(Green-1) -20%, transparent 15%);
+  }
+
+  &--creator-win {
+    background-image: gradient(left bottom);
+
+    .battle-box__weapon--opponent {
+      opacity: 0.3;
+    }
+
+    .battle-box-user--opponent {
+      opacity: 0.3;
+    }
+  }
+
+  &--opponent-win {
+    background-image: gradient(right bottom);
+
+    .battle-box__weapon--creator {
+      opacity: 0.3;
+    }
+
+    .battle-box-user--creator {
+      opacity: 0.3;
+    }
+  }
+
+  &--draw {
+    background-image: gradient(left bottom), gradient(right bottom);
+  }
 }
 
-/* Battle Header */
+/* Weapons */
 
-.battle-box-header {
-  display: flex;
-  justify-content: space-between;
-}
-
-.battle-box-header__logo {
+.battle-box__weapons {
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
-.battle-box-header__vs-logo {
-  position: absolute;
-  height: 10em;
-  filter: drop-shadow(0 0 3em rgba($color: #edd929, $alpha: 0.5));
-  z-index: 1;
+.battle-weapon__image {
+  &:hover~.battle-box-hint {
+    opacity: 1;
+    transform: translateY(50%);
+  }
 }
+
+.battle-box-hint {
+  position: absolute;
+  bottom: 0;
+
+  padding: 0.75em 2em;
+  background: color(Blue-3);
+  border: 1px solid color(hr);
+  border-radius: 0.5em;
+
+  opacity: 0;
+  transform: translateY(0%);
+  transition: 200ms opacity, 200ms transform;
+
+  white-space: nowrap;
+}
+
+.battle-box-hint__text {
+  @include font(1.25em, 400) {
+    color: color(Blue-1);
+  }
+}
+
+/* Case */
 
 .battle-box-case {
+  display: grid;
+  justify-items: center;
+
+  // padding: 1.5em;
+}
+
+.battle-box__splitter {
   position: absolute;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  padding: 2em;
-  z-index: 1;
+  width: 5em;
+  height: 100%;
+  background: url("../../images/battle-figura.png") no-repeat center/100%;
 }
 
 .battle-box-case__image {
-  height: 6.5em;
-  object-fit: contain;
+  width: 7rem;
 }
 
 .battle-box-case__price {
   position: absolute;
+  bottom: 0;
 
-  padding: 10px 12px;
-  background: color(Green-2);
-  border-radius: 0.75rem;
-
-  @include font(1em, 700);
+  padding: 0.6em;
+  background: color(Green-1);
+  border-radius: 0.4em;
+  @include font(1.1rem, 700);
 }
 
-/* Battle User */
+/* Users */
+
+.battle-box__users {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
 
 .battle-box-user {
   display: flex;
   align-items: center;
+
+  &--align-right {
+    flex-direction: row-reverse;
+  }
 }
 
-.battle-box-user__image {
-  @include Image(3.5em) {
+.battle-box-user__avatar {
+  @include Image(2.5em, cover) {
     border-radius: 100%;
   }
 }
 
-.battle-box-user__name {
-  @include font(1.25em, 600);
-  margin: 0 1rem;
-}
-
-.battle-box-user__circle {
-  @include Image(0.75em) {
-    background: color(Blue-1);
-    border-radius: 100%;
-  }
-
-  &--win {
-    background: color(Green-2);
-  }
-
-  &--lose {
-    background: color(Red-2);
-  }
-
-  &--draw {
-    background: color(Broom);
+.battle-box-user__prize {
+  @include font(1.25rem, 600) {
+    margin: 0 0.5em;
   }
 }
 
-/* Battle Container */
+.battle-box-user__win-circle {
+  --icon-size: 1.1em;
 
-.battle-box__container {
   display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: ($weaponSize * 2) + 1.5em;
-  height: 15em;
-  margin-top: 1.5em;
-}
-
-.battle-box__weapon {
-  margin-left: 1.5em;
-
-  &:first-child {
-    margin-left: unset;
-  }
-}
-
-.battle-box__join-button {
-  
+  padding: 0.35em;
+  background: color(Green-1);
+  border-radius: 100%;
 }

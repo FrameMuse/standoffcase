@@ -36,7 +36,7 @@ interface UpgradeWeaponProps {
   alignRight?: boolean
 }
 class UpgradeWeapon extends Component<UpgradeWeaponProps> {
-  modifiers: any[] = ["upgrade", this.props.alignRight && "align-right", this.props.darken && "darken", this.props.item?.class_name?.toLowerCase()]
+  modifiers: any[] = ["transparent", this.props.alignRight && "align-right", this.props.darken && "darken", this.props.item?.class_name?.toLowerCase()]
 
   renderTop() {
     const item = this.props.item
