@@ -4,6 +4,7 @@
 */
 
 import BonusCasePopup from "app/components/popup/common/BonusCasePopup";
+import LevelDescPopup from "app/components/popup/common/LevelDescPopup";
 import Table from "../../app/components/formatting/table";
 import BonusContestPopup from "../../app/components/popup/common/BonusContestPopup";
 import WeaponRejectedPopup from "../../app/components/popup/common/WeaponRejectedPopup";
@@ -33,6 +34,7 @@ export default () => (
       <tr><td>WheelBonusPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WheelBonusPopup, { id: 10 })}>Открыть</Button></td></tr>
       <tr><td>WithdrawPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(WithdrawPopup, { weaponDrop, onWithdraw() { } })}>Открыть</Button></td></tr>
       <tr><td>BonusCasePopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(BonusCasePopup, { time: "123" })}>Открыть</Button></td></tr>
+      <tr><td>LevelDescPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(LevelDescPopup)}>Открыть</Button></td></tr>
       {/* <tr><td>BonusContestPopup</td><td><Button style={{ marginLeft: "auto" }} color="blue" onClick={() => Popup.open(BonusContestPopup)}>Открыть</Button></td></tr> */}
     </Table>
     <Table thead="Код ошибки, Описание">

@@ -21,7 +21,7 @@
 .profile-level-line {
   display: grid;
   row-gap: 1em;
-  width: 60ch;
+  width: 80ch;
 }
 
 .profile-level-line__progress {
@@ -51,6 +51,15 @@
 
 .profile-level__current {
   @include font(1.25em, 600);
+}
+
+.profile-level__link {
+  margin-left: auto;
+
+  @include font(1.25em, 500) {
+    color: color(Blue-2);
+    text-decoration: underline;
+  }
 }
 
 .profile-level__exp {
