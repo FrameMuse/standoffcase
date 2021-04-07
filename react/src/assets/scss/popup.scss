@@ -41,7 +41,7 @@
 
 .popup__inner {
   margin: auto;
-  background: #15191f;
+  background: #1c222b;
   border-radius: 1em;
 }
 
@@ -51,6 +51,7 @@
 
 .popup-article {
   @include Article;
+  width: 100%;
 }
 
 .popup-content__text {

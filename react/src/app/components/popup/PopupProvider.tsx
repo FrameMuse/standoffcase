@@ -5,7 +5,7 @@
 
 import { createContext, memo, PureComponent } from "react"
 import usePopupContext from "../../../resources/hooks/usePopupContext"
-import { classWithModifiers, getlast } from "../../../resources/utils"
+import { classAssign, classWithModifiers, getlast } from "../../../resources/utils"
 import Popup, { PopupQueue } from "../../controllers/Popup"
 import { Article, ArticleProps } from "../formatting/article"
 
@@ -48,10 +48,10 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   }
 }
 
-function PopupDefaultLayoutExp({ children, title, desc, rowGap, width, nofooter }: { children: any; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
+function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width, nofooter }: { children: any; className?: string; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
   const { Params } = usePopupContext()
   return (
-    <div className="popup-content" style={{ width }}>
+    <div className={classAssign(["popup-content", className])} style={{ width }}>
       {((Params?.title || Params?.desc) || (title || desc)) && (
         <Article prefix="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
       )}
