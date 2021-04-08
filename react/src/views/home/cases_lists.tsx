@@ -24,7 +24,7 @@ function CasesLists(props: CasesListsProps) {
    * + Should filter themes that isn't chosen
    */
   function listsFilter(list: CasesListProps): boolean {
-    if (filters.menuChoice && (list.theme !== filters.menuChoice)) {
+    if (filters.menuChoice.length > 0 && !filters.menuChoice.includes(list.theme)) {
       return false
     }
 
