@@ -7,22 +7,15 @@
 import { Link } from 'react-router-dom'
 import '../../../assets/scss/components/logo.scss'
 
-export default function Logo({ name = "standoffcase", unlink = false }) {
+export default function Logo({ url = "/assets/images/logos/standoffcase.png", link = "/", unlink = false }) {
   return (
     <div className="logo">
       <img
-        src={getLogo(name, ".png")}
-        alt={name + " logo"}
+        src={url}
+        alt={"logo"}
         className="logo__image"
       />
-      {!unlink && <Link className="ghost" to="/" />}
+      {!unlink && <Link className="ghost" to={link} />}
     </div>
   )
-}
-
-function getLogo(name: string, ext: string) {
-  const path = "/assets/images/logos/"
-  const logo = path + name + ext
-
-  return logo
 }

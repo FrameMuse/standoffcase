@@ -26,7 +26,10 @@ export default function Footer() {
         <GoUp />
       </section>
       <section>
-        <Logo />
+        <div className="footer__logos">
+          <Logo />
+          <Logo url="https://standoffmarket.ru/assets/img/logo.png" link="https://standoffmarket.ru/" />
+        </div>
         <SocialNets />
       </section>
       <section>

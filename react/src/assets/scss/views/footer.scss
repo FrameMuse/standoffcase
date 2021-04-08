@@ -17,6 +17,14 @@ footer {
   }
 }
 
+.footer__logos {
+  display: flex;
+
+  &>* {
+    @include row-gap(2em);
+  }
+}
+
 .footer__desc {
   max-width: 25em;
   @include Paragraph;
