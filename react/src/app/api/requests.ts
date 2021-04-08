@@ -5,7 +5,7 @@
 
 import { CaseOpenState, CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
 import { PaginationType } from "../../resources/interfaces/Object"
-import { User } from "../../resources/interfaces/user"
+import { GameStats, User } from "../../resources/interfaces/user"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { TicketChatMessage } from "../../views/support/Tickets"
 
@@ -85,12 +85,8 @@ export interface UserRewardsRequest {
   }
 }
 
-export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo"> {
-  battles: number
-  cases: number
-  contracts: number
+export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo">, GameStats {
   profit: number
-  upgrades: number
 }
 
 // export asd 

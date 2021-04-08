@@ -104,7 +104,7 @@
 
 .top-place-entries {
   @include display(flex, items, null, center);
-  padding: 2em 5em;
+  padding: 2em;
   margin-top: 2em;
   background: #1b2329;
   border-radius: 0.5em;

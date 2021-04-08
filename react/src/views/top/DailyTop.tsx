@@ -5,30 +5,31 @@
 
 import ButtonTool from "../../app/components/UI/ButtonTool";
 import Table, { TableUser } from "../../app/components/formatting/table";
-import { useQuery } from "react-fetching-library";
 import { fetchDailyTop } from "../../app/api/actions";
-import useCacheQuery from "../../resources/hooks/useCacheQuery";
+import QueryWithCover from "app/components/other/QueryWithCover";
 
 export function DailyTop() {
-  const { error, payload } = useCacheQuery(fetchDailyTop)
-
   return (
     <>
       <DailyPrize />
       <div className="top__table">
-        <Table thead="Место, Пользователь, Кейсы, Контракты, Апгрейды, Сражения, Профит">
-          {(!error && payload) && payload.users.map((user, index) => index <= 2 ? null : (
-            <tr key={"user_" + user.id}>
-              <td>#{index + 1}</td>
-              <TableUser {...user} />
-              <td>{user.cases}</td>
-              <td>{user.contracts}</td>
-              <td>{user.upgrades}</td>
-              <td>{user.battles}</td>
-              <td>{user.profit.toPrice()}</td>
-            </tr>
-          ))}
-        </Table>
+        <QueryWithCover action={fetchDailyTop}>
+          {({ payload }) => (
+            <Table thead="Место, Пользователь, Кейсы, Контракты, Апгрейды, Сражения, Профит">
+              {payload.users.map((user, index) => index <= 2 ? null : (
+                <tr key={"user_" + user.id}>
+                  <td>#{index + 1}</td>
+                  <TableUser {...user} />
+                  <td>{user.cases}</td>
+                  <td>{user.contracts}</td>
+                  <td>{user.upgrades}</td>
+                  <td>{user.battles}</td>
+                  <td>{user.profit.toPrice()}</td>
+                </tr>
+              ))}
+            </Table>
+          )}
+        </QueryWithCover>
       </div>
     </>
   );
