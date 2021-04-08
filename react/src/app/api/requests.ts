@@ -62,23 +62,24 @@ export interface UserRewardsRequest {
   items: number
   rewards: {
     battles: {
-      win: number,
+      win: number
       lose: number
+      draw: number
     }
     bestCase: {
       id: number
     }
-    bestItem: {
-      id: number,
-      class_name: string,
-      name: string,
-      subname: string,
+    bestItemCases: {
+      id: number
+      class_name: string
+      name: string
+      subname: string
       price: number
     }
     cases: number
     contracts: number
     upgrades: {
-      win: number,
+      win: number
       lose: number
     }
   }

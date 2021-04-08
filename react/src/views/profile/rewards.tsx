@@ -3,15 +3,22 @@
 ** Full License is in the root directory
 */
 
-import { Component } from "react";
+// SCSS
+import "../../assets/scss/views/profile/rewards.scss"
+// IMAGES
+import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
+import OpenCaseBluePNG from "../../assets/images/icons/open-case-blue.png";
+import chevronsUpSVG from "../../assets/svg/chevrons-up.svg";
+import cornerRightUpSVG from "../../assets/svg/corner-right-up.svg";
+import fillTextSVG from "../../assets/svg/fill-text.svg";
+
+import { UserRewardsRequest } from "app/api/requests";
+import { Component, Fragment, useContext } from "react";
+import { getCaseImage, getWeaponImage } from "resources/utils";
 import { ProfileContext } from ".";
 import Loader from "../../app/components/other/Loader";
 import Translation from "../../app/controllers/Translation";
 import Skeleton from "../../app/skeletons/skeleton";
-// SCSS
-import "../../assets/scss/views/profile/rewards.scss"
-// SVG
-import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
 import useTranslation from "../../resources/hooks/useTranslation";
 import { RegularObject } from "../../resources/interfaces/Object";
 
@@ -24,23 +31,7 @@ class Rewards extends Component {
             <SVGArrow />
           </div>
         </div>
-        <ProfileContext.Consumer>
-          {({ payload }) => (
-            <div className="rewards__inner">
-              <Reward image="/assets/images/rank.png" value={payload?.rewards?.cases} desc="Всего кейсов октрыто" />
-              <Reward image="/assets/images/rank.png" value={payload?.rewards?.contracts} desc="Всего контрактов подписано" />
-              <Reward image="/assets/images/rank.png" value={payload && payload?.rewards?.battles?.win + " / " + payload?.rewards?.battles?.lose} desc="Сражения (победа / поражения)" />
-              <Reward image="/assets/images/rank.png" value={payload && payload?.rewards?.upgrades?.win + " / " + payload?.rewards?.upgrades?.lose} desc="Апгрейды (победа / поражения)" />
-              {/* <Reward image="/assets/images/rank.png" value={payload.rewards.} desc="Провёл  на нашем сайте" /> */}
-              <CaseTranslation caseId={payload?.rewards?.bestCase?.id}>
-                {caseTrans => (
-                  <Reward image={caseTrans.image} value={caseTrans.title} desc="Любимый кейс игрока" />
-                )}
-              </CaseTranslation>
-              <Reward image={payload && "/assets/images/weapon/" + payload?.rewards?.bestItem?.id + ".png"} value={payload?.rewards?.bestItem?.subname} desc="Лучший дроп игрока" />
-            </div>
-          )}
-        </ProfileContext.Consumer>
+        <RewardsContainer />
         <div className="rewards__arrow rewards__arrow--right">
           <div className="rewards__icon">
             <SVGArrow />
@@ -52,25 +43,50 @@ class Rewards extends Component {
 }
 
 interface RewardProps {
-  image?: string
-  value?: string | number
+  image: string
+  value: (string | number | undefined)[]
   desc: string
 }
 
-function Reward({ image, value, desc }: RewardProps) {
+function Reward({ image, value: rawValue, desc }: RewardProps) {
+  const { loading } = useContext(ProfileContext)
+  const value = rawValue.reduceRight((result, entry) => formatValue(entry) + " / " + result)
+
+  function formatValue(value?: string | number) {
+    return (value ?? 0).toLocaleString()
+  }
+
   return (
     <div className="rewards__reward">
-      {image ? <img src={image} alt="reward" className="rewards__image" /> : <Skeleton width="5.5em" height="5em" />}
-      <span className="rewards__value">{value ? value.toLocaleString() : <Skeleton />}</span>
+      {loading ? (
+        <Skeleton width="5.5em" height="5em" />
+      ) : (
+        <img src={image} alt="reward" className="rewards__image" />
+      )}
+      <span className="rewards__value">{loading ? <Skeleton /> : value}</span>
       <p className="rewards__desc">{desc}</p>
     </div>
   )
 }
 
-function CaseTranslation({ caseId, children }: { caseId?: number, children: (value: Record<string, any>) => any }) {
-  const { cases } = useTranslation()
+function RewardsContainer() {
+  const { cases, views } = useTranslation()
+  const { payload } = useContext(ProfileContext)
 
-  return children(caseId ? (cases as any)[caseId] || {} : {})
+  const rewards = payload?.rewards
+  const caseTrans = cases[rewards?.bestCase?.id || 0] || {}
+
+  return (
+    <div className="rewards__inner">
+      <Reward image={OpenCaseBluePNG} value={[rewards?.cases]} desc={views.profile.rewards.cases} />
+      <Reward image={fillTextSVG} value={[rewards?.contracts]} desc={views.profile.rewards.contracts} />
+      <Reward image="/assets/images/rank.png" value={[rewards?.battles?.win, rewards?.battles?.lose, rewards?.battles?.draw]} desc={views.profile.rewards.battles} />
+      <Reward image={chevronsUpSVG} value={[rewards?.upgrades?.win, rewards?.upgrades?.lose]} desc={views.profile.rewards.cases} />
+
+      <Reward image={getCaseImage(rewards?.bestCase?.id || 0)} value={[caseTrans.title]} desc={views.profile.rewards.bestCase} />
+      <Reward image={getWeaponImage(rewards?.bestItemCases?.id || 0)} value={[rewards?.bestItemCases?.subname]} desc={views.profile.rewards.bestDrop} />
+    </div>
+  )
 }
 
 export default Rewards
