@@ -224,8 +224,15 @@
   border-top: 1px solid color(hr);
 }
 
+.battles__filters {
+  display: flex;
+  align-items: center;
+  margin-top: 2em;
+}
+
 .battle__header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   margin-top: 2.5em;
 }
@@ -242,20 +249,15 @@
   display: flex;
 }
 
-.battles-stat {
+.battles-box {
   display: flex;
   align-items: center;
 
-  @include Box(1em 1.5em, #111519);
-
-  margin-left: 2em;
-
-  &:first-child {
-    margin-left: unset;
-  }
+  @include Box;
+  @include row-gap(2em);
 }
 
-.battles-stat__circle {
+.battles-box__circle {
   padding: 1.25em;
   background: #1c232a;
   border-radius: 100%;
@@ -263,17 +265,17 @@
   --icon-size: 2em;
 }
 
-.battles-stat__entry {
+.battles-box__entry {
   display: grid;
   row-gap: 0.5em;
   margin-left: 1em;
 }
 
-.battles-stat__value {
+.battles-box__value {
   @include font(1.5em, 700);
 }
 
-.battles-stat__key {
+.battles-box__key {
   @include Paragraph;
 }
 

@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent } from "react"
+import { PureComponent, SyntheticEvent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { classWithModifiers } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
@@ -128,7 +128,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     })
   }
 
-  rangeInput(event: React.ChangeEvent<HTMLInputElement>) {
+  rangeInput(event: any) {
     const price = +event.target.value
 
     this.setState(() => ({
@@ -189,7 +189,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           />
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
-            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onChange={e => this.rangeInput(e)} />
+            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onInput={e => this.rangeInput(e)} />
           </div>
         </div>
       )
