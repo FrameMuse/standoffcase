@@ -93,7 +93,7 @@ export default function Contract() {
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
-        <QueryWithCover action={getUserInventory(user.id, "active")}>
+        <QueryWithCover requireAuth action={getUserInventory(user.id, "active")}>
           {({ loading, payload }) => {
             if (session === 0) {
               setDrops(payload.items.data)

@@ -19,7 +19,7 @@ export default function Bonuses() {
         <Button>Получить бонус</Button>
       </BranchHeader>
       <BranchContainer>
-        <QueryWithCover action={fetchUserBonuses(user.id)}>
+        <QueryWithCover requireAuth action={fetchUserBonuses(user.id)}>
           {({ payload }) => {
             const bonusesCount: Record<number, number> = {}
 

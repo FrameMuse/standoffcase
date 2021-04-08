@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import AuthRequired from "app/components/UI/AuthRequired"
 import { Article } from "../../app/components/formatting/article"
 import { FAQ, FAQClause } from "../../app/components/other/FAQ"
 import Bonuses from "./bonuses"
@@ -14,7 +15,9 @@ export default () => {
         Отдаёте <em>3 или более</em> предметов - получаете рандомный <br />
         предмет исходя из стоимости вашего контракта
       </Article>
-      <Bonuses />
+      <AuthRequired>
+        <Bonuses />
+      </AuthRequired>
       <div className="faq-container">
         <Article title="Часто задаваемые вопросы">
           Возник вопрос? Найди ответ ниже

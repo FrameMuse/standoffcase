@@ -55,7 +55,7 @@ function Header() {
       <div className="wheel-open-counter">
         <span className="wheel-open-counter__icon icon" />
         <div className="wheel-open-counter__inner">
-          <span className="wheel-open-counter__value">{user.wheelCount}</span>
+          <span className="wheel-open-counter__value">{user.wheelCount || 0}</span>
           <span className="wheel-open-counter__text">Доступно вращений</span>
         </div>
       </div>

@@ -12,7 +12,8 @@ import SwitchContent, { SwitchContentRoute } from '../../app/components/other/Sw
 import { ViewProps } from '../../resources/interfaces/router'
 import Tickets, { TicketProps } from './Tickets'
 import SupportForm from './SupportForm'
-import { createContext, useState } from "react"
+import { useState } from "react"
+import AuthRequired from "app/components/UI/AuthRequired"
 
 export default (props: ViewProps) => {
   return (
@@ -38,9 +39,11 @@ export default (props: ViewProps) => {
               <FAQClause summary="Я или же сайт берет на себя комиссию на рынке в игре?">123</FAQClause>
               <FAQClause summary="В течении какого времени ко мне придет выигрыш голдой?">123</FAQClause>
             </FAQ>
-            
+
           </div>
-          <MainSection />
+          <AuthRequired>
+            <MainSection />
+          </AuthRequired>
         </div>
       </div>
       <div className="support__other">
@@ -72,16 +75,12 @@ export default (props: ViewProps) => {
   )
 }
 
-// const MainSectionContext = createContext<[TicketProps[],React.Dispatch<React.SetStateAction<TicketProps[]>>]>([[], () => []])
-
 function MainSection() {
   const [tickets, setTickets] = useState<TicketProps[]>([])
   return (
     <div className="support-sections__main">
-      {/* <MainSectionContext.Provider value={reducer}> */}
-        <SupportForm setTickets={setTickets} />
-        <Tickets extraTickets={tickets} />
-      {/* </MainSectionContext.Provider> */}
+      <SupportForm setTickets={setTickets} />
+      <Tickets extraTickets={tickets} />
     </div>
   )
 }

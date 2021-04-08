@@ -15,14 +15,14 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
   return (
     <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
       <SwitchContentRoute path="Предметы">
-        <QueryWithCover action={getUserInventory(userId, "active")}>
+        <QueryWithCover requireAuth action={getUserInventory(userId, "active")}>
           {({ payload }) => (
             <WeaponList items={payload.items.data.map(item => item.item)} />
           )}
         </QueryWithCover>
       </SwitchContentRoute>
       <SwitchContentRoute path="Контракты">
-        <QueryWithCover action={getUserContracts(userId)}>
+        <QueryWithCover requireAuth action={getUserContracts(userId)}>
           {({ payload }) => (
             <div className="contract-container">
               {payload.data.map((contract, index) => (
@@ -33,7 +33,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
         </QueryWithCover>
       </SwitchContentRoute>
       <SwitchContentRoute path="Сражения">
-        <QueryWithCover action={fetchBattles(userId)}>
+        <QueryWithCover requireAuth action={fetchBattles(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((battle, index) => (
@@ -44,7 +44,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
         </QueryWithCover>
       </SwitchContentRoute>
       <SwitchContentRoute path="Апгрейды">
-        <QueryWithCover action={fetchUpgrades(userId)}>
+        <QueryWithCover requireAuth action={fetchUpgrades(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((upgrade, index) => (

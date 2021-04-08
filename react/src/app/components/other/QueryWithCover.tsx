@@ -5,7 +5,9 @@
 
 import { useEffect } from "react"
 import { Action, QueryResponse } from "react-fetching-library"
+import { useSelector } from "react-redux"
 import useCacheQuery from "../../../resources/hooks/useCacheQuery"
+import AuthRequired from "../UI/AuthRequired"
 import Error from "./Error"
 import Loader from "./Loader"
 
@@ -15,7 +17,7 @@ interface QueryWithCoverProps<T = any, C = any> {
   children: (response: ReturnType<typeof useCacheQuery> & Required<QueryResponse<T>>) => any
 }
 
-function QueryWithCover<C = any, T = any>({ children, action, deps }: QueryWithCoverProps<T, C>) {
+export function QueryWithCover__UnSafe<C = any, T = any>({ children, action, deps }: QueryWithCoverProps<T, C>) {
   const response = useCacheQuery(action)
 
   useEffect(() => {
@@ -35,6 +37,14 @@ function QueryWithCover<C = any, T = any>({ children, action, deps }: QueryWithC
   }
 
   return children(response as Required<typeof response>)
+}
+
+function QueryWithCover<C = any, T = any>(props: QueryWithCoverProps<T, C> & { requireAuth?: boolean }) {
+  return (
+    <AuthRequired>
+      <QueryWithCover__UnSafe {...props} />
+    </AuthRequired>
+  )
 }
 
 export default QueryWithCover

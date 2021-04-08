@@ -39,7 +39,7 @@ interface InventoryProps {
 function ConnnectLocalInventory(props: InventoryProps) {
   const user = useSelector(state => state.user)
   return (
-    <QueryWithCover deps={[props.filters]} action={getUserInventory(user.id, props.type || "active", props.filters)}>
+    <QueryWithCover requireAuth deps={[props.filters]} action={getUserInventory(user.id, props.type || "active", props.filters)}>
       {function ({ payload }) {
         // const inventoryContainer = useMemo(() => <InventoryContainer {...props} drops={payload.items.data} />, [props, payload])
 

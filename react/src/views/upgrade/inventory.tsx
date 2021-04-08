@@ -40,7 +40,7 @@ export default () => {
 
   return (
     <Branch>
-      <QueryWithCover action={getUserInventory(user.id, "active")}>
+      <QueryWithCover requireAuth action={getUserInventory(user.id, "active")}>
         {({ payload }) => (
           <BranchSidebar>
             <BranchHeader title="Ваши предметы" desc={"Всего " + payload.items.total + " предметов"} />

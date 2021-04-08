@@ -21,6 +21,7 @@ import FinalDrop from "../case/FinalDrop"
 import Button from "../../app/components/UI/Button"
 import Error from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
+import AuthRequired from "app/components/UI/AuthRequired"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -166,7 +167,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         </div>
         <div className="upgrade__actions">
           <Tumbler first="Использовать баланс" last="Использовать скины" value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
-          <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>Апгрейд</ButtonTool>
+          <AuthRequired onlyButton>
+            <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>Апгрейд</ButtonTool>
+          </AuthRequired>
         </div>
       </div>
     )

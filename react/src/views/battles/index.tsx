@@ -25,7 +25,7 @@ export default () => {
         Соревнуйся с игроками в открытых дуэлях! <br />
         Победитель забирает все!
       </Article>
-      <QueryWithCover action={fetchBattlesList}>
+      <QueryWithCover requireAuth action={fetchBattlesList}>
         {({ payload }) => (
           <div className="battles">
             <div className="battle__header">
@@ -36,7 +36,7 @@ export default () => {
 
                 <div className="battles-stat">
                   <div className="battles-stat__circle">
-                    <img src={Fist} alt="fist" className="icon"/>
+                    <img src={Fist} alt="fist" className="icon" />
                   </div>
                   <div className="battles-stat__entry">
                     <div className="battles-stat__value">{payload.active}</div>
@@ -46,7 +46,7 @@ export default () => {
 
                 <div className="battles-stat">
                   <div className="battles-stat__circle">
-                    <img src={HistoryLane} alt="fist" className="icon"/>
+                    <img src={HistoryLane} alt="fist" className="icon" />
                   </div>
                   <div className="battles-stat__entry">
                     <div className="battles-stat__value">{payload.total}</div>
@@ -118,7 +118,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
         <tr key={"battle_" + battleCase.id}>
           <td>
             <div className="battles-case" style={{ marginRight: "5em" }}>
-              <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image"/>
+              <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image" />
               <div className="battles-case__title">{cases[battleCase.id].title}</div>
             </div>
           </td>

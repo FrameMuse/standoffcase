@@ -8,7 +8,7 @@ import ClientSocket from "./socket/ClientSocket"
 import { getUserInfo } from "./api/actions"
 import { updateUserInfo } from "../resources/reducers/user"
 // import { ClientAPI } from "./api/client"
-import QueryWithCover from "./components/other/QueryWithCover"
+import QueryWithCover, { QueryWithCover__UnSafe } from "./components/other/QueryWithCover"
 import WebStore from "../resources/stores/store"
 import { User } from "../resources/interfaces/user"
 
@@ -23,16 +23,13 @@ export default function Preload({ children }: { children: any }) {
   }
 
   return (
-    <QueryWithCover action={getUserInfo}>
+    <QueryWithCover__UnSafe action={getUserInfo}>
       {function ({ payload }) {
-        // console.log('====================================');
-        // console.trace(123, payload);
-        // console.log('====================================');
         if (!ClientSocket.serving) {
           Setup(payload)
         }
         return children
       }}
-    </QueryWithCover>
+    </QueryWithCover__UnSafe>
   )
 }

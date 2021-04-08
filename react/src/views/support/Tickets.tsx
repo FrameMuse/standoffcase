@@ -28,7 +28,7 @@ export interface TicketProps {
 
 export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] }) {
   return (
-    <QueryWithCover action={getTicketsList}>
+    <QueryWithCover requireAuth action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
           <Article prefix="support-article" title="Мои обращения" />

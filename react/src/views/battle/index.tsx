@@ -23,7 +23,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
   }
 
   return (
-    <QueryWithCover action={fetchBattleInfo(state.battle_id)}>
+    <QueryWithCover requireAuth action={fetchBattleInfo(state.battle_id)}>
       {function ({ payload }) {
         const caseTranslation = (cases as RegularObject)[payload.battle.case.id]
         return (

@@ -17,7 +17,7 @@ export default function Upgrades() {
   const user = useSelector(state => state.user)
   const history = useHistory()
   return (
-    <QueryWithCover action={fetchUpgrades(user.id)}>
+    <QueryWithCover requireAuth action={fetchUpgrades(user.id)}>
       {({ loading, payload }) => (
         <BranchSection>
           <BranchHeader title="Апгрейды" desc={loading ? <Skeleton width="10em" /> : "Вы совершили " + payload.total + " апгрейдов"}>

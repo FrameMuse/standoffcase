@@ -31,6 +31,7 @@
 .contract-create {
   @include display(flex, items, center);
   justify-content: space-between;
+  margin-bottom: 2.5em;
 }
 
 .contract-create__text {
