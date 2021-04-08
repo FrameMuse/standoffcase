@@ -170,7 +170,7 @@ class Payment extends Component<{}, PaymentState> {
         </p>
         <div className="payment-sum">
           <h2 className="payment-sum__title">Сумма</h2>
-          <Input type="number" color="white" icon="$" iconColor="broom" width="5em" value={this.state.sum} onChange={event => this.setState({ sum: +event.target.value })} />
+          <Input type="number" color="white" icon={Translation.get().currency.symbol} iconColor="broom" width="5em" value={this.state.sum} onChange={event => this.setState({ sum: +event.target.value })} />
         </div>
         <Bottom>
           {!this.state.method && <Button disabled className="payment-bottom__button">Выберите способ оплаты</Button>}

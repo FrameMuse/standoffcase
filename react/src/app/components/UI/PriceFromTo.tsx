@@ -7,6 +7,7 @@ import Input from "./Input";
 // SCSS
 import "../../../assets/scss/components/price-from-to.scss"
 import { useEffect, useState } from "react";
+import useTranslation from "resources/hooks/useTranslation";
 
 interface PriceFromToProps {
   to?: string | number
@@ -18,6 +19,7 @@ interface PriceFromToProps {
 }
 
 export default function PriceFromTo(props: PriceFromToProps) {
+  const currency = useTranslation(trans => trans.currency)
 
   const [to, _setTo] = useState(props.to)
   const [from, _setFrom] = useState(props.from)
@@ -38,9 +40,9 @@ export default function PriceFromTo(props: PriceFromToProps) {
   return (
     <div className="price-from-to">
       <span className="price-from-to__text">от</span>
-      <Input width="2.5em" icon="$" value={from} onChange={event => setFrom(event.target.value)} />
+      <Input width="2.5em" icon={currency.symbol} value={from} onChange={event => setFrom(event.target.value)} />
       <span className="price-from-to__text">до</span>
-      <Input width="2.5em" icon="$" value={to} onChange={event => setTo(event.target.value)} />
+      <Input width="2.5em" icon={currency.symbol} value={to} onChange={event => setTo(event.target.value)} />
     </div>
   )
 }
