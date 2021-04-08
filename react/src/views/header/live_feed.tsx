@@ -51,6 +51,7 @@ export interface LiveFeedElementProps {
 }
 
 function LiveFeedElement(props: LiveFeedElementProps) {
+  const user = useSelector(state => state.user)
   const translation = useTranslation()
 
   const caseImage = getCaseImage(props.case_id || 0)
@@ -75,7 +76,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
               locale={translation.langCode}
             />
           </time>
-          <Link className="ghost" to={"/profile/" + props.user_id} />
+          <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />
         </div>
         <div className="live-feed-element__imager">
           <div className="live-feed-element__image live-feed-hover__hide">

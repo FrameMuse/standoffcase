@@ -7,6 +7,7 @@ import { User } from "../../../resources/interfaces/user"
 // SCSS
 import "../../../assets/scss/components/table.scss"
 import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
 
 interface TableProps {
   thead: string
@@ -31,12 +32,13 @@ function Table({ thead, theadExtra, children }: TableProps) {
 }
 
 export function TableUser(user: Pick<User, "id" | "photo" | "firstname" | "lastname">) {
+  const currentUser = useSelector(state => state.user)
   return (
     <td>
       <div className="usual-table__user">
         <img src={user.photo} alt="avatar" className="usual-table__avatar" />
         <span>{user.firstname} {user.lastname}</span>
-        <Link className="ghost" to={"/profile/" + user.id} />
+        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
       </div>
     </td>
   )

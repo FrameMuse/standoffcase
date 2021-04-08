@@ -7,6 +7,7 @@ import { classWithModifiers } from "../../resources/utils";
 import { ReactComponent as SVGBG } from "../../assets/svg/pieces.svg";
 import { TopUserRequest } from "app/api/requests";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 interface TopPlaceProps {
   user: TopUserRequest
@@ -16,6 +17,7 @@ interface TopPlaceProps {
 const colors = ["yellow", "silver", "bronze"];
 
 function TopPlace({ user, place }: TopPlaceProps) {
+  const currentUser = useSelector(state => state.user)
   const placeColor = place && colors[+place - 1];
   return (
     <div className={classWithModifiers("top-place", [placeColor])}>
@@ -24,7 +26,7 @@ function TopPlace({ user, place }: TopPlaceProps) {
         <div className="top-place__bg">
           <SVGBG color="currentColor" />
         </div>
-        <Link className="ghost" to={"/profile/" + user.id} />
+        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
         <img src={user.photo} alt="avatar" className="top-place__image" />
         <div>
         </div>
