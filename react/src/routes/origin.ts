@@ -12,7 +12,6 @@ Route.path("/upgrade", view("upgrade"), ["ExactPath"])
 Route.path("/contract", view("contract"), ["ExactPath"])
 Route.path("/bonuses", view("bonuses"), ["ExactPath"])
 Route.path("/top", view("top"))
-Route.path("/errors", view("errors"))
 Route.path("/support", view("support"))
 Route.path("/payment", view("payment"))
 
@@ -26,4 +25,9 @@ Route.path("/battles/:battleHash", view("battle"))
 Route.path("/battles", view("battles"), ["ExactPath"])
 
 Route.path("/terms-contacts", view("terms-contacts"))
+
+// Errors
+Route.path("/errors", view("errors"))
+Route.path("", view("errors/404"))
+
 

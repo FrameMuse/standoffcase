@@ -90,7 +90,7 @@ function RewardsContainer() {
       {/* NEW */}
       <Reward image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" />
       <Reward image={getWeaponImage(rewards?.bestItemContracts?.id || 0)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" />
-      <Reward image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0].title]} desc="Любимый кейс сражения" />
+      <Reward image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0]?.title]} desc="Любимый кейс сражения" />
       {rewards?.bestItemBattles && (
         <Reward image={getWeaponImage(rewards.bestItemBattles.id)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" />
       )}

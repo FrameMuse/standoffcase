@@ -57,7 +57,7 @@ function ResolveRouterProps(props: RouterProps): boolean {
 }
 
 function ResolveRouteFlags(flags: RouteFlag[]) {
-  
+
 }
 
 export function view(page: string): View {
