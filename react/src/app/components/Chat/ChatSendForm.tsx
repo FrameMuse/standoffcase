@@ -12,13 +12,14 @@ function ChatSendForm({ onSubmit }: { onSubmit: (message: string) => void }) {
   return (
     <div className="chat-send">
       <Input
+        spellCheck="false"
         className="chat-send__message"
         placeholder="Ваше сообщение..."
         width="100%"
         value={message}
         onChange={event => setMessage(event.target.value)}
       />
-      <Button className="chat-send__submit" onClick={() => onSubmit(message)}>Отправить</Button>
+      <Button className="chat-send__submit" onClick={() => (onSubmit(message), setMessage(""))}>Отправить</Button>
     </div>
   );
 }
