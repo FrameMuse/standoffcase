@@ -13,6 +13,11 @@
   padding: 1.5em 2em;
   background: color(Blue-3);
   @include border-radius-coll(0.75em);
+  transition: 150ms linear box-shadow;
+
+  &:not(:disabled):hover {
+    box-shadow: inset 0 0 8px 0px hsl(213deg, 16%, 21%);
+  }
 
   &--red {
     background: color(Red-1);
