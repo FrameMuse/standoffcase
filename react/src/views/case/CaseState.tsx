@@ -11,8 +11,15 @@ import { classAssign, classWithModifiers } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
 import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
 import useTranslation from "../../resources/hooks/useTranslation"
+import { useSelector } from "react-redux"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
+  const user = useSelector(state => state.user)
+
+  if (!user.authed) {
+    return null
+  }
+
   return (
     <div className="case-state">
       <span className={classAssign([classWithModifiers("case-state__icon", [icon]), "icon"])} />
