@@ -60,7 +60,7 @@ export default function Inventory() {
                 <span>Продать все предметы </span>
                 <span className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</span>
               </Button>
-              <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
+              <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
             </Row>
           </BranchHeader>
           <If state={displayFilters}>
