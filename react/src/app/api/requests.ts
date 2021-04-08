@@ -69,13 +69,13 @@ export interface UserRewardsRequest {
     bestCase: {
       id: number
     }
-    bestItemCases: {
+    bestCaseBattles: {
       id: number
-      class_name: string
-      name: string
-      subname: string
-      price: number
     }
+    bestItemCases: WeaponItemProps
+    bestItemBattles: WeaponItemProps
+    bestItemUpgrades: WeaponItemProps
+    bestItemContracts: WeaponItemProps
     cases: number
     contracts: number
     upgrades: {

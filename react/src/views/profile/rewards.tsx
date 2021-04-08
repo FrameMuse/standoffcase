@@ -50,7 +50,7 @@ interface RewardProps {
 
 function Reward({ image, value: rawValue, desc }: RewardProps) {
   const { loading } = useContext(ProfileContext)
-  const value = rawValue.reduceRight((result, entry) => formatValue(entry) + " / " + result)
+  const value = rawValue.map(formatValue)
 
   function formatValue(value?: string | number) {
     return (value ?? 0).toLocaleString()
@@ -63,14 +63,16 @@ function Reward({ image, value: rawValue, desc }: RewardProps) {
       ) : (
         <img src={image} alt="reward" className="rewards__image" />
       )}
-      <span className="rewards__value">{loading ? <Skeleton /> : value}</span>
+      <span className="rewards__value">{loading ? <Skeleton /> : value.toString().replace(/,/g, " / ")}</span>
       <p className="rewards__desc">{desc}</p>
     </div>
   )
 }
 
 function RewardsContainer() {
-  const { cases, views } = useTranslation()
+  const views = useTranslation(trans => trans.views)
+  const cases = useTranslation(trans => trans.cases)
+
   const { payload } = useContext(ProfileContext)
 
   const rewards = payload?.rewards
@@ -85,6 +87,13 @@ function RewardsContainer() {
 
       <Reward image={getCaseImage(rewards?.bestCase?.id || 0)} value={[caseTrans.title]} desc={views.profile.rewards.bestCase} />
       <Reward image={getWeaponImage(rewards?.bestItemCases?.id || 0)} value={[rewards?.bestItemCases?.subname]} desc={views.profile.rewards.bestDrop} />
+      {/* NEW */}
+      <Reward image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" />
+      <Reward image={getWeaponImage(rewards?.bestItemContracts?.id || 0)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" />
+      <Reward image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0].title]} desc="Любимый кейс сражения" />
+      {rewards?.bestItemBattles && (
+        <Reward image={getWeaponImage(rewards.bestItemBattles.id)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" />
+      )}
     </div>
   )
 }
