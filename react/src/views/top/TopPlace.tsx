@@ -6,6 +6,7 @@
 import { classWithModifiers } from "../../resources/utils";
 import { ReactComponent as SVGBG } from "../../assets/svg/pieces.svg";
 import { TopUserRequest } from "app/api/requests";
+import { Link } from "react-router-dom";
 
 interface TopPlaceProps {
   user: TopUserRequest
@@ -23,7 +24,10 @@ function TopPlace({ user, place }: TopPlaceProps) {
         <div className="top-place__bg">
           <SVGBG color="currentColor" />
         </div>
+        <Link className="ghost" to={"/profile/" + user.id} />
         <img src={user.photo} alt="avatar" className="top-place__image" />
+        <div>
+        </div>
       </div>
       <div className="top-place__user">
         <div className="top-place__name">{user.firstname} {user.lastname}</div>

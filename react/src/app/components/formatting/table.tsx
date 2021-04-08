@@ -6,6 +6,7 @@
 import { User } from "../../../resources/interfaces/user"
 // SCSS
 import "../../../assets/scss/components/table.scss"
+import { Link } from "react-router-dom"
 
 interface TableProps {
   thead: string
@@ -29,12 +30,13 @@ function Table({ thead, theadExtra, children }: TableProps) {
   )
 }
 
-export function TableUser(user: Pick<User, "photo" | "firstname" | "lastname">) {
+export function TableUser(user: Pick<User, "id" | "photo" | "firstname" | "lastname">) {
   return (
     <td>
       <div className="usual-table__user">
         <img src={user.photo} alt="avatar" className="usual-table__avatar" />
         <span>{user.firstname} {user.lastname}</span>
+        <Link className="ghost" to={"/profile/" + user.id} />
       </div>
     </td>
   )
