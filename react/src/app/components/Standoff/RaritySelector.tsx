@@ -3,65 +3,39 @@
 ** Full License is in the root directory
 */
 
+import useTranslation from "resources/hooks/useTranslation";
 import { WeaponRarity } from "../../../resources/interfaces/weapon";
 import { classWithModifiers } from "../../../resources/utils";
-import { PriceRange } from "../../helpers/PriceRange";
 import { Option } from "../UI/SelectorComponent";
 import SelectorList from "../UI/SelectorList";
 
-// const asd = (
-//   <Option title="123">
-//         <RarityCircle />
-//         <span>Любое качество</span>
-//       </Option>
-// )
+const rarity = ["common", "uncommon", "rare", "epic", "legendary", "arcane"]
 
-// asd.props.
-
-export default function RaritySelector() {
+export default function RaritySelector<T = WeaponRarity | "any">({ onSelect }: { onSelect: (rarity: T) => void }) {
+  const rarityTranslation = useTranslation(trans => trans.general.rarity)
   return (
-    <SelectorList<React.ReactElement<{ rarityIndex: number }>> className="rarity-selector" minWidth="16em">
-      <Option title="123">
-        <RarityCircle />
-        <span className="selector__text">Любое качество</span>
-      </Option>
-      <Option title="123">
-        <RarityCircle />
-        <span className="selector__text">Любое качество</span>
-      </Option>
-      <Option>Алло</Option>
-      <Option>Алло</Option>
-      <Option>Алло</Option>
-      <Option>Алло</Option>
-      <Option>Алло</Option>
-      <Option>Алло</Option>
-    </SelectorList>
+    <SelectorList<React.ReactElement<{ rarity: T }>>
+      className="rarity-selector"
+      minWidth="16em"
+      onSelect={choice => choice && onSelect(choice.props.rarity)}
+      options={[
+        <Option rarity="any">
+          <RarityCircle />
+          <span className="selector__text">Любое качество</span>
+        </Option>,
+        ...rarity.map(it => (
+          <Option rarity={it}>
+            <RarityCircle color={it} />
+            <span className="selector__text">{rarityTranslation[it]}</span>
+          </Option>
+        ))
+      ]}
+    />
   )
 }
 
 export function getRarityIndex(rarity: WeaponRarity) {
-  switch (rarity?.toLowerCase()) {
-    case "uncommon":
-      return 0
-
-    case "common":
-      return 1
-
-    case "rare":
-      return 2
-
-    case "epic":
-      return 3
-
-    case "legendary":
-      return 4
-
-    case "arcane":
-      return 5
-
-    default:
-      return 0
-  }
+  return rarity.indexOf(rarity)
 }
 
 function RarityCircle({ color }: { color?: string }) {

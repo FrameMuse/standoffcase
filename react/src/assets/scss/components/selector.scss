@@ -79,7 +79,9 @@
 
   width: 6px;
   height: 6px;
-  background: $color;
+  background: currentColor;
   border-radius: 100%;
-  box-shadow: 0 0 6px 2px $color;
+  box-shadow: 0 0 6px 2px currentColor;
+
+  @include Rarity;
 }

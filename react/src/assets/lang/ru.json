@@ -6,6 +6,16 @@
     "symbol": "₽",
     "convertion": 1
   },
+  "general": {
+    "rarity": {
+      "common": "Обычное",
+      "uncommon": "Необычное",
+      "rare": "Редкое",
+      "epic": "Эпичное",
+      "legendary": "Легендарное",
+      "arcane": "Аркана"
+    }
+  },
   "navigation": {
     "home": "Кейсы",
     "contract": "Контракты",

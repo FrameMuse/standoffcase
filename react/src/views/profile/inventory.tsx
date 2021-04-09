@@ -68,15 +68,15 @@ export default function Inventory() {
               <Row>
                 <Search width="15em" placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
                 <PriceFromTo from="0" to="0" onChange={data => setFilters({ ...filters, ...data })} />
-                <RaritySelector />
-                <Button onClick={() => setFilters(undefined)}><em className="red-color">Сброс</em></Button>
+                <RaritySelector onSelect={rarity => setFilters({ ...filters, rarity })} />
+                <Button onClick={() => setFilters({})}><em className="red-color">Сброс</em></Button>
               </Row>
             </BranchContainer>
           </If>
           <BranchContainer>
             {error && <Error code={inventory?.error} />}
             {inventoryLoading && <Loader />}
-            {inventory?.items?.data && (
+            {!inventoryLoading && inventory?.items?.data && (
               <div className="weapons-list">
                 {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
                   <div className="weapons-list__weapon" key={"weapon_" + index}>
