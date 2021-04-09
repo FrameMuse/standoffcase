@@ -156,7 +156,8 @@ $case-open-gap: 1.5em;
   @include Perfomance("transform");
   transform: translateX(calc(var(--weapon-scroll-x) * -1));
 
-  >* {
+  &>* {
+    width: #{"max(15em, 15vw)"};
     flex-shrink: 0;
     margin-left: 2.5em;
 

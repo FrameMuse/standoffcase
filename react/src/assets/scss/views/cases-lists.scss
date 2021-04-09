@@ -58,8 +58,13 @@ $case-width: 25em;
     }
 
     .case-preview__price {
-      background: color(Orange-1);
-      box-shadow: 0 0 12px -2px color(Orange-1);
+      background: color(Broom);
+      box-shadow: 0 0 12px -2px color(Broom);
+
+      &--orange {
+        background: color(Orange-1);
+        box-shadow: 0 0 12px -2px color(Orange-1);
+      }
     }
   }
 }

@@ -4,6 +4,8 @@
 */
 
 // SCSS
+import { useEffect } from "react"
+import { useSelector } from "react-redux"
 import { useHistory } from "react-router-dom"
 import "../../../assets/scss/components/mini-account.scss"
 // STAFF
@@ -15,6 +17,7 @@ import Button from "../UI/Button"
 
 function MiniAccount(user: User) {
   useTranslation()
+  const modes = useSelector(state => state.modes)
   const history = useHistory()
   return (
     <div className="mini-account">
@@ -24,7 +27,7 @@ function MiniAccount(user: User) {
       <div className="mini-account__label mini-account__label--right-coll">
         <span className="mini-account__text">{user.balance.toPrice()}</span>
       </div>
-      <Button modify="left-coll" color="orange" padding="1.25em" onClick={() => history.push("/payment")}>Пополнить баланс</Button>
+      <Button modify="left-coll" color={modes.demo ? "orange" : "yellow"} padding="1.25em" onClick={() => history.push("/payment")}>Пополнить баланс</Button>
     </div>
   )
 }

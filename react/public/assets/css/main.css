@@ -11,6 +11,11 @@
          url("../fonts/Manrope.ttf") format("truetype");
 }
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hsl-Blue-2) var(--hsl-Blue-3);
+}
+
 *, ::before, ::after {
     position: relative;
     box-sizing: border-box;

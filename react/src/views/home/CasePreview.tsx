@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
 import Hint from "../../app/components/UI/Hint"
 import useTranslation from "../../resources/hooks/useTranslation"
@@ -11,6 +12,7 @@ import { classWithModifiers, getCaseImage } from "../../resources/utils"
 
 export default function CasePreview(props: CasePreviewProps) {
   useTranslation()
+  const modes = useSelector(state => state.modes)
   return (
     <div className="case-preview">
       <div className="case-preview__image-section">
@@ -35,7 +37,7 @@ export default function CasePreview(props: CasePreviewProps) {
       <div className="case-preview__title">{props.title || "unnamed > " + props.id}</div>
       {Boolean(props.price) && (
         <div className="case-preview__bottom">
-          <div className="case-preview__price">
+          <div className={classWithModifiers("case-preview__price", [modes.demo && "orange"])}>
             <span className="case-preview__text">{props.price.toPrice()}</span>
           </div>
           {Boolean(props.oldPrice) && (

@@ -6,10 +6,30 @@
 @import "../shared";
 
 .topbar {
-  @include display(flex, content, center, space-between);
+  display: flex;
+  justify-content: space-between;
   @include indent;
 }
 
 .topbar__section {
-  @include display(flex, items, flex-start);
+  display: flex;
+  align-items: flex-start;
+}
+
+.topbar-demo {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5em;
+}
+
+.topbar-demo__text {
+  margin-right: 0.5em;
+
+  @include font(1.1rem, 550) {
+    color: color(Blue-2);
+  }
+
+  &+span {
+    color: color(Blue-2);
+  }
 }

@@ -6,7 +6,7 @@
 // Images
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { Component, PureComponent, useState } from "react"
+import { PureComponent, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ClientAPI } from "../../app/api/client"
@@ -144,9 +144,9 @@ class CasePage extends CaseModel {
         item,
         ...shuffleArray(this.props.items)
       ]
-    } else {
-      return []
     }
+
+    return []
   }
 
   getScrollItems(items: WeaponDropProps[]) {

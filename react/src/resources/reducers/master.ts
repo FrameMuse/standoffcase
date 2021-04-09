@@ -15,6 +15,7 @@ import errorsStack from "./errors-stack"
 import popup from "./popup"
 import contracts from "./contracts"
 import filters from "./filters"
+import modes from "./modes"
 
 export const reducers = {
   user,
@@ -28,6 +29,7 @@ export const reducers = {
   errorsStack,
   contracts,
   filters,
+  modes,
 }
 
 export default combineReducers(reducers)
