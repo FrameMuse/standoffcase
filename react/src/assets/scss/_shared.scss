@@ -134,6 +134,37 @@
   will-change: #{$tag};
 }
 
+// Hint
+
+@mixin Hint {
+  position: absolute;
+  bottom: 0;
+
+  padding: 0.75em 2em;
+  background: color(Blue-3);
+  border: 1px solid color(hr);
+  border-radius: 0.5em;
+
+  opacity: 0;
+  transform: translateY(0%);
+  transition: 200ms opacity, 200ms transform, 0ms 200ms visibility;
+
+  z-index: 1;
+  white-space: nowrap;
+  pointer-events: none;
+
+  &__text {
+    @include font(1.25em, 400) {
+      color: color(Blue-1);
+    }
+  }
+
+  @at-root *:hover~& {
+    opacity: 1;
+    transform: translateY(50%);
+  }
+}
+
 // -----------------
 
 @mixin CaseBenefitCircle($size) {

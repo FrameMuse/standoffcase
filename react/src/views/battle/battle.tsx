@@ -189,7 +189,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
           <div className="battle-top__pieces" />
           <img src={VSLogo} alt="versus logo" className="battle-top__vs-logo" />
           <div className="battle-top-case">
-            <img src={getCaseImage(id)} alt="weapon image" className="battle-top-case__image" />
+            <img src={getCaseImage(id)} alt="weapon" className="battle-top-case__image" />
             <div className="battle-top-case__price">{price.toPrice()}</div>
           </div>
         </div>

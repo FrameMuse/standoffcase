@@ -28,7 +28,7 @@ function BattleWeapon(props: WeaponItemProps) {
           <div className="weapon-image__triangle">
             <TriangleSVG />
           </div>
-          <img src={getWeaponImage(props.id)} alt="weapon image" className="weapon-image__image battle-weapon__image" />
+          <img src={getWeaponImage(props.id)} alt="weapon" className="weapon-image__image battle-weapon__image" />
           <div className="battle-box-hint">
             <div className="battle-box-hint__text">{props.name} - {props.subname}</div>
           </div>

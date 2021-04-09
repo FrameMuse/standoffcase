@@ -107,33 +107,10 @@
 .contract-box-list__weapon-image {
   height: 5em;
   cursor: help;
-
-  &:hover~.contract-box-hint {
-    opacity: 1;
-    transform: translateY(50%);
-  }
 }
 
 .contract-box-hint {
-  position: absolute;
-  bottom: 0;
-
-  padding: 0.75em 2em;
-  background: color(Blue-3);
-  border: 1px solid color(hr);
-  border-radius: 0.5em;
-
-  opacity: 0;
-  transform: translateY(0%);
-  transition: 200ms opacity, 200ms transform;
-
-  white-space: nowrap;
-}
-
-.contract-box-hint__text {
-  @include font(1.25em, 400) {
-    color: color(Blue-1);
-  }
+  @include Hint;
 }
 
 /* Bottom */

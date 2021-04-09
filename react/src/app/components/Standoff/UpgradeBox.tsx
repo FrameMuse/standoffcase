@@ -73,7 +73,7 @@ class UpgradeWeapon extends Component<UpgradeWeaponProps> {
               <span className="weapon-image__balance">{this.props.balance.toPrice()}</span>
             )}
             {item && (
-              <img src={getWeaponImage(item.id)} alt="weapon image" className="weapon-image__image" />
+              <img src={getWeaponImage(item.id)} alt="weapon" className="weapon-image__image" />
             )}
           </div>
           {this.renderBottom()}

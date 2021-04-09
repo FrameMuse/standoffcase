@@ -11,7 +11,7 @@ import SelectorList from "../UI/SelectorList";
 
 const rarity = ["common", "uncommon", "rare", "epic", "legendary", "arcane"]
 
-export default function RaritySelector<T = WeaponRarity | "any">({ onSelect }: { onSelect: (rarity: T) => void }) {
+export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect }: { onSelect: (rarity: T) => void }) {
   const rarityTranslation = useTranslation(trans => trans.general.rarity)
   return (
     <SelectorList<React.ReactElement<{ rarity: T }>>
@@ -19,7 +19,7 @@ export default function RaritySelector<T = WeaponRarity | "any">({ onSelect }: {
       minWidth="16em"
       onSelect={choice => choice && onSelect(choice.props.rarity)}
       options={[
-        <Option rarity="any">
+        <Option>
           <RarityCircle />
           <span className="selector__text">Любое качество</span>
         </Option>,

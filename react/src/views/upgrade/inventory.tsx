@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import RaritySelector from "app/components/Standoff/RaritySelector"
 import { createContext, useContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
@@ -18,15 +19,16 @@ import Search from "../../app/components/UI/Search"
 import Skeleton from "../../app/skeletons/skeleton"
 import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
-import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
+import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
 const UpgradeContext = createContext<WeaponDropProps | null>(null)
 
 export default () => {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
-
   const [drop, setDrop] = useState<WeaponDropProps | null>(null)
+  const [rarity, setRarity] = useState<WeaponRarity>()
+  const { loading, error, payload, reload } = useCacheQuery(getUserInventory(user.id, "active", { rarity }))
 
   function setInventoryDrop(drop: WeaponDropProps) {
     setDrop(drop)
@@ -38,36 +40,38 @@ export default () => {
     })
   }
 
+  if (error) {
+    return (
+      <Error code={payload?.error || -670001} onClick={() => reload()} />
+    )
+  }
+
   return (
     <Branch>
-      <QueryWithCover requireAuth action={getUserInventory(user.id, "active")}>
-        {({ payload }) => (
-          <BranchSidebar>
-            <BranchHeader title="Ваши предметы" desc={"Всего " + payload.items.total + " предметов"} />
-            <BranchContainer>
-              <InventoryContainer exept={[drop?.id || 0]} action={["Выбрать", setInventoryDrop]} drops={payload.items.data} />
-            </BranchContainer>
-          </BranchSidebar>
-        )}
-      </QueryWithCover>
-      <UpgradeContext.Provider value={drop}>
-        <Upgrades />
-      </UpgradeContext.Provider>
+      <BranchSidebar style={{ width: "40em" }}>
+        <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : ("Всего " + payload.items.total + " предметов")} title="Доступно для обмена:">
+          <RaritySelector onSelect={setRarity} />
+        </BranchHeader>
+        <BranchContainer>
+          {(loading || !payload) ? (
+            <Loader />
+          ) : (
+            <InventoryContainer exept={[drop?.id || 0]} action={["Выбрать", setInventoryDrop]} drops={payload.items.data} />
+          )}
+        </BranchContainer>
+      </BranchSidebar>
+      <Upgrades drop={drop} />
     </Branch>
   )
 }
 
-function Upgrades() {
+function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const dispatch = useDispatch()
-
-  const drop = useContext(UpgradeContext)
 
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
 
   const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
-
-  // const upToPercent = payload?.items?.data?.filter(item => UpgradeChanceFormula(drop?.item?.price || 0, item.price)).map(item => item.id) || []
 
   function setUpgradeWeapon(weapon: WeaponProps) {
     setWeapon(weapon.item)
@@ -82,7 +86,6 @@ function Upgrades() {
   useEffect(() => {
     if (!drop) return
     const { price } = drop.item
-    // const chance = UpgradeChanceFormula(price, price * 1.3)
 
     setFilters(filters => ({
       ...filters,

@@ -96,7 +96,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
             <div className="weapon-image__triangle">
               <TriangleSVG />
             </div>
-            <img src={getWeaponImage(item.id)} alt="weapon image" className="weapon-image__image" />
+            <img src={getWeaponImage(item.id)} alt="weapon" className="weapon-image__image" />
             <a className="ghost" rel="noreferrer noopener" href="https://standoffmarket.ru/" />
           </div>
           {this.renderBottom()}
