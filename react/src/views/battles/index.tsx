@@ -188,7 +188,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
           <td align="center">
             <span style={{ width: "15em" }}>{battleCase.battles_count}</span>
           </td>
-          <td align="center">{battleCase.price}</td>
+          <td align="center">{battleCase.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
               <Button color="green" onClick={() => JoinBattle(battleCase.id)}>Войти</Button>
