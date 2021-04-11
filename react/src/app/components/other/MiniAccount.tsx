@@ -26,6 +26,7 @@ function MiniAccount(user: User) {
         <span className="mini-account__text">{user.balance.toPrice()}</span>
       </div>
       <Button
+        style={{ width: "24ch", justifyContent: "center" }}
         modify="left-coll"
         color={modes.demo ? "orange" : "yellow"}
         padding="1.25em"
