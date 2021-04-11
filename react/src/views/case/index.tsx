@@ -28,7 +28,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
       {({ payload }) => (
         <CaseContext.Provider value={{ setPageArticle }}>
           {pageArticle && (
-            <Article title={casePageTranslation.title} type="center">
+            <Article title={casePageTranslation.title} type="center" prefix="case-page-article">
               {casePageTranslation.desc}
             </Article>
           )}
