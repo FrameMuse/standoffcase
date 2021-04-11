@@ -17,7 +17,7 @@ export default function BonusLevel() {
   const [display, setDisplay] = useState(true)
   const modifiers: string[] = []
 
-  if (display) {
+  if (!display) {
     modifiers.push("active")
   }
 
