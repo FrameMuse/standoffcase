@@ -10,6 +10,7 @@ import Button from "../../app/components/UI/Button";
 import { getBonusImage } from "../../resources/utils";
 import { QuestionMark } from "./index";
 import Hint from "../../app/components/UI/Hint";
+import useTranslation from "resources/hooks/useTranslation";
 
 interface DetailBonusBoxProps {
   id: number
@@ -39,7 +40,7 @@ function DetailBonusBox(props: DetailBonusBoxProps) {
               <QuestionMark />
             </div>
             <Hint y="2em">
-              <BonusTerms />
+              <BonusTerms id={props.id} />
             </Hint>
           </div>
         </div>
@@ -48,21 +49,13 @@ function DetailBonusBox(props: DetailBonusBoxProps) {
   );
 }
 
-function BonusTerms() {
+function BonusTerms({ id }: { id: number }) {
+  const bonus = useTranslation(trans => trans.bonuses[id] || {})
   return (
     <div className="detail-bonus-terms__list">
-      <li className="detail-bonus-terms__term">
-        Дроп доступен
-        при минимальном
-        пополнении
-        на 250₽
-      </li>
-      <li className="detail-bonus-terms__term">Мин. цена 50₽</li>
-      <li className="detail-bonus-terms__term">
-        Дроп можно
-        использовать
-        в апгрейдах
-      </li>
+      {bonus.hints?.map((hint, index) => (
+        <li className="detail-bonus-terms__term" key={"hint_" + index}>{hint}</li>
+      ))}
     </div>
   )
 }
