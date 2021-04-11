@@ -39,6 +39,17 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   static contextType = WheelContext
   context!: React.ContextType<typeof WheelContext>
 
+  get items() {
+    return this.context?.payload?.wheel || []
+  }
+
+  get indexOfWinBonus() {
+    if (!this.state.winBonusId) {
+      throw new Error("winBonusId is null")
+    }
+    return this.items.indexOf(this.state.winBonusId)
+  }
+
   render() {
     const { status } = this.state
 
@@ -96,10 +107,9 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
     )
   }
   renderBonuses() {
-    const bonuses = this.context?.payload || []
     return (
       <div className="wheel-bonuses">
-        {bonuses.map((bonusId, index) => (
+        {this.items.map((bonusId, index) => (
           <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
         ))}
       </div>
@@ -155,17 +165,6 @@ class WheelPage extends WheelTemplate {
 
   componentDidUpdate() {
     this.context?.state.setStatus(this.state.status)
-  }
-
-  get items() {
-    return this.context?.payload || []
-  }
-
-  get indexOfWinBonus() {
-    if (!this.state.winBonusId) {
-      throw new Error("winBonusId is null")
-    }
-    return this.items.indexOf(this.state.winBonusId)
   }
 
   setStatus(status: WheelPageStatus) {

@@ -5,6 +5,7 @@
 
 import { Action } from "react-fetching-library";
 import { NewsboardElementProps } from "views/header/Newsboard";
+import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
 import { Person, User } from "../../resources/interfaces/user";
@@ -123,7 +124,7 @@ export const fetchBattleJoin = (case_id: number) => ({
 
 // Wheel
 
-export const fetchWheelItems: Action<number[]> = {
+export const fetchWheelItems: Action<WheelRequest> = {
   method: "GET",
   endpoint: "/wheel/items",
 }

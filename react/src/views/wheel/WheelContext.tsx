@@ -5,9 +5,10 @@
 
 import { createContext, Dispatch, SetStateAction } from "react";
 import { QueryResponse } from "react-fetching-library";
+import { WheelRequest } from ".";
 import { WheelPageStatus } from "./WheelPage";
 
 export const WheelContext = createContext<{
   loading: boolean;
   reload: Function;
-} & Required<QueryResponse<number[]>> & { state: { status: WheelPageStatus, setStatus: Dispatch<SetStateAction<WheelPageStatus>> } } | null>(null);
+} & Required<QueryResponse<WheelRequest>> & { state: { status: WheelPageStatus, setStatus: Dispatch<SetStateAction<WheelPageStatus>> } } | null>(null);

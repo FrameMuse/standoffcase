@@ -22,13 +22,18 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
 
+export interface WheelRequest {
+  list: number[]
+  wheel: number[]
+}
+
 export default () => {
   useTranslation()
   const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">
       <Header />
-      <QueryWithCover action={fetchWheelItems}>
+      <QueryWithCover requireAuth action={fetchWheelItems}>
         {payload => (
           <WheelContext.Provider value={{ ...payload, state: { status, setStatus } }}>
             <WheelPage />
@@ -45,12 +50,13 @@ function Header() {
   const user = useSelector(state => state.user)
   return (
     <div className="wheel-page__header">
-      <Article prefix="wheel-page-article" title="Колесо фортуны">
+      <Article prefix="wheel-page-article" title="Барабан бонусов">
         <em>
-          Крути колесо фортуны бесплатно 1 раз в 5 дней или вводи
-            <br />
-            секретный код для открытия
-          </em>
+          Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
+          <br />
+          секретный код для открытия, каждое новое открытие
+генерирует 6 случайных бонусов!
+        </em>
       </Article>
       <div className="wheel-open-counter">
         <span className="wheel-open-counter__icon icon" />
@@ -97,7 +103,7 @@ function ExtraSection() {
       <div className="wheel-last-bonus">
         <div className="wheel-last-bonus__title">Последний бонус</div>
         <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} count={3} onClick={() => { }} />
+          <DetailBonusBox id={10} onClick={() => { }} />
         </div>
       </div>
     </div>
