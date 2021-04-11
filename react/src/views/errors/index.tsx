@@ -21,7 +21,8 @@ const weaponDrop: WeaponDropProps = {
   status: 0,
   item: {
     id: 11,
-    name: "asd", price: 2, subname: "asd", class_name: "uncommon"
+    name: "asd", price: 2, subname: "asd", class_name: "uncommon",
+    StatTrack: 1
   }
 }
 

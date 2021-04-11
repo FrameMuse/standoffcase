@@ -109,7 +109,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
       <div className="weapon__bottom">
         <div className="weapon__label">
           <span className="weapon__name">{item.name}</span>
-          <TextOverflow className="weapon-subname">{item.subname}</TextOverflow>
+          <TextOverflow className="weapon-subname">{(Boolean(item.StatTrack) ? "StatTrack - " : "") + item.subname}</TextOverflow>
         </div>
         <div className="weapon__rarity">
           {this.renderTriangles()}

@@ -16,6 +16,7 @@ export interface WeaponItemProps {
   name: string
   price: number
   subname: string
+  StatTrack: number // Boolean
   class_name: WeaponRarity
 }
 
