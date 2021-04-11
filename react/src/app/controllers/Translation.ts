@@ -10,7 +10,7 @@ import { ValueOf } from "../../resources/interfaces/Object"
 /**
  * Loop in object deeply and make it accessible with variables of types: string | number
  */
- type P<O extends string | number | object | undefined> = {
+type P<O extends string | number | object | undefined> = {
   [K in keyof O]: O[K] extends object ? P<O[K]> & { [x in string | number]: ValueOf<O[K]> } : O[K]
 }
 

@@ -272,7 +272,7 @@ class CasePage extends CaseModel {
             )}
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.run(true)}>Открыть быстро [F]</ButtonTool>
           </div>
-          {!Case.limit && (
+          {Boolean(Case.price) && (
             <div className="case-page__multiple">
               <em>Сколько открываем?</em>
               <SelectorPoints

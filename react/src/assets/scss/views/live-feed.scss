@@ -108,7 +108,7 @@ $transition: 600ms ease opacity;
     transition: $transition;
   }
 
-  &:hover:not(:active) {
+  &:hover {
     .live-feed-hover__show {
       opacity: 1;
       transition: $transition;
