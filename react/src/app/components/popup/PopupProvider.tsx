@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { createContext, memo, PureComponent } from "react"
+import { createContext, CSSProperties, memo, PureComponent } from "react"
 import usePopupContext from "../../../resources/hooks/usePopupContext"
 import { classAssign, classWithModifiers, getlast } from "../../../resources/utils"
 import Popup, { PopupQueue } from "../../controllers/Popup"
@@ -69,9 +69,9 @@ function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width
 
 export const PopupDefaultLayout = memo(PopupDefaultLayoutExp)
 
-export function PopupText({ children }: { children: any }) {
+export function PopupText({ children, style }: { children: any; style?: CSSProperties }) {
   return (
-    <p className="popup-content__text">
+    <p className="popup-content__text" style={style}>
       {children}
     </p>
   )
