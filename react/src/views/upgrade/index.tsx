@@ -14,6 +14,7 @@ import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import { useState } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import AuthRequired from "app/components/UI/AuthRequired"
+import FrequentQuestions from "views/support/FrequentQuestions"
 
 export default (props: ViewProps) => {
   return (
@@ -33,6 +34,7 @@ export default (props: ViewProps) => {
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
       </Features>
+      <FrequentQuestions defaultQuestion="upgrades" />
     </>
   )
 }

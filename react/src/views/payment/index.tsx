@@ -4,6 +4,7 @@
 */
 
 // STAFF
+import FrequentQuestions from "views/support/FrequentQuestions"
 import { Article } from "../../app/components/formatting/article"
 import useTranslation from "../../resources/hooks/useTranslation"
 import Payment from "./Payment"
@@ -17,6 +18,7 @@ export default () => {
         предмет исходя из стоимости вашего контракта
       </Article>
       <Payment />
+      <FrequentQuestions defaultQuestion="topUp" />
     </>
   )
 }

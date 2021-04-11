@@ -11,9 +11,10 @@ import { classWithModifiers } from "../../../resources/utils";
 import { RegularObject } from "../../../resources/interfaces/Object";
 
 interface SwitchContentProps {
-  menu: string
+  menu: string | string[]
   type?: "dependent" | "custom-content"
   style?: string
+  defaultValue?: string
   children: ReactElement<SwitchContentRouteProps>[]
 }
 
@@ -23,13 +24,12 @@ interface SwitchContentRouteProps {
   children: any
 }
 
-export default function SwitchContent({ menu, type, style, children }: SwitchContentProps) {
-  const [items, setItems] = useState(menu.split(", "))
-  const [choice, Choose] = useState(items[0])
+export default function SwitchContent({ menu: rawMenu, type, style, defaultValue, children }: SwitchContentProps) {
+  const menu = typeof rawMenu === "string" ? rawMenu.split(", ") : rawMenu
+  const [items, setItems] = useState(menu)
+  const [choice, Choose] = useState(defaultValue || items[0])
 
-  useEffect(() => {
-    setItems(menu.split(", "))
-  }, [menu])
+  useEffect(() => setItems(menu), [menu])
 
   return (
     <div className={classWithModifiers("switch-content", [type])}>

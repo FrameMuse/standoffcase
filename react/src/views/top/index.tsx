@@ -11,10 +11,11 @@ import { Article } from "../../app/components/formatting/article"
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent"
 import { TotalTop } from "./TotalTop"
 import { DailyTop } from "./DailyTop"
+import FrequentQuestions from "views/support/FrequentQuestions"
 
 export default (props: ViewProps) => {
   return (
-    <main>
+    <>
       <Article title="Топ пользователей">
         Отдаёте <em>3 или более</em> предметов - получаете рандомный
         <br />
@@ -30,6 +31,7 @@ export default (props: ViewProps) => {
           </SwitchContentRoute>
         </SwitchContent>
       </div>
-    </main>
+      <FrequentQuestions defaultQuestion="top" />
+    </>
   )
 }

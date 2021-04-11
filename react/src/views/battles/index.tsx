@@ -22,6 +22,7 @@ import SelectorPoints from "app/components/UI/SelectorPoints"
 import { PriceRange } from "app/helpers/PriceRange"
 import { useState } from "react"
 import Input from "app/components/UI/Input"
+import FrequentQuestions from "views/support/FrequentQuestions"
 
 export default () => {
   const [search, setSearch] = useState("")
@@ -125,6 +126,7 @@ export default () => {
           </div>
         )}
       </QueryWithCover>
+      <FrequentQuestions defaultQuestion="battles" />
     </>
   )
 }

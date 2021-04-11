@@ -8,12 +8,12 @@ import "../../assets/scss/views/support.scss"
 // STAFF
 import { Article } from '../../app/components/formatting/article'
 import { FAQ, FAQClause } from '../../app/components/other/FAQ'
-import SwitchContent, { SwitchContentRoute } from '../../app/components/other/SwitchContent'
 import { ViewProps } from '../../resources/interfaces/router'
 import Tickets, { TicketProps } from './Tickets'
 import SupportForm from './SupportForm'
 import { useState } from "react"
 import AuthRequired from "app/components/UI/AuthRequired"
+import FrequentQuestions from "./FrequentQuestions"
 
 export default (props: ViewProps) => {
   return (
@@ -46,31 +46,7 @@ export default (props: ViewProps) => {
           </AuthRequired>
         </div>
       </div>
-      <div className="support__other">
-        <div className="support-article">
-          <h2 className="support-article__title">Остальные вопросы</h2>
-          <p className="support-article__text">
-            Ответы на все оставшиеся вопросы по работе сайта. Для удобства <br />
-            ответы разбиты по категориям
-          </p>
-        </div>
-        <SwitchContent type="dependent" menu="Кейсы, Контракты, Топ, Сражения, Сезонный пропуск, Вывод, Пополнение">
-          <SwitchContentRoute path="Кейсы">
-            <FAQ>
-              <FAQClause summary="В течении какого времени ко мне придет выигрыш голдой?">
-                anal
-              </FAQClause>
-              <FAQClause summary="У Вас можно выбить хорошие скины?">
-                Нет, ведь если бы на нашем сайте нельзя было выбить хорошие скины, то на нем бы не открывало кейсов столько людей. <br />
-                У нас нет каких-либо определенных систем на выигрыш и все построено на шансах. К примеру если Вы пополните свой счет <br />
-                всего на 100 руб, то сможете уйти с сайта как с самым дорогим скином в игре, так и полностью проиграть свои деньги. <br />
-                Тут все зависит только от Вашей неудачи!
-              </FAQClause>
-            </FAQ>
-          </SwitchContentRoute>
-          <SwitchContentRoute path="Контракты">2</SwitchContentRoute>
-        </SwitchContent>
-      </div>
+      <FrequentQuestions defaultQuestion="upgrades" />
     </div>
   )
 }

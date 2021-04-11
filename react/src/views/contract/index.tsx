@@ -8,6 +8,7 @@ import Features from "../../app/components/formatting/features"
 import Contract from "./contract"
 // SVG
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
+import FrequentQuestions from "views/support/FrequentQuestions"
 
 export default () => {
   return (
@@ -23,6 +24,7 @@ export default () => {
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
       </Features>
+      <FrequentQuestions defaultQuestion="contracts" />
     </>
   )
 }

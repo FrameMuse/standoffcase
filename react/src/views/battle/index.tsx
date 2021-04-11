@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import FrequentQuestions from "views/support/FrequentQuestions"
 import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import BonusLevel from "../../app/components/other/BonusLevel"
@@ -23,26 +24,29 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
   }
 
   return (
-    <QueryWithCover requireAuth action={fetchBattleInfo(state.battle_id)}>
-      {function ({ payload }) {
-        const caseTranslation = (cases as RegularObject)[payload.battle.case.id]
-        return (
-          <div className="battle">
-            <Article type="center" title="Сражение">
-              {caseTranslation?.title || "Unknown"}
-            </Article>
-            <Battle {...payload} />
-            <BonusLevel />
-            <div className="battle-inventory">
-              <Article type="center" title="Ты можешь получить" />
-              <div className="case-inventory__container">
-                {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
-                <WeaponList items={payload.items} />
+    <>
+      <QueryWithCover requireAuth action={fetchBattleInfo(state.battle_id)}>
+        {function ({ payload }) {
+          const caseTranslation = (cases as RegularObject)[payload.battle.case.id]
+          return (
+            <div className="battle">
+              <Article type="center" title="Сражение">
+                {caseTranslation?.title || "Unknown"}
+              </Article>
+              <Battle {...payload} />
+              <BonusLevel />
+              <div className="battle-inventory">
+                <Article type="center" title="Ты можешь получить" />
+                <div className="case-inventory__container">
+                  {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
+                  <WeaponList items={payload.items} />
+                </div>
               </div>
             </div>
-          </div>
-        )
-      }}
-    </QueryWithCover>
+          )
+        }}
+      </QueryWithCover>
+      <FrequentQuestions defaultQuestion="battles" />
+    </>
   )
 }

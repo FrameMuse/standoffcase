@@ -15,6 +15,7 @@ import QueryWithCover from "../../app/components/other/QueryWithCover";
 import { useState } from "react";
 import CaseContext from "./CaseContext";
 import { classWithModifiers } from "../../resources/utils";
+import FrequentQuestions from "views/support/FrequentQuestions";
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
@@ -46,6 +47,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
           )}
           <CasePage {...payload} />
           <Inventory items={payload.items} />
+          <FrequentQuestions defaultQuestion="cases" />
         </CaseContext.Provider>
       )}
     </QueryWithCover>

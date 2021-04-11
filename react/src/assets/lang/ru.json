@@ -505,5 +505,156 @@
     "upgrades": "Апгрейдов",
     "users": "Пользователей",
     "online": "Онлайн"
+  },
+  "frequentQuestions": {
+    "article": {
+      "title": "Часто задаваемые вопросы",
+      "desc": "Ответы на все оставшиеся вопросы по работе сайта. Для удобства \n ответы разбиты по категориям"
+    },
+    "pages": {
+      "cases": {
+        "title": "Кейсы",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "battles": {
+        "title": "Сражения",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "upgrades": {
+        "title": "Апгрейды",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "bonuses": {
+        "title": "Бонусы",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "contracts": {
+        "title": "Контракты",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "top": {
+        "title": "Топ",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "battlePass": {
+        "title": "Сезонный пропуск",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "withdraw": {
+        "title": "Вывод",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "topUp": {
+        "title": "Пополнение",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "support": {
+        "title": "Поддрежка",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "other": {
+        "title": "Другое",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      }
+    }
   }
 }
