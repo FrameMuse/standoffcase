@@ -23,6 +23,7 @@ import Error from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/UI/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
+import Hint from "app/components/UI/Hint"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -191,6 +192,11 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
             <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onInput={e => this.rangeInput(e)} />
+            {!Boolean(wprice) && (
+              <Hint y="1.5em">
+                <p>Для начала выберите скин, который хотите получить</p>
+              </Hint>
+            )}
           </div>
         </div>
       )
@@ -250,7 +256,7 @@ function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { tit
         </div>
         <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>
       </div>
-      {error && <p className="upgrade-weapon__text">{error}</p>}
+      <p className="upgrade-weapon__text">{error}</p>
     </div>
   )
 }
