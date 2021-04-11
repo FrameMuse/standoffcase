@@ -15,8 +15,6 @@
 }
 
 .weapon {
-  --rariry-color: #{color(Blue-3)};
-
   display: grid;
   background: #111519 url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 0.5em;
@@ -172,13 +170,14 @@ button.weapon-icon {
 .weapon-image {
   display: grid;
   place-items: center;
-  height: 5em;
+  color: #3b4b5c;
+  @include Rarity;
 }
 
 .weapon-image__triangle {
   --icon-size: 100%;
   width: 35%;
-  color: var(--rariry-color);
+  color: inherit;
   filter: drop-shadow(0 4px 8px);
 }
 
@@ -187,6 +186,12 @@ button.weapon-icon {
 
   max-width: 100%;
   max-height: 100%;
+
+  transition: 200ms filter;
+
+  &--disabled {
+    @include DarkFilter;
+  }
 }
 
 // Bottom

@@ -8,7 +8,11 @@ import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
 
 export function getWeaponImage(id: number) {
-    return "/assets/images/weapon/" + id + ".png"
+    if (id > 0) {
+        return "/assets/images/weapon/" + id + ".png"
+    }
+
+    return "/assets/images/weapon.png"
 }
 
 export function getBonusImage(id: number) {

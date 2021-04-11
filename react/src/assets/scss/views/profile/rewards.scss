@@ -43,7 +43,9 @@ $rewardIndent: 5em;
 }
 
 .rewards__inner {
-  @include display(flex, content, baseline, space-between);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   width: 100%;
   margin: 0 $rewardIndent;
 }
@@ -57,7 +59,7 @@ $rewardIndent: 5em;
 }
 
 .rewards__image {
-  height: 5em;
+  width: 5em;
 }
 
 .rewards__value {

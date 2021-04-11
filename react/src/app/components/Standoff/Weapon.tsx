@@ -9,9 +9,10 @@ import '../../../assets/scss/components/weapon.scss'
 import Button from '../UI/Button'
 import { memo, PureComponent } from 'react'
 import { WeaponDropProps } from '../../../resources/interfaces/weapon'
-import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
+import { classWithModifiers } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
 import TextOverflow from '../formatting/TextOverflow'
+import WeaponImage from './WeaponImage'
 
 // const SVGTriangle = memo(TriangleSVG)
 
@@ -92,13 +93,9 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
       <div className={classWithModifiers("weapon", this.modifiers)}>
         <div className="weapon__layout">
           {this.renderTop()}
-          <div className="weapon-image">
-            <div className="weapon-image__triangle">
-              <TriangleSVG />
-            </div>
-            <img src={getWeaponImage(item.id)} alt="weapon" className="weapon-image__image" />
+          <WeaponImage {...this.props.item}>
             <a className="ghost" rel="noreferrer noopener" href="https://standoffmarket.ru/" />
-          </div>
+          </WeaponImage>
           {this.renderBottom()}
         </div>
       </div>

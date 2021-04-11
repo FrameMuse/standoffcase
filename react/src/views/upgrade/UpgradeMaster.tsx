@@ -5,7 +5,7 @@
 
 import { PureComponent, SyntheticEvent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import { classWithModifiers } from "../../resources/utils"
+import { classAssign, classWithModifiers, getWeaponImage } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
@@ -22,6 +22,7 @@ import Button from "../../app/components/UI/Button"
 import Error from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/UI/AuthRequired"
+import WeaponImage from "app/components/Standoff/WeaponImage"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -239,16 +240,14 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 }
 
 function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { title: string, weapon?: WeaponItemProps, error: string | null; filler?: string }) {
-  const image = "/assets/images/weapon/" + weapon?.id + ".png"
   return (
     <div className="upgrade-weapon">
       <div className="upgrade-weapon__title">{title} {weapon?.price?.toPrice()}</div>
       <div className="upgrade-weapon__container">
         <img src={PNGPodium} alt="upgrade podium" className="upgrade-weapon__podium" />
-        <div className={classWithModifiers("upgrade-weapon__rarity", [weapon?.class_name?.toLowerCase()])}>
-          <TriangleSVG />
+        <div className="upgrade-weapon__image">
+          <WeaponImage {...weapon} disabled={!Boolean(weapon)} />
         </div>
-        <img src={weapon?.id ? image : "/assets/images/weapon.png"} alt="upgrade weapon to give" className={classWithModifiers("upgrade-weapon__image", [weapon?.name && "filled"])} />
         <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>
       </div>
       {error && <p className="upgrade-weapon__text">{error}</p>}
