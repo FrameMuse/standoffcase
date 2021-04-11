@@ -18,6 +18,8 @@ import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import SelectorList from "../../UI/SelectorList";
 import Standoff from "../../../controllers/Standoff";
+import QueryWithCover from "app/components/other/QueryWithCover";
+import { PopupDefaultLayout } from "../PopupProvider";
 
 export class Skin {
   item: WeaponItemProps
@@ -37,7 +39,6 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   const { Resolve } = usePopupContext()
   const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
   const [skin, setSkin] = useState<Skin>()
-  const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
 
   function submit() {
     Standoff
@@ -48,9 +49,16 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
       })
   }
 
-  if (error) {
-    return <Error text="An error occured" />
+  if (props.weaponDrop.item.price < 20005) {
+    return (
+      <PopupDefaultLayout title="Ошибка" desc={<em>Вывод доступен от 25 голды</em>}>
+        <br />
+        <br />
+        <Button color="green" onClick={Resolve}>Понял</Button>
+      </PopupDefaultLayout>
+    )
   }
+
   return (
     <div className="withdraw">
       <div className="withdraw__inner">
@@ -75,12 +83,14 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
           <div className="withdraw__section">
             <div className="withdraw-selector">
               <div className="withdraw-selector__title">Выбрать любой скин</div>
-              <div className="withdraw-selector__selector">
-                {loading && <Skeleton width="25em" height="2em" />}
-                {!loading && skins && (
-                  <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
+              <QueryWithCover action={fetchWithdrawItems}>
+                {({ payload: skins }) => (
+                  <div className="withdraw-selector__selector">
+                    <Skeleton width="25em" height="2em" />
+                    <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
+                  </div>
                 )}
-              </div>
+              </QueryWithCover>
             </div>
           </div>
           <div className="withdraw__section">
