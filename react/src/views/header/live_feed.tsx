@@ -72,7 +72,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <time className="live-feed-element__timeago" dateTime={props.created_at}>
             <TimeAgo
-              datetime={props.created_at}
+              datetime={(new Date(props.created_at)).getTime() - 1000}
               locale={translation.langCode}
             />
           </time>
