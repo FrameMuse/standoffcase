@@ -16,7 +16,7 @@ export default function AuthRequired(props: { children: any; onlyButton?: boolea
 
   if (props.onlyButton) {
     return (
-      <Button color="orange" onClick={() => alert("auth")}>Авторизоваться</Button>
+      <Button color="yellow" onClick={() => alert("auth")}>Авторизоваться</Button>
     )
   }
 
@@ -24,7 +24,7 @@ export default function AuthRequired(props: { children: any; onlyButton?: boolea
     <div className="error">
       <div className="error__title">Недоступно!</div>
       <p className="error__desc">Секция недоступна, потому Вы не авторизованы.</p>
-      <Button color="orange" onClick={() => alert("auth")}>Авторизоваться</Button>
+      <Button color="yellow" onClick={() => alert("auth")}>Авторизоваться</Button>
     </div>
   )
 }

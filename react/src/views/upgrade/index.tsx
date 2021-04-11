@@ -13,6 +13,7 @@ import UpgradeMaster from "./UpgradeMaster"
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import { useState } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
+import AuthRequired from "app/components/UI/AuthRequired"
 
 export default (props: ViewProps) => {
   return (
@@ -22,8 +23,10 @@ export default (props: ViewProps) => {
         <br />
         предмет исходя из стоимости вашего контракта
       </Article>
-      <UpgradeMaster />
-      <Inventory />
+      <AuthRequired>
+        <UpgradeMaster />
+        <Inventory />
+      </AuthRequired>
       <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />
         <Features.Feature title="Положите любые предметы в контракт" icon={<SVGIcon />} />
