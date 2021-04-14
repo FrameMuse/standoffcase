@@ -49,7 +49,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
       })
   }
 
-  if (props.weaponDrop.item.price < 20005) {
+  if (props.weaponDrop.item.price < 25) {
     return (
       <PopupDefaultLayout title="Ошибка" desc={<em>Вывод доступен от 25 голды</em>}>
         <br />
