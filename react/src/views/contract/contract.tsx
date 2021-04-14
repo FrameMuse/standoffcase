@@ -53,7 +53,7 @@ function useSlots() {
 }
 
 export default function Contract() {
-  useTranslation()
+  const contract = useTranslation(trans => trans.views.contract)
   const user = useSelector(state => state.user)
   const [status, setStatus] = useState<"waiting" | "running" | "finished">("waiting")
   const [drop, setDrop] = useState<CreateContractRequest | null>(null)
@@ -101,20 +101,20 @@ export default function Contract() {
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
-        <BranchHeader type="small" reverse title={(loading || !payload) ? <Skeleton width="10em" /> : (payload.items.total + " предметов")} desc="Доступно для обмена:">
+        <BranchHeader type="small" reverse title={(loading || !payload) ? <Skeleton width="10em" /> : (payload.items.total + " " + contract.sidebardesc)} desc={contract.sidebarTitle}>
           <RaritySelector onSelect={setRarity} />
         </BranchHeader>
         <BranchContainer>
           {(loading || !payload) ? (
             <Loader />
           ) : (
-            <InventoryContainer action={["Добавить", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
+            <InventoryContainer action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
           )}
         </BranchContainer>
       </BranchSidebar>
       <If state={status === "waiting"}>
         <BranchSection>
-          <BranchHeader type="small" reverse title={<>{slots.length} предметов, <em>{DropPrice.toPrice()}</em></>} desc="Выбрано для обмена:" />
+          <BranchHeader type="small" reverse title={<>{slots.length} {contract.slotsDesc}, <em>{DropPrice.toPrice()}</em></>} desc={contract.slotsTitle} />
           <BranchContainer>
             <div className="contract-slots">
               {[...slots, ...Array(8 - slots.length)].map((slot: WeaponDropProps | null, index) => (
@@ -122,7 +122,7 @@ export default function Contract() {
                   <If state={!slot}>
                     <div className="contract-slots__number" key={"contract_slot_" + index}>{index + 1}</div>
                   </If>
-                  {slot && <Weapon {...slot} action={["Удалить", () => remove(slot)]} />}
+                  {slot && <Weapon {...slot} action={[contract.buttons?.remove || "", () => remove(slot)]} />}
                 </div>
               ))}
             </div>
@@ -130,25 +130,16 @@ export default function Contract() {
           <BranchContainer>
             <div className="contract-create">
               <p className="contract-create__text">
-                Вы можете получить предмет от <em>{(DropPrice / 4).toPrice()}</em> до <em>{(DropPrice * 4).toPrice()}</em>
+                {contract.create?.text1} <em>{(DropPrice / 4).toPrice()}</em> {contract.create?.text2} <em>{(DropPrice * 4).toPrice()}</em>
               </p>
-              <Button onClick={createContract} disabled={slots.length < 3} color={slots.length < 3 ? "red" : "yellow"}>{slots.length < 3 ? "Добавьте " + (3 - slots.length) + " предмета" : "Создать контракт"}</Button>
+              <Button onClick={createContract} disabled={slots.length < 3} color={slots.length < 3 ? "red" : "yellow"}>{slots.length < 3 ? (contract.create?.button?.error + " - " + (3 - slots.length)) : contract.create?.button?.default}</Button>
             </div>
           </BranchContainer>
         </BranchSection>
       </If>
       <If state={status === "finished"}>
         <BranchSection>
-          <div className={classWithModifiers("contract-drop case-final-drop", [drop?.item?.class_name?.toLowerCase()])}>
-            {drop && <FinalDrop hidden={false} weapon={drop.item} />}
-            <Button className="contract-drop__button" onClick={() => sellDrop()}>Продать</Button>
-          </div>
-          <div className="contract-bottom">
-            <div></div>
-            <div className="contract-bottom__buttons">
-              <Button onClick={() => setStatus("waiting")}>Создать новый контракт</Button>
-            </div>
-          </div>
+
         </BranchSection>
       </If>
     </Branch>

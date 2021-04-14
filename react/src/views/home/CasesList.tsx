@@ -9,9 +9,10 @@ import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/cas
 import CasePreview from "./CasePreview";
 
 export default function CasesList(props: CasesListProps) {
-  const { themes, cases } = useTranslation()
   const { fromToRange, search } = useSelector(state => state.filters)
-  const themeTranslation = themes[props.theme]
+
+  const cases = useTranslation(trans => trans.cases)
+  const themeTranslation = useTranslation(trans => trans.themes[props.theme])
 
   /**
    * 
@@ -35,7 +36,7 @@ export default function CasesList(props: CasesListProps) {
   }
 
   function caseNameSearch(caseProps: CasePreviewProps): boolean {
-    const caseTitle = cases[caseProps.id]["title"].toLowerCase()
+    const caseTitle = cases[caseProps.id]?.["title"]?.toLowerCase() || [""]
 
     for (const letter of search.toLowerCase()) {
       if (!caseTitle.includes(letter)) {

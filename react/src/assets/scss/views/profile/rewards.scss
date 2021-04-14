@@ -59,7 +59,13 @@ $rewardIndent: 5em;
 }
 
 .rewards__image {
-  width: 5em;
+  $size: 5em;
+  height: $size;
+
+  &--byWidth {
+    width: $size;
+    height: auto;
+  }
 }
 
 .rewards__value {

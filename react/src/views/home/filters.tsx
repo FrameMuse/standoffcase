@@ -18,7 +18,7 @@ import SelectorPoints from '../../app/components/UI/SelectorPoints'
 function Filters() {
   const dispatch = useDispatch()
   const filters = useSelector(state => state.filters)
-  const { views } = useTranslation()
+  const views = useTranslation(trans => trans.views)
   return (
     <div className="filters">
       <div className="filters__inner">
@@ -27,7 +27,7 @@ function Filters() {
           className="filters__filter"
           value={filters.search}
           onChange={event => dispatch(setFilter("search", event.target.value))}
-          placeholder={views.home.filters.search} />
+          placeholder={views.home?.filters?.search} />
         <SelectorPoints
           nulish
           className="filters__filter"

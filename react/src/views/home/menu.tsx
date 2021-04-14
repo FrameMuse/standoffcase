@@ -19,7 +19,7 @@ interface MenuProps {
 export default function Menu({ themes }: MenuProps) {
   const dispatch = useDispatch()
   const filters = useSelector(state => state.filters)
-  const { themes: themesTranslation } = useTranslation()
+  const themesTranslation = useTranslation(trans => trans.themes)
 
   return (
     <div className="home-menu">
@@ -33,7 +33,7 @@ export default function Menu({ themes }: MenuProps) {
 
           return (
             <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", modifiers)} onClick={() => dispatch(setMenuChoice(topic))}>
-              <span className="home-menu__text">{themesTranslation[topic].title}</span>
+              <span className="home-menu__text">{themesTranslation[topic]?.title}</span>
             </div>
           )
         })}

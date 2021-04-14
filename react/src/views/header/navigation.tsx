@@ -12,19 +12,19 @@ import Icon from '../../app/components/UI/Icon'
 import '../../assets/scss/views/navigation.scss'
 
 function Navigation() {
-  const translation = useTranslation()
+  const navigation = useTranslation(trans => trans.header.topbar.navigation)
   return (
     <nav className="navigation">
       <div className="navigation__inner">
-        <NavLink to="/" exact>{translation.navigation.home}</NavLink>
-        <NavLink to="/contract">{translation.navigation.contract}</NavLink>
-        <NavLink to="/upgrade">{translation.navigation.upgrade}</NavLink>
-        <NavLink to="/bonuses">{translation.navigation.bonuses}</NavLink>
-        <NavLink to="/top">{translation.navigation.top}</NavLink>
-        <NavLink to="/battles" newby>{translation.navigation.battles}</NavLink>
-        <NavLink to="/support">{translation.navigation.support}</NavLink>
+        <NavLink to="/" exact>{navigation.home}</NavLink>
+        <NavLink to="/contract">{navigation.contract}</NavLink>
+        <NavLink to="/upgrade">{navigation.upgrade}</NavLink>
+        <NavLink to="/bonuses">{navigation.bonuses}</NavLink>
+        <NavLink to="/top">{navigation.top}</NavLink>
+        <NavLink to="/battles" newby>{navigation.battles}</NavLink>
+        <NavLink to="/support">{navigation.support}</NavLink>
         {process.env.NODE_ENV === "development" && <NavLink to="/errors" newby>ERRORS</NavLink>}
-        <NavLink to="/battle_pass">{translation.navigation.battle_pass}</NavLink>
+        <NavLink to="/battle_pass">{navigation.battle_pass}</NavLink>
       </div>
     </nav>
   )

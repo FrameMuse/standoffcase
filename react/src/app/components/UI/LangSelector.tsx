@@ -23,27 +23,22 @@ function LangSelector() {
   const langs = Translation.settings.langs as RegularObject
   const setLang = (lang: string) => dispatch(updateLang(lang))
 
+  const flagImagePath = "/assets/images/icons/" + (translation?.langCode)?.toLowerCase() + ".png"
+
   return (
     <div className="lang-selector" onClick={() => setShow(!show)}>
-      <img src={getFlag(translation.langCode)} alt={translation.langCode + " flag"} className="lang-selector__flag" />
+      <img src={flagImagePath} alt={translation.langCode + " flag"} className="lang-selector__flag" />
       <span className="lang-selector__current">{translation.langCode}</span>
       <div className={classWithModifiers("lang-selector__menu", [show ? "active" : null])}>
         {Object.keys(langs).map(lang => (
           <div className="lang-selector__option" onClick={() => setLang(lang)} key={"lang_" + lang}>
             <span className="lang-selector__lang">{langs[lang]}</span>
-            <img src={getFlag(lang)} alt={lang + " flag"} className="lang-selector__flag" />
+            <img src={flagImagePath} alt={lang + " flag"} className="lang-selector__flag" />
           </div>
         ))}
       </div>
     </div>
   )
-}
-
-function getFlag(name: string, ext = ".png") {
-  const path = "/assets/images/icons/"
-  const flag = path + name.toLowerCase() + ext
-
-  return flag
 }
 
 export default LangSelector

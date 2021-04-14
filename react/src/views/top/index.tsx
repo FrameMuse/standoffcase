@@ -12,21 +12,21 @@ import SwitchContent, { SwitchContentRoute } from "../../app/components/other/Sw
 import { TotalTop } from "./TotalTop"
 import { DailyTop } from "./DailyTop"
 import FrequentQuestions from "views/support/FrequentQuestions"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default (props: ViewProps) => {
+  const top = useTranslation(trans => trans.views.top)
   return (
     <>
-      <Article title="Топ пользователей">
-        Отдаёте <em>3 или более</em> предметов - получаете рандомный
-        <br />
-        предмет исходя из стоимости вашего контракта
+      <Article title={top.article?.title}>
+        {top.article?.desc?.[0]} <em>{top.article?.desc?.em}</em> - {top.article?.desc?.[1]}
       </Article>
       <div className="top">
-        <SwitchContent type="custom-content" style="separate" menu="Общий топ, Топ дня">
-          <SwitchContentRoute path="Общий топ">
+        <SwitchContent type="custom-content" style="separate" menu={[top.tops?.common || "", top.tops?.daily || ""]}>
+          <SwitchContentRoute path={top.tops?.common || ""}>
             <TotalTop />
           </SwitchContentRoute>
-          <SwitchContentRoute path="Топ дня">
+          <SwitchContentRoute path={top.tops?.daily || ""}>
             <DailyTop />
           </SwitchContentRoute>
         </SwitchContent>

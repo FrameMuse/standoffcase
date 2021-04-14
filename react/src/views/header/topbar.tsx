@@ -14,9 +14,11 @@ import { QuestionMark } from 'views/wheel'
 import Hint from 'app/components/UI/Hint'
 import { useDispatch } from 'react-redux'
 import { switchMode } from 'resources/reducers/modes'
+import useTranslation from 'resources/hooks/useTranslation'
 
 function Topbar() {
   const dispatch = useDispatch()
+  const topbar = useTranslation(trans => trans.header.topbar)
   return (
     <div className="topbar">
       <div className="topbar__section">
@@ -24,11 +26,11 @@ function Topbar() {
         <LangSelector />
         <div className="topbar-demo">
           <Tumbler type="1" onChange={state => dispatch(switchMode("demo", Boolean(state)))} />
-          <span className="topbar-demo__text">Демо-режим</span>
+          <span className="topbar-demo__text">{topbar.demo?.title}</span>
           <QuestionMark />
           <Hint y="4em" bottom>
             <p>
-              Ну чё не понятного, ДЕМО ЭТО
+              {topbar.demo?.desc}
             </p>
           </Hint>
         </div>

@@ -61,36 +61,36 @@ export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>
 }
 
 export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
-  const { caseStates } = useTranslation()
+  const caseStates = useTranslation(trans => trans.caseStates)
 
   function ConditionFragment() {
     switch (type) {
       case 1: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
-            <p className="case-state__text">{caseCondition.text}</p>
-            <Button>{caseCondition.button}</Button>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Button>{caseCondition?.button}</Button>
           </Fragment>
         )
       }
 
       case 2: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
-            <p className="case-state__text">{caseCondition.text}</p>
-            <Button>{caseCondition.button}</Button>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Button>{caseCondition?.button}</Button>
           </Fragment>
         )
       }
 
       case 3: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
             <CaseProgressBar values={[value, threshold]} />
-            <p className="case-state__text">{caseCondition.text}</p>
+            <p className="case-state__text">{caseCondition?.text}</p>
           </Fragment>
         )
       }

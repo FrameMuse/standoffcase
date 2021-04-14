@@ -39,7 +39,7 @@ class Translation {
     }
   }
 
-  public static get() {
+  public static get(): TranslationJSON {
     return Translation.ResolveAndSave(Translation.lang)
   }
 
@@ -56,6 +56,11 @@ class Translation {
 
     return Translation.cache.get(lang)
   }
+}
+
+export function Translate<Selected extends object = TranslationJSON>(selector: (trans: TranslationJSON) => Selected): Partial<Selected> {
+  const translation = Translation.get()
+  return selector(translation) || {}
 }
 
 export default Translation

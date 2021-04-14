@@ -17,8 +17,10 @@ import Statistics from "./Statistics"
 import Logo from "../../app/components/UI/Logo"
 import SocialNets from "./SocialNets"
 import { Link } from "react-router-dom"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function Footer() {
+  const footer = useTranslation(trans => trans.footer)
   return (
     <footer>
       <section>
@@ -34,12 +36,12 @@ export default function Footer() {
       </section>
       <section>
         <p className="footer__desc">
-          На нашем сайте вы можете открыть различные кейсы по игре Standoff 2 и самым выгодным ценам
+          {footer.desc}
         </p>
       </section>
       <section>
         <div className="footer-links">
-          <Link className="footer-links__link" to="/terms-contacts">Пользовательское соглашение и контакты</Link>
+          <Link className="footer-links__link" to="/terms-contacts">{footer.links?.termsContracts}</Link>
         </div>
         <div className="footer-logos">
           <img src={visaImage} alt="pay system logo" className="footer-logos__logo" />

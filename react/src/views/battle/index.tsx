@@ -16,7 +16,9 @@ import Battle from "./battle"
 
 export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
   const state: { battle_id: number } | undefined = location.state as any
-  const { cases } = useTranslation()
+
+  const battle = useTranslation(trans => trans.views.battle)
+  const cases = useTranslation(trans => trans.cases)
 
   if (!state) {
     history.replace("/battles", undefined)
@@ -27,16 +29,16 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
     <>
       <QueryWithCover requireAuth action={fetchBattleInfo(state.battle_id)}>
         {function ({ payload }) {
-          const caseTranslation = (cases as RegularObject)[payload.battle.case.id]
+          const caseTranslation = cases[payload.battle.case.id]
           return (
             <div className="battle">
-              <Article type="center" title="Сражение">
-                {caseTranslation?.title || "Unknown"}
+              <Article type="center" title={battle.article?.pageTitle}>
+                {caseTranslation?.title || "Not translated"}
               </Article>
               <Battle {...payload} />
               <BonusLevel />
               <div className="battle-inventory">
-                <Article type="center" title="Ты можешь получить" />
+                <Article type="center" title={battle.article?.inventoryTitle} />
                 <div className="case-inventory__container">
                   {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
                   <WeaponList items={payload.items} />

@@ -9,15 +9,17 @@ import "../../../assets/scss/components/mini-wheel.scss"
 import WheelImage from "../../../assets/images/mini-wheel.png"
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function MiniWheel() {
   const user = useSelector(state => state.user)
+  const miniWheel = useTranslation(trans => trans.popup.miniWheel)
   return (
     <div className="mini-wheel">
       <div className="mini-wheel__content">
         <div className="mini-wheel__shadow" />
         <span className="mini-wheel__count">{user.wheelCount || 0}</span>
-        <p className="mini-wheel__desc">Доступно вращений</p>
+        <p className="mini-wheel__desc">{miniWheel.desc}</p>
         <img src={WheelImage} alt="wheel image" className="mini-wheel__image" />
       </div>
       <Link className="ghost" to="/wheel/free" />

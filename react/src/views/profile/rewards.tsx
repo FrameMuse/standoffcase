@@ -4,23 +4,22 @@
 */
 
 // SCSS
-import "../../assets/scss/views/profile/rewards.scss"
+import "assets/scss/views/profile/rewards.scss"
 // IMAGES
+import BattlePNG from "assets/images/stats/battle.png"
+import CaseDropPNG from "assets/images/stats/case_drop.png"
+import CasesPNG from "assets/images/stats/cases.png"
+import ContractDropPNG from "assets/images/stats/contract_drop.png"
+import ContractPNG from "assets/images/stats/contract.png"
+import NoAvatarPNG from "assets/images/stats/no_avatar.png"
+import UpgradePNG from "assets/images/stats/upgrade.png"
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
-import OpenCaseBluePNG from "../../assets/images/icons/open-case-blue.png";
-import chevronsUpSVG from "../../assets/svg/chevrons-up.svg";
-import cornerRightUpSVG from "../../assets/svg/corner-right-up.svg";
-import fillTextSVG from "../../assets/svg/fill-text.svg";
-
-import { UserRewardsRequest } from "app/api/requests";
-import { Component, Fragment, useContext } from "react";
-import { getCaseImage, getWeaponImage } from "resources/utils";
+// STAFF
+import { Component, useContext } from "react";
+import { classWithModifiers, getCaseImage, getWeaponImage } from "resources/utils";
 import { ProfileContext } from ".";
-import Loader from "../../app/components/other/Loader";
-import Translation from "../../app/controllers/Translation";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
-import { RegularObject } from "../../resources/interfaces/Object";
 
 class Rewards extends Component {
   render() {
@@ -45,10 +44,11 @@ class Rewards extends Component {
 interface RewardProps {
   image: string
   value: (string | number | undefined)[]
-  desc: string
+  desc?: string
+  byWidth?: boolean
 }
 
-function Reward({ image, value: rawValue, desc }: RewardProps) {
+function Reward({ image, value: rawValue, desc, byWidth }: RewardProps) {
   const { loading } = useContext(ProfileContext)
   const value = rawValue.map(formatValue)
 
@@ -61,10 +61,10 @@ function Reward({ image, value: rawValue, desc }: RewardProps) {
       {loading ? (
         <Skeleton width="5.5em" height="5em" />
       ) : (
-        <img src={image} alt="reward" className="rewards__image" />
+        <img src={image} alt="reward" className={classWithModifiers("rewards__image", [byWidth && "byWidth"])} />
       )}
       <span className="rewards__value">{loading ? <Skeleton /> : value.toString().replace(/,/g, " / ")}</span>
-      <p className="rewards__desc">{desc}</p>
+      <p className="rewards__desc">{desc || "Not translated"}</p>
     </div>
   )
 }
@@ -76,23 +76,23 @@ function RewardsContainer() {
   const { payload } = useContext(ProfileContext)
 
   const rewards = payload?.rewards
-  const caseTrans = cases[rewards?.bestCase?.id || 0] || {}
+  const caseTrans = cases[rewards?.bestCase?.id || 0]
 
   return (
     <div className="rewards__inner">
-      <Reward image={OpenCaseBluePNG} value={[rewards?.cases]} desc={views.profile.rewards.cases} />
-      <Reward image={fillTextSVG} value={[rewards?.contracts]} desc={views.profile.rewards.contracts} />
-      <Reward image="/assets/images/rank.png" value={[rewards?.battles?.win, rewards?.battles?.lose, rewards?.battles?.draw]} desc={views.profile.rewards.battles} />
-      <Reward image={chevronsUpSVG} value={[rewards?.upgrades?.win, rewards?.upgrades?.lose]} desc={views.profile.rewards.cases} />
+      <Reward image={CasesPNG} value={[rewards?.cases]} desc={views.profile?.rewards?.cases} />
+      <Reward image={ContractPNG} value={[rewards?.contracts]} desc={views.profile?.rewards?.contracts} />
+      <Reward image={BattlePNG} value={[rewards?.battles?.win, rewards?.battles?.lose, rewards?.battles?.draw]} desc={views.profile?.rewards?.battles} />
+      <Reward image={UpgradePNG} value={[rewards?.upgrades?.win, rewards?.upgrades?.lose]} desc={views.profile?.rewards?.cases} />
 
-      <Reward image={getCaseImage(rewards?.bestCase?.id || 0)} value={[caseTrans.title]} desc={views.profile.rewards.bestCase} />
-      <Reward image={getWeaponImage(rewards?.bestItemCases?.id || 0)} value={[rewards?.bestItemCases?.subname]} desc={views.profile.rewards.bestDrop} />
-      {/* NEW */}
-      <Reward image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" />
-      <Reward image={getWeaponImage(rewards?.bestItemContracts?.id || 0)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" />
-      <Reward image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0]?.title]} desc="Любимый кейс сражения" />
+      <Reward image={getCaseImage(rewards?.bestCase?.id || 0)} value={[caseTrans?.title]} desc={views.profile?.rewards?.bestCase} byWidth />
+      <Reward image={getWeaponImage(rewards?.bestItemCases?.id || 0)} value={[rewards?.bestItemCases?.subname]} desc={views.profile?.rewards?.bestDrop} byWidth />
+
+      <Reward image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" byWidth />
+      <Reward image={getWeaponImage(rewards?.bestItemContracts?.id || 0)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" byWidth />
+      <Reward image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0]?.title]} desc="Любимый кейс сражения" byWidth />
       {rewards?.bestItemBattles && (
-        <Reward image={getWeaponImage(rewards.bestItemBattles.id)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" />
+        <Reward image={getWeaponImage(rewards.bestItemBattles.id)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" byWidth />
       )}
     </div>
   )

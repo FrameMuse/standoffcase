@@ -12,7 +12,7 @@ import { PureComponent } from 'react'
 import { User } from '../../resources/interfaces/user'
 import { classWithModifiers, getCaseImage } from '../../resources/utils'
 import BattleUser from "./BattleUser"
-import Translation from "../../app/controllers/Translation"
+import Translation, { Translate } from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
 import ClientSocket from "../../app/socket/ClientSocket"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
@@ -202,7 +202,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
   renderBottom() {
     const { status, soldHost, soldOpponent, soldAll } = this.state
 
-    const { cases } = Translation.get()
+    const battle = Translate(trans => trans.views.battle)
+    const cases = Translate(trans => trans.cases)
     const caseId = this.props.battle.case.id as unknown as keyof typeof cases
     const caseTranslation = cases[caseId]
     const cancelBattle = () => {
@@ -215,12 +216,12 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         <div className="battle-bottom-info">
           <div className="battle-bottom-info__title">{caseTranslation?.title}</div>
           <p className="battle-bottom-info__text">
-            Вы открывайте кейс {caseTranslation?.title}
+            {battle.bottom?.text} {caseTranslation?.title}
           </p>
         </div>
         <div className="battle-bottom__buttons">
-          {status === "searching" && <Button className="battle-bottom__button" onClick={cancelBattle}>Отменить</Button>}
-          {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && <Button className="battle-bottom__button" onClick={() => this.sellAllItems()}>Продать всё</Button>}
+          {status === "searching" && <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>}
+          {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && <Button className="battle-bottom__button" onClick={() => this.sellAllItems()}>{battle.bottom?.buttons?.sellAll}</Button>}
         </div>
       </div>
     )

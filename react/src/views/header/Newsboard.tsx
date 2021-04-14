@@ -18,7 +18,7 @@ export default function Newsboard() {
   return (
     <div className="news-board">
       <div className="news-board__inner">
-        <QueryWithCover action={fetchNewsList(translation.langCode)}>
+        <QueryWithCover action={fetchNewsList(translation?.langCode || "")}>
           {({ payload }) => (
             payload.map((element, index) => (
               <NewsboardElement key={"mewsboardElement_" + index} {...element} />

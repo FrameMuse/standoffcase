@@ -3,20 +3,28 @@
 ** Full License is in the root directory
 */
 
+// IMAGES
+import ZeroCasesPNG from "assets/images/stats/zero_cases.png"
+import ZeroDropsPNG from "assets/images/stats/zero_drops.png"
+// STAFF
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
 
-export function getWeaponImage(id: number) {
-    if (id > 0) {
+export function getWeaponImage(id?: number) {
+    if (id && id > 0) {
         return "/assets/images/weapon/" + id + ".png"
     }
 
-    return "/assets/images/weapon.png"
+    return ZeroDropsPNG
 }
 
-export function getBonusImage(id: number) {
-    return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+export function getBonusImage(id?: number) {
+    if (id && id > 0) {
+        return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+    }
+
+    return ZeroCasesPNG
 }
 
 export function getBonusInfo(id: number) {
@@ -227,11 +235,18 @@ export const sliceTime = (created_at: any) => created_at.slice(11, 17);
 
 export const toLocaleDate = (date: string | number) => (new Date(typeof date === 'string' ? date + ' UTC' : date)).toLocaleString()
 
-export function unescapeHTMLEnteries(chars: string) {
-    let test = document.createElement("textarea")
+export function unescapeHTMLEnteriesSafe(chars: string) {
+    const test = document.createElement("textarea")
     test.innerHTML = chars
     test.remove()
     return test.value
+}
+
+export function unescapeHTMLEnteries(string: string) {
+    const test = document.createElement("textarea")
+    test.innerHTML = string
+    // test.remove()
+    return test.innerHTML
 }
 
 /**

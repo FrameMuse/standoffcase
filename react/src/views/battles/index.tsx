@@ -23,13 +23,14 @@ import { PriceRange } from "app/helpers/PriceRange"
 import { useState } from "react"
 import Input from "app/components/UI/Input"
 import FrequentQuestions from "views/support/FrequentQuestions"
+import Search from "app/components/UI/Search"
 
 export default () => {
   const [search, setSearch] = useState("")
   const [priceRange, setPriceRange] = useState<PriceRange | null>(null)
 
   const cases = useTranslation(trans => trans.cases)
-  const views = useTranslation(trans => trans.views)
+  const battles = useTranslation(trans => trans.views.battles)
 
   /**
    * 
@@ -53,7 +54,7 @@ export default () => {
   }
 
   function caseNameSearch(caseProps: BattleCase): boolean {
-    const caseTitle = cases[caseProps.id]["title"].toLowerCase()
+    const caseTitle = cases?.[caseProps.id]?.["title"]?.toLowerCase() || [""]
 
     for (const letter of search.toLowerCase()) {
       if (!caseTitle.includes(letter)) {
@@ -65,20 +66,14 @@ export default () => {
   }
   return (
     <>
-      <Article title="Сражения">
-        Соревнуйся с игроками в открытых дуэлях! <br />
-        Победитель забирает все!
+      <Article title={battles.article?.title}>
+        {battles.article?.desc}
       </Article>
       <QueryWithCover requireAuth action={fetchBattlesList}>
         {({ payload }) => (
           <div className="battles">
             <div className="battles__filters">
-              <Input
-                icon={<SVGSearch />}
-                className="filters__filter"
-                value={search}
-                onChange={event => setSearch(event.target.value)}
-                placeholder={views.home.filters.search} />
+              <Search onChange={event => setSearch(event.target.value)} />
               <SelectorPoints
                 nulish
                 className="filters__filter"
@@ -104,7 +99,7 @@ export default () => {
                   </div>
                   <div className="battles-box__entry">
                     <div className="battles-box__value">{payload.active}</div>
-                    <div className="battles-box__key">Активных</div>
+                    <div className="battles-box__key">{battles.stats?.active}</div>
                   </div>
                 </div>
 
@@ -114,7 +109,7 @@ export default () => {
                   </div>
                   <div className="battles-box__entry">
                     <div className="battles-box__value">{payload.total}</div>
-                    <div className="battles-box__key">Сражений всего</div>
+                    <div className="battles-box__key">{battles.stats?.total}</div>
                   </div>
                 </div>
 
@@ -174,17 +169,18 @@ export function useBattleConnection() {
 
 function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
   const { CreateBattle, JoinBattle } = useBattleConnection()
-  const translation = useTranslation()
-  const cases = translation.cases as any
+
+  const cases = useTranslation(trans => trans.cases)
+  const battles = useTranslation(trans => trans.views.battles)
 
   return (
-    <Table thead="Кейс, Активные комнаты, Стоимость, Действие">
+    <Table thead={battles.table?.menu || ["Not translated"]}>
       {battleCases.map(battleCase => (
         <tr key={"battle_" + battleCase.id}>
           <td>
             <div className="battles-case" style={{ marginRight: "5em" }}>
               <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image" />
-              <div className="battles-case__title">{cases[battleCase.id].title}</div>
+              <div className="battles-case__title">{cases[battleCase.id]?.title}</div>
             </div>
           </td>
           <td align="center">
@@ -193,9 +189,9 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
           <td align="center">{battleCase.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              <Button color="green" onClick={() => JoinBattle(battleCase.id)}>Войти</Button>
+              <Button color="green" onClick={() => JoinBattle(battleCase.id)}>{battles.table?.buttons?.join}</Button>
               <button className="button" onClick={() => CreateBattle(battleCase.id)}>
-                <span className="button__text">Создать</span>
+                <span className="button__text">{battles.table?.buttons?.create}</span>
                 <div className="add-icon" style={{ marginLeft: "1rem" }}>
                   <span className="add-icon__text">+</span>
                 </div>

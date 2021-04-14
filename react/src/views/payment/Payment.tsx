@@ -13,7 +13,7 @@ import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { fetchPaymentBonuses } from "../../app/api/actions"
-import Translation from "../../app/controllers/Translation"
+import Translation, { Translate } from "../../app/controllers/Translation"
 interface PaySystemProps {
   title?: string
   image: string
@@ -112,7 +112,10 @@ class Payment extends Component<{}, PaymentState> {
     sum: 100
   }
 
+  trans = Translate(trans => trans.views.payment)
+
   render() {
+    this.trans = Translate(trans => trans.views.payment)
     return (
       <Branch className="payment">
         <BranchSidebar>

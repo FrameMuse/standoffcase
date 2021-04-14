@@ -16,7 +16,7 @@ interface BattleUserProps {
 }
 
 function BattleUser({ user, type, winner, status }: BattleUserProps & BattleState) {
-  const { battle } = useTranslation()
+  const battle = useTranslation(trans => trans.battle)
   const modifiers: Array<string | null> = [status]
 
   if (winner !== null && status === "finish") {
@@ -34,7 +34,7 @@ function BattleUser({ user, type, winner, status }: BattleUserProps & BattleStat
   }
 
   // const statusTranslation = battle.user_status[status === "searching" ? "searching" : type]
-  const statusText = (battle.user_status as any)[status] || battle.user_status[type]
+  const statusText = (battle.user_status as any)?.[status] || battle.user_status?.[type]
 
   return (
     <div className="battle-user">
@@ -42,7 +42,7 @@ function BattleUser({ user, type, winner, status }: BattleUserProps & BattleStat
       <img src={user?.photo || UnkwonUserImage} alt="avatar" className="battle-user__image" />
       <div className="battle-user__info">
         <span className="battle-user__name">
-          {user ? user.firstname + " " + user.lastname : battle.user_status["opponent"]}
+          {user ? user.firstname + " " + user.lastname : battle.user_status?.["opponent"]}
         </span>
         <span className="battle-user__status">{statusText}</span>
       </div>

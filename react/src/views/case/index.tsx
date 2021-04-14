@@ -3,14 +3,15 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "../../assets/scss/views/case.scss"
+// STAFF
 import { Article } from "../../app/components/formatting/article";
 import { ViewProps } from "../../resources/interfaces/router";
 import CasePage from "./CasePage";
 import Inventory from "./inventory";
 import { getCasePage } from "../../app/api/actions";
 import useTranslation from "../../resources/hooks/useTranslation";
-// SCSS
-import "../../assets/scss/views/case.scss"
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import { useState } from "react";
 import CaseContext from "./CaseContext";
@@ -20,35 +21,39 @@ import FrequentQuestions from "views/support/FrequentQuestions";
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
 
-  const translation = useTranslation()
-  const casePageTranslation = (translation.cases as any)[caseId] || {}
+  const casePageTrans = useTranslation(trans => trans.views.case)
+  const caseTranslation = useTranslation(trans => trans.cases[caseId])
 
   const [pageArticle, setPageArticle] = useState(true)
   return (
     <QueryWithCover action={getCasePage(caseId)}>
       {({ payload }) => (
-        <CaseContext.Provider value={{ setPageArticle }}>
-          {pageArticle && (
-            <Article title={casePageTranslation.title} type="center" prefix="case-page-article">
-              {casePageTranslation.desc}
-            </Article>
-          )}
-          {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
-            <div className="case-benefits">
-              <div className="case-benefits__container">
-                {Boolean(payload.case.is_cashback) && (
-                  <CaseBenefit symbol="B" color="green" desc={"+" + payload.case.cashback.toPrice() + " Б за открытие этого кейса"} />
-                )}
-                {Boolean(payload.case.is_bonus) && (
-                  <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1).toFixed(2) + " за открытие этого кейса"} />
-                )}
-              </div>
+        <>
+          <CaseContext.Provider value={{ setPageArticle }}>
+            <div className="case">
+              {pageArticle && (
+                <Article title={caseTranslation.title} type="center" prefix="case-page-article">
+                  {caseTranslation.desc}
+                </Article>
+              )}
+              {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
+                <div className="case-benefits">
+                  <div className="case-benefits__container">
+                    {Boolean(payload.case.is_cashback) && (
+                      <CaseBenefit symbol="B" color="green" desc={"+" + payload.case.cashback.toPrice() + " Б " + casePageTrans.benefitText} />
+                    )}
+                    {Boolean(payload.case.is_bonus) && (
+                      <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1).toFixed(2) + " " + casePageTrans.benefitText} />
+                    )}
+                  </div>
+                </div>
+              )}
+              <CasePage {...payload} />
             </div>
-          )}
-          <CasePage {...payload} />
+          </CaseContext.Provider>
           <Inventory items={payload.items} />
           <FrequentQuestions defaultQuestion="cases" />
-        </CaseContext.Provider>
+        </>
       )}
     </QueryWithCover>
   );

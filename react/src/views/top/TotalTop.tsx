@@ -8,8 +8,10 @@ import Table, { TableUser } from "../../app/components/formatting/table";
 import { fetchTotalTop } from "../../app/api/actions";
 import QueryWithCover from "app/components/other/QueryWithCover";
 import { Fragment } from "react";
+import useTranslation from "resources/hooks/useTranslation";
 
 export function TotalTop() {
+  const top = useTranslation(trans => trans.views.top)
   return (
     <QueryWithCover action={fetchTotalTop}>
       {({ payload }) => (
@@ -20,8 +22,8 @@ export function TotalTop() {
             <TopPlace user={payload.users[2]} place="3" />
           </div>
           <div className="top__table">
-            <Table thead="Место, Пользователь, Кейсы, Контракты, Апгрейды, Сражения, Профит">
-              {payload.users.map((user, index) => index <= 2 ? null : (
+            <Table thead={top.table?.menu || "Not translated"}>
+              {payload.users.map((user, index) => index > 2 && (
                 <tr key={"user_" + user.id}>
                   <td>#{index + 1}</td>
                   <TableUser {...user} />
