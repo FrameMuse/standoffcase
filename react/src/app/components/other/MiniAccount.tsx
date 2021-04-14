@@ -29,7 +29,7 @@ function MiniAccount(user: User) {
       <Button
         style={{ width: "24ch", justifyContent: "center" }}
         modify="left-coll"
-        color={modes.demo ? "orange" : "yellow"}
+        color={modes.demo ? "orange" : "green"}
         padding="1.25em"
         onClick={() => history.push("/payment")}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
     </div>
