@@ -4,10 +4,12 @@
 */
 
 // SCSS
+import Popup from "app/controllers/Popup";
 import "assets/scss/components/bonus-case-notify.scss"
 // STAFF
 import useTranslation from "resources/hooks/useTranslation";
 import { getCaseImage } from "resources/utils";
+import BonusCasePopup from "../popup/common/BonusCasePopup";
 
 export default function BonusCaseNotify() {
   const bonus = useTranslation(trans => trans.popup.bonus)
@@ -21,7 +23,7 @@ export default function BonusCaseNotify() {
         </p>
       </div>
       <div className="bonus-case-notify__buttons">
-        <div className="bonus-case-notify-mark">
+        <div className="bonus-case-notify-mark" onClick={() => Popup.open(BonusCasePopup, { id: 1, time: "" })}>
           <span className="bonus-case-notify-mark__mark">?</span>
         </div>
         <div className="bonus-case-notify-mark">
