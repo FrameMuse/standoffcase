@@ -3,15 +3,14 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent, SyntheticEvent } from "react"
+import { PureComponent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import { classAssign, classWithModifiers, getWeaponImage } from "../../resources/utils"
+import { classWithModifiers } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
 import "../../assets/scss/views/upgrade-master.scss"
 // Images
-import TriangleSVG from '../../assets/svg/triangle'
 import PNGPodium from "../../assets/images/podium.png"
 import { ClientAPI } from "../../app/api/client"
 import { postUpgradeWeapon } from "../../app/api/actions"
@@ -24,6 +23,7 @@ import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/UI/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import Hint from "app/components/UI/Hint"
+import { Translate } from "app/controllers/Translation"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -147,6 +147,8 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
+  trans = Translate(trans => trans.views.upgrade)
+
   render() {
     if (this.state.status === "finished") {
       return this.renderFinish()
@@ -162,15 +164,15 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           {this.renderUpgradeFrom()}
           {this.renderCircle()}
           <UpgradeWeapon
-            title="Вы получаете"
+            title={this.trans.youTake || ""}
             error={this.weaponError}
             weapon={this.props.weapon}
           />
         </div>
         <div className="upgrade__actions">
-          <Tumbler first="Использовать баланс" last="Использовать скины" value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
+          <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>
-            <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>Апгрейд</ButtonTool>
+            <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>{this.trans.submit}</ButtonTool>
           </AuthRequired>
         </div>
       </div>
@@ -185,8 +187,8 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       return (
         <div>
           <UpgradeWeapon
-            title="Вы отдаёте"
-            filler={this.state.upgradeBy === "amount" ? "Максимальная цена " + ((this.props.weapon?.price || 0) * 0.75).toPrice() : "...Пусто"}
+            title={this.trans.youGive || ""}
+            filler={this.state.upgradeBy === "amount" ? (this.trans.maxPrice + " ") + ((this.props.weapon?.price || 0) * 0.75).toPrice() : this.trans.empty}
             error={this.weaponError}
           />
           <div className="balance-range">
@@ -194,7 +196,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
             <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onInput={e => this.rangeInput(e)} />
             {!Boolean(wprice) && (
               <Hint y="1.5em">
-                <p>Для начала выберите скин, который хотите получить</p>
+                <p>{this.trans.chooseSkin1}</p>
               </Hint>
             )}
           </div>
@@ -203,45 +205,27 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
 
     return (
-      <UpgradeWeapon title="Вы отдаёте" error={this.weaponError} weapon={this.props.drop?.item} />
+      <UpgradeWeapon title={this.trans.youGive || ""} error={this.weaponError} weapon={this.props.drop?.item} />
     )
   }
 
   renderCircle() {
     const { status, chance, winNum } = this.state
     return (
-      <div className={classWithModifiers("upgrade-circle", [status, chance >= 50 ? "half" : null])} style={{ "--circle-filled": chance, "--circle-pos": winNum } as any}>
+      <div className={classWithModifiers("upgrade-circle", [status, chance >= 50 ? "half" : null])} style={{ "--circle-filled": chance, "--circle-pos": winNum }}>
         <div className="upgrade-circle__left"></div>
         <div className="upgrade-circle__right"></div>
         <div className="upgrade-circle__inner">
           <div className={classWithModifiers("upgrade-circle__arrow", [status])} onTransitionEnd={() => this.finish()} />
           <div className="upgrade-circle__chance">{chance.toFixed(1)}%</div>
-          <div className="upgrade-circle__text">Вероятность успешного апгрейда</div>
+          <div className="upgrade-circle__text">{this.trans.circleText}</div>
         </div>
       </div>
     )
   }
 
   renderFinish() {
-    const { item } = this.state
-    if (item) {
-      return (
-        <div className="upgrade">
-          <div className="upgrade-drop">
-            <FinalDrop weapon={item.item} />
-            <Button className="upgrade-drop__button" onClick={() => this.sellItem()}>Продать</Button>
-          </div>
-          <div className="upgrade-bottom">
-            <div></div>
-            <div className="upgrade-bottom__buttons">
-              <Button onClick={() => this.reset()}>Ещё раз</Button>
-            </div>
-          </div>
-        </div>
-      )
-    } else {
-      return <Error text="An error occured" onClick={() => this.reset()} />
-    }
+    return null
   }
 }
 

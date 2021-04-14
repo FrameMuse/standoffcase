@@ -14,7 +14,7 @@ export default () => {
   return (
     <>
       <Article title={bonuses.article?.title}>
-        {bonuses.article?.desc?.[0]} <em>{bonuses.article?.desc?.em}</em> - {bonuses.article?.desc?.[1]}
+        {bonuses.article?.desc}
       </Article>
       <AuthRequired>
         <Bonuses />

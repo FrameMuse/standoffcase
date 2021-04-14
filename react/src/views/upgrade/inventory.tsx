@@ -4,15 +4,16 @@
 */
 
 import RaritySelector from "app/components/Standoff/RaritySelector"
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
+import { inter } from "resources/utils"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import Error from "../../app/components/other/Error"
 import Loader from "../../app/components/other/Loader"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
-import Weapon, { WeaponProps } from "../../app/components/Standoff/Weapon"
+import { WeaponProps } from "../../app/components/Standoff/Weapon"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import PriceFromTo from "../../app/components/UI/PriceFromTo"
 import Search from "../../app/components/UI/Search"
@@ -21,14 +22,13 @@ import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
-const UpgradeContext = createContext<WeaponDropProps | null>(null)
-
 export default () => {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
   const [drop, setDrop] = useState<WeaponDropProps | null>(null)
   const [rarity, setRarity] = useState<WeaponRarity>()
   const { loading, error, payload, reload } = useCacheQuery(getUserInventory(user.id, "active", { rarity }))
+  const upgrade = useTranslation(trans => trans.views.upgrade)
 
   function setInventoryDrop(drop: WeaponDropProps) {
     setDrop(drop)
@@ -49,14 +49,14 @@ export default () => {
   return (
     <Branch>
       <BranchSidebar style={{ width: "40em" }}>
-        <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : ("Всего " + payload.items.total + " предметов")} title="Доступно для обмена:">
+        <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title}>
           <RaritySelector onSelect={setRarity} />
         </BranchHeader>
         <BranchContainer>
           {(loading || !payload) ? (
             <Loader />
           ) : (
-            <InventoryContainer exept={[drop?.id || 0]} action={["Выбрать", setInventoryDrop]} drops={payload.items.data} />
+            <InventoryContainer exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
           )}
         </BranchContainer>
       </BranchSidebar>
@@ -68,10 +68,14 @@ export default () => {
 function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const dispatch = useDispatch()
 
+
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
 
   const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
+
+  const upgrade = useTranslation(trans => trans.views.upgrade)
+  const general = useTranslation(trans => trans.general)
 
   function setUpgradeWeapon(weapon: WeaponProps) {
     setWeapon(weapon.item)
@@ -96,15 +100,15 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
 
   return (
     <BranchSection>
-      <BranchHeader title="Апгрейд предметы" desc={loading ? <Skeleton width="10em" /> : "Всего " + payload?.count + " предметов"}>
-        <Search placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
+      <BranchHeader title={upgrade.inventory?.title} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.title, { itemsCount: payload?.count })}>
+        <Search placeholder={general.searchPlaceholder} onChange={event => setFilters({ ...filters, name: event.target.value })} />
         <PriceFromTo from={filters?.minPrice || 0} to={filters?.maxPrice || 0} onChange={data => setFilters({ ...filters, ...data })} />
       </BranchHeader>
       <BranchContainer>
         {loading && <Loader />}
         {error && <Error code={payload?.error} />}
         {!error && !loading && payload && (
-          <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={["Выбрать", setUpgradeWeapon]} items={payload.items.data} />
+          <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[upgrade.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
         )}
       </BranchContainer>
     </BranchSection>

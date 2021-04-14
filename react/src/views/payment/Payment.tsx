@@ -14,6 +14,7 @@ import Button from "../../app/components/UI/Button"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import { fetchPaymentBonuses } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
+import useTranslation from "resources/hooks/useTranslation"
 interface PaySystemProps {
   title?: string
   image: string
@@ -31,15 +32,13 @@ interface PaymentState {
   sum: number
 }
 class Payment extends Component<{}, PaymentState> {
-  pages: Record<string, string> = {
-    method: "Платежная система",
-    bonus: "Бонус",
-    promocode: "Промокод"
-  }
+  trans = Translate(trans => trans.views.payment)
+
+  menu = this.trans.menu
 
   payments: PaySystemProps[] = [
     {
-      title: "Первый способ",
+      title: this.trans.pages?.method?.methods?.first,
       image: "cards",
       send: {
         type: "UNITPAY",
@@ -48,7 +47,7 @@ class Payment extends Component<{}, PaymentState> {
     },
 
     {
-      title: "Второй способ",
+      title: this.trans.pages?.method?.methods?.second,
       image: "cards",
       send: {
         type: "GAMEMONEY",
@@ -57,7 +56,7 @@ class Payment extends Component<{}, PaymentState> {
     },
 
     {
-      title: "QIWI",
+      title: this.trans.pages?.method?.methods?.QIWI,
       image: "qiwi",
       send: {
         type: "QIWI",
@@ -112,16 +111,16 @@ class Payment extends Component<{}, PaymentState> {
     sum: 100
   }
 
-  trans = Translate(trans => trans.views.payment)
 
   render() {
     this.trans = Translate(trans => trans.views.payment)
+
     return (
       <Branch className="payment">
         <BranchSidebar>
           <div className="payment-nav">
-            {Object.keys(this.pages).map((pageKey, index) => {
-              const page = this.pages[pageKey]
+            {Object.keys(this.menu || {}).map((pageKey, index) => {
+              const page = this.menu?.[pageKey]
               return (
                 <div className={classWithModifiers("payment-nav__link", [this.state.page === pageKey && "active"])} onClick={this.setPage(pageKey as any)} key={"payment_link_" + index}>{page}</div>
               )
@@ -129,7 +128,7 @@ class Payment extends Component<{}, PaymentState> {
           </div>
         </BranchSidebar>
         <BranchSection flex="unset">
-          <BranchHeader title="Выбор способа" desc="Для пополнения баланса вы будете перемещены на сайт платёжной системы." />
+          <BranchHeader {...this.trans.pages?.[this.state.page]} />
           <BranchContainer>
             {this.state.page === "method" && this.renderMethod()}
             {this.state.page === "bonus" && this.renderBonus()}
@@ -137,15 +136,15 @@ class Payment extends Component<{}, PaymentState> {
 
             <div className="payment-bottom">
               {this.state.page === "method" && !this.state.method && (
-                <Button className="payment-bottom__button" disabled>Выберите платёжную систему</Button>
+                <Button className="payment-bottom__button" disabled>{this.trans.buttons?.chooseMethod}</Button>
               )}
 
               {this.state.page === "bonus" && !this.state.bonusId && (
-                <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>Использовать промокод</Button>
+                <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.usePromocode}</Button>
               )}
 
               {this.state.page === "promocode" && !this.state.promocode && (
-                <Button className="payment-bottom__button" onClick={() => this.submit()}>Пополнить без промокода</Button>
+                <Button className="payment-bottom__button" onClick={() => this.submit()}>{this.trans.buttons?.submit} {this.trans.buttons?.noPromocode}</Button>
               )}
             </div>
           </BranchContainer>
@@ -167,17 +166,14 @@ class Payment extends Component<{}, PaymentState> {
               className={classWithModifiers("pay-systems__system", [this.state.method === payment && "selected"])} />
           ))}
         </div>
-        <p className="payment__text">
-          Баланс пополняется моментально, но если этого не произошло в течение часа напишите <br />
-          нам на почту support@standoffcase.net, указав подробные данные платежа.
-        </p>
+        <p className="payment__text">{this.trans.pages?.method?.text}</p>
         <div className="payment-sum">
-          <h2 className="payment-sum__title">Сумма</h2>
+          <h2 className="payment-sum__title">{this.trans.pages?.method?.sum}</h2>
           <Input type="number" color="white" icon={Translation.get().currency.symbol} iconColor="broom" width="5em" value={this.state.sum} onChange={event => this.setState({ sum: +event.target.value })} />
         </div>
         <Bottom>
-          {!this.state.method && <Button disabled className="payment-bottom__button">Выберите способ оплаты</Button>}
-          {this.state.method && <Button className="payment-bottom__button" onClick={this.setPage("bonus")}>Продолжить</Button>}
+          {!this.state.method && <Button disabled className="payment-bottom__button">{this.trans.buttons?.chooseMethod}</Button>}
+          {this.state.method && <Button className="payment-bottom__button" onClick={this.setPage("bonus")}>{this.trans.buttons?.submit}</Button>}
         </Bottom>
       </Fragment>
     )
@@ -201,10 +197,10 @@ class Payment extends Component<{}, PaymentState> {
         </QueryWithCover>
         <Bottom>
           {!Boolean(this.state.bonusId) && (
-            <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>Пополнить без бонуса</Button>
+            <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>
           )}
           {Boolean(this.state.bonusId) && (
-            <Button className="payment-bottom__button" onClick={() => this.submit()}>Пополнить</Button>
+            <Button className="payment-bottom__button" onClick={() => this.submit()}>{this.trans.buttons?.submit}</Button>
           )}
         </Bottom>
       </>
@@ -217,7 +213,7 @@ class Payment extends Component<{}, PaymentState> {
       <>
         <Promocode onChange={promocode => this.setState({ promocode })} />
         <Bottom>
-          <Button className="payment-bottom__button" onClick={() => this.submit()}>Пополнить {!this.state.promocode && " без промокода"}</Button>
+          <Button className="payment-bottom__button" onClick={() => this.submit()}>{this.trans.buttons?.submit} {!this.state.promocode && " " + this.trans.buttons?.noPromocode}</Button>
         </Bottom>
       </>
     )
@@ -257,13 +253,14 @@ class Payment extends Component<{}, PaymentState> {
 
 function Promocode({ onChange }: { onChange: (value: string) => void }) {
   const [percent, setPercent] = useState(30)
+  const payment = useTranslation(trans => trans.views.payment)
   return (
     <div className="payment-promo">
       <Input color="white" width="20em" onChange={event => onChange(event.target.value)} defaultValue="IOBGRNUW543" />
       <div className="payment-promo-bar">
         <div className="payment-promo-bar__progress" style={{ width: percent + "%" }} />
         <div className="payment-promo-bar__inner">
-          <span>Бонус от промокода</span>
+          <span>{payment.pages?.promocode?.progressBarText}</span>
           <em>+{percent}%</em>
         </div>
       </div>

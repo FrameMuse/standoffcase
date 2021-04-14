@@ -14,30 +14,26 @@ import SupportForm from './SupportForm'
 import { useState } from "react"
 import AuthRequired from "app/components/UI/AuthRequired"
 import FrequentQuestions from "./FrequentQuestions"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default (props: ViewProps) => {
+  const support = useTranslation(trans => trans.views.support)
   return (
     <div className="support">
       <div>
-        <Article title="Поддержка">
-          Отдаёте <em>3 или более</em> предметов - получаете рандомный
-          <br />
-          предмет исходя из стоимости вашего контракта
+        <Article title={support.title}>
+          {support.desc}
         </Article>
         <div className="support-sections">
           <div className="support-sections__sidebar">
-            <Article prefix="support-article" title="Самые частые проблемы">
-              Самые распространённые проблемы с которыми встречаются наши
-              пользователи представлены ниже
+            <Article prefix="support-article" title={support.issues?.title}>
+              {support.issues?.desc}
             </Article>
 
             <FAQ>
-              <FAQClause summary="Как я выведу скин с сайта?">123</FAQClause>
-              <FAQClause summary="Как вывести скин?">123</FAQClause>
-              <FAQClause summary="Что за логотип другого сайта расположен сверху слева?">123</FAQClause>
-              <FAQClause summary="Почему нельзя выводить скин дешевле 25 голды?">123</FAQClause>
-              <FAQClause summary="Я или же сайт берет на себя комиссию на рынке в игре?">123</FAQClause>
-              <FAQClause summary="В течении какого времени ко мне придет выигрыш голдой?">123</FAQClause>
+              {support.issues?.list?.map((issue, index) => (
+                <FAQClause summary={issue.summary} key={"issue_" + index}>{issue.content}</FAQClause>
+              ))}
             </FAQ>
 
           </div>

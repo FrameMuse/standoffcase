@@ -12,8 +12,10 @@ import { ClientAPI } from '../../app/api/client';
 import { FormCollection } from '../../resources/interfaces/Object';
 import { TicketChatMessage, TicketProps } from './Tickets';
 import WebStore from '../../resources/stores/store';
+import useTranslation from 'resources/hooks/useTranslation';
 
 export default function SupportForm({ setTickets }: { setTickets: React.Dispatch<React.SetStateAction<TicketProps[]>> }) {
+  const support = useTranslation(trans => trans.views.support)
   function createTicketEvent(finish: Function, form: FormCollection<{ title: HTMLInputElement; msg: HTMLTextAreaElement }>) {
     ClientAPI
       .query(createTicket(form.elements.title.value, form.elements.msg.value))
@@ -38,14 +40,13 @@ export default function SupportForm({ setTickets }: { setTickets: React.Dispatch
   }
   return (
     <div className="support-form">
-      <Article prefix="support-article" title="Не нашёл ответа на свой вопрос?">
-        му в поле для названия и максимально подробно распиши её в следующем поле.
-        Агент поддержки свяжется с тобой в течении 24 часов
+      <Article prefix="support-article" title={support.help?.title}>
+        {support.help?.desc}
       </Article>
       <form className="support-form__container" onSubmit={event => event.preventDefault()}>
-        <Input name="title" width="100%" placeholder="Проблема с которой вы столкнулись" />
-        <Textarea name="msg" maxLength={512} placeholder="Максимально подробно опишите проблему" />
-        <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">Создать обращение</ButtonTool>
+        <Input name="title" width="100%" placeholder={support.help?.subject} />
+        <Textarea name="msg" maxLength={512} placeholder={support.help?.message} />
+        <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">{support.help?.submit}</ButtonTool>
       </form>
     </div>
   );

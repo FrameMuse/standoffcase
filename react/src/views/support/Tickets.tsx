@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import useTranslation from 'resources/hooks/useTranslation'
 import { getTicketsList } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
 import QueryWithCover from '../../app/components/other/QueryWithCover'
@@ -27,17 +28,18 @@ export interface TicketProps {
 }
 
 export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] }) {
+  const ticketsTrans = useTranslation(trans => trans.views.support.tickets)
   return (
     <QueryWithCover requireAuth action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
-          <Article prefix="support-article" title="Мои обращения" />
+          <Article prefix="support-article" title={ticketsTrans.title} />
           <div className="support-tickets__container">
-            {/* extraTickets is just-added tickets using SupportForm */}
+            {/* Added by SupportForm */}
             {extraTickets.map((ticket, index) => (
               <TicketFactory key={"ticket_" + index} {...ticket} />
             ))}
-            {/* Tickets loaded by the request */}
+            {/* Default */}
             {payload.data.map(ticket => (
               <TicketFactory key={ticket.id} {...ticket} />
             ))}

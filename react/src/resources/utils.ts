@@ -16,7 +16,7 @@ export function getWeaponImage(id?: number) {
         return "/assets/images/weapon/" + id + ".png"
     }
 
-    return ZeroDropsPNG
+    return "/assets/images/weapon.png"
 }
 
 export function getBonusImage(id?: number) {
@@ -49,10 +49,22 @@ export function getRandomNumber(min: number, max: number) {
 }
 
 /*
-
-* Use URL.createObjectURL()
-
+* URL.createObjectURL()
 */
+
+export function inter(text: string | undefined, Vars: Record<string, string | number | undefined>) {
+    if (!text) {
+        return ""
+    }
+
+    for (const Var in Vars) {
+        if (Object.prototype.hasOwnProperty.call(Vars, Var)) {
+            text = text.replaceAll(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
+        }
+    }
+
+    return text
+}
 
 export function delay(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms))

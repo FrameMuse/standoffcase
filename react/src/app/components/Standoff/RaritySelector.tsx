@@ -21,7 +21,7 @@ export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect 
       options={[
         <Option>
           <RarityCircle />
-          <span className="selector__text">Любое качество</span>
+          <span className="selector__text">{rarityTranslation.any}</span>
         </Option>,
         ...rarity.map(it => (
           <Option rarity={it}>

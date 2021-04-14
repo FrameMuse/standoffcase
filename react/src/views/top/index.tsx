@@ -19,7 +19,7 @@ export default (props: ViewProps) => {
   return (
     <>
       <Article title={top.article?.title}>
-        {top.article?.desc?.[0]} <em>{top.article?.desc?.em}</em> - {top.article?.desc?.[1]}
+        {top.article?.desc}
       </Article>
       <div className="top">
         <SwitchContent type="custom-content" style="separate" menu={[top.tops?.common || "", top.tops?.daily || ""]}>
