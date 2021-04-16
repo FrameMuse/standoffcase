@@ -36,8 +36,9 @@ $branchIndent: 2.5em;
 .branch__container {
   padding-top: $branchIndent;
   margin-top: $branchIndent;
-
   border-top: 1px solid color(hr);
+
+  overflow: auto;
 }
 
 .branch-header {
@@ -86,7 +87,7 @@ $branchIndent: 2.5em;
 
 .branch-nav {
   $indent: 2em;
-  
+
   display: grid;
   row-gap: 1em;
 
@@ -106,7 +107,8 @@ $branchIndent: 2.5em;
 .branch-nav__link {
   @include display(flex, items, center);
 
-  &:hover, &--active {
+  &:hover,
+  &--active {
     .branch-nav__text {
       color: color(Blue-1);
     }
