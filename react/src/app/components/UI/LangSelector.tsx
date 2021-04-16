@@ -27,8 +27,8 @@ function LangSelector() {
   const flagImagePath = (lang: string) => "/assets/images/icons/" + lang + ".png"
 
   return (
-    <div className="lang-selector">
-      <div className="lang-selector__current" onClick={() => setShow(!show)}>
+    <div className="lang-selector" onClick={() => setShow(!show)}>
+      <div className="lang-selector__current">
         <img src={flagImagePath(activeLang)} alt={translation.langCode + " flag"} className="lang-selector__flag" />
         <span className="lang-selector__lang">{translation.langCode}</span>
       </div>

@@ -45,21 +45,20 @@
   top: 0;
   left: 0;
 
-  @include LangSelectorElement;
   border-top: 1px solid color(Blue-2);
-  border-radius: 0 0 0.5em 0.5em;
-  transition: 200ms top, z-index 0ms 0ms;
+  transition: 200ms top, z-index 0ms 200ms;
+  transition: 125ms opacity;
 
-  // transform: top;
+  opacity: 0;
+  z-index: -1;
 
   &--active {
     top: 2.75em;
     z-index: 1;
-    transition: 200ms top, z-index 0ms 200ms;
+    opacity: 1;
+    // transition: 200ms top, z-index 0ms 0ms;
   }
 
-  // display: none;
-  z-index: -1;
 }
 
 .lang-selector__menu--active {
@@ -68,4 +67,10 @@
 
 .lang-selector__option {
   @include display(flex, items, center);
+  @include LangSelectorElement;
+  border-radius: 0 0 0.5em 0.5em;
+
+  &:not(:last-child) {
+    border-radius: 0.5em 0.5em 0 0;
+  }
 }
