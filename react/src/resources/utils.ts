@@ -99,7 +99,7 @@ export function scrollIntoView(string: string, smooth: boolean = true): void {
     }
 }
 
-export function getlast<A = unknown>(list: A[]) {
+export function getlast<A = unknown>(list: A[]): A | undefined {
     const lastIndex = list.length - 1
     const lastElement = list[lastIndex]
 

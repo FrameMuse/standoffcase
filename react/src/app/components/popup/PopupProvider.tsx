@@ -9,7 +9,7 @@ import { classAssign, classWithModifiers, getlast } from "../../../resources/uti
 import Popup, { PopupQueue } from "../../controllers/Popup"
 import { Article, ArticleProps } from "../formatting/article"
 
-export const PopupContext = createContext<PopupQueue | null>(null)
+export const PopupContext = createContext<PopupQueue | undefined>(undefined)
 
 export interface PopupProviderState {
   display: boolean
@@ -30,15 +30,14 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
 
   render() {
     const { display, queue } = this.state
-    const lastPopup = getlast(queue) || {}
-    const { Component, Params, Resolve } = lastPopup
+    const lastPopup = getlast(queue)
+    const { Component, Params = {}, Resolve } = lastPopup || {}
     return (
       <div className={classWithModifiers("popup", [display ? "display" : null])}>
         <div className="popup__container">
           <div className="popup__cover" onClick={Resolve} />
           <div className="popup__inner">
             <PopupContext.Provider value={lastPopup}>
-              {/* @ts-ignore */}
               {Component && <Component {...Params} />}
             </PopupContext.Provider>
           </div>
@@ -60,7 +59,7 @@ function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width
         <div className="popup-content__footer">
           <PopupText>
             Есть вопросы? Пишите в группу поддержки ВКонтакте
-        </PopupText>
+          </PopupText>
         </div>
       )}
     </div>

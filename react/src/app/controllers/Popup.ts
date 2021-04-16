@@ -12,7 +12,7 @@ import { AnyIfEmpty } from 'react-redux'
 
 // Types & Interfaces
 
-export type PopupComponent<P = {}> = FunctionComponent<P>
+export type PopupComponent<P> = (props: P) => JSX.Element
 
 export interface PopupParams {
   id: any,
@@ -28,7 +28,7 @@ export interface LocalPopup extends PopupParams {
 }
 
 export interface PopupQueue<P = {}> {
-  Component: PopupComponent<P>,
+  Component: PopupComponent<Partial<PopupParams> & P>,
   Params: Partial<PopupParams> & P,
   Resolve: (value?: any) => void
 }

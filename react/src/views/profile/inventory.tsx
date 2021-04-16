@@ -24,10 +24,13 @@ import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
 import Loader from "../../app/components/other/Loader";
 import ProfileDrop from "./drop";
+import useAddNotify from "resources/hooks/useAddNotify";
+import Popup from "app/controllers/Popup";
+import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 
 export default function Inventory() {
   useTranslation()
-
+  const addNotify = useAddNotify()
 
   const user = useSelector(state => state.user)
   const [except, setExcept] = useState<number[]>([])
@@ -43,11 +46,22 @@ export default function Inventory() {
   }
 
   function sellAllWeapons() {
-    if (inventory) {
-      Standoff
-        .sellAll()
-        .then(() => reload())
+    if (!inventory?.items?.total) {
+      addNotify("Невозможно продать все вещи")
+
+      return
     }
+
+    Popup.open(ConfirmPopup, {
+      onSubmit() {
+        Standoff
+          .sellAll()
+          .then(() => {
+            reload()
+            addNotify(1001, "success")
+          })
+      }
+    })
   }
 
   return (
@@ -56,7 +70,7 @@ export default function Inventory() {
         <BranchSection>
           <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
             <Row>
-              <Button onClick={() => sellAllWeapons()}>
+              <Button onClick={sellAllWeapons}>
                 <span>Продать все предметы </span>
                 <span className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</span>
               </Button>

@@ -13,6 +13,7 @@
   @include fullscreen(10);
   opacity: 0;
   pointer-events: none;
+  overflow: auto;
 
   &--display {
     opacity: 1;
@@ -24,7 +25,7 @@
 }
 
 .popup__container {
-  $indent: 5vh;
+  $indent: 10vh;
   display: grid;
   place-content: center;
   height: calc(100% - #{$indent * 2});
@@ -36,13 +37,14 @@
   background: hsla(200, 25%, 10%, 0.75);
   cursor: pointer;
   backdrop-filter: blur(2px);
-  @include Perfomance;
+  @include Perfomance("backdrop-filter");
 }
 
 .popup__inner {
-  margin: auto;
-  background: #1c222b;
-  border-radius: 1em;
+  &> :only-child {
+    background: #1c222b;
+    border-radius: 1em;
+  }
 }
 
 .popup-content {
