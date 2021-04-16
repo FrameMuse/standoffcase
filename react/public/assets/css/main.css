@@ -50,7 +50,7 @@
     --hsl-White: hsl(var(--hue-White), 0%, 100%);
     /* Dark */
     --hue-Dark: 210;
-    --hsl-Dark: hsl(var(--hue-Dark), 18%, 8%);
+    --hsl-Dark: hsl(var(--hue-Dark), 19%, 6%);
     /* Black */
     --hue-Black: 0;
     --hsl-Black: hsl(var(--hue-Black), 0%, 0%);
@@ -60,6 +60,8 @@
     --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 45%);
     --hsl-Blue-3: hsl(var(--hue-Blue), 20%, 20%);
     --hsl-Blue-4: hsl(var(--hue-Blue), 20%, 10%);
+    /* * Penis */
+    --hsl-HalfDark: hsl(214deg, 17%, 8%, 0.5);
     /* Gradients */
     --gradient-Green: linear-gradient(to right, var(--hsl-Green-1), var(--hsl-Green-2));
     /* hr */

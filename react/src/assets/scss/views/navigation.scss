@@ -9,6 +9,8 @@
 .navigation {
   @include indent;
 
+  margin-top: 2.5em;
+
   @at-root &__inner {
     @include flex-align-centered;
   }

@@ -14,6 +14,7 @@ import useTranslation from '../../resources/hooks/useTranslation'
 import { useDispatch, useSelector } from 'react-redux'
 import { setFilter } from '../../resources/reducers/filters'
 import SelectorPoints from '../../app/components/UI/SelectorPoints'
+import Search from 'app/components/UI/Search'
 
 function Filters() {
   const dispatch = useDispatch()
@@ -22,12 +23,12 @@ function Filters() {
   return (
     <div className="filters">
       <div className="filters__inner">
-        <Input
-          icon={<SVGSearch />}
+        <Search
+          width="20vw"
           className="filters__filter"
           value={filters.search}
           onChange={event => dispatch(setFilter("search", event.target.value))}
-          placeholder={views.home?.filters?.search} />
+        />
         <SelectorPoints
           nulish
           className="filters__filter"

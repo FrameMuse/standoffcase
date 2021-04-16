@@ -30,7 +30,7 @@
 .live-feed__header {
   @include display(flex, items, center);
   @include indent;
-  margin-bottom: 2.5em;
+  margin-bottom: 2em;
 }
 
 .live-feed__status {
@@ -59,9 +59,13 @@
 .live-feed__title {}
 
 .live-feed__container {
+  --scrollbar-size: 0px;
+
   display: flex;
   flex-wrap: nowrap;
-  overflow: hidden;
+  overflow: scroll;
+  @include indent;
+  padding-right: unset;
 }
 
 // Live feed element

@@ -5,8 +5,15 @@
 
 @import "../shared";
 
-.home-menu {
+.home-filters {
   @include indent;
+  // padding-top: 2.5em;
+  background: color(HalfDark);
+  border-top: 1px solid color(hr);
+}
+
+.home-menu {
+  margin-top: 2.5em;
 }
 
 .home-menu__inner {
@@ -28,11 +35,13 @@
     background: rgba(52, 106, 168, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
   }
+
   &:first-child {
     margin-left: unset;
   }
 
-  @at-root &--active, &--active:hover {
+  @at-root &--active,
+  &--active:hover {
     background: color(Blue-4);
     border-color: color(Blue-2);
   }

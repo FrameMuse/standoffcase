@@ -51,7 +51,7 @@ $case-width: 25em;
   cursor: pointer;
 
   &:hover {
-    background: hsla(210deg, 18%, 8%, 0.5);
+    background: color(HalfDark);
 
     .case-preview__image {
       top: -1em;

@@ -23,7 +23,7 @@
 .faq__summary {
   @include display(flex, items, center);
   padding: 2.5em;
-  background: #111519;
+  background: color(Dark);
   border-radius: 0.25em;
 
   cursor: pointer;

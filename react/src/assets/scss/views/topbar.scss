@@ -7,19 +7,19 @@
 
 .topbar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   @include indent;
 }
 
 .topbar__section {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .topbar-demo {
   display: flex;
   align-items: center;
-  margin-top: 0.6em;
 }
 
 .topbar-demo__text {

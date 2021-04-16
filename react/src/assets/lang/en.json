@@ -4,7 +4,7 @@
   "currency": {
     "name": "usd",
     "symbol": "$",
-    "convertion": 0.0135
+    "convertion": 0.01
   },
   "general": {
     "rarity": {

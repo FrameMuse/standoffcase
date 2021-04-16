@@ -6,7 +6,7 @@
 @import "../shared";
 
 .user-stats {
-  @include Box($bg: #111519);
+  @include Box($bg: color(Dark));
 }
 
 .user-stats__container {

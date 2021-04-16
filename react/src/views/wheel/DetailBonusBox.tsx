@@ -19,12 +19,14 @@ interface DetailBonusBoxProps {
 }
 
 function DetailBonusBox(props: DetailBonusBoxProps) {
+  const bonuses = useTranslation(trans => trans.bonuses)
+  const bonus = bonuses.list?.[props.id]
   return (
     <div className="detail-bonus">
       <div className="detail-bonus__container">
         <div className="detail-bonus__header">
           {props.onClick && (
-            <Button className="detail-bonus__button" onClick={props.onClick}>Получить</Button>
+            <Button className="detail-bonus__button" onClick={props.onClick}>{bonuses.get}</Button>
           )}
           {props.count && (
             <div className="detail-bonus-count">
@@ -34,30 +36,23 @@ function DetailBonusBox(props: DetailBonusBoxProps) {
         </div>
         <img src={getBonusImage(props.id)} alt="bonus" className="detail-bonus__image" />
         <div className="detail-bonus__bottom">
-          <div className="detail-bonus__text">+10% к пополнению</div>
+          <div className="detail-bonus__text">{bonus?.title}</div>
           <div className="detail-bonus-terms">
             <div className="detail-bonus-terms__link">
               <QuestionMark />
             </div>
             <Hint y="2em">
-              <BonusTerms id={props.id} />
+              <div className="detail-bonus-terms__list">
+                {bonus?.hints?.map((hint, index) => (
+                  <li className="detail-bonus-terms__term" key={"hint_" + index}>{hint}</li>
+                ))}
+              </div>
             </Hint>
           </div>
         </div>
       </div>
     </div>
   );
-}
-
-function BonusTerms({ id }: { id: number }) {
-  const bonus = useTranslation(trans => trans.bonuses[id] || {})
-  return (
-    <div className="detail-bonus-terms__list">
-      {bonus.hints?.map((hint, index) => (
-        <li className="detail-bonus-terms__term" key={"hint_" + index}>{hint}</li>
-      ))}
-    </div>
-  )
 }
 
 export default DetailBonusBox

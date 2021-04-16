@@ -10,7 +10,11 @@ import useTranslation from '../../resources/hooks/useTranslation'
 import '../../assets/scss/views/banners.scss'
 
 function Banners() {
-  return null
+  return (
+    <div className="banner">
+      <div className="banner__inner"></div>
+    </div>
+  )
 }
 
 function Banner(props: { title: string, img: string, desc?: string, children?: any }) {

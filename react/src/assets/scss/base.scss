@@ -8,15 +8,19 @@
 /* Default */
 
 body {
-  background-color: #151a1f;
-  background-image: url("../images/bg/bg.png");
-  background-position-x: 65%;
-  background-position-y: -555px;
+  // background: #12161a;
+  background: #12161a url("../images/bg/bg666.png") no-repeat top/cover;
   background-attachment: fixed;
 }
 
 header {
-  background: linear-gradient(to bottom, hsl(213deg, 20%, 15%), transparent);
+  padding: 2em 0 4em;
+  background: linear-gradient(to top, color(Dark) 60%, #212930);
+  border-bottom: 1px solid color(Blue-3);
+}
+
+main {
+  // background: url("../images/bg/bg.png") no-repeat top/contain;
 }
 
 // Text
@@ -43,10 +47,6 @@ h3 {
 
 h4 {
   @include font(1.25em, 600);
-}
-
-header {
-  padding-top: 2.5em;
 }
 
 .flex {
