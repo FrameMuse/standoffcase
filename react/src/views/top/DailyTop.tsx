@@ -3,12 +3,13 @@
 ** Full License is in the root directory
 */
 
-import ButtonTool from "../../app/components/UI/ButtonTool";
+import Button from "../../app/components/UI/Button";
 import Table, { TableUser } from "../../app/components/formatting/table";
 import { fetchDailyTop } from "../../app/api/actions";
 import QueryWithCover from "app/components/other/QueryWithCover";
 import useTranslation from "resources/hooks/useTranslation";
 import { Article } from "app/components/formatting/article";
+import { useHistory } from "react-router";
 
 export function DailyTop() {
   const top = useTranslation(trans => trans.views.top)
@@ -19,7 +20,7 @@ export function DailyTop() {
         <QueryWithCover action={fetchDailyTop}>
           {({ payload }) => (
             <Table thead={top.table?.menu || "Not translated"}>
-              {payload.users.map((user, index) => index <= 2 ? null : (
+              {payload.users.map((user, index) => (
                 <tr key={"user_" + user.id}>
                   <td>#{index + 1}</td>
                   <TableUser {...user} />
@@ -40,6 +41,7 @@ export function DailyTop() {
 
 function DailyPrize() {
   const daily = useTranslation(trans => trans.views.top.daily)
+  const history = useHistory()
   return (
     <div className="top-daily">
       <div className="top-daily__prize">
@@ -55,7 +57,7 @@ function DailyPrize() {
             {article?.desc}
           </Article>
         ))}
-        <ButtonTool type="magic" color="yellow">{daily.button}</ButtonTool>
+        <Button padding="1.5em 5em" color="yellow" onClick={() => history.push("/")}>{daily.button}</Button>
       </div>
     </div>
   )
