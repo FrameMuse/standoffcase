@@ -12,8 +12,7 @@ export default function Inventory({ items }: { items?: WeaponItemProps[] }) {
     <div className="case-inventory">
       <Article type="center" title="Ты можешь получить" />
       <div className="case-inventory__container">
-        {/* <WeaponsList weapons={Array(50).fill(weapon)} /> */}
-        {items && <WeaponList items={items} />}
+        {items && <WeaponList items={items.filter(item => !Boolean(item.hidden))} />}
       </div>
     </div>
   )

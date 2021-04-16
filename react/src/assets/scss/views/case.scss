@@ -19,8 +19,6 @@ $case-open-gap: 1.5em;
 .case-page-article {
   @include Article {
     padding: 2.5em 5em 1em;
-    margin-top: 2.5em;
-    border-top: 1px solid var(--hsl-hr);
   }
 }
 
