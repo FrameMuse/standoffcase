@@ -68,7 +68,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             {props.item.subname}
           </p>
           <div className="live-feed-element__user live-feed-hover__show">
-            <MiniUserTemplate user={props.user || {}} />
+            <MiniUserTemplate user={props.user} />
           </div>
           <time className="live-feed-element__timeago" dateTime={props.created_at}>
             <TimeAgo
