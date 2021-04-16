@@ -63,7 +63,8 @@ $rewardIndent: 5em;
   height: $size;
 
   &--byWidth {
-    width: $size;
+    max-width: $size;
+    max-height: $size * 1.4;
     height: auto;
   }
 }
