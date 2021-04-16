@@ -31,8 +31,8 @@ export interface ErrorsStackErrorProps {
 }
 
 function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
-  const errors = useTranslation(trans => trans.errors)
-  const text = typeof message === "number" ? errors[message] : message
+  const notifies = useTranslation(trans => trans.notifies)
+  const text = typeof message === "number" ? notifies[message] : message
 
   const dispatch = useDispatch()
   const RemoveNotify = () => dispatch({
@@ -43,7 +43,7 @@ function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
   })
   return (
     <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
-      <span className="errors-stack__text">{type === "error" && errors.title} {text}</span>
+      <span className="errors-stack__text">{type && notifies[type]} {text}</span>
       <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
   )
