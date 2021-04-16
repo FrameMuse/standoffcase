@@ -104,6 +104,8 @@ export function getlast<A = unknown>(list: A[]): A | undefined {
     const lastElement = list[lastIndex]
 
     return lastElement
+
+    return list.slice(-1)[0]
 }
 
 export function stopBubbling(event: any) {

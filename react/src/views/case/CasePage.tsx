@@ -15,7 +15,7 @@ import { Article } from "../../app/components/formatting/article"
 import { Link } from "react-router-dom"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
-import { classWithModifiers, getCaseImage } from "../../resources/utils"
+import { classWithModifiers, getCaseImage, getlast } from "../../resources/utils"
 import FinalDrop from "./FinalDrop"
 import { GetCasePageRequest } from "../../app/api/requests"
 import Error from "../../app/components/other/Error";
@@ -70,7 +70,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     return (
       this.state.status !== state.status ||
       this.state.error !== state.error ||
-      this.state.loading !== state.loading
+      this.state.loading !== state.loading ||
+      this.state.multiplier !== state.multiplier
     )
   }
 
@@ -182,6 +183,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     )
   }
 
+  get multiplierOptions() {
+    return [1, 2, 3, 4, 5]
+  }
+
   renderPreview() {
     const setMultiplier = (multiplier: number) => this.setState({ multiplier })
 
@@ -212,7 +217,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           <div className="case-page-preview__buttons">
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
             {Case.price > 0 && (
-              <Button disabled padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
+              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 1.5 + "ch" }} padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
             )}
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
           </div>
@@ -220,45 +225,51 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
             <div className="case-page__multiple">
               <em>{caseTrans.multipleText}</em>
               <SelectorPoints
-                options={[1, 2, 3, 4, 5]}
+                options={this.multiplierOptions}
                 onSelect={option => setMultiplier(option || 1)}
               />
             </div>
           )}
         </If>
         {/* When unauthed */}
-        {!user.authed && (
-          <div className="case-page-exception">
-            <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.unauthed?.title}>
-              <em>
-                {caseTrans.exceptions?.unauthed?.desc}
-              </em>
-            </Article>
-            <Button color="yellow" padding="1.5em 5em">{caseTrans.exceptions?.unauthed?.button}</Button>
-          </div>
-        )}
+        {
+          !user.authed && (
+            <div className="case-page-exception">
+              <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.unauthed?.title}>
+                <em>
+                  {caseTrans.exceptions?.unauthed?.desc}
+                </em>
+              </Article>
+              <Button color="yellow" padding="1.5em 5em">{caseTrans.exceptions?.unauthed?.button}</Button>
+            </div>
+          )
+        }
         {/* When insufficient balance */}
-        {user.balance < totalCost && (
-          <div className="case-page-exception">
-            <Article prefix="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
-              <em>
-                {caseTrans.exceptions?.insufficient?.desc}
-              </em>
-            </Article>
-            <Button color="green" padding="1.5em 5em">{caseTrans.exceptions?.insufficient?.button}</Button>
-          </div>
-        )}
+        {
+          user.balance < totalCost && (
+            <div className="case-page-exception">
+              <Article prefix="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
+                <em>
+                  {caseTrans.exceptions?.insufficient?.desc}
+                </em>
+              </Article>
+              <Button color="green" padding="1.5em 5em">{caseTrans.exceptions?.insufficient?.button}</Button>
+            </div>
+          )
+        }
         {/* When out of limit */}
-        {outOfLimit && (
-          <div className="case-page-exception">
-            <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
-              <em>
-                {caseTrans.exceptions?.limit?.desc}
-              </em>
-            </Article>
-          </div>
-        )}
-      </div>
+        {
+          outOfLimit && (
+            <div className="case-page-exception">
+              <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
+                <em>
+                  {caseTrans.exceptions?.limit?.desc}
+                </em>
+              </Article>
+            </div>
+          )
+        }
+      </div >
     )
   }
 
