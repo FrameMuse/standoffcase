@@ -48,7 +48,7 @@ function CasesLists(props: CasesListsProps) {
     const randomNumber2 = getRandomNumber(0, listArray.length)
 
     const arrayChunk1 = listArray.slice(0, randomNumber2)
-    const arrayChunk2 = listArray.slice(randomNumber2, -1)
+    const arrayChunk2 = listArray.slice(randomNumber2)
 
     return [...arrayChunk1, props.bonusCase, ...arrayChunk2]
   }
