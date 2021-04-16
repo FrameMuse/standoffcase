@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { Action, Client, createClient, QueryResponse } from 'react-fetching-library';
+import { Action, createClient, QueryResponse } from 'react-fetching-library';
 import WebStore from '../../resources/stores/store';
 import { СacheProvider } from './cache';
 
@@ -20,7 +20,7 @@ export const requestHostInterceptor = (host: string) => () => async (action: Act
   } as Action
 }
 
-export const responseInterceptor = () => async (action: Action, response: QueryResponse) => {
+export const responseInterceptor = () => async (_action: Action, response: QueryResponse) => {
 
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
@@ -39,7 +39,6 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
 
     return {
       ...response,
-      // ...response.payload.error,
       error: true
     }
   }

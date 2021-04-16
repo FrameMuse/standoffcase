@@ -8,6 +8,7 @@ import "../../../assets/scss/components/errors-stack.scss"
 // STAFF
 import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers } from "../../../resources/utils"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function ErrorsStack() {
   const errorsStack = useSelector(state => state.errorsStack)
@@ -25,11 +26,14 @@ export default function ErrorsStack() {
 
 export interface ErrorsStackErrorProps {
   id: number
-  text: string
-  type?: "error"
+  message: string | number
+  type?: "success" | "error"
 }
 
-function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
+function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
+  const errors = useTranslation(trans => trans.errors)
+  const text = typeof message === "number" ? errors[message] : message
+
   const dispatch = useDispatch()
   const RemoveNotify = () => dispatch({
     type: "NOTIFY_STACK/REMOVE",
@@ -39,7 +43,7 @@ function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
   })
   return (
     <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
-      <span className="errors-stack__text">{type === "error" && "Произошла ошибка:"} {text}</span>
+      <span className="errors-stack__text">{type === "error" && errors.title} {text}</span>
       <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
   )
