@@ -91,11 +91,9 @@ export default function Inventory() {
             {error && <Error code={inventory?.error} />}
             {inventoryLoading && <Loader />}
             {!inventoryLoading && inventory?.items?.data && (
-              <div className="weapons-list">
+              <div className="weapons-container">
                 {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
-                  <div className="weapons-list__weapon" key={"weapon_" + index}>
-                    <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} />
-                  </div>
+                  <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
                 ))}
               </div>
             )}

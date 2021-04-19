@@ -16,6 +16,7 @@ import Button from '../UI/Button'
 import ButtonTool from '../UI/ButtonTool'
 import BrowserHistory from "resources/stores/BrowserHistory";
 import useTranslation from "resources/hooks/useTranslation";
+import Standoff from "app/controllers/Standoff";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -34,13 +35,17 @@ namespace Game {
   interface FinalProps {
     drops: WeaponDropProps[]
     onSellDrop(id: number): void
-    onSellAllDrops(): void
     onExit(): void
   }
 
   export function Final(props: FinalProps) {
     const final = useTranslation(trans => trans.game.final)
     const totalPrice = props.drops.reduce((result, drop) => result + drop.item.price, 0)
+    function sellAllDrops() {
+      Standoff
+        .sell(props.drops.map(drop => drop.id))
+        .then(() => props.onExit())
+    }
     return (
       <div className="game-final">
         <Article title={final.article?.title} type="center">
@@ -57,7 +62,7 @@ namespace Game {
           <div className="game-final-info__buttons">
             <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{final.buttons?.again}</ButtonTool>
             {props.drops.length > 1 && (
-              <Button padding="1.5em 3.5em" color="yellow" onClick={props.onSellAllDrops}>{final.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
+              <Button padding="1.5em 3.5em" color="yellow" onClick={sellAllDrops}>{final.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
             )}
           </div>
         </div>

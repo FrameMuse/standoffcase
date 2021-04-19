@@ -235,7 +235,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         {
           !user.authed && (
             <div className="case-page-exception">
-              <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.unauthed?.title}>
+              <Article className="case-page-exception-article" title={caseTrans.exceptions?.unauthed?.title}>
                 <em>
                   {caseTrans.exceptions?.unauthed?.desc}
                 </em>
@@ -248,7 +248,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         {
           user.balance < totalCost && (
             <div className="case-page-exception">
-              <Article prefix="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
+              <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
                 <em>
                   {caseTrans.exceptions?.insufficient?.desc}
                 </em>
@@ -261,7 +261,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         {
           outOfLimit && (
             <div className="case-page-exception">
-              <Article prefix="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
+              <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
                   {caseTrans.exceptions?.limit?.desc}
                 </em>
@@ -314,19 +314,12 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       })
   }
 
-  sellAllDrops() {
-    Standoff
-      .sell(this.state.drops.map(drop => drop.id))
-      .then(() => this.wait())
-  }
-
   renderFinal() {
     return (
       <Game.Final
         drops={this.state.drops}
         onExit={() => this.wait()}
         onSellDrop={id => this.sellDrop(id)}
-        onSellAllDrops={() => this.sellAllDrops()}
       />
     )
   }

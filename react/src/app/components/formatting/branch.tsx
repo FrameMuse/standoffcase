@@ -40,10 +40,10 @@ export default function Branch({ className, children }: Branch) {
   )
 }
 
-export function BranchHeader({ title, desc, children, type, reverse }: BranchHeader) {
+export function BranchHeader({ title, desc, children }: BranchHeader) {
   return (
     <div className="branch-header">
-      <div className={classWithModifiers("branch-header__column", [type, reverse ? "reverse" : null])}>
+      <div className="branch-header__column">
         <div className="branch-header__title">{title}</div>
         <div className="branch-header__desc">{desc}</div>
       </div>

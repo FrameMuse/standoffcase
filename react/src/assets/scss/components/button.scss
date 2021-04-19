@@ -12,7 +12,7 @@
   @include display(flex, items, center);
   padding: 1.5em 2em;
   background: color(Blue-3);
-  @include border-radius-coll(0.75em);
+  @include border-radius-coll(0.5em);
   transition: 150ms linear box-shadow, 150ms linear color, 150ms linear background-color;
 
   &--red {

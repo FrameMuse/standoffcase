@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { WeaponProps } from "app/components/Standoff/Weapon";
 import { Action } from "react-fetching-library";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { WheelRequest } from "views/wheel";
@@ -353,6 +354,12 @@ export const postCreateContract = (ids: number[]) => ({
   endpoint: "/contract/create",
   body: { ids },
 } as Action<CreateContractRequest>)
+
+export const fetchMaxContractDrop = (ids: number[]) => ({
+  method: "POST",
+  endpoint: "/contract/maxItem ",
+  body: { ids },
+} as Action<WeaponItemProps>)
 
 
 

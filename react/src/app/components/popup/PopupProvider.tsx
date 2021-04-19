@@ -52,7 +52,7 @@ function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width
   return (
     <div className={classAssign(["popup-content", className])} style={{ width }}>
       {((Params?.title || Params?.desc) || (title || desc)) && (
-        <Article prefix="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
+        <Article className="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
       )}
       <div className="popup-content__body" style={{ rowGap }}>{children}</div>
       {!nofooter && (
@@ -78,7 +78,7 @@ export function PopupText({ children, style }: { children: any; style?: CSSPrope
 
 export function PopupArticle(props: ArticleProps) {
   return (
-    <Article prefix="popup-article" {...props} />
+    <Article className="popup-article" {...props} />
   )
 }
 

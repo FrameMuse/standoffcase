@@ -34,53 +34,21 @@ $branchIndent: 2.5em;
 }
 
 .branch__container {
-  padding-top: $branchIndent;
-  margin-top: $branchIndent;
-  border-top: 1px solid color(hr);
-
-  overflow: auto;
+  &:not(:first-child) {
+    padding-top: $branchIndent;
+    margin-top: $branchIndent;
+    border-top: 1px solid color(hr);
+  }
 }
 
-.branch-header {
+.branch__header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
 }
 
-.branch-header__content {
-  display: flex;
-  align-items: center;
-}
-
-.branch-header__column {
-  display: grid;
-  row-gap: 0.5em;
-
-  &--reverse {
-    .branch-header__desc {
-      grid-row: 1;
-    }
-  }
-
-  &--small {
-    .branch-header__title {
-      @include font(1.25em, 600);
-      color: color(Blue-1);
-    }
-  }
-}
-
-.branch-header__title {
-  @include font(1.75em, 700);
-}
-
-.branch-header__desc {
-  @include font(1.25em, 600);
-  color: color(Blue-2);
-
-  em {
-    color: color(White);
-  }
+.branch-article {
+  @include Article {}
 }
 
 /* Nav */

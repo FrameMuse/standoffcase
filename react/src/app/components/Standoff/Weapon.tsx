@@ -94,7 +94,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
         <div className="weapon__layout">
           {this.renderTop()}
           <WeaponImage {...this.props.item}>
-            <a className="ghost" rel="noreferrer noopener" href="https://standoffmarket.ru/" />
+            <a className="ghost" rel="noreferrer noopener" target="_blank" href="https://standoffmarket.ru/" />
           </WeaponImage>
           {this.renderBottom()}
         </div>

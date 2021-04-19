@@ -63,7 +63,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
     <div className="withdraw">
       <div className="withdraw__inner">
         <div className="withdraw__content">
-          <Article prefix="withdraw-article" title="Вывод предмета">
+          <Article className="withdraw-article" title="Вывод предмета">
             <em>Для вывода предмета в виде голды необходимо:</em>
           </Article>
           <div className="withdraw__section">

@@ -6,10 +6,9 @@
 // SCSS
 import "../../assets/scss/components/skeleton.scss"
 
-export default function Skeleton({ width, height }: { width?: string, height?: string }) {
+export default function Skeleton({ width, height, children }: { width?: string, height?: string; children?: any }) {
+  if (children) return children
   return (
-    <div className="skeleton" style={{ width, height }}>
-      
-    </div>
+    <div className="skeleton" style={{ width, height }} />
   )
 }

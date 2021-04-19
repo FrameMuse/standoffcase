@@ -26,7 +26,7 @@ export default (props: ViewProps) => {
         </Article>
         <div className="support-sections">
           <div className="support-sections__sidebar">
-            <Article prefix="support-article" title={support.issues?.title}>
+            <Article className="support-article" title={support.issues?.title}>
               {support.issues?.desc}
             </Article>
 

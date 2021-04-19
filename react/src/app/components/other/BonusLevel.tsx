@@ -25,7 +25,7 @@ export default function BonusLevel() {
     <div className="bonus-level">
       <div className="bonus-level__container">
         <If state={display}>
-          <Article prefix="bonus-level-article" title="Уровень">
+          <Article className="bonus-level-article" title="Уровень">
             Открыв этот кейс ты получешь + <em>300</em> XP
           </Article>
           <div className="bonus-level__idk">

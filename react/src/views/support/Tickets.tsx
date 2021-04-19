@@ -33,7 +33,7 @@ export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] 
     <QueryWithCover requireAuth action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
-          <Article prefix="support-article" title={ticketsTrans.title} />
+          <Article className="support-article" title={ticketsTrans.title} />
           <div className="support-tickets__container">
             {/* Added by SupportForm */}
             {extraTickets.map((ticket, index) => (

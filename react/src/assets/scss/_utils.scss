@@ -12,17 +12,9 @@
 }
 
 @mixin font($size: null, $weight: null, $line-height: null) {
-  @if ($size==1em or $size==12px) {
-    font: {
-      weight: $weight;
-    }
-  }
-
-  @else {
-    font: {
-      size: $size;
-      weight: $weight;
-    }
+  font: {
+    size: $size;
+    weight: $weight;
   }
 
   line-height: $line-height;

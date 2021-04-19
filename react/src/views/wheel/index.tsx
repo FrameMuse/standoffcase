@@ -50,7 +50,7 @@ function Header() {
   const user = useSelector(state => state.user)
   return (
     <div className="wheel-page__header">
-      <Article prefix="wheel-page-article" title="Барабан бонусов">
+      <Article className="wheel-page-article" title="Барабан бонусов">
         <em>
           Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
           <br />

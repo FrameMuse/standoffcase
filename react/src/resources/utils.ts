@@ -10,6 +10,7 @@ import ZeroDropsPNG from "assets/images/stats/zero_drops.png"
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
+import HTMLParse from 'html-react-parser';
 
 export function getWeaponImage(id?: number) {
     if (id && id > 0) {
@@ -52,15 +53,22 @@ export function getRandomNumber(min: number, max: number) {
 * URL.createObjectURL()
 */
 
-export function inter(text: string | undefined, Vars: Record<string, string | number | undefined>) {
+export function inter(text?: string, Vars?: Record<string, string | number | undefined>) {
     if (!text) {
         return ""
     }
 
-    for (const Var in Vars) {
-        if (Object.prototype.hasOwnProperty.call(Vars, Var)) {
-            text = text.replaceAll(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
+    if (Vars) {
+        for (const Var in Vars) {
+            if (Object.prototype.hasOwnProperty.call(Vars, Var)) {
+                text = text.replaceAll(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
+            }
         }
+    }
+
+    // Search for HTML symbols
+    if (text.search(/<.*>/)) {
+        return HTMLParse(text)
     }
 
     return text

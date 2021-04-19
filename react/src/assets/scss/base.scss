@@ -95,6 +95,14 @@ h4 {
 
 // Container
 
+.weapons-container {
+  @include grid(2em, null, repeat(auto-fill, minmax(17em, 1fr))) {
+    align-content: baseline;
+  }
+
+  min-width: 34em;
+}
+
 .contract-container {
   @include grid(2em, null, repeat(auto-fit, minmax(35em, 1fr)));
 }

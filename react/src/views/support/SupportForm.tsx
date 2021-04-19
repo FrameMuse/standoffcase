@@ -40,7 +40,7 @@ export default function SupportForm({ setTickets }: { setTickets: React.Dispatch
   }
   return (
     <div className="support-form">
-      <Article prefix="support-article" title={support.help?.title}>
+      <Article className="support-article" title={support.help?.title}>
         {support.help?.desc}
       </Article>
       <form className="support-form__container" onSubmit={event => event.preventDefault()}>

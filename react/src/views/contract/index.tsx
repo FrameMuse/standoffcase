@@ -20,10 +20,10 @@ export default () => {
   const contract = useTranslation(trans => trans.views.contract)
   return (
     <>
-      <Article title={contract.article?.title}>
+      {/* <Article title={contract.article?.title}>
         {contract.article?.desc?.[0]} <em>{contract.article?.desc?.em}</em> {contract.article?.desc?.[1]}
-      </Article>
-      <Particles width="100%" height="100" style={{ position: "absolute" }} params={params} />
+      </Article> */}
+      {/* <Particles width="100%" height="100" style={{ position: "absolute" }} params={params} /> */}
       <Contract />
       {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />

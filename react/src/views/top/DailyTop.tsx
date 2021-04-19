@@ -53,7 +53,7 @@ function DailyPrize() {
       </div>
       <div className="top-daily__info">
         {daily.articles?.map((article, index) => (
-          <Article title={article?.title} prefix="top-article" key={"article_" + index}>
+          <Article title={article?.title} className="top-article" key={"article_" + index}>
             {article?.desc}
           </Article>
         ))}

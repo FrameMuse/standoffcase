@@ -60,12 +60,12 @@ export default abstract class SelectorComponent<T>
       return this.choice
     }
 
-    if (option.props) {
+    if (option?.props) {
       return option
     }
 
     return (
-      <div className="selector__text">{(option as any).toString()}</div>
+      <div className="selector__text">{option?.toString()}</div>
     )
   }
 }
