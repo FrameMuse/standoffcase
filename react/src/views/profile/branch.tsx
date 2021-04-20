@@ -30,7 +30,7 @@ export default function ProfileBranch() {
     <Branch className="profile-branch">
       <BrowserRouter basename="/profile">
         <BranchSidebar>
-          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Баланс:">
+          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Ваш баланс">
             <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </BranchHeader>
           <ProfileContext.Consumer>
@@ -52,7 +52,7 @@ export default function ProfileBranch() {
                 <BranchNav>
                   <BranchLink to="exit" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>Выйти</BranchLink>
                 </BranchNav>
-            </BranchContainer>
+              </BranchContainer>
             )}
           </ProfileContext.Consumer>
         </BranchSidebar>

@@ -86,7 +86,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
               <QueryWithCover action={fetchWithdrawItems}>
                 {({ payload: skins }) => (
                   <div className="withdraw-selector__selector">
-                    <Skeleton width="25em" height="2em" />
+                    {/* <Skeleton width="25em" height="2em" /> */}
                     <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
                   </div>
                 )}
