@@ -11,7 +11,7 @@ import { Component as ReactComponent, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { WeaponDropProps } from 'resources/interfaces/weapon'
-import { classWithModifiers, getWeaponImage } from 'resources/utils'
+import { classAssign, classWithModifiers, getWeaponImage } from 'resources/utils'
 import { Article } from '../formatting/article'
 import Button from '../UI/Button'
 import ButtonTool from '../UI/ButtonTool'
@@ -35,6 +35,7 @@ namespace Game {
   }
 
   interface FinalProps {
+    className?: string
     drops: WeaponDropProps[]
     onSellDrop(id: number): void
     onExit(): void
@@ -49,10 +50,10 @@ namespace Game {
         .then(() => props.onExit())
     }
     return (
-      <div className="game-final">
-        <Article title={final.article?.title} type="center">
+      <div className={classAssign(["game-final", props.className])}>
+        {/* <Article title={final.article?.title} type="center">
           {final.article?.desc}
-        </Article>
+        </Article> */}
         <FinalDropsContainer {...props} />
         <div className="game-final__bottom">
           <div className="game-final-info">

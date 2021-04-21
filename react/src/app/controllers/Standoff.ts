@@ -17,13 +17,21 @@ class Standoff {
    * @param arg1 id or ids
    */
   public static async sell(arg1: number | number[]) {
-    const { error, payload } = await ClientAPI.query(postSellItem(typeof arg1 === "number" ? [arg1] : arg1, "ids"))
+    const ids = typeof arg1 === "number" ? [arg1] : arg1
+    const { error, payload } = await ClientAPI.query(postSellItem(ids, "ids"))
+
     if (!error && payload) {
       WebStore.store.dispatch({
         type: "LOCAL_INVENTORY_UPDATE",
         payload
       })
+
+      WebStore.store.dispatch({ // TODO: Make it work
+        type: "CONTRACT/REMOVE",
+        payload: ids
+      })
     }
+
     return payload
   }
 
@@ -37,6 +45,10 @@ class Standoff {
       WebStore.store.dispatch({
         type: "LOCAL_INVENTORY_UPDATE",
         payload: []
+      })
+
+      WebStore.store.dispatch({
+        type: "CONTRACT/CLEAR"
       })
     }
     return payload
