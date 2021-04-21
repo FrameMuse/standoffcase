@@ -5,18 +5,20 @@
 
 // Images
 import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg";
+import TriangleSVG from '../../../assets/svg/triangle'
 // STAFF
 import { Component as ReactComponent, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { WeaponDropProps } from 'resources/interfaces/weapon'
-import { classWithModifiers } from 'resources/utils'
+import { classWithModifiers, getWeaponImage } from 'resources/utils'
 import { Article } from '../formatting/article'
 import Button from '../UI/Button'
 import ButtonTool from '../UI/ButtonTool'
 import BrowserHistory from "resources/stores/BrowserHistory";
 import useTranslation from "resources/hooks/useTranslation";
 import Standoff from "app/controllers/Standoff";
+import { trianglesCount } from "./Weapon";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -79,12 +81,24 @@ namespace Game {
     const [activeDrop, setActiveDrop] = useState(drops[0])
     const activeDropIndex = drops.indexOf(activeDrop)
 
+    function checkIfExists(dropIndex: number) {
+      return Boolean(drops[dropIndex])
+    }
+
     function nextDrop() {
-      return setActiveDrop(drops[activeDropIndex + 1])
+      const newIndex = activeDropIndex + 1
+
+      if (checkIfExists(newIndex)) {
+        setActiveDrop(drops[newIndex])
+      }
     }
 
     function prevDrop() {
-      return setActiveDrop(drops[activeDropIndex - 1])
+      const newIndex = activeDropIndex - 1
+
+      if (checkIfExists(newIndex)) {
+        setActiveDrop(drops[newIndex])
+      }
     }
 
     function goToContract() {
@@ -98,45 +112,37 @@ namespace Game {
       })
     }
 
+    const SHOW_LEFT_ARROW = activeDropIndex > 0
+    const SHOW_RIGHT_ARROW = activeDropIndex < (drops.length - 1)
+
     return (
-      <div className={classWithModifiers("game-final-drop", [activeDrop.item.class_name.toLowerCase()])}>
+      <div className={classWithModifiers("game-final-drop", [activeDrop.item.class_name.toLowerCase()])} >
+        <div className="game-final-drop__radial" />
         <div className="game-final-drop__container">
-
-          <div className="game-final-drop__inner">
-            <div className="game-final-drop__scroll" style={{ "--drop-scroll-index": activeDropIndex }}>
-              1
-              {/* {drops.map((activeDrop, index) => (
-                <div className={classWithModifiers("game-final-drop__drop", [hidden ? "hidden" : null, weapon.class_name?.toLowerCase()])}>
-                  <div className="game-final-drop__triangles">
-                    {[...Array(getRarityIndex(weapon.class_name))].map((_, index) => (
-                      <TriangleSVG key={"TriangleSVG_" + index} />
-                    ))}
-                  </div>
-                  <div className="game-final-drop__name">{weapon.name} {weapon.subname}</div>
-                  <div className="game-final-drop__skin">
-                    <TriangleSVG />
-                    <img src={image} alt="skin image" className="game-final-drop__image" />
-                  </div>
-                </div>
-              ))} */}
-
+          <div className="game-final-drop__drop">
+            <div className="game-final-drop__triangles">
+              {[...Array(trianglesCount(activeDrop.item.class_name))].map((_, index) => (
+                <TriangleSVG key={"TriangleSVG_" + index} />
+              ))}
             </div>
-            <div className="game-final-drop__buttons">
-              <Button className="game-final-drop__button" onClick={() => onSellDrop(activeDrop.id)}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
-              <Button className="game-final-drop__button" onClick={contracts.includes(activeDrop) ? goToContract : addToContract}>
-                {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
-              </Button>
+            <div className="game-final-drop__name">{activeDrop.item.name} {activeDrop.item.subname}</div>
+            <div className="game-final-drop__skin">
+              <TriangleSVG />
+              <div className="game-final-drop__images" style={{ "--active-index": activeDropIndex }}>
+                {drops.map(({ id, item }) => (
+                  <img src={getWeaponImage(item.id)} alt="skin" className={classWithModifiers("game-final-drop__image", [id === activeDrop.id && "active"])} key={"drop_image_" + id} />
+                ))}
+              </div>
             </div>
           </div>
-
-          {activeDropIndex > 0 && (
+          {SHOW_LEFT_ARROW && (
             <div className="game-final-arrow game-final-arrow--left" onClick={prevDrop}>
               <div className="game-final-arrow__icon">
                 <SVGArrow />
               </div>
             </div>
           )}
-          {activeDropIndex < (drops.length - 1) && (
+          {SHOW_RIGHT_ARROW && (
             <div className="game-final-arrow game-final-arrow--right" onClick={nextDrop}>
               <div className="game-final-arrow__icon">
                 <SVGArrow />
@@ -144,7 +150,12 @@ namespace Game {
             </div>
           )}
         </div>
-
+        <div className="game-final-drop__buttons">
+          <Button className="game-final-drop__button" onClick={() => onSellDrop(activeDrop.id)}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
+          <Button className="game-final-drop__button" onClick={contracts.includes(activeDrop) ? goToContract : addToContract}>
+            {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
+          </Button>
+        </div>
       </div>
     )
   }

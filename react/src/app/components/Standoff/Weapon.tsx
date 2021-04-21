@@ -8,7 +8,7 @@ import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
 import { memo, PureComponent } from 'react'
-import { WeaponDropProps } from '../../../resources/interfaces/weapon'
+import { WeaponDropProps, WeaponItemProps, WeaponRarity } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
 import TextOverflow from '../formatting/TextOverflow'
@@ -45,26 +45,8 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
     }
   }
 
-  /**
-   * @returns a number which determines rarity
-   */
   get trianglesCount() {
-    switch (this.props.item.class_name.toLowerCase()) {
-      case "common":
-      case "uncommon":
-        return 1
-
-      case "rare":
-      case "epic":
-        return 2
-
-      case "legendary":
-      case "arcane":
-        return 3
-
-      default:
-        return 0
-    }
+    return trianglesCount(this.props.item.class_name)
   }
 
   renderTop() {
@@ -162,5 +144,27 @@ class Weapon extends WeaponComponent<WeaponComponentProps> {
 }
 
 export type WeaponProps = Weapon["props"]
+
+/**
+* @returns a number which determines triangles rarity
+*/
+export function trianglesCount(weaponRarity: WeaponItemProps["class_name"]) {
+  switch (weaponRarity.toLowerCase()) {
+    case "common":
+    case "uncommon":
+      return 1
+
+    case "rare":
+    case "epic":
+      return 2
+
+    case "legendary":
+    case "arcane":
+      return 3
+
+    default:
+      return 0
+  }
+}
 
 export default memo(Weapon)

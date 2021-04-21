@@ -14,6 +14,7 @@ $case-open-gap: 1.5em;
 .case-page {
   display: flex;
   justify-content: center;
+  min-height: 56em;
 }
 
 .case-page-article {
@@ -226,7 +227,7 @@ $case-open-gap: 1.5em;
 
 // Bottom
 
-.case-final__bottom {
+.game-final__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -287,53 +288,64 @@ $case-open-gap: 1.5em;
 
 .game-final-drop {
   --drop-rarity-color: skyblue;
-
   @include Rarity("--drop-rarity-color");
+
+  display: grid;
+  place-items: center;
+  @include indent(5em);
+  background: url("../../images/bg/smoke.png") no-repeat center/contain, url("../../images/bg/particles.png") no-repeat center/contain;
+}
+
+.game-final-drop__radial {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-image: radial-gradient(80em 60em at center, var(--drop-rarity-color) -25%, transparent 50%);
+  opacity: 0.5;
+  animation: 5s RadialAnim ease-in infinite;
+}
+
+@keyframes RadialAnim {
+  0% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0.1;
+  }
 }
 
 .game-final-drop__container {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.game-final-drop__inner {
-  $color: var(--drop-rarity-color);
-  display: grid;
-  align-items: center;
-  justify-items: center;
-
   width: 100%;
-
-  padding: 5em 0;
-  background:
-    linear-gradient(to right, color(Blue-4) 1%, transparent 25%),
-    linear-gradient(to right, transparent 75%, color(Blue-4) 100%),
-    radial-gradient(circle 50em at center 250%, $color 50%, transparent 175%),
-    radial-gradient(circle 50em at center -175%, $color, transparent 150%),
-    url("../../images/shape-bg.png") no-repeat center/200em;
-  border-top: 1px solid color(hr);
-  border-bottom: 1px solid color(hr);
-  overflow: hidden;
-  // box-shadow: inset 0 0 2em 0.5em color(Blue-4);
 }
 
 .game-final-arrow {
   position: absolute;
-  bottom: 15em;
 
   padding: 1em;
   background: color(Blue-3);
   border-radius: 100%;
   cursor: pointer;
+  user-select: none;
 
   &--left {
-    left: 10%;
+    left: 0;
     transform: rotate(90deg);
   }
 
   &--right {
-    right: 10%;
+    right: 0;
     transform: rotate(-90deg);
   }
 }
@@ -346,8 +358,6 @@ $case-open-gap: 1.5em;
   display: flex;
   overflow: hidden;
   transition: 200ms transform;
-  @include Perfomance("transform");
-  transform: translateX(calc((var(--drop-scroll-index) * (-30em) + (50% - (25em / 2)))));
 }
 
 .game-final-drop__drop {
@@ -355,31 +365,17 @@ $case-open-gap: 1.5em;
   row-gap: 2em;
   justify-items: center;
 
-  flex-shrink: 0;
-
-  width: 25em;
-
-  @include row-gap(5em);
-
+  width: 100%;
+  overflow: hidden;
   transition: 200ms transform;
 
   @include Rarity("--drop-rarity-color");
-
-  &--hidden {
-    transform: scale(0.5);
-
-    .game-final-drop__triangles,
-    .game-final-drop__name {
-      opacity: 0;
-      transition: 200ms opacity;
-    }
-  }
-
 }
 
 .game-final-drop__triangles {
   --icon-size: 1.25em;
   color: var(--drop-rarity-color);
+  animation: 800ms ease SlideDownAnim forwards;
 
   >* {
     fill: currentColor;
@@ -394,10 +390,10 @@ $case-open-gap: 1.5em;
 .game-final-drop__name {
   @include font(2em, 700);
   transform: translateY(-50%);
-  animation: 800ms ease NameAnim forwards;
+  animation: 800ms ease SlideDownAnim forwards;
 }
 
-@keyframes NameAnim {
+@keyframes SlideDownAnim {
   from {
     opacity: 0;
     transform: translateY(-50%);
@@ -409,23 +405,38 @@ $case-open-gap: 1.5em;
   }
 }
 
-.game-final-drop__skin {
-  --icon-size: 12em;
+@keyframes SlideUpAnim {
+  from {
+    opacity: 0;
+    transform: translateY(50%);
+  }
 
-  display: flex;
-  justify-content: center;
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+$skinWidth: 12em;
+$dropWidth: 20em;
+
+.game-final-drop__skin {
+  --icon-size: #{$skinWidth};
+
+  display: grid;
+  align-items: center;
+
   color: var(--drop-rarity-color);
 
   &>svg {
     stroke-width: 0.75px;
     stroke-dasharray: 63;
-    stroke-dashoffset: 63;
-    filter: drop-shadow(0 0 3px var(--drop-rarity-color));
-    animation: 800ms ease penisAnim forwards;
+    filter: drop-shadow(0 0 0.25em var(--drop-rarity-color));
+    animation: 800ms ease skinAnim forwards;
   }
 }
 
-@keyframes penisAnim {
+@keyframes triangleAnim {
   from {
     stroke-dashoffset: 63;
   }
@@ -435,21 +446,38 @@ $case-open-gap: 1.5em;
   }
 }
 
-.game-final-drop__image {
+.game-final-drop__images {
+  --active-index: 0;
+
+  $defaultIndent: #{$skinWidth / 2};
+  $indent: #{$dropWidth} * var(--active-index);
+
   position: absolute;
-  // left: calc(-23%);
-  height: 10em;
-  animation: 800ms ease DropAnim;
+
+  display: flex;
+  justify-content: flex-start;
+
+  transform: translateX(calc(-#{$defaultIndent} - (#{$indent})));
+  transition: 400ms transform;
 }
 
 @keyframes DropAnim {
   from {
-    opacity: 0.8;
+    opacity: 0.5;
     transform: scale(0);
   }
+}
 
-  to {
-    opacity: 1;
+.game-final-drop__image {
+  width: $dropWidth;
+  max-height: 12em;
+  object-fit: contain;
+
+  animation: 800ms DropAnim;
+  transform: scale(0.4);
+  transition: 400ms transform;
+
+  &--active {
     transform: scale(1);
   }
 }
@@ -468,18 +496,6 @@ $case-open-gap: 1.5em;
 
   transform: translateY(50%);
   animation: 800ms ease ButtonAnim forwards;
-}
-
-@keyframes ButtonAnim {
-  from {
-    opacity: 0;
-    transform: translateY(50%);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0%);
-  }
 }
 
 .game-final-drop__button {

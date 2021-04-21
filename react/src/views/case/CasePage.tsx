@@ -78,6 +78,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   wait(callback?: () => void) {
     this.setState({
       status: "waiting",
+      multiplier: 1,
       loading: false,
       error: undefined,
     }, callback)

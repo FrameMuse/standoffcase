@@ -7,7 +7,7 @@
 
 .page-article {
   @include Article {
-    @include indent(3.5em);
+    @include indent(2.5em);
 
     &--center {
       justify-items: center;
