@@ -142,6 +142,10 @@ $transition: 600ms ease opacity;
 .live-feed-element__title {
   @include font(1.5em, 600, 1.25);
   transition: $transition;
+  width: 14ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .live-feed-element__timeago {

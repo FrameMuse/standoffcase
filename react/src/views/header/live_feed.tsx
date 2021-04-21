@@ -5,6 +5,11 @@
 
 // SCSS
 import '../../assets/scss/views/live-feed.scss'
+// IMAGES
+import BattlePNG from "assets/images/stats/battle.png"
+import CasesPNG from "assets/images/stats/cases.png"
+import ContractPNG from "assets/images/stats/contract.png"
+import UpgradePNG from "assets/images/stats/upgrade.png"
 // STAFF
 import TriangleSVG from '../../assets/svg/triangle'
 import { useSelector } from 'react-redux'
@@ -43,6 +48,7 @@ export interface LiveFeedElementProps {
 
   user_id: number
   case_id?: number
+  bonus_id?: number
   contract_id?: number
   upgrade_id?: number
 
@@ -54,17 +60,13 @@ function LiveFeedElement(props: LiveFeedElementProps) {
   const user = useSelector(state => state.user)
   const translation = useTranslation()
 
-  const caseImage = getCaseImage(props.case_id || 0)
-  const contractImage = getCaseImage(props.contract_id || 0)
-  const upgradeImage = getCaseImage(props.upgrade_id || 0)
-
-  const dropImage = caseImage || contractImage || upgradeImage
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
         <div className="live-feed-element__info">
           <p className="live-feed-element__title live-feed-hover__hide">
-            {props.item.name} - <br />
+            {props.item.name}
+            <br />
             {props.item.subname}
           </p>
           <div className="live-feed-element__user live-feed-hover__show">
@@ -86,11 +88,30 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             </div>
             <img src={getWeaponImage(props.item.id)} alt="weapon" className="live-feed-element__weapon-image" />
           </div>
-          <img src={dropImage} alt="drop" className="live-feed-element__case-image live-feed-hover__show" />
-          <Link className="ghost" to={"/case/" + (props.case_id || props.contract_id || props.upgrade_id)} />
+          {props.case_id && (
+            <ImageAndLink image={getCaseImage(props.case_id)} link={"/case/" + props.case_id} />
+          )}
+          {props.contract_id && (
+            <ImageAndLink image={ContractPNG} link="/contract" />
+          )}
+          {props.upgrade_id && (
+            <ImageAndLink image={UpgradePNG} link="/upgrade" />
+          )}
+          {/* {props.bonus_id && (
+            <ImageAndLink image={bonusp} link="/wheel" />
+          )} */}
         </div>
       </div>
     </div>
+  )
+}
+
+function ImageAndLink(props: { image: string; link: string }) {
+  return (
+    <>
+      <img src={props.image} alt="drop" className="live-feed-element__case-image live-feed-hover__show" />
+      <Link className="ghost" to={props.link} />
+    </>
   )
 }
 

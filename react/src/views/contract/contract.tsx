@@ -32,6 +32,7 @@ import { Article } from "app/components/formatting/article"
 import LevelImage from "app/components/UI/LevelImage"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import CanvasDrawing from "./CanvasDrawing"
+import AuthRequired from "app/components/UI/AuthRequired"
 
 function useContractSlots() {
   const dispatch = useDispatch()
@@ -93,7 +94,11 @@ function Contract() {
 
   return (
     <Branch className="contract">
-      <ContractSidebar />
+      <BranchSidebar style={{ width: "40em" }}>
+        <AuthRequired>
+          <ContractSidebar />
+        </AuthRequired>
+      </BranchSidebar>
       <BranchSection>
         <div className="branch__header">
           <Article className="branch-article" title={contract.article?.title}>
@@ -124,7 +129,7 @@ function ContractSidebar() {
   }
 
   return (
-    <BranchSidebar style={{ width: "40em" }}>
+    <>
       <div className="branch__header">
         <Article className="branch-article" title={contract.sidebarTitle}>
           {(loading || !payload) ? (
@@ -145,7 +150,7 @@ function ContractSidebar() {
           <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
         )}
       </BranchContainer>
-    </BranchSidebar>
+    </>
   )
 }
 

@@ -7,11 +7,8 @@
 import "assets/scss/views/profile/rewards.scss"
 // IMAGES
 import BattlePNG from "assets/images/stats/battle.png"
-import CaseDropPNG from "assets/images/stats/case_drop.png"
 import CasesPNG from "assets/images/stats/cases.png"
-import ContractDropPNG from "assets/images/stats/contract_drop.png"
 import ContractPNG from "assets/images/stats/contract.png"
-import NoAvatarPNG from "assets/images/stats/no_avatar.png"
 import UpgradePNG from "assets/images/stats/upgrade.png"
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
 // STAFF
