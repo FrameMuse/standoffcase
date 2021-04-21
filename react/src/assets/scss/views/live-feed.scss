@@ -27,10 +27,15 @@
   margin-top: 2.5em;
 }
 
+
 .live-feed__header {
   @include display(flex, items, center);
   @include indent;
   margin-bottom: 2em;
+}
+
+.live-feed__left {
+  @include display(flex, items, center);
 }
 
 .live-feed__status {
@@ -57,6 +62,22 @@
 
 
 .live-feed__title {}
+
+.live-feed-filter {
+  margin-left: auto;
+  @include font(1.25rem, 600);
+}
+
+.live-feed-filter__key {
+  color: color(Blue-2);
+}
+
+.live-feed-filter__value {
+  color: color(Blue-3);
+  margin-left: 0.25em;
+  cursor: pointer;
+  text-decoration: underline;
+}
 
 .live-feed__container {
   --scrollbar-size: 0px;

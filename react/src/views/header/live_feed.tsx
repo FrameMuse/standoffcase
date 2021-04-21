@@ -18,23 +18,42 @@ import { classWithModifiers, getCaseImage, getWeaponImage } from '../../resource
 import TimeAgo from 'timeago-react';
 import useTranslation from '../../resources/hooks/useTranslation'
 import { MiniUserTemplate } from '../../app/components/other/MiniUser'
+import { Person } from '../../resources/interfaces/user'
+import { Link } from 'react-router-dom'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
 import { register } from 'timeago.js';
-import { Person } from '../../resources/interfaces/user'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 register("ru", Ru)
 
 function LiveFeed() {
   const liveFeed = useSelector(state => state.liveFeed)
+  const [filter, setFilter] = useState(true)
+  /**
+   * + Works only when 'filter' is true
+   * + Drops all items, except with rarity: Legendary, Arcane
+   */
+  function filterPredicate(element: LiveFeedElementProps) {
+    if (!filter) {
+      return true
+    }
+
+    return ["Legendary", "Arcane"].includes(element.item.class_name)
+  }
   return (
     <div className="live-feed">
       <div className="live-feed__header">
-        <span className="live-feed__status" />
-        <h2 className="live-feed__title">Live-лента</h2>
+        <div className="live-feed__left">
+          <span className="live-feed__status" />
+          <h2 className="live-feed__title">Live-лента</h2>
+        </div>
+        <div className="live-feed-filter" onClick={() => setFilter(!filter)}>
+          <span className="live-feed-filter__key">Top</span>
+          <span className="live-feed-filter__value">{filter ? "filtered" : "all"}</span>
+        </div>
       </div>
       <div className="live-feed__container">
-        {liveFeed.map((element, index) => (
+        {liveFeed.filter(filterPredicate).map((element, index) => (
           <LiveFeedElement key={"live_feed_element_" + index} {...element} />
         ))}
       </div>
