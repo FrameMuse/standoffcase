@@ -24,6 +24,7 @@ import AuthRequired from "app/components/other/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import Hint from "app/components/UI/Hint"
 import { Translate } from "app/controllers/Translation"
+import Game from "app/components/Standoff/Game"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -151,12 +152,12 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   render() {
     if (this.state.status === "finished") {
-      return this.renderFinish()
+      return (
+        <div className="upgrade-final">
+          {this.renderFinal()}
+        </div>
+      )
     }
-
-    // if (this.state.status === "running") {
-    //   return <Loader />
-    // }
 
     return (
       <div className="upgrade">
@@ -224,8 +225,16 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     )
   }
 
-  renderFinish() {
-    return null
+  renderFinal() {
+    if (!this.state.item) {
+      return null
+    }
+
+    const wait = () => this.setState({ status: "waiting" })
+
+    return (
+      <Game.Final drops={[this.state.item]} onSellDrop={wait} onExit={wait} />
+    )
   }
 }
 
