@@ -6,12 +6,12 @@
 @import "../utils";
 
 .newby-mark {
-  @include font(0.75em, 800);
+  @include font(1rem, 800);
   color: color(Blue-4);
 
-  padding: 0.25rem 0.5rem;
-  margin-left: 0.5rem;
+  padding: 0.35em 0.5em;
+  margin-left: 0.5em;
 
   background: color(Broom);
-  border-radius: 0.5rem;
+  border-radius: 0.5em;
 }

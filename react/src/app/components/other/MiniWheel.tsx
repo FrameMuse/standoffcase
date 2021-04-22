@@ -13,7 +13,13 @@ import useTranslation from "resources/hooks/useTranslation"
 
 export default function MiniWheel() {
   const user = useSelector(state => state.user)
+  const { demo } = useSelector(state => state.modes)
   const miniWheel = useTranslation(trans => trans.popup.miniWheel)
+
+  if (demo) {
+    return null
+  }
+
   return (
     <div className="mini-wheel">
       <div className="mini-wheel__content">

@@ -21,6 +21,7 @@ import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
+import useRestrictedArea from "resources/hooks/useRestrictedArea";
 
 export interface WheelRequest {
   list: number[]
@@ -29,6 +30,7 @@ export interface WheelRequest {
 
 export default () => {
   useTranslation()
+  useRestrictedArea()
   const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">

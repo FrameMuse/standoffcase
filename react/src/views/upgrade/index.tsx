@@ -13,11 +13,13 @@ import UpgradeMaster from "./UpgradeMaster"
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import { useState } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import AuthRequired from "app/components/UI/AuthRequired"
+import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import useTranslation from "resources/hooks/useTranslation"
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default (props: ViewProps) => {
+  useRestrictedArea()
   const upgrade = useTranslation(trans => trans.views.upgrade)
   return (
     <>

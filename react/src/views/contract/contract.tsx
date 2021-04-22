@@ -32,7 +32,7 @@ import { Article } from "app/components/formatting/article"
 import LevelImage from "app/components/UI/LevelImage"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import CanvasDrawing from "./CanvasDrawing"
-import AuthRequired from "app/components/UI/AuthRequired"
+import AuthRequired from "app/components/other/AuthRequired"
 
 function useContractSlots() {
   const dispatch = useDispatch()

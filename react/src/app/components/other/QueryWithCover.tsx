@@ -7,7 +7,7 @@ import { useEffect } from "react"
 import { Action, QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
 import useCacheQuery from "../../../resources/hooks/useCacheQuery"
-import AuthRequired from "../UI/AuthRequired"
+import AuthRequired from "./AuthRequired"
 import Error from "./Error"
 import Loader from "./Loader"
 

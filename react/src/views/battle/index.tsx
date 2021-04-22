@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
@@ -16,6 +17,8 @@ import Battle from "./battle"
 
 export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
   const state: { battle_id: number } | undefined = location.state as any
+
+  useRestrictedArea()
 
   const battle = useTranslation(trans => trans.views.battle)
   const cases = useTranslation(trans => trans.cases)

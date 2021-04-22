@@ -12,7 +12,7 @@ import { ViewProps } from '../../resources/interfaces/router'
 import Tickets, { TicketProps } from './Tickets'
 import SupportForm from './SupportForm'
 import { useState } from "react"
-import AuthRequired from "app/components/UI/AuthRequired"
+import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "./FrequentQuestions"
 import useTranslation from "resources/hooks/useTranslation"
 

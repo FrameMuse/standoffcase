@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import AuthRequired from "app/components/UI/AuthRequired"
+import AuthRequired from "app/components/other/AuthRequired"
 import { useSelector } from "react-redux"
 import MiniAccount from "../../app/components/other/MiniAccount"
 import MiniProfile from "./MiniProfile"
