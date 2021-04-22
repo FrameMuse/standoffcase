@@ -24,6 +24,8 @@ import FinalDrop from "../case/FinalDrop"
 import CaseScrolling from "../case/CaseScrolling"
 import { connect } from "react-redux"
 import Weapon from "../../app/components/Standoff/Weapon"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import Game from "app/components/Standoff/Game"
 
 type BattleStatus = "searching" | "running" | "finish"
 export type BattleWinner = "host" | "opponent" | "draw"
@@ -220,8 +222,15 @@ class Battle extends PureComponent<BattleProps, BattleState> {
           </p>
         </div>
         <div className="battle-bottom__buttons">
-          {status === "searching" && <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>}
-          {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && <Button className="battle-bottom__button" onClick={() => this.sellAllItems()}>{battle.bottom?.buttons?.sellAll}</Button>}
+          {status === "searching" && (
+            <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
+          )}
+          {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && (
+            <Button className="battle-bottom__button" color="yellow" onClick={() => this.sellAllItems()}>{battle.bottom?.buttons?.sellAll}</Button>
+          )}
+          {status === "finish" && (
+            <Button className="battle-bottom__button" onClick={() => BrowserHistory.push("/battles")}>{battle.bottom?.buttons?.again}</Button>
+          )}
         </div>
       </div>
     )
@@ -255,7 +264,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         )
 
       case "finish":
-        return this.renderPrizeItems()
+        return this.renderFinal()
 
       default:
         return <Error text="Неизвестная ошибка: 69" />
@@ -277,11 +286,11 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     )
   }
 
-  renderPrizeItems() {
+  renderFinal() {
     const { ownerDrop, opponentDrop, soldHost, soldOpponent, soldAll, winner } = this.state
 
     if (!ownerDrop || !opponentDrop) {
-      return <Error text="Неизвестная ошибка: 68" />
+      return <Error code={68} />
     }
 
     const sellHostItem = () => {
@@ -300,24 +309,36 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
     return (
       <div className="battle-content">
-        {/* <div className="battle-content__drop"> */}
-        <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
-          <FinalDrop hidden={false} weapon={ownerDrop.item} />
-          {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
-            <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
-          )}
+        <div className="game-final-drop__smoke" />
+        <div className="battle-content__final">
+          <Game.FinalDropsContainer disableButtons={!(this.didIWin ?? false) || soldHost || soldAll} drops={[ownerDrop]} onSellDrop={sellHostItem} onExit={sellHostItem} />
         </div>
-        {/* </div> */}
-        {/* <div className="battle-content__drop"> */}
-        <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
-          <FinalDrop hidden={false} weapon={opponentDrop.item} />
-          {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
-            <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
-          )}
+        <div className="battle-content__final">
+          <Game.FinalDropsContainer disableButtons={!(this.didIWin ?? false) || soldOpponent || soldAll} drops={[opponentDrop]} onSellDrop={sellOpponentItem} onExit={sellOpponentItem} />
         </div>
-        {/* </div> */}
       </div>
     )
+
+    // return (
+    //   <div className="battle-content">
+    //     {/* <div className="battle-content__drop"> */}
+    //     <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
+    //       <FinalDrop hidden={false} weapon={ownerDrop.item} />
+    //       {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
+    //         <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
+    //       )}
+    //     </div>
+    //     {/* </div> */}
+    //     {/* <div className="battle-content__drop"> */}
+    //     <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
+    //       <FinalDrop hidden={false} weapon={opponentDrop.item} />
+    //       {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
+    //         <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
+    //       )}
+    //     </div>
+    //     {/* </div> */}
+    //   </div>
+    // )
   }
 
   onScrollingEnd() {

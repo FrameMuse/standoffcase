@@ -36,6 +36,7 @@ namespace Game {
 
   interface FinalProps {
     className?: string
+    disableButtons?: boolean
     drops: WeaponDropProps[]
     onSellDrop(id: number): void
     onExit(): void
@@ -73,7 +74,7 @@ namespace Game {
     )
   }
 
-  export function FinalDropsContainer({ drops, onSellDrop }: FinalProps) {
+  export function FinalDropsContainer({ drops, onSellDrop, disableButtons }: FinalProps) {
     const final = useTranslation(trans => trans.game.final)
 
     const dispatch = useDispatch()
@@ -119,6 +120,7 @@ namespace Game {
     return (
       <div className={classWithModifiers("game-final-drop", [activeDrop.item.class_name.toLowerCase()])} >
         <div className="game-final-drop__radial" />
+        <div className="game-final-drop__smoke" />
         <div className="game-final-drop__container">
           <div className="game-final-drop__drop">
             <div className="game-final-drop__triangles">
@@ -151,12 +153,14 @@ namespace Game {
             </div>
           )}
         </div>
-        <div className="game-final-drop__buttons">
-          <Button className="game-final-drop__button" onClick={() => onSellDrop(activeDrop.id)}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
-          <Button className="game-final-drop__button" onClick={contracts.includes(activeDrop) ? goToContract : addToContract}>
-            {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
-          </Button>
-        </div>
+        {!disableButtons && (
+          <div className="game-final-drop__buttons">
+            <Button className="game-final-drop__button" onClick={() => onSellDrop(activeDrop.id)}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
+            <Button className="game-final-drop__button" onClick={contracts.includes(activeDrop) ? goToContract : addToContract}>
+              {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
+            </Button>
+          </div>
+        )}
       </div>
     )
   }

@@ -114,12 +114,21 @@
   }
 }
 
+.battle-content__final {
+  width: 100%;
+
+  .game-final-drop__smoke {
+    display: none;
+  }
+}
+
 /* Bottom */
 
 .battle-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-top: 2.5em;
 }
 
 .battle-bottom-info {
