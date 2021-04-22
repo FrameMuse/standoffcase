@@ -22,7 +22,7 @@ function MiniAccount(user: User) {
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
-        <div className="mini-account__text">{user.bonus_balance.toLocaleString()} <Icon name="b" /></div>
+        <div className="mini-account__text"><span>{user.bonus_balance.toLocaleString()}</span> <Icon name="b" /></div>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
         <span className="mini-account__text">{user.balance.toPrice()}</span>

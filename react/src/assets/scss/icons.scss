@@ -55,6 +55,14 @@
 
 @include HandleIcon("b") {
   --icon-size: 1em;
-  margin-left: 0.5em;
+
+  &:first-child {
+    margin-right: 0.5em;
+  }
+
+  &:last-child {
+    margin-left: 0.5em;
+  }
+
   transform: scale(1.5);
 }
