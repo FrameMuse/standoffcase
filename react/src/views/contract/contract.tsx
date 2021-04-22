@@ -177,7 +177,12 @@ function ContractSlots() {
 function ContractToSign() {
   const user = useSelector(state => state.user)
   const contractSign = useTranslation(trans => trans.views.contract.sign)
-  const { mockSlots } = useContractSlots()
+  const { slots, mockSlots } = useContractSlots()
+  const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
+
+  if (error || weapon?.error) {
+    return <Error code={weapon?.error} />
+  }
 
   const quadIdString = (1 / 10 ** 11).toFixed(11).replace(".", "")
   const quadIdArray = quadIdString.match(/\d{4}/g)
@@ -244,9 +249,9 @@ function ContractToSign() {
               <div className="contract-sign-weapon">
                 <div className="contract-sign__title">{contractSign.droppedItem}</div>
                 <div className="contract-sign-weapon__image">
-                  <WeaponImage disabled />
+                  <WeaponImage disabled={loading} {...weapon} />
                 </div>
-                <div className="contract-sign-weapon__status">{contractSign.pending}</div>
+                <div className="contract-sign-weapon__status">{loading ? contractSign.pending : `${weapon?.name} - ${weapon?.subname}`}</div>
               </div>
             </div>
           </div>

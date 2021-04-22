@@ -102,6 +102,11 @@ export const fetchBattleCreate = (case_id: number) => ({
   }
 }) as Action<{ battle_id: number }>
 
+export const fetchGetDemo: Action = {
+  method: "POST",
+  endpoint: "/user/get/demo",
+}
+
 export const fetchBattleCancel = (id: number) => ({
   method: "POST",
   endpoint: "/battle/cancel",
@@ -342,9 +347,9 @@ export const getCasePage = (caseId: number) => ({
 
 
 
-export const openCase = (caseId: number, multiplier: number) => ({
+export const openCase = (caseId: number, multiplier: number, demo?: boolean) => ({
   method: "POST",
-  endpoint: "/case/open/" + caseId + "/" + multiplier,
+  endpoint: "/case/open/" + (demo ? "demo/" : "") + caseId + "/" + multiplier,
 } as Action<OpenCaseRequest & { error?: number }>)
 
 

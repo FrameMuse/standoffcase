@@ -4,29 +4,24 @@
 */
 
 // Images
-import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg";
 // Staff
-import { PureComponent, useState } from "react"
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ClientAPI } from "../../app/api/client"
-import { openCase, postSellItem } from "../../app/api/actions"
+import { openCase } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
-import { Link } from "react-router-dom"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
-import { classWithModifiers, getCaseImage, getlast } from "../../resources/utils"
-import FinalDrop from "./FinalDrop"
+import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import { GetCasePageRequest } from "../../app/api/requests"
 import Error from "../../app/components/other/Error";
 import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
-import { connect, useDispatch, useSelector } from "react-redux";
+import { connect } from "react-redux";
 import { User } from "../../resources/interfaces/user";
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
 import If from "../../app/components/UI/If";
 import SelectorPoints from "../../app/components/UI/SelectorPoints";
-import BrowserHistory from "../../resources/stores/BrowserHistory";
 import Loader from "../../app/components/other/Loader";
 import Game from "app/components/Standoff/Game";
 import Standoff from "app/controllers/Standoff";
@@ -37,6 +32,7 @@ type CasePageStatus = "waiting" | "running" | "finished"
 interface CasePageProps extends GetCasePageRequest {
   title?: string
   user: User
+  demo: boolean
 }
 
 export interface CasePageState {
@@ -113,7 +109,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier))
+      .query(openCase(this.props.case.id, this.state.multiplier, this.props.demo))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error || "Wrong response" })
@@ -155,7 +151,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     return (
       <div className="case-page">
-        {this.state.status === "waiting" && (
+        {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--left">
             {Case.conditions?.map(condition => {
               if (Boolean(condition.data.done)) {
@@ -175,7 +171,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           {this.state.status === "running" && this.renderScrolling()}
           {this.state.status === "finished" && this.renderFinal()}
         </div>
-        {this.state.status === "waiting" && (
+        {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--right">
             {Case.limit && <CaseStateLimitation {...Case.limit} value={Case.limit.value + this.state.openCount} />}
           </div>
@@ -199,6 +195,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     const modifiers: string[] = []
     if (!user.authed || user.balance < totalCost || outOfLimit) {
+      if (this.props.demo) return
+
       modifiers.push("locked")
     }
 
@@ -218,7 +216,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           <div className="case-page-preview__buttons">
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
             {Case.price > 0 && (
-              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 1.5 + "ch" }} padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
+              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }} padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
             )}
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
           </div>
@@ -326,4 +324,4 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   }
 }
 
-export default connect(state => ({ user: state.user }))(CasePage)
+export default connect(state => ({ user: state.user, ...state.modes }))(CasePage)

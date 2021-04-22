@@ -4,6 +4,7 @@
 */
 
 import { Component, lazy } from 'react'
+import { useSelector } from 'react-redux'
 import { classWithModifiers } from '../../../resources/utils'
 
 interface LevelType {
@@ -104,6 +105,10 @@ class Level {
 }
 
 function LevelImage(props: { level: number; type?: "filled" }) {
+  const { demo } = useSelector(state => state.modes)
+  if (demo) {
+    return null
+  }
   try {
     const { colorName, shapeName } = new Level(props.level)
     const { default: Shape } = require("../../../assets/images/levels/" + shapeName)

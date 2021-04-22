@@ -14,7 +14,11 @@ import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
 
 export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
   const user = useSelector(state => ({ ...state.user, ...EUser }))
+  const modes = useSelector(state => state.modes)
   const nextExp = (user.lvl + 1) * 10
+  if (modes.demo) {
+    return null
+  }
   return (
     <div className="profile-level">
       <div className="profile-level-line">

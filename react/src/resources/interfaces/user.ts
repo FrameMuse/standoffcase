@@ -52,6 +52,7 @@ export interface OtherGeneralInfo {
 export interface Client {
   authed: boolean
   balance: number
+  demo_balance: number
   bonus_balance: number
   access_level: "default" | "admin" | "moderator"
   standoff_photo: string | null

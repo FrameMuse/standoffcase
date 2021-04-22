@@ -33,7 +33,7 @@ export const responseInterceptor = () => async (_action: Action, response: Query
       type: "NOTIFY_STACK/ADD",
       payload: {
         type: "error",
-        text: response.payload.error
+        message: response.payload.error
       }
     })
 

@@ -17,7 +17,7 @@ export default function CasePreview(props: CasePreviewProps) {
     <div className="case-preview">
       <div className="case-preview__image-section">
         <img src={getCaseImage(props.id)} alt={"Case " + props.title} className="case-preview__image" />
-        {props.limit && (
+        {props.limit && !modes.demo && (
           <div className="case-preview-limit">
             <span className="case-preview-limit__icon icon" />
             <span className="case-preview-limit__text">{props.limit.value} из {props.limit.limit}</span>

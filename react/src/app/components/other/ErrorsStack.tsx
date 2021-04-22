@@ -34,6 +34,9 @@ function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
   const notifies = useTranslation(trans => trans.notifies)
   const text = typeof message === "number" ? notifies[message] : message
 
+  console.log(text, message);
+
+
   const dispatch = useDispatch()
   const RemoveNotify = () => dispatch({
     type: "NOTIFY_STACK/REMOVE",
@@ -43,7 +46,7 @@ function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
   })
   return (
     <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
-      <span className="errors-stack__text">{type && notifies[type]} {text}</span>
+      <span className="errors-stack__text">{type && notifies[type]} {text || message}</span>
       <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
   )

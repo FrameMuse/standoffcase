@@ -14,25 +14,32 @@ import WhatIsBonusPopup from "../popup/common/WhatIsBonusPopup"
 import Button from "../UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
 import Icon from "../UI/Icon"
+import { ClientAPI } from "app/api/client"
+import { fetchGetDemo } from "app/api/actions"
 
 function MiniAccount(user: User) {
   const modes = useSelector(state => state.modes)
   const history = useHistory()
   const topbar = useTranslation(trans => trans.header.topbar)
+
+  function getDemo() {
+    ClientAPI.query(fetchGetDemo)
+  }
+
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
         <div className="mini-account__text"><span>{user.bonus_balance.toLocaleString()}</span> <Icon name="b" /></div>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
-        <span className="mini-account__text">{user.balance.toPrice()}</span>
+        <span className="mini-account__text">{(modes.demo ? user.demo_balance : user.balance).toPrice()}</span>
       </div>
       <Button
         style={{ width: "24ch", justifyContent: "center" }}
         modify="left-coll"
         color={modes.demo ? "orange" : "green"}
         padding="1.25em"
-        onClick={() => history.push("/payment")}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
+        onClick={() => modes.demo ? getDemo() : history.push("/payment")}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
     </div>
   )
 }

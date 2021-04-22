@@ -7,10 +7,11 @@ import { ComplicatedString } from "../../resources/interfaces/Class"
 import { Currency } from "../../resources/interfaces/price"
 import Translation from "../controllers/Translation"
 
-
+export const toDemo = (demo: number) => demo.toLocaleString() + " D"
 class Price extends ComplicatedString {
   public value: number
   public static currency: Currency = Translation.settings.defaultCurrency
+  public static currencyDemo = false
   public constructor(amount: number) {
     super()
 
@@ -22,6 +23,9 @@ class Price extends ComplicatedString {
       currency: currency ? Price.currency.name : undefined,
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
+    }
+    if (this.currencyDemo) {
+      return toDemo(number)
     }
     return (number * Price.currency.convertion).toLocaleString("ru", options)
   }
