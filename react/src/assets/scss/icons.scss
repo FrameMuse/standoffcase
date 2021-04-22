@@ -38,7 +38,8 @@
 
 @mixin HandleIcon($name) {
   #{".icon--" + $name} {
-    @include icon($name)
+    @include icon($name);
+    @content;
   }
 }
 
@@ -51,3 +52,9 @@
 @include HandleIcon("coin");
 @include HandleIcon("trophy");
 @include HandleIcon("lock-dark");
+
+@include HandleIcon("b") {
+  --icon-size: 1em;
+  margin-left: 0.5em;
+  transform: scale(1.5);
+}

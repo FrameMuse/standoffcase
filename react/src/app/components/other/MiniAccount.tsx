@@ -13,6 +13,7 @@ import Popup from "../../controllers/Popup"
 import WhatIsBonusPopup from "../popup/common/WhatIsBonusPopup"
 import Button from "../UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
+import Icon from "../UI/Icon"
 
 function MiniAccount(user: User) {
   const modes = useSelector(state => state.modes)
@@ -21,7 +22,7 @@ function MiniAccount(user: User) {
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
-        <span className="mini-account__text">{user.bonus_balance.toLocaleString()} {topbar.bonusLetter}</span>
+        <div className="mini-account__text">{user.bonus_balance.toLocaleString()} <Icon name="b" /></div>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
         <span className="mini-account__text">{user.balance.toPrice()}</span>

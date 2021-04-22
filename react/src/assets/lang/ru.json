@@ -309,7 +309,7 @@
         "last": "Использовать скины"
       },
       "inventory": {
-        "title": "Апгрейд предметы",
+        "title": "Инвентарь",
         "desc": "Всего $itemsCount предметов",
         "sideTitle": "Доступно для обмена:",
         "sideDesc": "Всего $itemsCount предметов",
