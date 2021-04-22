@@ -34,7 +34,7 @@ function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
   const notifies = useTranslation(trans => trans.notifies)
   const text = typeof message === "number" ? notifies[message] : message
 
-  console.log(text, message);
+  console.log(notifies, text, message);
 
 
   const dispatch = useDispatch()

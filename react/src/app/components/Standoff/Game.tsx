@@ -132,8 +132,8 @@ namespace Game {
             <div className="game-final-drop__skin">
               <TriangleSVG />
               <div className="game-final-drop__images" style={{ "--active-index": activeDropIndex }}>
-                {drops.map(({ id, item }) => (
-                  <img src={getWeaponImage(item.id)} alt="skin" className={classWithModifiers("game-final-drop__image", [id === activeDrop.id && "active"])} key={"drop_image_" + id} />
+                {drops.map(({ id, item }, index) => (
+                  <img src={getWeaponImage(item.id)} alt="skin" className={classWithModifiers("game-final-drop__image", [index === activeDropIndex && "active"])} key={"drop_image_" + id} />
                 ))}
               </div>
             </div>

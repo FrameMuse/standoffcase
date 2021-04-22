@@ -17,9 +17,11 @@ import { useState } from "react";
 import CaseContext from "./CaseContext";
 import { classWithModifiers } from "../../resources/utils";
 import FrequentQuestions from "views/support/FrequentQuestions";
+import { useSelector } from "react-redux";
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
+  const modes = useSelector(state => state.modes)
 
   const casePageTrans = useTranslation(trans => trans.views.case)
   const caseTranslation = useTranslation(trans => trans.cases[caseId])
@@ -36,7 +38,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
                   {caseTranslation.desc}
                 </Article>
               )}
-              {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
+              {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
                 <div className="case-benefits">
                   <div className="case-benefits__container">
                     {Boolean(payload.case.is_cashback) && (

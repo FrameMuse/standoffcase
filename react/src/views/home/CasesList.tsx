@@ -9,10 +9,19 @@ import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/cas
 import CasePreview from "./CasePreview";
 
 export default function CasesList(props: CasesListProps) {
+  const modes = useSelector(state => state.modes)
   const { fromToRange, search } = useSelector(state => state.filters)
 
   const cases = useTranslation(trans => trans.cases)
   const themeTranslation = useTranslation(trans => trans.themes[props.theme])
+
+  function dropZeroPrice(caseProps: CasePreviewProps) {
+    if (!modes.demo) {
+      return true
+    }
+
+    return caseProps.price > 0
+  }
 
   /**
    * 
@@ -47,7 +56,7 @@ export default function CasesList(props: CasesListProps) {
     return true
   }
 
-  const filteredCases = props.cases.filter(casePriceRange).filter(caseNameSearch)
+  const filteredCases = props.cases.filter(dropZeroPrice).filter(casePriceRange).filter(caseNameSearch)
 
   if (filteredCases.length === 0) {
     return null

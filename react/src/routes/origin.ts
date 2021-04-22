@@ -27,7 +27,7 @@ Route.path("/battles", view("battles"), ["ExactPath"])
 Route.path("/terms-contacts", view("terms-contacts"))
 
 // Errors
-Route.path("/errors", view("errors"))
+// Route.path("/errors", view("errors"))
 Route.path("", view("errors/404"))
 
 

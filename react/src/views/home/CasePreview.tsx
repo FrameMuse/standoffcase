@@ -23,7 +23,7 @@ export default function CasePreview(props: CasePreviewProps) {
             <span className="case-preview-limit__text">{props.limit.value} из {props.limit.limit}</span>
           </div>
         )}
-        {(Boolean(props.is_bonus) || Boolean(props.is_cashback)) && (
+        {(Boolean(props.is_bonus) || Boolean(props.is_cashback)) && !modes.demo && (
           <div className="case-preview-benefits">
             {Boolean(props.is_bonus) && (
               <BenefitCirlce symbol="B" color="orange" desc={"+ " + (props.price * 0.1).toFixed(2) + " Б за открытие этого кейса"} />

@@ -26,7 +26,7 @@ function Navigation() {
         <NavLink to="/top" locked={demo}>{navigation.top}</NavLink>
         <NavLink to="/battles" newby locked={demo}>{navigation.battles}</NavLink>
         <NavLink to="/support">{navigation.support}</NavLink>
-        {process.env.NODE_ENV === "development" && <NavLink to="/errors" newby>ERRORS</NavLink>}
+        {/* {process.env.NODE_ENV === "development" && <NavLink to="/errors" newby>ER RORS</NavLink>} */}
         <NavLink to="/battle_pass" locked={demo}>{navigation.battle_pass}</NavLink>
       </div>
     </nav>
