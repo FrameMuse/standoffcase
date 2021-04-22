@@ -5,10 +5,12 @@
 
 import Popup from 'app/controllers/Popup'
 import { useSelector } from 'react-redux'
+import AuthPopup from '../popup/common/AuthPopup'
 import Button from '../UI/Button'
 
 export default function AuthRequired(props: { children: any; onlyButton?: boolean }) {
   const userAuthed = useSelector(state => state.user.authed)
+  const auth = () => Popup.open(AuthPopup)
 
   if (userAuthed) {
     return props.children
@@ -16,7 +18,7 @@ export default function AuthRequired(props: { children: any; onlyButton?: boolea
 
   if (props.onlyButton) {
     return (
-      <Button color="yellow" onClick={() => alert("auth")}>Авторизоваться</Button>
+      <Button color="yellow" onClick={auth}>Авторизоваться</Button>
     )
   }
 
@@ -24,7 +26,7 @@ export default function AuthRequired(props: { children: any; onlyButton?: boolea
     <div className="error">
       <div className="error__title">Недоступно!</div>
       <p className="error__desc">Секция недоступна, потому Вы не авторизованы.</p>
-      <Button color="yellow" onClick={() => alert("auth")}>Авторизоваться</Button>
+      <Button color="yellow" onClick={auth}>Авторизоваться</Button>
     </div>
   )
 }
