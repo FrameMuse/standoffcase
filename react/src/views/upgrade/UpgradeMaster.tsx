@@ -53,7 +53,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   initialState: UpgradeMasterState
   state: UpgradeMasterState = {
-    status: "finished",
+    status: "waiting",
     price: 0,
     chance: 40,
     upgradeBy: "amount",
@@ -175,7 +175,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         <div className="upgrade__actions">
           <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>
-            <ButtonTool type="magic" color="yellow" onClick={() => this.run()}>{this.trans.submit}</ButtonTool>
+            <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.setStatus("waiting") : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
           </AuthRequired>
         </div>
       </div>
