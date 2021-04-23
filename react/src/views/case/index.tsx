@@ -18,6 +18,7 @@ import CaseContext from "./CaseContext";
 import { classWithModifiers } from "../../resources/utils";
 import FrequentQuestions from "views/support/FrequentQuestions";
 import { useSelector } from "react-redux";
+import { TemperateCashback } from "./CaseState";
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
@@ -42,10 +43,14 @@ export default (props: ViewProps<{ caseId: number }>) => {
                 <div className="case-benefits">
                   <div className="case-benefits__container">
                     {Boolean(payload.case.is_cashback) && (
-                      <CaseBenefit symbol="B" color="green" desc={"+" + payload.case.cashback.toPrice() + " Б " + casePageTrans.benefitText} />
+                      <CaseBenefit symbol="%" color="green">
+                        + <TemperateCashback extraValue={payload.case.cashback} /> {casePageTrans.benefitText}
+                      </CaseBenefit>
                     )}
                     {Boolean(payload.case.is_bonus) && (
-                      <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1).toFixed(2) + " " + casePageTrans.benefitText} />
+                      <CaseBenefit symbol="B" color="orange">
+                        +{(payload.case.price * 0.1).toFixed(2)} B {casePageTrans.benefitText}
+                      </CaseBenefit>
                     )}
                   </div>
                 </div>
@@ -64,7 +69,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
 interface CaseBenefitProps {
   symbol: string;
   color?: "orange" | "green";
-  desc: string;
+  children: any;
 }
 
 function CaseBenefit(props: CaseBenefitProps) {
@@ -73,7 +78,7 @@ function CaseBenefit(props: CaseBenefitProps) {
       <div className={classWithModifiers("case-benefits__circle", [props.color])}>
         <span className="case-benefits__symbol">{props.symbol}</span>
       </div>
-      <span className="case-benefits__desc">{props.desc}</span>
+      <span className="case-benefits__desc">{props.children}</span>
     </div>
   )
 }

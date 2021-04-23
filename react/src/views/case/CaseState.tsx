@@ -6,7 +6,7 @@
 // SCSS
 import "../../assets/scss/components/case-state.scss"
 // STAFF
-import { Fragment, memo } from "react"
+import { Fragment, memo, useEffect, useState } from "react"
 import { classAssign, classWithModifiers } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
 import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
@@ -105,6 +105,25 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       <ConditionFragment />
     </CaseStateTemplate>
   )
+}
+
+export function TemperateCashback({ extraValue = 0 }: { extraValue?: number }) {
+  const cashback = useSelector(state => state.user.cashback)
+  const [value, setValue] = useState(extraValue + (cashback?.value || 0))
+
+  useEffect(() => {
+    if (!cashback) return
+
+    const timeout = setTimeout(() => {
+      setValue(0)
+    }, (new Date(cashback.end).getTime() - Date.now()))
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [cashback?.end])
+
+  return <>{value.toPrice()}</>
 }
 
 export default CaseStateTemplate

@@ -47,6 +47,10 @@ export interface VKStats {
 export interface OtherGeneralInfo {
   wheel_type: number
   wheelCount?: number
+  cashback: {
+    end: string
+    value: number
+  } | null
 }
 
 export interface Client {
