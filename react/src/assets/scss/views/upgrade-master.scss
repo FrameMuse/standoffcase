@@ -299,6 +299,17 @@
     opacity: 1;
     transition: opacity 0s 200ms;
   }
+
+  &--lose {
+    &::before {
+      content: unset;
+    }
+
+    .upgrade-circle__inner {
+      background: rgba($color: #d33131, $alpha: 0.3);
+      border-radius: 100%;
+    }
+  }
 }
 
 .upgrade-circle__inner {
@@ -349,9 +360,20 @@
 }
 
 .upgrade-circle__text {
-  @include font(1.25em, 700, 1.25);
-  color: color(Blue-1);
-  text-align: center;
+  @include font(1.25em, 700, 1.25) {
+    color: color(Blue-1);
+    text-align: center;
+  }
+
+  em {
+    color: color(White);
+  }
+}
+
+.upgrade-circle__cross {
+  padding: 2.5em;
+  background: #d33131;
+  border-radius: 100%;
 }
 
 // @keyframes rotate {

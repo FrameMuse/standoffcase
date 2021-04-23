@@ -25,6 +25,7 @@ import WeaponImage from "app/components/Standoff/WeaponImage"
 import Hint from "app/components/UI/Hint"
 import { Translate } from "app/controllers/Translation"
 import Game from "app/components/Standoff/Game"
+import Icon from "app/components/UI/Icon"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -41,6 +42,7 @@ interface UpgradeMasterState {
   upgradeBy: "id" | "amount"
 
   item: WeaponDropProps | null
+  success?: boolean
   amount?: number
   winNum?: number
 }
@@ -51,7 +53,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   initialState: UpgradeMasterState
   state: UpgradeMasterState = {
-    status: "waiting",
+    status: "finished",
     price: 0,
     chance: 40,
     upgradeBy: "amount",
@@ -151,7 +153,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   trans = Translate(trans => trans.views.upgrade)
 
   render() {
-    if (this.state.status === "finished") {
+    if (this.state.status === "finished" && this.state.success) {
       return (
         <div className="upgrade-final">
           {this.renderFinal()}
@@ -212,6 +214,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   renderCircle() {
     const { status, chance, winNum } = this.state
+    if (this.state.status === "finished" && !this.state.success) {
+      return this.renderLose()
+    }
     return (
       <div className={classWithModifiers("upgrade-circle", [status, chance >= 50 ? "half" : null])} style={{ "--circle-filled": chance, "--circle-pos": winNum }}>
         <div className="upgrade-circle__left"></div>
@@ -220,6 +225,21 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           <div className={classWithModifiers("upgrade-circle__arrow", [status])} onTransitionEnd={() => this.finish()} />
           <div className="upgrade-circle__chance">{chance.toFixed(1)}%</div>
           <div className="upgrade-circle__text">{this.trans.circleText}</div>
+        </div>
+      </div>
+    )
+  }
+
+  renderLose() {
+    return (
+      <div className="upgrade-circle upgrade-circle--lose">
+        <div className="upgrade-circle__inner">
+          <div className="upgrade-circle__cross">
+            <Icon name="cross" />
+          </div>
+          <div className="upgrade-circle__text">
+            <em>{this.trans.circleTextLose}</em>
+          </div>
         </div>
       </div>
     )
