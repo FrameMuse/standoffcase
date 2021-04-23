@@ -347,14 +347,13 @@ export const getCasePage = (caseId: number) => ({
 
 
 
-export const openCase = (caseId: number, multiplier: number, fast?: boolean, demo?: boolean) => ({
+export const openCase = (caseId: number, multiplier: number, fast?: boolean, demo?: boolean, bonus?: boolean) => ({
   method: "POST",
-  endpoint: "/case/open/" + (demo ? "demo/" : "") + caseId + "/" + multiplier,
+  endpoint: "/case/open/" + (demo ? "demo/" : "") + (bonus ? ("bonus/" + caseId) : (caseId + "/" + multiplier)),
   body: {
     fast
   }
 } as Action<OpenCaseRequest & { error?: number }>)
-
 
 
 export const postCreateContract = (ids: number[]) => ({

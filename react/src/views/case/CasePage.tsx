@@ -37,7 +37,7 @@ interface CasePageProps extends GetCasePageRequest {
 }
 
 export interface CasePageState {
-  error?: string | number
+  error?: number
   loading?: boolean
 
   status: CasePageStatus
@@ -117,10 +117,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo))
+      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, Boolean(this.props.case.payForBonus)))
       .then(({ error, payload }) => {
         if (error || !payload) {
-          this.setState({ error: payload?.error || "Wrong response" })
+          this.setState({ error: payload?.error || 0 })
           return clearLoadingTimer()
         }
 
@@ -145,7 +145,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     if (this.state.error) {
       return (
         <div className="case-page">
-          <Error text={"Error: " + this.state.error} onClick={() => this.open()} />
+          <Error code={this.state.error} onClick={() => this.open()} />
         </div>
       )
     }

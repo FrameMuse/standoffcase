@@ -35,6 +35,7 @@ export interface GetCasePageRequest {
   case: {
     id: number
     price: number
+    payForBonus: number // Boolean
   } & CaseOpenState
   items: WeaponItemProps[]
 }
