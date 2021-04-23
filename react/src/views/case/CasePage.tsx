@@ -26,6 +26,7 @@ import Loader from "../../app/components/other/Loader";
 import Game from "app/components/Standoff/Game";
 import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
+import WebStore from "resources/stores/store"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -79,7 +80,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
-    this.context.setPageArticle(true)
+    // this.context.setPageArticle(true)
   }
 
   run(callback?: () => void) {
@@ -98,7 +99,14 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       openCount: this.state.openCount + this.state.multiplier
     }, callback)
 
-    this.context.setPageArticle(false)
+    // this.context.setPageArticle(false)
+  }
+
+  putFastMark(payload: number[]) {
+    WebStore.store.dispatch({
+      type: "LIVE/MARK_AS_FAST",
+      payload
+    })
   }
 
   open(fast?: boolean) {
@@ -109,7 +117,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier, this.props.demo))
+      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error || "Wrong response" })
@@ -124,6 +132,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
         if (fast) {
           this.finish(clearLoadingTimer)
+          this.putFastMark(payload.items.map(item => item.id))
         } else {
           this.run(clearLoadingTimer)
         }

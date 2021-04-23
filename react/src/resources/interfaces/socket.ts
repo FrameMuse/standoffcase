@@ -3,8 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { SocketActions as SA } from "../../app/socket/actions";
-import { RegularObject } from "./Object";
+import { SocketActions as SA } from "../../app/socket/ClientSocket";
 
 export interface SocketAction<T extends string, P extends object> {
   type: T

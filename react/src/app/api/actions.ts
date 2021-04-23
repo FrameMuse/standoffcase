@@ -347,9 +347,12 @@ export const getCasePage = (caseId: number) => ({
 
 
 
-export const openCase = (caseId: number, multiplier: number, demo?: boolean) => ({
+export const openCase = (caseId: number, multiplier: number, fast?: boolean, demo?: boolean) => ({
   method: "POST",
   endpoint: "/case/open/" + (demo ? "demo/" : "") + caseId + "/" + multiplier,
+  body: {
+    fast
+  }
 } as Action<OpenCaseRequest & { error?: number }>)
 
 
@@ -357,7 +360,9 @@ export const openCase = (caseId: number, multiplier: number, demo?: boolean) => 
 export const postCreateContract = (ids: number[]) => ({
   method: "POST",
   endpoint: "/contract/create",
-  body: { ids },
+  body: {
+    ids
+  },
 } as Action<CreateContractRequest>)
 
 export const fetchMaxContractDrop = (ids: number[]) => ({

@@ -325,8 +325,8 @@
   transform: rotate(0deg);
 
   &--running {
-    transform: rotate(calc(var(--circle-pos) * 3.6deg + 2160deg));
-    transition: transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: rotate(calc((var(--circle-pos) * 3.6deg) + (360deg * 20)));
+    transition: transform 14s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
   &::before {

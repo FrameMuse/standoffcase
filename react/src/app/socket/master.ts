@@ -7,12 +7,12 @@ import { io } from "socket.io-client";
 import { RegularObject, ValueOf } from "../../resources/interfaces/Object";
 import { SocketCallback as SC } from "../../resources/interfaces/socket";
 import WebStore from "../../resources/stores/store";
-import { SocketActions as SA } from "./actions";
+import { SocketActions as SA } from "./ClientSocket";
 
-export class SocketIO<
+export default class SocketIO<
   A extends keyof SA = keyof SA,
   P extends ValueOf<SA> = any,
-> {
+  > {
   public serving?: boolean
   private callbacksMap = new Map<A | [A, SC<any>], SC<any>>()
   private settings: RegularObject | undefined = {
@@ -28,7 +28,7 @@ export class SocketIO<
   public setupQuery(params: Record<string, string | number>) {
     if (this.settings) {
       const query = Object.keys(params).map(key => key + "=" + params[key]).join(", ")
-      
+
       this.settings.query = query
     }
   }
@@ -57,7 +57,7 @@ export class SocketIO<
   public set<T extends A = any>(action: T, callback: SC<T>) {
     this.callbacksMap.set(action, callback);
   }
-  
+
   public delete<T extends A = any>(action: T) {
     this.callbacksMap.delete(action);
   }
@@ -70,12 +70,3 @@ export class SocketIO<
     this.callbacksMap.set(action, callback);
   }
 }
-
-function SetupSocket(settings?: Record<string, string | number>) {
-  // Load socket actions
-  require("./actions")
-
-  return new SocketIO(settings)
-}
-
-export default SetupSocket 

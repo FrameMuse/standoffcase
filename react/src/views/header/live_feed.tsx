@@ -72,6 +72,7 @@ export interface LiveFeedElementProps {
   upgrade_id?: number
 
   id: number
+  fast: number // Boolean
   created_at: string
 }
 
@@ -93,7 +94,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <time className="live-feed-element__timeago" dateTime={props.created_at}>
             <TimeAgo
-              datetime={(new Date(props.created_at)).getTime() - 1000}
+              datetime={(new Date(props.created_at)).getTime() + (10 * 1000)}
               locale={translation.langCode}
             />
           </time>
