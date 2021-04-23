@@ -324,9 +324,11 @@ function ContractCreatePanel({ goNext }: { goNext: () => void }) {
   )
 }
 
-function ContractFinal() {
-  const { slots } = useContractSlots()
-  const { loading, error, payload } = useCacheQuery(postCreateContract(slots.map(slot => slot.id)))
+function ContractFinal({ wait }: { wait: () => void }) {
+  const { slots, clear } = useContractSlots()
+  const [action] = useState(postCreateContract(slots.map(slot => slot.id)))
+  const { loading, error, payload } = useCacheQuery(action)
+  useEffect(() => clear(), [])
 
   if (error) {
     return <Error code={payload?.error} />
@@ -336,8 +338,16 @@ function ContractFinal() {
     return <Loader />
   }
 
+  function sellDrop() {
+    if (!payload) return
+
+    Standoff
+      .sell(payload.id)
+      .then(wait)
+  }
+
   return (
-    <Game.Final className="contract-final" drops={[payload]} onSellDrop={() => { }} onExit={() => { }} />
+    <Game.Final className="contract-final" drops={[payload]} onSellDrop={sellDrop} onExit={wait} />
   )
 }
 
@@ -346,7 +356,7 @@ function ContractSwitchContent() {
   const [status, setStatus] = useState<Game.status>("waiting")
 
   useEffect(() => {
-    if (slots.length < 3) {
+    if (slots.length < 3 && status !== "finished") {
       setStatus("waiting")
     }
   }, [slots])
@@ -369,7 +379,7 @@ function ContractSwitchContent() {
       )
 
     case "finished":
-      return <ContractFinal />
+      return <ContractFinal wait={() => setStatus("waiting")} />
 
     default:
       return null
