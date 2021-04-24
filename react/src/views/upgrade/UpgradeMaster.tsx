@@ -253,7 +253,12 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     const wait = () => this.setState({ status: "waiting" })
 
     return (
-      <Game.Final drops={[this.state.item]} onSellDrop={wait} onExit={wait} />
+      <Game.Final
+        playSound="getItem"
+        drops={[this.state.item]}
+        onSellDrop={wait}
+        onExit={wait}
+      />
     )
   }
 }

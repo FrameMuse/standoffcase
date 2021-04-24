@@ -7,18 +7,18 @@
 import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg";
 import TriangleSVG from '../../../assets/svg/triangle'
 // STAFF
-import { Component as ReactComponent, useState } from 'react'
+import { Component as ReactComponent, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { WeaponDropProps } from 'resources/interfaces/weapon'
 import { classAssign, classWithModifiers, getWeaponImage } from 'resources/utils'
-import { Article } from '../formatting/article'
 import Button from '../UI/Button'
 import ButtonTool from '../UI/ButtonTool'
 import BrowserHistory from "resources/stores/BrowserHistory";
 import useTranslation from "resources/hooks/useTranslation";
 import Standoff from "app/controllers/Standoff";
 import { trianglesCount } from "./Weapon";
+import SoundController, { SoundName } from "app/controllers/SoundController";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -36,6 +36,7 @@ namespace Game {
 
   interface FinalProps {
     className?: string
+    playSound?: SoundName
     disableButtons?: boolean
     drops: WeaponDropProps[]
     onSellDrop(id: number): void
@@ -55,7 +56,7 @@ namespace Game {
         {/* <Article title={final.article?.title} type="center">
           {final.article?.desc}
         </Article> */}
-        <FinalDropsContainer {...props} />
+        <FinalDropsContainer {...props} playSound="getItem" />
         <div className="game-final__bottom">
           <div className="game-final-info">
             <div className="game-final-info__circle">
@@ -74,7 +75,7 @@ namespace Game {
     )
   }
 
-  export function FinalDropsContainer({ drops, onSellDrop, disableButtons }: FinalProps) {
+  export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound }: FinalProps) {
     const final = useTranslation(trans => trans.game.final)
 
     const dispatch = useDispatch()
@@ -114,9 +115,14 @@ namespace Game {
       })
     }
 
+    useEffect(() => {
+      if (playSound) {
+        SoundController.play(playSound)
+      }
+    }, [playSound])
+
     const SHOW_LEFT_ARROW = activeDropIndex > 0
     const SHOW_RIGHT_ARROW = activeDropIndex < (drops.length - 1)
-
     return (
       <div className={classWithModifiers("game-final-drop", [activeDrop.item.class_name.toLowerCase()])} >
         <div className="game-final-drop__radial" />

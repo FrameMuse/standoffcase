@@ -17,6 +17,7 @@ interface CasesListsProps {
 }
 
 function CasesLists(props: CasesListsProps) {
+  const user = useSelector(state => state.user)
   const filters = useSelector(state => state.filters)
 
   /**
@@ -37,14 +38,15 @@ function CasesLists(props: CasesListsProps) {
    * Add bonus case at a random place in a random list
    */
   function AddBonusToArray(listArray: CasesListProps["cases"], listIndex: number): CasesListProps["cases"] {
-
+    if (!user.bonusCase.enabled) {
+      return listArray
+    }
     // Check if this list fit
     if (listIndex !== randomNumber1) {
       return listArray
     }
 
     // Then place item in the array 
-
     const randomNumber2 = getRandomNumber(0, listArray.length)
 
     const arrayChunk1 = listArray.slice(0, randomNumber2)

@@ -47,6 +47,15 @@ export interface VKStats {
 export interface OtherGeneralInfo {
   wheel_type: number
   wheelCount?: number
+  bonusCase: {
+    case_id: number
+    cooldown: number
+    enabled: number // Boolean
+    id: number
+    limit: number
+    started_at: string | null
+    value: number
+  } | null
   cashback: {
     end: string
     value: number

@@ -12,9 +12,14 @@ import QueryWithCover from "app/components/other/QueryWithCover"
 import useTranslation from "resources/hooks/useTranslation"
 import { fetchNewsList } from "app/api/actions"
 import { getlast } from "resources/utils"
+import SoundController from "app/controllers/SoundController"
+import { useEffect } from "react"
 
 export default function Newsboard() {
   const translation = useTranslation()
+  useEffect(() => {
+    SoundController.play("notice")
+  }, [])
   return (
     <div className="news-board">
       <div className="news-board__inner">

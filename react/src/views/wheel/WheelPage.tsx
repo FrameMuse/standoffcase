@@ -19,6 +19,7 @@ import Popup from "../../app/controllers/Popup"
 import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
+import SoundController from "app/controllers/SoundController"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -189,13 +190,14 @@ class WheelPage extends WheelTemplate {
           status: "running",
           winBonusId: payload.id
         })
+
         this.animateWheelSite(() => {
           this.nextTriangle()
+          SoundController.play("roulette", true)
         }).then(() => {
-          Ttrace("Popup", () => {
-            Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
-          })
+          Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
           this.setStatus("finished")
+          SoundController.play("wheelItem")
         })
       })
   }

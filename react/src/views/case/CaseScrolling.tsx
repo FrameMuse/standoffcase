@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import SoundController from "app/controllers/SoundController";
 import { useEffect, useRef, useState } from "react";
 import Weapon from "../../app/components/Standoff/Weapon";
 import { randomInt } from "../../resources/utils/random";
@@ -38,21 +39,23 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
   }
 
   useEffect(() => {
-    if (innerRef) {
-      const calcIndentEvent = () => calcIndent(innerRef);
-      calcIndentEvent();
-
-      // Scroll
-      // document.querySelector(".page-article")?.scrollIntoView({
-      //   block: "start",
-      //   behavior: "smooth"
-      // })
-
-      window.addEventListener("resize", calcIndentEvent);
-      return () => {
-        window.removeEventListener("resize", calcIndentEvent);
-      };
+    function resizeEvent() {
+      if (innerRef) {
+        calcIndent(innerRef);
+        SoundController.play("cases", true)
+      }
     }
+
+    // Scroll
+    // document.querySelector(".page-article")?.scrollIntoView({
+    //   block: "start",
+    //   behavior: "smooth"
+    // })
+
+    window.addEventListener("resize", resizeEvent);
+    return () => {
+      window.removeEventListener("resize", resizeEvent);
+    };
   }, [innerRef]);
 
   return (

@@ -117,7 +117,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, Boolean(this.props.case.payForBonus)))
+      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, this.props.case.price <= 0))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error || 0 })
@@ -325,6 +325,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   renderFinal() {
     return (
       <Game.Final
+        playSound="getItem"
         drops={this.state.drops}
         onExit={() => this.wait()}
         onSellDrop={id => this.sellDrop(id)}

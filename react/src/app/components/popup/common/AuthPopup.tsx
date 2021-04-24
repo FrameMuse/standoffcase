@@ -32,7 +32,10 @@ export default function AuthPopup() {
 
 function AuthButton<K = "vk" | "fb" | "tw" | "yt">({ type, children }: { type: K & string, children: any }) {
   function commitAuth(key: K) {
-    const link = process.env.REACT_APP_SITE_API_URL + "/auth/" + key
+    if (!process.env.REACT_APP_SITE_AUTH_URL) {
+      throw "Auth analed"
+    }
+    const link = process.env.REACT_APP_SITE_AUTH_URL + key
     // @ts-expect-error
     window.location = link
   }
