@@ -64,6 +64,7 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   method: "GET",
   endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
 }) as Action<{
+  bonus: number
   count: number
   items: PaginationType<WeaponItemProps[]>
 }>
@@ -255,7 +256,7 @@ export const fetchUserProfile = (userId: number) => ({
 export const fetchUserBonuses = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/bonuses",
-}) as Action<PaginationType<Array<{ item_id: number; status: number }>>>
+}) as Action<Array<{ item_id: number; status: number }>>
 
 export const fetchPaymentBonuses: Action<{
   id: number

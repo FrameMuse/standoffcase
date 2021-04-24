@@ -23,7 +23,7 @@ export default function Bonuses() {
           {({ payload }) => {
             const bonusesCount: Record<number, number> = {}
 
-            const bonuses = [...payload.data].filter(bonus => {
+            const bonuses = payload.filter(bonus => {
               const prevCount = bonusesCount[bonus.item_id]
               const currCount = bonusesCount[bonus.item_id] = (prevCount || 0) + 1
 
