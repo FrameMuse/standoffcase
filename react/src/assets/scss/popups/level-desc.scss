@@ -5,13 +5,18 @@
 
 @import "../shared";
 
+$levelIndent: 6em;
+
 .level-desc {
-  background: url("../../images/bg/level-desc.png") no-repeat center 6em/100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: $levelIndent;
+  background: url("../../images/bg/level-desc.png") no-repeat center top/100%;
 }
 
 .level-desc__level {
   --level-image-size: 4em;
-  margin-top: -6em;
+  margin-top: -$levelIndent;
 }
 
 .level-desc__content {
@@ -32,6 +37,7 @@
 
   padding: 1em;
   background: color(Blue-4);
+  background: hsl(216deg, 21%, 25%);
   border-radius: 0.5em;
 }
 
@@ -62,4 +68,11 @@
   @include font(1.1rem, 700) {
     color: color(Dark);
   }
+}
+
+.level-bonuses {
+  --container-min-width: 12em;
+  gap: 1em;
+  width: 100%;
+  padding: unset;
 }

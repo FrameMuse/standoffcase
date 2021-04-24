@@ -24,25 +24,22 @@
   // @include Perfomance("opacity");
 }
 
+$popupIndent: 10vh;
+
 .popup__container {
-  $indent: 10vh;
   display: grid;
   place-content: center;
-  height: calc(100% - #{$indent * 2});
-  margin: $indent 0;
-}
-
-.popup__cover {
-  @include fullscreen;
+  // height: calc(100% - #{$popupIndent * 2});
+  padding: $popupIndent 0;
   background: hsla(200, 25%, 10%, 0.75);
   cursor: pointer;
-  backdrop-filter: blur(2px);
-  @include Perfomance("backdrop-filter");
 }
 
 .popup__inner {
+  cursor: default;
+
   &> :only-child {
-    background: #1c222b;
+    background-color: #1c222b;
     border-radius: 1em;
   }
 }
@@ -52,7 +49,19 @@
 }
 
 .popup-article {
-  @include Article;
+  @include Article {
+    padding-top: 2.5em;
+    border-top: 1px solid color(hr);
+  }
+
+  &__text {
+    color: color(Blue-1);
+
+    em {
+      color: color(Broom);
+    }
+  }
+
   width: 100%;
 }
 

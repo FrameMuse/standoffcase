@@ -183,7 +183,8 @@ button.weapon-icon {
   --icon-size: 100%;
   width: 35%;
   color: inherit;
-  filter: drop-shadow(0 4px 8px);
+  // filter: drop-shadow(0 4px 8px);
+  // @include Perfomance;
 }
 
 .weapon-image__image {

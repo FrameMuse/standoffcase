@@ -34,15 +34,15 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
     const { Component, Params = {}, Resolve } = lastPopup || {}
     return (
       <div className={classWithModifiers("popup", [display ? "display" : null])}>
-        <div className="popup__container">
-          <div className="popup__cover" onClick={Resolve} />
-          <div className="popup__inner">
+        <div className="popup__container" onClick={Resolve}>
+          {/* <div className="popup__cover" /> */}
+          <div className="popup__inner" onClick={event => event.stopPropagation()}>
             <PopupContext.Provider value={lastPopup}>
               {Component && <Component {...Params} />}
             </PopupContext.Provider>
           </div>
         </div>
-      </div>
+      </div >
     )
   }
 }

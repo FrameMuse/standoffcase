@@ -95,8 +95,14 @@ h4 {
 
 // Container
 
+@mixin DropContainer($min-width) {
+  @include grid(2em, null, repeat(auto-fill, minmax(var(--container-min-width, $min-width), 1fr))) {
+    @content;
+  }
+}
+
 .weapons-container {
-  @include grid(2em, null, repeat(auto-fill, minmax(17em, 1fr))) {
+  @include DropContainer(17em) {
     align-content: baseline;
   }
 
@@ -104,19 +110,19 @@ h4 {
 }
 
 .contract-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(35em, 1fr)));
+  @include DropContainer(35em);
 }
 
 .upgrades-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(38em, 1fr)));
+  @include DropContainer(38em);
 }
 
 .battles-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(30em, 1fr)));
+  @include DropContainer(30em);
 }
 
 .bonuses-container {
-  @include grid(2em, null, repeat(auto-fill, minmax(20em, 1fr)));
+  @include DropContainer(20em);
 }
 
 // TextOverflow

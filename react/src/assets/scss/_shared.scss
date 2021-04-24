@@ -127,10 +127,10 @@
 
 // Perfomance
 @mixin Perfomance($tag: "transform") {
-  perspective: 1000px;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  perspective: 1000px;
   transform: translate3d(0, 0, 0);
+  transform: translateZ(0);
   will-change: #{$tag};
 }
 

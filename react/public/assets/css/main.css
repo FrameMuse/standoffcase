@@ -83,19 +83,19 @@ body {
 ::-webkit-scrollbar {
     width: var(--scrollbar-size);
     height: var(--scrollbar-size);
-    /* z-index: inherit; */
+    z-index: 1000;
 }
 
 ::-webkit-scrollbar-track {
     background: var(--hsl-Blue-3);
     border-radius: 10em;
-    /* z-index: inherit; */
+    z-index: 1000;
 }
 
 ::-webkit-scrollbar-thumb {
     background: var(--hsl-Blue-2);
     border-radius: 10em;
-    /* z-index: inherit; */
+    z-index: 1000;
 }
 
 ::-webkit-scrollbar-corner {

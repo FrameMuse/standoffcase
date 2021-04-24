@@ -115,7 +115,8 @@
 }
 
 .detail-bonus__image {
-  height: 10em;
+  max-width: 75%;
+  max-height: 10em;
   justify-self: center;
 }
 
@@ -126,7 +127,7 @@
 }
 
 .detail-bonus__text {
-  @include font(1.25em, 600, 1.25);
+  @include font(1.25em, 400, 1.25);
 }
 
 /// Question mark
