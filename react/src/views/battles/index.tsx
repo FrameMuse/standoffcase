@@ -27,7 +27,7 @@ import Search from "app/components/UI/Search"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default () => {
-  useRestrictedArea()
+
 
   const [search, setSearch] = useState("")
   const [priceRange, setPriceRange] = useState<PriceRange | null>(null)

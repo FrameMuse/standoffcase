@@ -30,7 +30,7 @@ export interface WheelRequest {
 
 export default () => {
   useTranslation()
-  useRestrictedArea()
+
   const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">

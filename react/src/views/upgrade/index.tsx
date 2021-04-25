@@ -19,7 +19,7 @@ import useTranslation from "resources/hooks/useTranslation"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default (props: ViewProps) => {
-  useRestrictedArea()
+
   const upgrade = useTranslation(trans => trans.views.upgrade)
   return (
     <>

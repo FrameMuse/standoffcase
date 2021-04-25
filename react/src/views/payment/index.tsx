@@ -11,7 +11,7 @@ import useTranslation from "../../resources/hooks/useTranslation"
 import Payment from "./Payment"
 
 export default () => {
-  useRestrictedArea()
+
   const payment = useTranslation(trans => trans.views.payment)
   return (
     <>

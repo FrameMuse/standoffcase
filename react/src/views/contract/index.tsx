@@ -18,7 +18,7 @@ import useRestrictedArea from "resources/hooks/useRestrictedArea"
 const params = JSON.parse(JSON.stringify(asdJSON))
 
 export default () => {
-  useRestrictedArea()
+
   return (
     <>
       {/* <Particles width="100%" height="100" style={{ position: "absolute" }} params={params} /> */}

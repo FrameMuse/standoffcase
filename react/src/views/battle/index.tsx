@@ -18,7 +18,7 @@ import Battle from "./battle"
 export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
   const state: { battle_id: number } | undefined = location.state as any
 
-  useRestrictedArea()
+
 
   const battle = useTranslation(trans => trans.views.battle)
   const cases = useTranslation(trans => trans.cases)

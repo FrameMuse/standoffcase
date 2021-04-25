@@ -6,24 +6,24 @@ import { TranslationJSON } from 'app/controllers/Translation'
 
 export default function FrequentQuestions({ defaultQuestion }: { defaultQuestion: keyof TranslationJSON["frequentQuestions"]["pages"] }) {
   const frequentQuestions = useTranslation(trans => trans.frequentQuestions)
-  const Ppages = frequentQuestions?.pages
-  if (!Ppages) {
+  const pagesTrans = frequentQuestions.pages
+  if (!pagesTrans) {
     console.error("Not translated - frequentQuestions?.pages")
     return null
   }
-  const pages = Object.keys(Ppages).map(page => Ppages[page])
+  const pages = Object.keys(pagesTrans).map(page => pagesTrans[page])
   return (
     <div className="frequent-questions">
       <Article title={frequentQuestions.article?.title}>
         {frequentQuestions.article?.desc}
       </Article>
       <div className="frequent-questions__container">
-        <SwitchContent type="dependent" menu={pages.map(page => page?.title)} defaultValue={Ppages[defaultQuestion]?.title}>
+        <SwitchContent type="dependent" menu={pages.map(page => page?.title)} defaultValue={pagesTrans[defaultQuestion]?.title}>
           {pages.map((page, index) => (
-            <SwitchContentRoute key={index} path={page.title}>
+            <SwitchContentRoute path={page.title} key={"FQ_page_" + index}>
               <FAQ>
-                {page.questions.map(question => (
-                  <FAQClause summary={question.question}>
+                {page.questions.map((question, index) => (
+                  <FAQClause summary={question.question} key={"FAQ_clause_" + index}>
                     {question.answer}
                   </FAQClause>
 
