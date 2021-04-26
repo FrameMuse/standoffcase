@@ -95,4 +95,4 @@ export class Route {
 require("../routes/admin")
 require("../routes/origin")
 
-export default memo(Router)
+export default Router

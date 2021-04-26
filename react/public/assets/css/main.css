@@ -57,7 +57,7 @@
     /* Blue */
     --hue-Blue: 210;
     --hsl-Blue-1: hsl(var(--hue-Blue), 70%, 85%);
-    --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 35%);
+    --hsl-Blue-2: hsl(var(--hue-Blue), 20%, 45%);
     --hsl-Blue-3: hsl(var(--hue-Blue), 20%, 15%);
     --hsl-Blue-4: hsl(var(--hue-Blue), 20%, 7%);
     /* * Penis */
