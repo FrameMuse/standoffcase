@@ -5,6 +5,8 @@
 
 // SCSS
 import "assets/scss/popups/bonus-3k.scss"
+// IMAGES
+import { ReactComponent as SVGStar } from "assets/svg/star.svg"
 // STAFF
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
 import useTranslation from "resources/hooks/useTranslation"
@@ -14,7 +16,7 @@ import Button from "app/components/UI/Button"
 import { inter } from "resources/utils"
 
 export default function Bonus3kPopup() {
-  const { article, contestArticle } = useTranslation(trans => trans.popup.bonus3k)
+  const { article, contestArticle, other } = useTranslation(trans => trans.popup.bonus3k)
   return (
     <PopupDefaultLayout className="bonus-3k" width="70em">
       <div className="bonus-3k__header">
@@ -23,22 +25,28 @@ export default function Bonus3kPopup() {
         </PopupArticle>
         <Timer entries={["01", "03", "54"]} />
       </div>
-      <div className="bonus-3k__contest">
+      <div className="bonus-3k__contest bonus-3k__contest--submited">
         <PopupArticle heading="h3" title={contestArticle?.title}>
           {inter(contestArticle?.desc)}
         </PopupArticle>
-        <Input placeholder="Ваш Standoff 2 ID" width="100%" />
-        <Button color="yellow">Участвовать</Button>
+        <Input placeholder={other?.yourStandoffId} width="100%" />
+        <Button color="yellow">{other?.submit}</Button>
+        <div className="bonus-3k-overlap">
+          <div className="bonus-3k-overlap__circle">
+            <SVGStar />
+          </div>
+          <h3>{other?.submited}</h3>
+        </div>
       </div>
       <div className="bonus-3k__participants">
-        <PlayerList title="Последние победители" list={[]} count={90} />
-        <PlayerList title="В розыгрыше участвуют" list={[]} count={90} />
+        <PlayerList title={other?.lastWinners} list={[]} count={90} />
+        <PlayerList title={other?.lastWinners} list={[]} count={90} />
       </div>
     </PopupDefaultLayout>
   )
 }
 
-function PlayerList(props: { title: string; list: string[]; count: number }) {
+function PlayerList(props: { title?: string; list: string[]; count: number }) {
   return (
     <div className="player-list">
       <h3>{props.title}</h3>

@@ -1280,6 +1280,13 @@
       "contestArticle": {
         "title": "Принять участие",
         "desc": "Для получения 3 000Р Вам необходимо добавить \n в свой ник в игре <em>«StandoffCase.com»</em> \n и указать ID аккаунта"
+      },
+      "other": {
+        "submit": "Участвовать",
+        "submited": "Вы участник!",
+        "lastWinners": "Последние победители",
+        "participants": "В розыгрыше участвуют",
+        "yourStandoffId": "Ваш Standoff 2 ID"
       }
     }
   },
