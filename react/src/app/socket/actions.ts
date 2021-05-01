@@ -5,6 +5,7 @@
 
 import WebStore from "resources/stores/store";
 import { delay } from "resources/utils";
+import { TicketContext } from "views/support/TicketFactory";
 import ClientSocket, { SocketActions } from "./ClientSocket";
 
 const { dispatch } = WebStore.store

@@ -5,10 +5,10 @@
 
 import SocketIO from "./master";
 import { Person, User } from "../../resources/interfaces/user";
-import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
 import { BattleJoin } from "../../views/battle/battle";
 import { stat } from "../../views/footer/Statistics";
 import { LiveFeedElementProps } from "views/header/live_feed";
+import { TicketChatMessage } from "views/support/Tickets";
 
 export default new SocketIO({
   reconnectionDelay: 10
@@ -18,7 +18,9 @@ export interface SocketActions {
   LIVE: LiveFeedElementProps[],
   USER_INFO_UPDATE: User,
   STATISTIC_UPDATE: Record<stat, number>,
-  BATTLES_JOIN: BattleJoin
+  BATTLES_JOIN: BattleJoin,
+  TICKET_CLOSE: { id: number }
+  TICKET_MSG: TicketChatMessage
 }
 
 // Load socket actions
