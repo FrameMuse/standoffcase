@@ -36,7 +36,7 @@
   justify-content: center;
 
   .button__text {
-    @include font(1.25em, 800) {
+    @include font(800) {
       color: color(Blue-4);
     }
   }

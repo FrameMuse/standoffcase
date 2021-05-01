@@ -79,7 +79,10 @@ export interface LiveFeedElementProps {
 function LiveFeedElement(props: LiveFeedElementProps) {
   const user = useSelector(state => state.user)
   const translation = useTranslation()
-
+  function DebugImage() {
+    const Pprops = props
+    debugger
+  }
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
@@ -122,6 +125,9 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           )} */}
         </div>
       </div>
+      {process.env.NODE_ENV === "development" && (
+        <a className="ghost" onClick={DebugImage} />
+      )}
     </div>
   )
 }

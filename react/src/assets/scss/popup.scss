@@ -11,6 +11,7 @@
 
 .popup {
   @include fullscreen(10);
+  display: grid;
   opacity: 0;
   pointer-events: none;
   overflow: auto;
@@ -20,7 +21,7 @@
     pointer-events: unset;
   }
 
-  // transition: 175ms opacity ease-in-out;
+  transition: 125ms opacity ease-in-out;
   // @include Perfomance("opacity");
 }
 
@@ -49,10 +50,7 @@ $popupIndent: 10vh;
 }
 
 .popup-article {
-  @include Article {
-    padding-top: 2.5em;
-    border-top: 1px solid color(hr);
-  }
+  @include Article;
 
   &__text {
     color: color(Blue-1);
@@ -72,13 +70,12 @@ $popupIndent: 10vh;
   }
 }
 
-.popup-content__header {
-  border-bottom: 1px solid #29333d;
-}
-
 .popup-content__body {
   display: grid;
-  justify-items: baseline;
+  // justify-items: baseline;
+  // padding-top: 1.5em;
+  // margin-top: 1.5em;
+  // border-top: 1px solid color(hr);
 }
 
 .popup-content__footer {

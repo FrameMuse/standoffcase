@@ -71,4 +71,4 @@ export interface Client {
   standoff_photo: string | null
 }
 
-export interface User extends Person, LevelInfo, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo { }
+export interface User extends Person, LevelInfo, Client, ReferalInfo, VKStats, OtherGeneralInfo { }

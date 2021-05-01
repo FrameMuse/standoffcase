@@ -1,0 +1,68 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+@import "../shared";
+
+.bonus-3k {}
+
+.bonus-3k__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 2.5em;
+  margin-bottom: 2.5em;
+  border-bottom: 1px solid color(hr);
+}
+
+.bonus-3k__contest {
+  @include grid(1em);
+}
+
+.bonus-3k__participants {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5em;
+}
+
+/// Player List
+
+$playerSize: 4em;
+
+.player-list {
+  --indent-coef: 1;
+  @include grid(1.5em);
+}
+
+.player-list__container {
+  display: flex;
+}
+
+.player-list__player {
+  @include Image($playerSize) {
+    background: #00aeef;
+    border-radius: 100%;
+
+    &:nth-child(2n) {
+      background: #eed929;
+    }
+  }
+
+  margin-right: calc((-#{$playerSize / 2}) * var(--indent-coef));
+  transition: margin-right 1s;
+}
+
+.player-list-counter {
+  display: grid;
+  place-items: center;
+
+  @include Image($playerSize) {
+    background: #2b3641;
+    border-radius: 100%;
+  }
+}
+
+.player-list-counter__number {
+  @include font(1.25em, 600);
+}

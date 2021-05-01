@@ -17,11 +17,13 @@
   align-content: baseline;
   justify-items: center;
 
+  width: 25em;
   min-height: 40em;
   padding: 3.5em 2em;
   @include row-gap(2em);
   background: color(Dark) no-repeat center bottom/contain;
   border-radius: 0.75em;
+  cursor: pointer;
 
   &:nth-child(1) {
     background-image: url("../../images/bg/bonus-1.png");
@@ -62,8 +64,6 @@
   @include Article(1.5em) {
     text-align: center;
   }
-
-  max-width: 25ch;
 }
 
 /// Faq

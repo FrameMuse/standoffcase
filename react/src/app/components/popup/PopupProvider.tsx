@@ -47,14 +47,14 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
   }
 }
 
-function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width, nofooter }: { children: any; className?: string; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
+export function PopupDefaultLayout({ children, className, title, desc, rowGap, width, nofooter }: { children: any; className?: string; rowGap?: string; width?: string; title?: any; desc?: any; nofooter?: boolean }) {
   const { Params } = usePopupContext()
   return (
-    <div className={classAssign(["popup-content", className])} style={{ width }}>
+    <div className="popup-content" style={{ width }}>
       {((Params?.title || Params?.desc) || (title || desc)) && (
         <Article className="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
       )}
-      <div className="popup-content__body" style={{ rowGap }}>{children}</div>
+      <div className={classAssign(["popup-content__body", className])} style={{ rowGap }}>{children}</div>
       {!nofooter && (
         <div className="popup-content__footer">
           <PopupText>
@@ -65,8 +65,6 @@ function PopupDefaultLayoutExp({ children, className, title, desc, rowGap, width
     </div>
   )
 }
-
-export const PopupDefaultLayout = memo(PopupDefaultLayoutExp)
 
 export function PopupText({ children, style }: { children: any; style?: CSSProperties }) {
   return (

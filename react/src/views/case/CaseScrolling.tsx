@@ -39,12 +39,14 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
   }
 
   useEffect(() => {
-    function resizeEvent() {
+    function calcEvent() {
       if (innerRef) {
         calcIndent(innerRef);
         SoundController.play("cases", true)
       }
     }
+
+    calcEvent()
 
     // Scroll
     // document.querySelector(".page-article")?.scrollIntoView({
@@ -52,9 +54,9 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
     //   behavior: "smooth"
     // })
 
-    window.addEventListener("resize", resizeEvent);
+    window.addEventListener("resize", calcEvent);
     return () => {
-      window.removeEventListener("resize", resizeEvent);
+      window.removeEventListener("resize", calcEvent);
     };
   }, [innerRef]);
 

@@ -125,6 +125,13 @@
   @content;
 }
 
+// Popup
+
+@mixin PopupScrollableContent($height: 100vh, $maxHeightCalc: calc(#{$limitHeight} - 20vh - 10em)) {
+  overflow: hidden;
+  max-height: $maxHeightCalc;
+}
+
 // Perfomance
 @mixin Perfomance($tag: "transform") {
   backface-visibility: hidden;
@@ -205,4 +212,8 @@
 .timer__spliiter {
   margin: 0 0.25em;
   @include font(2em, 600);
+
+  &:last-child {
+    display: none;
+  }
 }

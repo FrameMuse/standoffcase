@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { User } from "../interfaces/user"
+import { User, UserEnhancments } from "../interfaces/user"
 
 type Action = { type: string, payload: typeof initState }
 
 // @ts-ignore
-const initState: User & { loaded: boolean } = {
+const initState: User & UserEnhancments & { loaded: boolean } = {
   authed: false,
   balance: 1562,
   bonus_balance: 120,
@@ -46,7 +46,7 @@ const initState: User & { loaded: boolean } = {
 // eslint-disable-next-line
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
-    
+
     case "USER_INFO_UPDATE":
       // Cache
       // localStorage.setItem("UserInfoCache", JSON.stringify(state))
