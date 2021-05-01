@@ -10,9 +10,9 @@ import VSLogo from "../../assets/images/vs1.png"
 // STAFF
 import { PureComponent } from 'react'
 import { User } from '../../resources/interfaces/user'
-import { classWithModifiers, getCaseImage } from '../../resources/utils'
+import { getCaseImage } from '../../resources/utils'
 import BattleUser from "./BattleUser"
-import Translation, { Translate } from "../../app/controllers/Translation"
+import { Translate } from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
 import ClientSocket from "../../app/socket/ClientSocket"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
@@ -20,7 +20,6 @@ import { ClientAPI } from "../../app/api/client"
 import { fetchBattleCancel, postSellItem } from "../../app/api/actions"
 import shuffleArray from "../../resources/utils/shufle"
 import Error from "../../app/components/other/Error"
-import FinalDrop from "../case/FinalDrop"
 import CaseScrolling from "../case/CaseScrolling"
 import { connect } from "react-redux"
 import Weapon from "../../app/components/Standoff/Weapon"
