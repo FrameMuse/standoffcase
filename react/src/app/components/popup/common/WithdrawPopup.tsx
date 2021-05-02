@@ -73,7 +73,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
               </p>
               <p title="Выбрать любой скин">
                 Из списка ниже и выставить его на продажу
-                на рынок по цене <span className="yellow-color">{((skin?.item?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
+                на рынок по цене <span className="yellow-color">{(props.weaponDrop.item.price + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
                 нет ни одного из представленных
                 предметов, рекомендуем приобрести
                 его на рынке Standoff 2.
