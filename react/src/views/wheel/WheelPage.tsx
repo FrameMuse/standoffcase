@@ -11,7 +11,6 @@ import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-tria
 // STAFF
 import { PureComponent } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
-import ButtonTool from "../../app/components/UI/ButtonTool"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
@@ -20,6 +19,7 @@ import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
 import SoundController from "app/controllers/SoundController"
+import Timer from "app/components/UI/Timer"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -65,12 +65,15 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderSite()}
           {this.renderBonuses()}
         </div>
-        <ButtonTool
-          className="wheel-container__button"
-          disabled={status === "running"}
-          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-          onClick={() => status === "waiting" ? this.run() : this.reset()}
-        />
+        <div className="wheel-container__bottom">
+          <Timer date={new Date()} />
+          <Button
+            className="wheel-container__button"
+            disabled={status === "running"}
+            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+            onClick={() => status === "waiting" ? this.run() : this.reset()}
+          />
+        </div>
       </div>
     )
   }

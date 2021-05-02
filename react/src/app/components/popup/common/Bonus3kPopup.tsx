@@ -23,7 +23,7 @@ export default function Bonus3kPopup() {
         <PopupArticle title={article?.title}>
           {article?.desc}
         </PopupArticle>
-        <Timer entries={["01", "03", "54"]} />
+        <Timer date={new Date()} />
       </div>
       <div className="bonus-3k__contest bonus-3k__contest--submited">
         <PopupArticle heading="h3" title={contestArticle?.title}>

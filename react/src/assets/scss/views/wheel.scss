@@ -172,6 +172,12 @@
   margin-top: 2.5em;
 }
 
+.wheel-container__bottom {
+  @include grid(1.5em) {
+    justify-items: center;
+  }
+}
+
 .wheel-container__button {
   padding: 2em 7.5em;
   background: color(Broom);

@@ -162,6 +162,11 @@
       filter: contrast(0) brightness(5);
     }
   }
+
+  &--status {
+    color: color(Blue-1);
+    cursor: help;
+  }
 }
 
 button.weapon-icon {

@@ -13,6 +13,7 @@ import { classWithModifiers } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
 import TextOverflow from '../formatting/TextOverflow'
 import WeaponImage from './WeaponImage'
+import { Translate } from 'app/controllers/Translation'
 
 // const SVGTriangle = memo(TriangleSVG)
 
@@ -24,26 +25,7 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
 
 export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
-
-  get status() {
-    switch (this.props.status) {
-      // case 1:
-      //   return "Продан"
-      case 2:
-        return "Продано"
-      // case 3:
-      //   return "Продан"
-      // case 4:
-      //   return "Продан"
-      // case 5:
-      //   return "Продан"
-      case 6:
-        return "Выведен"
-
-      default:
-        return null
-    }
-  }
+  strings = Translate(trans => trans.general.case)
 
   get trianglesCount() {
     return trianglesCount(this.props.item.class_name)
@@ -60,7 +42,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
             </div>
           </div>
         </div>
-        {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>}
+        {/* {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>} */}
       </div>
     )
   }
@@ -137,7 +119,7 @@ class Weapon extends WeaponComponent<WeaponComponentProps> {
             )}
           </div>
         </div>
-        {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>}
+        {/* {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>} */}
       </div>
     )
   }
