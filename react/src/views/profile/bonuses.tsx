@@ -4,8 +4,9 @@
 */
 
 // STAFF
+import { ClientAPI } from "app/api/client"
 import { useSelector } from "react-redux"
-import { fetchUserBonuses } from "../../app/api/actions"
+import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
 import Button from "../../app/components/UI/Button"
@@ -26,6 +27,10 @@ export default function Bonuses() {
 
 export function BonusesContainer() {
   const user = useSelector(state => state.user)
+  function activate(id: number) {
+    ClientAPI
+      .query(fetchBonusActivation(id))
+  }
   return (
     <QueryWithCover requireAuth action={fetchUserBonuses(user.id)}>
       {({ payload }) => {
@@ -45,7 +50,7 @@ export function BonusesContainer() {
         return (
           <div className="bonuses-container">
             {bonuses.map((bonus, index) => (
-              <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => { }} key={"bonus_box_" + index} />
+              <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => activate(bonus.item_id)} key={"bonus_box_" + index} />
             ))}
           </div>
         )

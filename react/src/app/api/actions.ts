@@ -239,7 +239,10 @@ export const fetchReferalCodeActive = (code: string) => ({
 
 
 
-
+export const fetchBonusActivation = (item_id: number) => ({
+  method: "GET",
+  endpoint: `/bonus/${item_id}/active`
+}) as Action<{ percent: number }>
 
 export const fetchPaymentPromocode = (promocode: string | number) => ({
   method: "GET",

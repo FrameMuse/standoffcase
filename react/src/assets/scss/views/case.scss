@@ -158,7 +158,9 @@ $case-open-gap: 1.5em;
   }
 }
 
-.case-page-scroll__section {}
+.case-page-scroll__section {
+  @include Perfomance(null);
+}
 
 .case-page-scroll__inner {
   display: flex;
