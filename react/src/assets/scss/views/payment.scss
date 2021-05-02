@@ -172,6 +172,11 @@
     color: color(Blue-1);
     background: color(Blue-3);
   }
+
+  &--disabled {
+    opacity: 0.25;
+    pointer-events: none;
+  }
 }
 
 /* Payment Systems */

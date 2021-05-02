@@ -12,9 +12,11 @@ import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
 import QueryWithCover from "../../app/components/other/QueryWithCover"
-import { fetchPaymentBonuses } from "../../app/api/actions"
+import { fetchPaymentBonuses, fetchPaymentPromocode } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
+import { BonusesContainer } from "views/profile/bonuses"
+import { ClientAPI } from "app/api/client"
 interface PaySystemProps {
   title?: string
   image: string
@@ -73,7 +75,7 @@ class Payment extends Component<{}, PaymentState> {
     },
 
     {
-      image: "yandex_money",
+      image: "apple_pay",
       send: {
         type: "UNITPAY",
         method: "yandex"
@@ -81,25 +83,78 @@ class Payment extends Component<{}, PaymentState> {
     },
 
     {
-      image: "yandex_money",
+      image: "samsung_pay",
       send: {
         type: "UNITPAY",
-        method: "yandex"
+        method: "samsungpay"
       }
     },
 
-    // <PaySystem image="apple_pay" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="sberbank" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem title="WMZ" image="webmoney" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem title="WMR" image="webmoney" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem title="Скины" image="skinsback" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem title="Скины" image="skinpay" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem title="Моб. платежы" image="mobiles" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="samsung_pay" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="ethereum" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="bitcoin" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="psb" send={{ type: "UNITPAY", method: "anal" }} />,
-    // <PaySystem image="alfa_bank" send={{ type: "UNITPAY", method: "anal" }} /> ,
+    {
+      title: "WMR",
+      image: "webmoney",
+      send: {
+        type: "UNITPAY",
+        method: "webmoneyWmr"
+      }
+    },
+
+    {
+      image: "webmoney",
+      title: "WMZ",
+      send: {
+        type: "UNITPAY",
+        method: "webmoney"
+      }
+    },
+
+    {
+      image: "mobiles",
+      send: {
+        type: "UNITPAY",
+        method: "mc"
+      }
+    },
+
+    {
+      image: "ethereum",
+      send: {
+        type: "GAMEMONEY",
+        method: "ethereum"
+      }
+    },
+
+    {
+      image: "bitcoin",
+      send: {
+        type: "GAMEMONEY",
+        method: "bitcoin"
+      }
+    },
+
+    {
+      image: "psb",
+      send: {
+        type: "GAMEMONEY",
+        method: "promsviaz"
+      }
+    },
+
+    {
+      image: "sberbank",
+      send: {
+        type: "GAMEMONEY",
+        method: "sberbank"
+      }
+    },
+
+    {
+      image: "alfa_bank",
+      send: {
+        type: "GAMEMONEY",
+        method: "alfabank"
+      }
+    },
   ]
 
   state: PaymentState = {
@@ -122,7 +177,7 @@ class Payment extends Component<{}, PaymentState> {
             {Object.keys(this.menu || {}).map((pageKey, index) => {
               const page = this.menu?.[pageKey]
               return (
-                <div className={classWithModifiers("payment-nav__link", [this.state.page === pageKey && "active"])} onClick={this.setPage(pageKey as any)} key={"payment_link_" + index}>{page}</div>
+                <div className={classWithModifiers("payment-nav__link", [this.state.page === pageKey && "active", (pageKey !== "method" && !this.state.method) && "disabled"])} onClick={this.setPage(pageKey as any)} key={"payment_link_" + index}>{page}</div>
               )
             })}
           </div>
@@ -183,18 +238,7 @@ class Payment extends Component<{}, PaymentState> {
     const Bottom = (props: any) => this.renderBottom(props)
     return (
       <>
-        <QueryWithCover action={fetchPaymentBonuses}>
-          {({ payload: bonuses }) => (
-            <div className="payment-bonuses">
-              {bonuses.map((bonus, index) => (
-                <div className={classWithModifiers("payment-bonuses__bonus", [bonus.id === this.state.bonusId && "active"])} onClick={this.setBonusId(bonus.id)} key={"bonus_" + index}>
-                  <img src={getBonusImage(bonus.id)} alt="bonus" className="payment-bonuses__image" />
-                  <div className="payment-bonuses__title">bonus title</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </QueryWithCover>
+        <BonusesContainer />
         <Bottom>
           {!Boolean(this.state.bonusId) && (
             <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>
@@ -251,12 +295,22 @@ class Payment extends Component<{}, PaymentState> {
   }
 }
 
-function Promocode({ onChange }: { onChange: (value: string) => void }) {
+function Promocode({ onChange }: { onChange: (value: number) => void }) {
   const [percent, setPercent] = useState(30)
   const payment = useTranslation(trans => trans.views.payment)
+  function getPromocodePercent(promocode: string | number) {
+    ClientAPI
+      .query(fetchPaymentPromocode(promocode))
+      .then(({ error, payload }) => {
+        if (!payload || error) return
+
+        onChange(payload.percent)
+        setPercent(payload.percent)
+      })
+  }
   return (
     <div className="payment-promo">
-      <Input color="white" width="20em" onChange={event => onChange(event.target.value)} defaultValue="IOBGRNUW543" />
+      <Input color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} defaultValue="IOBGRNUW543" />
       <div className="payment-promo-bar">
         <div className="payment-promo-bar__progress" style={{ width: percent + "%" }} />
         <div className="payment-promo-bar__inner">
