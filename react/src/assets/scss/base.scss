@@ -23,7 +23,8 @@ main {
   // background: url("../images/bg/bg.png") no-repeat top/contain;
 
   &>*:not(:last-child) {
-    // margin-bottom: 2.5em;
+    padding-bottom: 5em;
+    margin-bottom: 2.5em;
     border-bottom: 1px solid color(hr);
   }
 }
