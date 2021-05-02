@@ -22,6 +22,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
 import useRestrictedArea from "resources/hooks/useRestrictedArea";
+import BrowserHistory from "resources/stores/BrowserHistory";
 
 export interface WheelRequest {
   list: number[]
@@ -105,7 +106,7 @@ function ExtraSection() {
       <div className="wheel-last-bonus">
         <div className="wheel-last-bonus__title">Последний бонус</div>
         <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} onClick={() => { }} />
+          <DetailBonusBox id={10} onClick={() => BrowserHistory.push("/profile/bonuses")} />
         </div>
       </div>
     </div>
