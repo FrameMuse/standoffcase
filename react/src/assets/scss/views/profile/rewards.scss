@@ -36,6 +36,10 @@ $rewardIndent: 5em;
   &--right {
     transform: rotate(-90deg);
   }
+
+  &--hidden {
+    opacity: 0 !important;
+  }
 }
 
 .rewards__icon {
@@ -48,11 +52,14 @@ $rewardIndent: 5em;
   justify-content: space-between;
   width: 100%;
   margin: 0 $rewardIndent;
+  overflow: auto;
 }
 
 .rewards__reward {
   display: grid;
   row-gap: 1.5em;
+  @include row-gap(1em);
+  flex-shrink: 0;
   justify-items: center;
 
   width: $rewardWidth;
@@ -70,7 +77,13 @@ $rewardIndent: 5em;
 }
 
 .rewards__value {
-  @include font(1.75em, 700);
+  width: 100%;
+
+  @include font(1.75em, 700) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
 }
 
 .rewards__desc {
