@@ -58,7 +58,7 @@ namespace Game {
         </Article> */}
         <FinalDropsContainer {...props} playSound="getItem" />
         <div className="game-final__bottom">
-
+          <FinalInfo />
           <div className="game-final-info__buttons">
             <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{final.buttons?.again}</ButtonTool>
             {props.drops.length > 1 && (
@@ -90,6 +90,7 @@ namespace Game {
 
     const [activeDrop, setActiveDrop] = useState(drops[0])
     const activeDropIndex = drops.indexOf(activeDrop)
+    debugger
 
     function checkIfExists(dropIndex: number) {
       return Boolean(drops[dropIndex])
@@ -136,7 +137,7 @@ namespace Game {
     }, [playSound])
 
     useEffect(() => {
-      setActiveDrop(drops[0])
+      setActiveDrop(drops[Math.trunc((drops.length - 1) / 2)])
     }, [drops])
 
     const SHOW_LEFT_ARROW = activeDropIndex > 0
