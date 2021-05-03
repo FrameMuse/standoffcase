@@ -88,20 +88,18 @@ namespace Game {
       return Boolean(drops[dropIndex])
     }
 
-    function nextDrop() {
-      const newIndex = activeDropIndex + 1
-
+    function setDrop(newIndex: number) {
       if (checkIfExists(newIndex)) {
         setActiveDrop(drops[newIndex])
       }
     }
 
-    function prevDrop() {
-      const newIndex = activeDropIndex - 1
+    function nextDrop() {
+      setDrop(activeDropIndex + 1)
+    }
 
-      if (checkIfExists(newIndex)) {
-        setActiveDrop(drops[newIndex])
-      }
+    function prevDrop() {
+      setDrop(activeDropIndex - 1)
     }
 
     function goToContract() {
@@ -139,7 +137,7 @@ namespace Game {
               <TriangleSVG />
               <div className="game-final-drop__images" style={{ "--active-index": activeDropIndex }}>
                 {drops.map(({ id, item }, index) => (
-                  <img src={getWeaponImage(item.id)} alt="skin" className={classWithModifiers("game-final-drop__image", [index === activeDropIndex && "active"])} key={"drop_image_" + id} />
+                  <img src={getWeaponImage(item.id)} alt="skin" className={classWithModifiers("game-final-drop__image", [index === activeDropIndex && "active"])} onClick={() => setDrop(index)} key={"drop_image_" + id} />
                 ))}
               </div>
             </div>
