@@ -10,7 +10,7 @@ import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangl
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 // STAFF
 import { PureComponent } from "react"
-import { classWithModifiers, getBonusImage } from "../../resources/utils"
+import { classWithModifiers, delay, getBonusImage } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
@@ -154,8 +154,16 @@ class WheelPage extends WheelTemplate {
 
   settings = {
     iterations: 6 * 25,
-    baseDelay: 150,
-    cubicBezier: [0.5, 0, 0, 1],
+    baseDelay: 50,
+    cubicBezier: [0, 0, 0, 2],
+    speedSet: {
+      0: 100,
+      // 15: 75,
+      30: 50,
+      60: 25,
+      90: 10,
+      95: 5,
+    } as Record<number, number>
   }
 
   constructor(props: any) {
@@ -197,7 +205,8 @@ class WheelPage extends WheelTemplate {
         this.animateWheelSite(() => {
           this.nextTriangle()
           SoundController.play("roulette", true)
-        }).then(() => {
+        }).then(async () => {
+          await delay(1000)
           Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
           this.setStatus("finished")
           SoundController.play("wheelItem")
@@ -217,21 +226,60 @@ class WheelPage extends WheelTemplate {
     this.setState({ currentInterTriangle })
   }
 
+  // findSpeed(value: number) {
+  //   for (const progress in this.settings.speedSet) {
+  //     const speed = this.settings.speedSet[progress]
+
+
+  //   }
+  // }
+
+  buildSpeedSet() {
+    // function reduce(value: number) {
+    //   return value - 1
+    // }
+
+    let lastSeenSpeed = this.settings.speedSet[0]
+    for (let progress = 0; progress <= 100; progress++) {
+      const speed = this.settings.speedSet[progress]
+      if (speed >= 0) {
+        lastSeenSpeed = speed
+        continue
+      }
+
+      // const speedCoef = progress / lastSeenSpeed
+      // if (speedCoef < 0.75) {
+      //   this.settings.speedSet[progress] = lastSeenSpeed * speedCoef
+      //   continue
+      // }
+
+      this.settings.speedSet[progress] = lastSeenSpeed
+      debugger
+    }
+  }
+
   animateWheelSite(callback: (iteration: number) => void) {
     // const ease = (t: number) => (1 + Math.sin(Math.PI*(2*t - 1))) / 2
     // const ease = (t: number) => 3*t**2 - 2*t**3
     // const ease = (t: number, ...[a, c, b, d]: number[]) => a*t**3 + b*t**2 + c*t + d
     // const ease = (t: number) => 1/t
-    const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
+    // const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
+
+    this.buildSpeedSet()
+
     return new Promise<void>((resolve => {
-      const { iterations: baseIterations, baseDelay, cubicBezier } = this.settings
+      const { iterations: baseIterations, speedSet, baseDelay, cubicBezier } = this.settings
       const iterations = baseIterations + this.indexOfWinBonus
       let iteration = 0
 
       function animate() {
-        if (iteration < iterations) {
-          const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
-          setTimeout(animate, delay)
+        const progress = Math.round(iteration / iterations * 100)
+        const speed = (100 / 2) / speedSet[progress]
+        console.log(progress, speed, baseDelay * speed);
+
+        if (iteration <= iterations) {
+          // const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
+          setTimeout(animate, baseDelay * speed)
           callback(iteration++)
         } else {
           resolve()

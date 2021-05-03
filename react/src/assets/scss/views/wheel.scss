@@ -243,16 +243,16 @@ $wheelSiteSize: 75em;
   position: absolute;
   width: 39%;
   z-index: 1;
+  will-change: fill;
+  transition: 100ms;
 
   .color-1 {
     fill: rgba($color: #161b21, $alpha: 0.5);
-    will-change: fill;
   }
 
   .color-2 {
     fill: #101419;
     z-index: 2;
-    will-change: fill;
   }
 
   &--inter {
