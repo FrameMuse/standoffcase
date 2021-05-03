@@ -214,12 +214,13 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
     return (
       <div className="battle-bottom">
-        <div className="battle-bottom-info">
+        {/* <div className="battle-bottom-info">
           <div className="battle-bottom-info__title">{caseTranslation?.title}</div>
           <p className="battle-bottom-info__text">
             {battle.bottom?.text} {caseTranslation?.title}
           </p>
-        </div>
+        </div> */}
+        <Game.FinalInfo />
         <div className="battle-bottom__buttons">
           {status === "searching" && (
             <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
@@ -293,14 +294,12 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
 
     const sellHostItem = () => {
-      this.sellItem(ownerDrop.id)
       this.setState({
         soldHost: true
       })
     }
 
     const sellOpponentItem = () => {
-      this.sellItem(opponentDrop.id)
       this.setState({
         soldOpponent: true
       })
@@ -317,27 +316,6 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         </div>
       </div>
     )
-
-    // return (
-    //   <div className="battle-content">
-    //     {/* <div className="battle-content__drop"> */}
-    //     <div className={classWithModifiers("battle-content__drop case-final-drop", [ownerDrop.item.class_name?.toLowerCase()])}>
-    //       <FinalDrop hidden={false} weapon={ownerDrop.item} />
-    //       {(!soldAll && !soldHost) && (this.didIWin ?? this.amHost) && (
-    //         <Button className="case-final-drop__button" onClick={sellHostItem}>Продать за {ownerDrop.item.price.toPrice()}</Button>
-    //       )}
-    //     </div>
-    //     {/* </div> */}
-    //     {/* <div className="battle-content__drop"> */}
-    //     <div className={classWithModifiers("battle-content__drop case-final-drop", [opponentDrop.item.class_name?.toLowerCase()])}>
-    //       <FinalDrop hidden={false} weapon={opponentDrop.item} />
-    //       {(!soldAll && !soldOpponent) && (this.didIWin ?? this.amOpponent) && (
-    //         <Button className="case-final-drop__button" onClick={sellOpponentItem}>Продать за {opponentDrop.item.price.toPrice()}</Button>
-    //       )}
-    //     </div>
-    //     {/* </div> */}
-    //   </div>
-    // )
   }
 
   onScrollingEnd() {

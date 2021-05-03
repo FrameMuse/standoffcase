@@ -11,7 +11,7 @@
   display: grid;
   @include indent($indent, $indent, $indent);
 
-  border-top: 1px solid color(hr);
+  // border-top: 1px solid color(hr);
 }
 
 .bonus-level-article {

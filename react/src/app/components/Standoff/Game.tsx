@@ -58,12 +58,7 @@ namespace Game {
         </Article> */}
         <FinalDropsContainer {...props} playSound="getItem" />
         <div className="game-final__bottom">
-          <div className="game-final-info">
-            <div className="game-final-info__circle">
-              <div className="game-final-info__icon">!</div>
-            </div>
-            <div className="game-final-info__text">{final.text} <Link to="/profile">{final.link}</Link></div>
-          </div>
+
           <div className="game-final-info__buttons">
             <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{final.buttons?.again}</ButtonTool>
             {props.drops.length > 1 && (
@@ -71,6 +66,18 @@ namespace Game {
             )}
           </div>
         </div>
+      </div>
+    )
+  }
+
+  export function FinalInfo() {
+    const final = useTranslation(trans => trans.game.final)
+    return (
+      <div className="game-final-info">
+        <div className="game-final-info__circle">
+          <div className="game-final-info__icon">!</div>
+        </div>
+        <div className="game-final-info__text">{final.text} <Link to="/profile">{final.link}</Link></div>
       </div>
     )
   }
