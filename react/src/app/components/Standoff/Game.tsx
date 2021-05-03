@@ -103,7 +103,11 @@ namespace Game {
     }
 
     function goToContract() {
-      BrowserHistory.push("/contract")
+      if (contracts.includes(activeDrop)) {
+        return BrowserHistory.push("/contract")
+      }
+
+      addToContract()
     }
 
     function addToContract() {
@@ -113,11 +117,20 @@ namespace Game {
       })
     }
 
+    async function sellDrop() {
+      await Standoff.sell(activeDrop.id)
+      onSellDrop(activeDrop.id)
+    }
+
     useEffect(() => {
       if (playSound) {
         SoundController.play(playSound)
       }
     }, [playSound])
+
+    useEffect(() => {
+      setActiveDrop(drops[0])
+    }, [drops])
 
     const SHOW_LEFT_ARROW = activeDropIndex > 0
     const SHOW_RIGHT_ARROW = activeDropIndex < (drops.length - 1)
@@ -159,8 +172,8 @@ namespace Game {
         </div>
         {!disableButtons && (
           <div className="game-final-drop__buttons">
-            <Button className="game-final-drop__button" onClick={() => onSellDrop(activeDrop.id)}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
-            <Button className="game-final-drop__button" onClick={contracts.includes(activeDrop) ? goToContract : addToContract}>
+            <Button className="game-final-drop__button" lazyClick={sellDrop}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
+            <Button className={classWithModifiers("game-final-drop__button", [contracts.includes(activeDrop) && "yellow"])} onClick={goToContract}>
               {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
             </Button>
           </div>

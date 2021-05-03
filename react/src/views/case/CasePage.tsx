@@ -68,6 +68,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       this.state.status !== state.status ||
       this.state.error !== state.error ||
       this.state.loading !== state.loading ||
+      this.state.drops !== state.drops ||
       this.state.multiplier !== state.multiplier
     )
   }
@@ -309,17 +310,13 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   // Final
 
   sellDrop(id: number) {
-    Standoff
-      .sell(id)
-      .then(() => {
-        if (this.state.drops.length <= 1) {
-          this.wait()
-        } else {
-          this.setState(state => ({
-            drops: state.drops.filter(item => item.id !== id),
-          }))
-        }
-      })
+    if (this.state.drops.length <= 1) {
+      this.wait()
+    } else {
+      this.setState(state => ({
+        drops: state.drops.filter(drop => drop.id !== id),
+      }))
+    }
   }
 
   renderFinal() {

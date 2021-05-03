@@ -520,6 +520,11 @@ $dropWidth: 20em;
   width: 17.5em;
   padding: 1.5em 0;
   background: rgba($color: #9dc1e6, $alpha: 0.15);
+
+  &--yellow {
+    color: color(Dark);
+    background: color(Broom);
+  }
 }
 
 /* Benefits */

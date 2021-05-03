@@ -7,9 +7,10 @@
 
 .banner {
   // @include indent(5em);
+  display: none;
   width: 100%;
   height: 20em;
-  background: url("../../images/bg/banner.png") no-repeat center/cover;
+  background: url("../../images/bg/banner.jpg") no-repeat center/cover;
 }
 
 .banner__inner {

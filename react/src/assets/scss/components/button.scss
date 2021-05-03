@@ -75,6 +75,32 @@
       @include font(1.25em, 800);
     }
   }
+
+  &--pending::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 0.35em;
+    background: hsla(0, 0%, 0%, 0.4);
+    animation: 500s ButtonProgress;
+    pointer-events: none;
+  }
+}
+
+@keyframes ButtonProgress {
+  0% {
+    width: 0%;
+  }
+
+  1% {
+    width: 90%;
+  }
+
+  100% {
+    width: 0%;
+  }
 }
 
 .button__text {

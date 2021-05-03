@@ -52,7 +52,7 @@ $rewardIndent: 5em;
   justify-content: space-between;
   width: 100%;
   margin: 0 $rewardIndent;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .rewards__reward {
