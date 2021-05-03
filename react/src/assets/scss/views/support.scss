@@ -139,7 +139,9 @@
 
 /// FQ
 
-.frequent-questions {}
+.frequent-questions {
+  padding-top: 2.5em;
+}
 
 .frequent-questions__container {
   @include indent;
