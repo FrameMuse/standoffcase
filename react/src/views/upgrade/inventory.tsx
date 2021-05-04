@@ -3,9 +3,10 @@
 ** Full License is in the root directory
 */
 
+import AuthRequired from "app/components/other/AuthRequired"
 import RaritySelector from "app/components/Standoff/RaritySelector"
 import DisplayButton from "app/components/UI/DisplayButton"
-import { createContext, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
 import { inter } from "resources/utils"
@@ -17,14 +18,26 @@ import Loader from "../../app/components/other/Loader"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
 import { WeaponProps } from "../../app/components/Standoff/Weapon"
 import WeaponList from "../../app/components/Standoff/WeaponList"
-import PriceFromTo from "../../app/components/UI/PriceFromTo"
-import Search from "../../app/components/UI/Search"
 import Skeleton from "../../app/skeletons/skeleton"
 import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
 export default () => {
+  const [drop, setDrop] = useState<WeaponDropProps | null>(null)
+  return (
+    <Branch>
+      <BranchSidebar style={{ width: "40em" }}>
+        <AuthRequired>
+          <Inventory />
+        </AuthRequired>
+      </BranchSidebar>
+      <Upgrades drop={drop} />
+    </Branch>
+  )
+}
+
+function Inventory() {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
   const [drop, setDrop] = useState<WeaponDropProps | null>(null)
@@ -47,29 +60,24 @@ export default () => {
       <Error code={payload?.error || -670001} onClick={() => reload()} />
     )
   }
-
   return (
-    <Branch>
-      <BranchSidebar style={{ width: "40em" }}>
-        <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title}>
-          <RaritySelector onSelect={setRarity} />
-        </BranchHeader>
-        <BranchContainer>
-          {(loading || !payload) ? (
-            <Loader />
-          ) : (
-            <InventoryContainer exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
-          )}
-        </BranchContainer>
-      </BranchSidebar>
-      <Upgrades drop={drop} />
-    </Branch>
+    <>
+      <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title}>
+        <RaritySelector onSelect={setRarity} />
+      </BranchHeader>
+      <BranchContainer>
+        {(loading || !payload) ? (
+          <Loader />
+        ) : (
+          <InventoryContainer exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
+        )}
+      </BranchContainer>
+    </>
   )
 }
 
 function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const dispatch = useDispatch()
-
 
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
@@ -78,7 +86,6 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
 
   const upgrade = useTranslation(trans => trans.views.upgrade)
-  const general = useTranslation(trans => trans.general)
 
   function setUpgradeWeapon(weapon: WeaponProps) {
     setWeapon(weapon.item)

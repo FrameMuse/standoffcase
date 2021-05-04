@@ -6,11 +6,17 @@
 import Button from "app/components/UI/Button";
 import "assets/scss/popups/bonus-daily.scss"
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { classWithModifiers } from "resources/utils";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
+import AuthPopup from "./AuthPopup";
 
 export default function BonusDailyPopup() {
+  const user = useSelector(state => state.user)
+  if (!user.authed) {
+    return <AuthPopup />
+  }
   return (
     <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em">
       <section className="bonus-daily__split">

@@ -18,9 +18,7 @@ export default () => {
       <Article title={bonuses.article?.title}>
         {inter(bonuses.article?.desc)}
       </Article>
-      <AuthRequired>
-        <Bonuses />
-      </AuthRequired>
+      <Bonuses />
       <FrequentQuestions defaultQuestion="bonuses" />
     </>
   )

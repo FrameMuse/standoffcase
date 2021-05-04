@@ -9,14 +9,19 @@ import "assets/scss/popups/bonus-single.scss"
 import { ReactComponent as SVGCrossMark } from "assets/svg/crossmark.svg"
 import { ReactComponent as SVGCheckMark } from "assets/svg/checkmark.svg"
 // STAFF
-import { useState } from "react"
 import { PopupDefaultLayout } from "../PopupProvider"
 import { classWithModifiers, inter } from "resources/utils"
 import Button from "app/components/UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
+import AuthPopup from "./AuthPopup"
+import { useSelector } from "react-redux"
 
 export default function BonusSinglePopup() {
   const { article, tasks } = useTranslation(trans => trans.popup.bonusSingle)
+  const user = useSelector(state => state.user)
+  if (!user.authed) {
+    return <AuthPopup />
+  }
   return (
     <PopupDefaultLayout {...article} rowGap="3.5em">
       <div className="bonus-single">

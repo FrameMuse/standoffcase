@@ -11,9 +11,13 @@ import { MiniUserTemplate } from "../../other/MiniUser";
 import Button from "../../UI/Button";
 import Input from "../../UI/Input";
 import { PopupDefaultLayout } from "../PopupProvider";
+import AuthPopup from "./AuthPopup";
 
 export default function BonusContestPopup() {
   const user = useSelector(state => state.user)
+  if (!user.authed) {
+    return <AuthPopup />
+  }
   return (
     <PopupDefaultLayout nofooter>
       <div className="bonus-contest">

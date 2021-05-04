@@ -26,10 +26,10 @@ export default (props: ViewProps) => {
       <Article title={upgrade.title}>
         {upgrade.desc}
       </Article>
-      <AuthRequired>
-        <UpgradeMaster />
-        <Inventory />
-      </AuthRequired>
+      {/* <AuthRequired> */}
+      <UpgradeMaster />
+      <Inventory />
+      {/* </AuthRequired> */}
       {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />
         <Features.Feature title="Положите любые предметы в контракт" icon={<SVGIcon />} />
