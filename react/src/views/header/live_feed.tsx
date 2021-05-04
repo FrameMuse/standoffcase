@@ -47,9 +47,9 @@ function LiveFeed() {
           <span className="live-feed__status" />
           <h2 className="live-feed__title">Live-лента</h2>
         </div>
-        <div className="live-feed-filter" onClick={() => setFilter(!filter)}>
+        <div className="live-feed-filter">
           <span className="live-feed-filter__key">Top</span>
-          <span className="live-feed-filter__value">{filter ? "filtered" : "all"}</span>
+          <span className="live-feed-filter__value" onClick={() => setFilter(!filter)}>{filter ? "filtered" : "all"}</span>
         </div>
       </div>
       <div className="live-feed__container">
