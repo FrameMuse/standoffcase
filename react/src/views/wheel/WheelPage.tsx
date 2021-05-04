@@ -254,7 +254,6 @@ class WheelPage extends WheelTemplate {
       // }
 
       this.settings.speedSet[progress] = lastSeenSpeed
-      debugger
     }
   }
 

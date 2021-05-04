@@ -90,7 +90,6 @@ namespace Game {
 
     const [activeDrop, setActiveDrop] = useState(drops[0])
     const activeDropIndex = drops.indexOf(activeDrop)
-    debugger
 
     function checkIfExists(dropIndex: number) {
       return Boolean(drops[dropIndex])
