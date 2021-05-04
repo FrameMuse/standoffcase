@@ -41,12 +41,12 @@ $popupIndent: 10vh;
 
   &> :only-child {
     background-color: #1c222b;
-    border-radius: 1em;
+    border-radius: 0.5em;
   }
 }
 
 .popup-content {
-  padding: 2.5em 5em;
+  padding: 3em;
 }
 
 .popup-article {
@@ -73,9 +73,12 @@ $popupIndent: 10vh;
 .popup-content__body {
   display: grid;
   justify-items: baseline;
-  // padding-top: 1.5em;
-  // margin-top: 1.5em;
-  // border-top: 1px solid color(hr);
+
+  &:not(:first-child) {
+    padding-top: 2.5em;
+    margin-top: 2.5em;
+    border-top: 1px solid color(hr);
+  }
 }
 
 .popup-content__footer {
