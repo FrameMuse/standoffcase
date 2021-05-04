@@ -63,7 +63,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
   state: BattleState = {
     ...this.props.battle,
     status: "searching",
-    winner: null
+    winner: null,
   }
 
   componentDidMount() {
@@ -271,13 +271,25 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
   }
 
+  get suffledItems() {
+    const items: WeaponItemProps[] = []
+
+    if (this.props.items) {
+      while (items.length < 25) {
+        items.push(...shuffleArray(this.props.items))
+      }
+    }
+
+    return items
+  }
+
   renderSkeletonScrolling() {
     const scrollFormula = (count: number) => (count * 17) + (count * 2.5)
     return (
-      <div className="case-page-scroll" style={{ "--weapon-scroll-x": "-" + scrollFormula(this.props.items.length) + "em" }}>
+      <div className="case-page-scroll" style={{ "--weapon-scroll-x": "-" + scrollFormula(this.suffledItems.length) + "em" }}>
         <div className="case-page-scroll__section">
-          <div className="case-page-scroll__inner case-page-scroll__inner--animation" style={{ animationDuration: "20s" }}>
-            {[...this.props.items, ...this.props.items].map((item, index) => (
+          <div className="case-page-scroll__inner case-page-scroll__inner--animation" style={{ animationDuration: "100s" }}>
+            {this.suffledItems.map((item, index) => (
               <Weapon key={"case-page-scroll_" + index} item={item} />
             ))}
           </div>

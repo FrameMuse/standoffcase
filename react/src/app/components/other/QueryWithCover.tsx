@@ -41,7 +41,11 @@ export function QueryWithCover__UnSafe<C = any, T = any>({ children, action, dep
 
 function QueryWithCover<C = any, T = any>(props: QueryWithCoverProps<T, C> & { requireAuth?: boolean }) {
   if (props.requireAuth) {
-    return <AuthRequired />
+    return (
+      <AuthRequired>
+        <QueryWithCover__UnSafe {...props} />
+      </AuthRequired>
+    )
   }
   return <QueryWithCover__UnSafe {...props} />
 }
