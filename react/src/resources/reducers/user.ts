@@ -38,19 +38,20 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   },
 }
 
-// console.log(initState);
+export const CachedUserInfo = {
+  ...initState,
+  ...JSON.parse(localStorage.getItem("UserInfoCache") || "null")
+}
 
-
-// export const CachedUserInfo = JSON.parse(localStorage.getItem("UserInfoCache") || "null") as typeof initState
-
-// eslint-disable-next-line
-export default (state = initState, { type, payload }: Action) => {
+export default (state = CachedUserInfo, { type, payload }: Action) => {
   switch (type) {
 
-    case "USER_INFO_UPDATE":
+    case "USER_INFO_UPDATE": {
+      const newState = { ...state, ...payload, loaded: true }
       // Cache
-      // localStorage.setItem("UserInfoCache", JSON.stringify(state))
-      return { ...state, ...payload, loaded: true }
+      localStorage.setItem("UserInfoCache", JSON.stringify(newState))
+      return newState
+    }
 
     default:
       return state
