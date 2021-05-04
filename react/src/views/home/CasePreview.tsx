@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import Icon from "app/components/UI/Icon"
 import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
 import Hint from "../../app/components/UI/Hint"
@@ -10,11 +11,11 @@ import useTranslation from "../../resources/hooks/useTranslation"
 import { CasePreviewProps } from "../../resources/interfaces/case"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 
-export default function CasePreview(props: CasePreviewProps) {
+export default function CasePreview(props: CasePreviewProps & { hidden?: boolean }) {
   useTranslation()
   const modes = useSelector(state => state.modes)
   return (
-    <div className="case-preview">
+    <div className={classWithModifiers("case-preview", [Boolean(props.payForBonus) && "bonus"])} hidden={props.hidden}>
       <div className="case-preview__image-section">
         <img src={getCaseImage(props.id)} alt={"Case " + props.title} className="case-preview__image" />
         {props.limit && !modes.demo && (
@@ -35,18 +36,24 @@ export default function CasePreview(props: CasePreviewProps) {
         )}
       </div>
       <div className="case-preview__title">{props.title || "unnamed > " + props.id}</div>
-      {Boolean(props.price) && (
-        <div className="case-preview__bottom">
+      <div className="case-preview__bottom">
+        {Boolean(props.price) && (
           <div className={classWithModifiers("case-preview__price", [modes.demo && "orange"])}>
             <span className="case-preview__text">{props.price.toPrice()}</span>
           </div>
-          {Boolean(props.oldPrice) && (
-            <div className="case-preview__old-price">
-              <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toPrice()}</span>
-            </div>
-          )}
-        </div>
-      )}
+        )}
+        {Boolean(props.oldPrice) && (
+          <div className="case-preview__old-price">
+            <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toPrice()}</span>
+          </div>
+        )}
+        {Boolean(props.payForBonus) && (
+          <div className="case-preview__bonus-price">
+            <span>440</span>
+            <Icon name="b" />
+          </div>
+        )}
+      </div>
       <Link className="ghost" to={"/case/" + props.id} />
     </div >
   )

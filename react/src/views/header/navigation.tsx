@@ -3,7 +3,6 @@
 ** Full License is in the root directory
 */
 
-import React from 'react'
 import { NavLink as RouteLink } from 'react-router-dom'
 import NewbyMark from '../../app/components/UI/NewbyMark'
 import useTranslation from '../../resources/hooks/useTranslation'

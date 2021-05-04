@@ -57,8 +57,8 @@ function CasesLists(props: CasesListsProps) {
 
   return (
     <div className="cases-lists">
-      {props.lists.filter(listsFilter).map((list, index) => (
-        <CasesList key={"cases_list_id_" + list.id} {...list} cases={AddBonusToArray(list.cases, index)} />
+      {props.lists.map((list, index) => (
+        <CasesList hidden={!listsFilter(list)} key={"cases_list_id_" + list.id} {...list} cases={AddBonusToArray(list.cases, index)} />
       ))}
     </div>
   )
