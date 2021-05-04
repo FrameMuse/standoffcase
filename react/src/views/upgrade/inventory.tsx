@@ -4,10 +4,12 @@
 */
 
 import RaritySelector from "app/components/Standoff/RaritySelector"
+import DisplayButton from "app/components/UI/DisplayButton"
 import { createContext, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
 import { inter } from "resources/utils"
+import { CompactFilters } from "views/profile/inventory"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import Error from "../../app/components/other/Error"
@@ -71,6 +73,7 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
 
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
+  const [displayFilters, setDisplayFilters] = useState(false)
 
   const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
 
@@ -101,9 +104,9 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   return (
     <BranchSection>
       <BranchHeader title={upgrade.inventory?.title} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.title, { itemsCount: payload?.count })}>
-        <Search placeholder={general.searchPlaceholder} onChange={event => setFilters({ ...filters, name: event.target.value })} />
-        <PriceFromTo from={filters?.minPrice || 0} to={filters?.maxPrice || 0} onChange={data => setFilters({ ...filters, ...data })} />
+        <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
       </BranchHeader>
+      <CompactFilters onChange={setFilters} display={displayFilters} />
       <BranchContainer>
         {loading && <Loader />}
         {error && <Error code={payload?.error} />}

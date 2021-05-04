@@ -3,25 +3,23 @@
 ** Full License is in the root directory
 */
 
-import { useSelector } from "react-redux";
-import { BrowserRouter, Route, Switch } from "react-router-dom";
-import { ProfileContext } from ".";
-import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch";
-import ButtonTool from "../../app/components/UI/ButtonTool";
-import Skeleton from "../../app/skeletons/skeleton";
-import useTranslation from "../../resources/hooks/useTranslation";
-import BrowserHistory from "../../resources/stores/BrowserHistory";
-import Battles from "./battles";
-import Bonuses from "./bonuses";
-import Contracts from "./contracts";
-import Deposits from "./deposits";
+import { useSelector } from "react-redux"
+import { BrowserRouter, Route, Switch } from "react-router-dom"
+import { ProfileContext } from "."
+import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch"
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import Skeleton from "../../app/skeletons/skeleton"
+import useTranslation from "../../resources/hooks/useTranslation"
+import BrowserHistory from "../../resources/stores/BrowserHistory"
 // Pages
-import Inventory from "./inventory";
-import Referal from "./referal";
-import Settings from "./settings";
-import Upgrades from "./upgrades";
-// SCCS
-// import "../../assets/scss/views/profile/branch.scss"
+import Battles from "./battles"
+import Bonuses from "./bonuses"
+import Contracts from "./contracts"
+import Deposits from "./deposits"
+import Inventory from "./inventory"
+import Referal from "./referal"
+import Settings from "./settings"
+import Upgrades from "./upgrades"
 
 export default function ProfileBranch() {
   const user = useSelector(state => state.user)

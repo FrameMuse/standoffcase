@@ -8,7 +8,7 @@ import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import If from "../../app/components/UI/If";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
 import { ProfileContext } from ".";
@@ -27,6 +27,21 @@ import ProfileDrop from "./drop";
 import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
+
+export function CompactFilters({ onChange, display }: { onChange: (filters: Partial<Filters>) => void, display: boolean }) {
+  const [innerFilters, setInnerFilters] = useState<Partial<Filters>>({})
+  useEffect(() => onChange(innerFilters), [innerFilters, onChange])
+  return (
+    <BranchContainer style={{ display: display ? undefined : "none" }}>
+      <Row>
+        <Search width="15em" placeholder="Название скина" onChange={event => setInnerFilters({ ...innerFilters, name: event.target.value })} />
+        <PriceFromTo from="0" to="0" onChange={data => setInnerFilters({ ...innerFilters, ...data })} />
+        <RaritySelector onSelect={rarity => setInnerFilters({ ...innerFilters, rarity })} />
+        <Button onClick={() => setInnerFilters({})}><em className="red-color">Сброс</em></Button>
+      </Row>
+    </BranchContainer>
+  )
+}
 
 export default function Inventory() {
   useTranslation()
@@ -77,16 +92,7 @@ export default function Inventory() {
               <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
             </Row>
           </BranchHeader>
-          <If state={displayFilters}>
-            <BranchContainer>
-              <Row>
-                <Search width="15em" placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
-                <PriceFromTo from="0" to="0" onChange={data => setFilters({ ...filters, ...data })} />
-                <RaritySelector onSelect={rarity => setFilters({ ...filters, rarity })} />
-                <Button onClick={() => setFilters({})}><em className="red-color">Сброс</em></Button>
-              </Row>
-            </BranchContainer>
-          </If>
+          <CompactFilters onChange={setFilters} display={displayFilters} />
           <BranchContainer>
             {error && <Error code={inventory?.error} />}
             {inventoryLoading && <Loader />}
