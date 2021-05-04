@@ -115,6 +115,10 @@ namespace Game {
         return BrowserHistory.push("/contract")
       }
 
+      if (drops.length <= 1) {
+        BrowserHistory.push("/contract")
+      }
+
       addToContract()
     }
 
