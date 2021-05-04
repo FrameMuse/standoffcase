@@ -9,6 +9,7 @@ import { ReactComponent as SVGChevronsUp } from "../../assets/svg/chevrons-up.sv
 import { ReactComponent as SVGCornerRightUp } from "../../assets/svg/corner-right-up.svg";
 import { ReactComponent as SVGFillText } from "../../assets/svg/fill-text.svg";
 import { ReactComponent as SVGShield } from "../../assets/svg/shield.svg";
+import { ReactComponent as SVGWheel } from "../../assets/svg/wheel.svg";
 import { ReactComponent as SVGStar } from "../../assets/svg/star.svg";
 // STAFF
 import { WeaponComponent } from '../../app/components/Standoff/Weapon'
@@ -83,7 +84,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
               {this.props.type === 2 && <SVGFillText />}
               {this.props.type === 3 && <SVGChevronsUp />}
               {this.props.type === 4 && <SVGShield />}
-              {/* {this.props.type === 5 && <SVGChevronsUp />} */}
+              {this.props.type === 5 && <SVGWheel />}
               {this.props.type === 6 && <SVGStar />}
               {this.props.type === 7 && <SVGStar />}
             </div>
