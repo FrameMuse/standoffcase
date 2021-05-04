@@ -8,12 +8,12 @@ import { useSelector } from 'react-redux'
 import AuthPopup from '../popup/common/AuthPopup'
 import Button from '../UI/Button'
 
-export default function AuthRequired(props: { children: any; onlyButton?: boolean }) {
+export default function AuthRequired(props: { children?: any; onlyButton?: boolean }) {
   const userAuthed = useSelector(state => state.user.authed)
   const auth = () => Popup.open(AuthPopup)
 
   if (userAuthed) {
-    return props.children
+    return props.children || null
   }
 
   if (props.onlyButton) {

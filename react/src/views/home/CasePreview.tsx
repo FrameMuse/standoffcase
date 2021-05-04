@@ -6,13 +6,14 @@
 import Icon from "app/components/UI/Icon"
 import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
+import { BonusAccessPoint } from "routes/origin"
 import Hint from "../../app/components/UI/Hint"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { CasePreviewProps } from "../../resources/interfaces/case"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 
 export default function CasePreview(props: CasePreviewProps & { hidden?: boolean }) {
-  useTranslation()
+  const bonusId = useSelector(state => state.user.bonusCase?.case_id)
   const modes = useSelector(state => state.modes)
   return (
     <div className={classWithModifiers("case-preview", [Boolean(props.payForBonus) && "bonus"])} hidden={props.hidden}>
@@ -54,7 +55,7 @@ export default function CasePreview(props: CasePreviewProps & { hidden?: boolean
           </div>
         )}
       </div>
-      <Link className="ghost" to={"/case/" + props.id} />
+      <Link className="ghost" to={props.id === bonusId ? ("/bonus!" + BonusAccessPoint) : ("/case/" + props.id)} />
     </div >
   )
 }

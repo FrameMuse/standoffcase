@@ -60,7 +60,7 @@ function ResolveRouterProps(props: RouterProps): boolean {
   return true
 }
 
-export function view(page: string): View {
+export function view<P = {}>(page: string): View<P> {
   try {
     if (Route.lazy) {
       return React.lazy(() => import("../views/" + page))

@@ -15,7 +15,8 @@ Route.path("/top", view("top"), ["DemoExclude"])
 Route.path("/support", view("support"))
 Route.path("/payment", view("payment"), ["DemoExclude"])
 
-
+export const BonusAccessPoint = String(Math.random()).slice(2, 12)
+Route.path("/bonus!" + BonusAccessPoint, view("bonusCase"), ["ExactPath"])
 
 Route.path("/profile/:userId([0-9]+)", view("profile-another"), ["ExactPath"])
 Route.path("/profile", view("profile"))
@@ -25,10 +26,12 @@ Route.path("/battles", view("battles"), ["ExactPath", "DemoExclude"])
 
 Route.path("/terms-contacts", view("terms-contacts"))
 
-Route.path("/paleta", view("paleta"))
+if (process.env.NODE_ENV === "development") {
+  Route.path("/paleta", view("paleta"))
+  Route.path("/errors", view("errors"))
+}
 
 // Errors
-Route.path("/errors", view("errors"))
 Route.path("", view("errors/404"))
 
 

@@ -49,6 +49,12 @@ export function getRandomNumber(min: number, max: number) {
     return Math.floor(Math.random() * max) + min
 }
 
+export function getRandomChars(length: number) {
+    const chars = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "[", "]", ",", ".", "/", "|", ";", ":"]
+    // const letters = [""]
+    // return Math.floor(Math.random() * max) + min
+}
+
 /*
 * URL.createObjectURL()
 */

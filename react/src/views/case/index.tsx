@@ -6,29 +6,36 @@
 // SCSS
 import "../../assets/scss/views/case.scss"
 // STAFF
-import { Article } from "../../app/components/formatting/article";
-import { ViewProps } from "../../resources/interfaces/router";
-import CasePage from "./CasePage";
-import Inventory from "./inventory";
-import { getCasePage } from "../../app/api/actions";
-import useTranslation from "../../resources/hooks/useTranslation";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
-import { useState } from "react";
-import CaseContext from "./CaseContext";
-import { classWithModifiers } from "../../resources/utils";
-import FrequentQuestions from "views/support/FrequentQuestions";
-import { useSelector } from "react-redux";
-import { TemperateCashback } from "./CaseState";
-import BonusLevel from "app/components/other/BonusLevel";
+import { Article } from "../../app/components/formatting/article"
+import { ViewProps } from "../../resources/interfaces/router"
+import CasePage from "./CasePage"
+import Inventory from "./inventory"
+import { getCasePage } from "../../app/api/actions"
+import useTranslation from "../../resources/hooks/useTranslation"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
+import { createElement, useState } from "react"
+import CaseContext from "./CaseContext"
+import { classWithModifiers } from "../../resources/utils"
+import FrequentQuestions from "views/support/FrequentQuestions"
+import { useSelector } from "react-redux"
+import { TemperateCashback } from "./CaseState"
+import BonusLevel from "app/components/other/BonusLevel"
+import { view } from "app/Router"
 
-export default (props: ViewProps<{ caseId: number }>) => {
-  const { caseId } = props.match.params
+export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
+  const { caseId, isBonus } = props.match.params
+  const bonusId = useSelector(state => state.user.bonusCase?.case_id)
   const modes = useSelector(state => state.modes)
 
   const casePageTrans = useTranslation(trans => trans.views.case)
   const caseTranslation = useTranslation(trans => trans.cases[caseId])
 
   const [pageArticle, setPageArticle] = useState(true)
+
+  if (Number(caseId) === bonusId && !isBonus) {
+    return createElement(view("errors/404"))
+  }
+
   return (
     <QueryWithCover action={getCasePage(caseId)}>
       {({ payload }) => (
@@ -65,13 +72,13 @@ export default (props: ViewProps<{ caseId: number }>) => {
         </>
       )}
     </QueryWithCover>
-  );
+  )
 }
 
 interface CaseBenefitProps {
-  symbol: string;
-  color?: "orange" | "green";
-  children: any;
+  symbol: string
+  color?: "orange" | "green"
+  children: any
 }
 
 function CaseBenefit(props: CaseBenefitProps) {

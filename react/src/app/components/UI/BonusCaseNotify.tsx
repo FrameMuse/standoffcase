@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 // STAFF
 import useTranslation from "resources/hooks/useTranslation";
 import { getCaseImage } from "resources/utils";
+import { BonusAccessPoint } from "routes/origin";
 import BonusCasePopup from "../popup/common/BonusCasePopup";
 
 const TIMER_TIMEOUT = 1000
@@ -41,7 +42,7 @@ export default function BonusCaseNotify() {
     <div className="bonus-case-notify">
       <div>
         <img src={getCaseImage(user.bonusCase.case_id)} alt="case" className="bonus-case-notify__case" />
-        <Link className="ghost" to={"/case/" + user.bonusCase.case_id} />
+        <Link className="ghost" to={"/bonus!" + BonusAccessPoint} />
       </div>
       <div className="bonus-case-notify__article">
         <div className="bonus-case-notify__title">{bonus.title}</div>

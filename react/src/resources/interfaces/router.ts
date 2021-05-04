@@ -9,7 +9,7 @@ interface StaticContext {
   statusCode?: number;
 }
 
-export type View = ((props: any) => JSX.Element) | React.LazyExoticComponent<React.ComponentType<any>>
+export type View<P = {}> = ((props: ViewProps<P>) => JSX.Element) | React.LazyExoticComponent<React.ComponentType<any>>
 export type ViewProps<Params = {}> = RouteComponentProps<Params, StaticContext, unknown>
 
 export type RouteFlag = "DemoExclude" | "ExactPath"
