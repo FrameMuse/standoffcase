@@ -19,6 +19,7 @@ import { classWithModifiers } from "../../resources/utils";
 import FrequentQuestions from "views/support/FrequentQuestions";
 import { useSelector } from "react-redux";
 import { TemperateCashback } from "./CaseState";
+import BonusLevel from "app/components/other/BonusLevel";
 
 export default (props: ViewProps<{ caseId: number }>) => {
   const { caseId } = props.match.params
@@ -56,6 +57,7 @@ export default (props: ViewProps<{ caseId: number }>) => {
                 </div>
               )}
               <CasePage {...payload} />
+              <BonusLevel />
             </div>
           </CaseContext.Provider>
           <Inventory items={payload.items} />
