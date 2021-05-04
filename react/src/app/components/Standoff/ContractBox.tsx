@@ -3,18 +3,22 @@
 ** Full License is in the root directory
 */
 
-import { WeaponItemProps } from "../../../resources/interfaces/weapon"
-import Weapon from "./Weapon"
 // SCSS
 import "../../../assets/scss/components/contract-box.scss"
+// STAFF
+import { WeaponItemProps } from "../../../resources/interfaces/weapon"
 import { classWithModifiers, getWeaponImage } from "resources/utils"
-import { Component, Fragment } from "react"
+import { Component } from "react"
 import TextOverflow from "../formatting/TextOverflow"
 
-interface ContractBoxProps {
+export interface ContractBoxProps {
   item: WeaponItemProps
   price: number
-  weaponList: number[]
+  weaponList: Array<{
+    contract_id: number
+    item: WeaponItemProps
+    item_id: number
+  }>
 }
 
 class ContractBox extends Component<ContractBoxProps> {
@@ -53,11 +57,11 @@ class ContractBox extends Component<ContractBoxProps> {
   renderWeaponList() {
     return (
       <div className="contract-box-list">
-        {this.props.weaponList.map((id, index) => (
+        {this.props.weaponList.map((weapon, index) => (
           <div className="contract-box-list__weapon">
-            <img src={getWeaponImage(id)} alt="weapon" className="contract-box-list__weapon-image" key={"weapon_" + index} />
+            <img src={getWeaponImage(weapon.item.id)} alt="weapon" className="contract-box-list__weapon-image" key={"weapon_" + index} />
             <div className="contract-box-hint">
-              <div className="contract-box-hint__text">{this.props.item.name} - {this.props.item.subname}</div>
+              <div className="contract-box-hint__text">{weapon.item.name} - {weapon.item.subname}</div>
             </div>
           </div>
         ))}

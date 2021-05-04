@@ -26,7 +26,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
           {({ payload }) => (
             <div className="contract-container">
               {payload.data.map((contract, index) => (
-                <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list.map(item => item.item_id)} />
+                <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
               ))}
             </div>
           )}

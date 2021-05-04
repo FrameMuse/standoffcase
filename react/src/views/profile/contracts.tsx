@@ -23,7 +23,7 @@ export default function Contracts({ user }: { user: User }) {
       <BranchContainer>
         <div className="contract-container">
           {loading ? <Loader /> : payload?.data?.map((contract, index) => (
-            <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list.map(item => item.item_id)} />
+            <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
           ))}
         </div>
       </BranchContainer>

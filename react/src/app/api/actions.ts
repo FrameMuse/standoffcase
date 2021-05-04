@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { WeaponProps } from "app/components/Standoff/Weapon";
 import { Action } from "react-fetching-library";
 import { NewsboardElementProps } from "views/header/Newsboard";
@@ -284,10 +285,7 @@ export const getUserContracts = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/contracts",
 } as Action<PaginationType<Array<{
-  item_list: Array<{
-    contract_id: number
-    item_id: number
-  }>
+  item_list: ContractBoxProps["weaponList"]
   win_item: WeaponItemProps
   price: number
 }>>>)
