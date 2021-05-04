@@ -3,8 +3,10 @@
 ** Full License is in the root directory
 */
 
-import useTranslation from "resources/hooks/useTranslation";
+// SCSS
 import "../../../assets/scss/components/error.scss"
+// STAFF
+import useTranslation from "resources/hooks/useTranslation";
 import Button from "../UI/Button";
 
 export default function Error({ text, code, onClick }: { text?: string; code?: number; onClick?: () => void; }) {

@@ -27,6 +27,7 @@ import ProfileDrop from "./drop";
 import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
+import Empty from "app/components/other/Empty";
 
 export function CompactFilters({ onChange, display }: { onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const [innerFilters, setInnerFilters] = useState<Partial<Filters>>({})
@@ -102,6 +103,11 @@ export default function Inventory() {
                   <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
                 ))}
               </div>
+            )}
+            {!inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
+              <Empty>
+                Как видино - ничего нету
+              </Empty>
             )}
           </BranchContainer>
         </BranchSection>
