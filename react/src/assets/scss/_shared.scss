@@ -201,10 +201,14 @@
 }
 
 .timer__entry {
+  display: flex;
+  justify-content: center;
+
   padding: 0.5em;
   background: color(Dark);
   border: 1px solid color(hr);
   border-radius: 0.25em;
+  width: calc(1em + 2ch);
 
   @include font(2em, 600);
 }
