@@ -238,7 +238,33 @@ class Payment extends Component<{}, PaymentState> {
     const Bottom = (props: any) => this.renderBottom(props)
     return (
       <>
-        <BonusesContainer />
+        <QueryWithCover action={fetchPaymentBonuses}>
+          {({ payload }) => {
+            const bonusesCount: Record<number, number> = {}
+            const bonuses = payload.filter(bonus => {
+              const prevCount = bonusesCount[bonus.item.id]
+              const currCount = bonusesCount[bonus.item.id] = (prevCount || 0) + 1
+
+              if (currCount >= 2) {
+                return false
+              }
+
+              return true
+            })
+
+            return (
+              <div className="payment-bonuses">
+                {bonuses.map((bonus, index) => (
+                  <div className={classWithModifiers("payment-bonuses__bonus", [bonus.id === this.state.bonusId && "active"])} onClick={this.setBonusId(bonus.id)} key={"bonus_" + index}>
+                    <img src={getBonusImage(bonus.item.id)} alt="bonus" className="payment-bonuses__image" />
+                    <div className="payment-bonuses__title">bonus title</div>
+                    <div className="payment-bonuses__count">{bonusesCount[bonus.item.id]}{bonus.id === this.state.bonusId && "-1"}</div>
+                  </div>
+                ))}
+              </div>
+            )
+          }}
+        </QueryWithCover>
         <Bottom>
           {!Boolean(this.state.bonusId) && (
             <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>

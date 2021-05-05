@@ -141,7 +141,17 @@
   margin-left: 1.5rem;
 }
 
+.payment-bonuses__count {
+  align-self: flex-start;
+  padding: 0.75em;
+  margin-left: auto;
+  background: color(Broom);
+  border-radius: 0.25em;
 
+  @include font(1.25rem, 700) {
+    color: color(Dark);
+  }
+}
 
 
 
