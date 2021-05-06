@@ -72,10 +72,7 @@ export default function Inventory() {
       onSubmit() {
         Standoff
           .sellAll()
-          .then(() => {
-            reload()
-            addNotify(1001, "success")
-          })
+          .then(() => reload())
       }
     })
   }
@@ -104,7 +101,7 @@ export default function Inventory() {
                 ))}
               </div>
             )}
-            {!inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
+            {!error && !inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
               <Empty>
                 Как видино - ничего нету
               </Empty>

@@ -212,7 +212,7 @@
 }
 
 .upgrade-circle {
-  $size: 25em;
+  $size: clamp(10vw, 25em, 30em);
   $padding: 2.5em;
   $border-width: 2.5em;
 

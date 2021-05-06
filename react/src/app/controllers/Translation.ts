@@ -14,7 +14,8 @@ type P<O extends string | number | object | undefined> = {
   [K in keyof O]: O[K] extends object ? P<O[K]> & { [x in string | number]: ValueOf<O[K]> } : O[K]
 }
 
-export type TranslationJSON = P<typeof _lang>
+export type TranslationJSONRaw = typeof _lang
+export type TranslationJSON = P<TranslationJSONRaw>
 
 class Translation {
   private static cache = new Map()
