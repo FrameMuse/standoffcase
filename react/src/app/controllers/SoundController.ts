@@ -18,6 +18,7 @@ export class AudioTools {
     return this.options.volume
   }
 }
+
 class SoundController extends AudioTools {
   private static soundExt = ".mp3"
   private static pathname = "/assets/sounds/"
@@ -27,8 +28,8 @@ class SoundController extends AudioTools {
     return this.pathname + name + this.soundExt
   }
 
-  private static getSoundRef(name: SoundName, shouldCreate?: boolean) {
-    if (!this.soundsRef.has(name) || shouldCreate) {
+  private static getSoundRef(name: SoundName, forceCreate?: boolean) {
+    if (!this.soundsRef.has(name) || forceCreate) {
       this.createSoundRef(name)
     }
 

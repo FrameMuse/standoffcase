@@ -14,12 +14,12 @@ import { classWithModifiers, delay, getBonusImage } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
-import Popup from "../../app/controllers/Popup"
-import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
 import SoundController from "app/controllers/SoundController"
 import Timer from "app/components/UI/Timer"
+import useTranslation from "resources/hooks/useTranslation"
+import Standoff from "app/controllers/Standoff"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -51,6 +51,14 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
     return this.items.indexOf(this.state.winBonusId)
   }
 
+  useBonus() {
+    if (!this.state.winBonusId) return
+
+    Standoff
+      .activateBonus(this.state.winBonusId)
+      .then(() => this.reset())
+  }
+
   render() {
     const { status } = this.state
 
@@ -77,7 +85,6 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
       </div>
     )
   }
-
   renderSite() {
     const { status, currentInterTriangle } = this.state
     const layout = [
@@ -119,29 +126,71 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
       </div>
     )
   }
-
   renderFinished() {
+    if (!this.state.winBonusId) return null
     return (
       <div className="wheel-container">
         <div className="wheel-finish">
-          <div className="wheel-finish__sidebar"></div>
+          <div className="wheel-finish__sidebar">
+            <div className="wheel-finish__warnings">
+              <WarningBox>
+                Условия получения и ваши текщие
+                бонусывы всегда всегда можете
+                посмотреть в своём профиле
+                в разделе <em>бонусы</em>
+              </WarningBox>
+              <WarningBox>
+                При сследующей прокрутке
+                предыдущие бонусы сгорают!
+                Используйте бонусы во время
+              </WarningBox>
+            </div>
+          </div>
           <div className="wheel-finish__content">
-
             <div className="wheel-finish-bonus">
               <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
               <div className="wheel-finish-bonus__title">Рандомный кейс при пополнении от 200 ₽</div>
             </div>
-
             <div className="wheel-finish__buttons">
-              <Button padding="1.5em 4em">Крутить ещё</Button>
-              <Button padding="1.5em 4em" color="yellow">Использовать</Button>
+              <Button padding="1.5em 4em" onClick={() => this.reset()}>Крутить ещё</Button>
+              <Button padding="1.5em 4em" color="yellow" onClick={() => this.useBonus()}>Использовать</Button>
             </div>
           </div>
-          <div className="wheel-finish__sidebar"></div>
+          <div className="wheel-finish__sidebar">
+            <div className="wheel-finish__terms">
+              <h3>Условия</h3>
+              <BonusTerms id={this.state.winBonusId} />
+            </div>
+          </div>
         </div>
       </div>
     )
   }
+}
+
+function BonusTerms({ id }: { id: number }) {
+  const bonuses = useTranslation(trans => trans.bonuses)
+  const bonus = bonuses.list?.[id]
+  return (
+    // <div className="detail-bonus-terms">
+    <div className="detail-bonus-terms__list">
+      {bonus?.hints?.map((hint, index) => (
+        <li className="detail-bonus-terms__term" key={"hint_" + index}>{hint}</li>
+      ))}
+    </div>
+    // </div>
+  )
+}
+
+function WarningBox(props: { children: any }) {
+  return (
+    <div className="warning-box">
+      {/* <div className="warning-box__circle">
+            <div className="warning-box__i">!</div>
+          </div> */}
+      <p className="warning-box__text">{props.children}</p>
+    </div>
+  )
 }
 
 class WheelPage extends WheelTemplate {
@@ -153,7 +202,7 @@ class WheelPage extends WheelTemplate {
   }
 
   settings = {
-    iterations: 6 * 25,
+    iterations: 2,
     baseDelay: 50,
     cubicBezier: [0, 0, 0, 2],
     speedSet: {
@@ -207,7 +256,6 @@ class WheelPage extends WheelTemplate {
           SoundController.play("roulette", true)
         }).then(async () => {
           await delay(1000)
-          Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
           this.setStatus("finished")
           SoundController.play("wheelItem")
         })

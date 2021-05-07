@@ -86,7 +86,7 @@
 .wheel-promocode {
   @include grid(1em);
   width: 25em;
-  margin: 0 auto;
+  margin-left: auto;
 }
 
 .wheel-promocode__text {
@@ -169,7 +169,11 @@
 .wheel-container {
   display: grid;
   justify-items: center;
-  margin-top: 2.5em;
+
+  @include indent {
+    margin-top: 2.5em;
+
+  }
 }
 
 .wheel-container__bottom {
@@ -342,5 +346,105 @@ $wheelSiteSize: 75em;
   &:nth-child(6) {
     left: 20%;
     bottom: 34%;
+  }
+}
+
+/* Finish */
+
+.wheel-finish {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.wheel-finish__sidebar {
+  width: clamp(20em, 25%, 40em);
+}
+
+.wheel-finish__content {
+  @include grid(5em) {
+    justify-items: center;
+  }
+}
+
+.wheel-finish-bonus {
+  @include grid(2.5em) {
+    justify-items: center;
+  }
+
+  width: 25em;
+}
+
+.wheel-finish-bonus__image {
+  width: 100%;
+}
+
+.wheel-finish-bonus__title {
+  @include font(1.75em, 700, 1.25) {
+    text-align: center;
+  }
+}
+
+.wheel-finish__buttons {
+  display: flex;
+
+  &>* {
+    width: calc(7.5em + 15ch);
+    @include row-gap(0.5em);
+  }
+}
+
+.wheel-finish__terms {
+  @include grid(2.5em);
+}
+
+.wheel-finish__warnings {
+  @include grid(1em);
+  width: 25em;
+}
+
+/// Warning Box 
+
+.warning-box {
+  $indent: 2rem;
+  $circleSize: 3.5rem;
+
+  display: grid;
+  row-gap: $indent / 2;
+  place-items: center;
+
+  padding: $indent;
+  margin-top: $circleSize / 2;
+  background: color(Blue-4);
+  border-radius: 0.5em;
+
+  &::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    margin-top: -$indent - ($circleSize / 2);
+
+    @include Image($circleSize) {
+      background: color(Broom);
+      border-radius: 100%;
+    }
+
+    @include font(1.75em, 800) {
+      color: color(Dark);
+    }
+  }
+}
+
+.warning-box__text {
+  // max-width: 30ch;
+
+  @include font(1.25em, 500, 1.25) {
+    color: color(Blue-2);
+    text-align: center;
+
+    em {
+      color: color(Broom);
+      text-decoration: underline;
+    }
   }
 }

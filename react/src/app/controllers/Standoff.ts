@@ -5,7 +5,7 @@
 
 import { addNotify } from "resources/reducers/errors-stack"
 import WebStore from "../../resources/stores/store"
-import { postSellItem } from "../api/actions"
+import { fetchBonusActivation, postSellItem } from "../api/actions"
 import { ClientAPI } from "../api/client"
 
 /**
@@ -55,6 +55,15 @@ class Standoff {
     })
 
     WebStore.store.dispatch(addNotify("allWeaponsSold", "success"))
+    return response
+  }
+
+  public static async activateBonus(item_id: number) {
+    const response = await ClientAPI.query(fetchBonusActivation(item_id))
+    if (response.error) return response
+
+    WebStore.store.dispatch(addNotify("bonusUsed", "success"))
+
     return response
   }
 }
