@@ -318,7 +318,7 @@ function ContractCreatePanel({ goNext }: { goNext: () => void }) {
             <span className="contract-column__desc">{inter(contract.create?.column2?.desc, { minPrice: MIN_DROP_PRICE, maxPrice: MAX_DROP_PRICE })}</span>
           </div>
         </div>
-        <Button onClick={goNext} style={{ justifyContent: "center", width: "30ch" }} disabled={IS_DISABLED} color={IS_DISABLED ? "red" : "yellow"}>{IS_DISABLED ? (contract.create?.button?.error + " - " + (3 - slots.length)) : contract.create?.button?.default}</Button>
+        <Button onClick={goNext} className="contract-create__button" disabled={IS_DISABLED} color={IS_DISABLED ? "red" : "yellow"}>{IS_DISABLED ? (contract.create?.button?.error + " - " + (3 - slots.length)) : contract.create?.button?.default}</Button>
       </div>
     </BranchContainer>
   )

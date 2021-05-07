@@ -5,10 +5,15 @@
 
 @import "../shared";
 
+$slotWidth: Min(15em, 17em);
+$slotHeight: Min(12em, 13em);
+
 .contract {}
 
 .contract-slots {
-  @include grid(2em, null, repeat(4, auto)) {
+  $indent: 2em;
+
+  @include grid($indent, null, repeat(auto-fill, $slotWidth)) {
     justify-content: center;
   }
 }
@@ -16,8 +21,8 @@
 .contract-slots__slot {
   @include display(grid, items, center, center);
 
-  width: 17em;
-  height: 13em;
+  width: $slotWidth;
+  height: $slotHeight;
 
   background: color(Dark);
   border-radius: 0.5em;
@@ -49,9 +54,20 @@
 }
 
 .contract-create {
-  @include display(flex, items, center);
-  justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.contract-create__info {
+  display: flex;
+  align-items: center;
   margin-bottom: 2.5em;
+}
+
+.contract-create__button {
+  width: 20em;
+  margin-left: auto;
 }
 
 .contract-create-circle {
@@ -72,11 +88,6 @@
   &--active {
     color: color(Broom);
   }
-}
-
-.contract-create__info {
-  display: flex;
-  align-items: center;
 }
 
 /* User */
