@@ -41,17 +41,19 @@ import useResizeEvent from "resources/hooks/useResizeEvent"
 //   }
 // }
 
-class VersalArray extends Array {
+class SwitchShift extends Array {
   private currentIndex = 0
 
   public backward() {
-    if (this.currentIndex < (this.length - 1)) return
-    this.currentIndex -= 1
+    if (this.currentIndex <= 0) return
+
+    this.currentIndex--
   }
 
   public forward() {
     if (this.currentIndex >= (this.length - 1)) return
-    this.currentIndex += 1
+
+    this.currentIndex++
   }
 
   public get current() {
@@ -67,47 +69,73 @@ class VersalArray extends Array {
   }
 }
 
-function Rewards() {
-  const context = useContext(ProfileContext)
-  const size = useResizeEvent()
+function getElementScrollPoints(element: HTMLElement) {
+  const points: number[] = []
+
+  const CLIENT_WIDTH = element.clientWidth
+  const SCROLL_WIDTH = element.scrollWidth
+
+  let diffWidth = SCROLL_WIDTH - CLIENT_WIDTH
+
+  while (diffWidth > 0) {
+    points.unshift(diffWidth)
+    diffWidth -= CLIENT_WIDTH
+  }
+
+  points.unshift(0)
+
+  return points
+}
+
+function useSlider(deps: any[] = []) {
   const [, update] = useState(0)
-  const [position, setPosition] = useState<VersalArray>(new VersalArray())
-  const [innerRef, setInnerRef] = useState<HTMLDivElement | null>(null)
-  function scroll() {
-    innerRef?.scrollTo({
+  const [position, setPosition] = useState<SwitchShift>(new SwitchShift())
+  const [sliderRef, setSliderRef] = useState<HTMLElement | null>(null)
+
+  function scrollSmoothly() {
+    if (!sliderRef) return
+
+    sliderRef.scrollTo({
       behavior: "smooth",
       left: position.current
     })
+
     update(s => s + 1)
   }
-  console.log(position)
+
   useEffect(() => {
-    if (!innerRef) return
+    if (!sliderRef) return
+    const points = getElementScrollPoints(sliderRef)
+    setPosition(new SwitchShift(...points))
+  }, [...deps, sliderRef])
 
-
-    const CLIENT_WIDTH = innerRef.clientWidth
-    const SCROLL_WIDTH = innerRef.scrollWidth
-    const DIFF_WIDTH = SCROLL_WIDTH - CLIENT_WIDTH
-
-    const points: number[] = []
-    if (DIFF_WIDTH > 0) {
-      points.push(0, DIFF_WIDTH)
-      while (DIFF_WIDTH - CLIENT_WIDTH > 0) {
-        points.push(DIFF_WIDTH - CLIENT_WIDTH)
-      }
+  return {
+    position,
+    setSliderRef,
+    forward: () => {
+      position.forward()
+      scrollSmoothly()
+    },
+    backward: () => {
+      position.backward()
+      scrollSmoothly()
     }
+  }
+}
 
-    setPosition(new VersalArray(...points))
-  }, [context, size, innerRef])
+function Rewards() {
+  const context = useContext(ProfileContext)
+  const size = useResizeEvent()
+  const { setSliderRef, forward, backward, position } = useSlider([size, context])
   return (
     <div className="rewards">
-      <div className={classWithModifiers("rewards__arrow", ["left", position.atStart && "hidden"])} onClick={() => (position.backward(), scroll())}>
+      <div className={classWithModifiers("rewards__arrow", ["left", position.atStart && "hidden"])} onClick={backward}>
         <div className="rewards__icon">
           <SVGArrow />
         </div>
       </div>
-      <RewardsContainerReffed ref={setInnerRef} />
-      <div className={classWithModifiers("rewards__arrow", ["right", position.atEnd && "hidden"])} onClick={() => (position.forward(), scroll())}>
+      <RewardsContainer setRef={setSliderRef} />
+      <div className={classWithModifiers("rewards__arrow", ["right", position.atEnd && "hidden"])} onClick={forward}>
         <div className="rewards__icon">
           <SVGArrow />
         </div>
@@ -146,7 +174,7 @@ function Reward({ image, value: rawValue, desc, byWidth, link }: RewardProps) {
   )
 }
 
-function RewardsContainer({ forwardedRef }: { forwardedRef: ForwardedRef<HTMLDivElement> }) {
+function RewardsContainer({ setRef }: { setRef: React.Dispatch<React.SetStateAction<HTMLElement | null>> }) {
   const views = useTranslation(trans => trans.views)
   const cases = useTranslation(trans => trans.cases)
 
@@ -156,7 +184,7 @@ function RewardsContainer({ forwardedRef }: { forwardedRef: ForwardedRef<HTMLDiv
   const caseTrans = cases[rewards?.bestCase?.id || 0]
 
   return (
-    <div className="rewards__inner" ref={forwardedRef}>
+    <div className="rewards__inner" ref={el => setRef(el)}>
       <Reward link="/" image={CasesPNG} value={[rewards?.cases]} desc={views.profile?.rewards?.cases} />
       <Reward link="/contract" image={ContractPNG} value={[rewards?.contracts]} desc={views.profile?.rewards?.contracts} />
       <Reward link="/battles" image={BattlePNG} value={[rewards?.battles?.win, rewards?.battles?.lose, rewards?.battles?.draw]} desc={views.profile?.rewards?.battles} />
@@ -174,9 +202,5 @@ function RewardsContainer({ forwardedRef }: { forwardedRef: ForwardedRef<HTMLDiv
     </div>
   )
 }
-
-const RewardsContainerReffed = forwardRef<HTMLDivElement>((_props, ref) => (
-  <RewardsContainer forwardedRef={ref} />
-))
 
 export default Rewards
