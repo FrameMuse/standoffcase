@@ -34,11 +34,13 @@ function LiveFeed() {
    * + Drops all items, except with rarity: Legendary, Arcane
    */
   function filterPredicate(element: LiveFeedElementProps) {
-    if (!filter) {
-      return true
+    if (!filter) return true
+    if (!element.payback) return false
+    if (!["Legendary", "Arcane"].includes(element.item.class_name)) {
+      return false
     }
 
-    return ["Legendary", "Arcane"].includes(element.item.class_name)
+    return true
   }
   return (
     <div className="live-feed">
@@ -72,8 +74,9 @@ export interface LiveFeedElementProps {
   upgrade_id?: number
 
   id: number
-  fast: number // Boolean
-  created_at: string
+  fast: boolean
+  payback: boolean
+  created_at: string | Date
 }
 
 function LiveFeedElement(props: LiveFeedElementProps) {
@@ -91,12 +94,11 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           <div className="live-feed-element__user live-feed-hover__show">
             <MiniUserTemplate user={props.user} />
           </div>
-          <time className="live-feed-element__timeago" dateTime={props.created_at}>
-            <TimeAgo
-              datetime={(new Date(props.created_at)).getTime() + (10 * 1000)}
-              locale={translation.langCode}
-            />
-          </time>
+          <TimeAgo
+            className="live-feed-element__timeago"
+            datetime={new Date(props.created_at).getTime()}
+            locale={translation.langCode}
+          />
           <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />
         </div>
         <div className="live-feed-element__imager">

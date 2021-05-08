@@ -21,7 +21,7 @@ async function dispatchLazyLiveEvent(payload: SocketActions["LIVE"], timeDelay: 
   })
 }
 
-function dispatchLiveEvent(payload: SocketActions["LIVE"], timeDelay: number) {
+function dispatchLiveEvent(payload: SocketActions["LIVE"]) {
   dispatch({
     type: "LIVE",
     payload
@@ -36,12 +36,16 @@ function LiveMiddleWare(ItemList: SocketActions["LIVE"]) {
     const element = ItemList[item];
 
     if (element.fast) {
+      dispatchLiveEvent([element])
       continue
     }
 
     const created_at = new Date(element.created_at)
     const delayedUntill = created_at.getTime() + (15 * 1000) // For 15 seconds
     const timeDiff = delayedUntill - Date.now()
+
+    // Qualing time
+    element.created_at = new Date(delayedUntill)
 
     if (timeDiff >= TIME_DIFF_THRESHOLD) {
       dispatchLazyLiveEvent([element], timeDiff)

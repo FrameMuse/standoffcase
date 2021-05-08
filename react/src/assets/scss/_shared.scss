@@ -7,7 +7,7 @@
 @import "vars";
 
 @mixin indent($paddingTopBottom: 0, $marginTop: null, $marginBottom: null) {
-  padding: $paddingTopBottom 5em;
+  padding: $paddingTopBottom 3.5vw;
 
   margin: {
     top: $marginTop;
