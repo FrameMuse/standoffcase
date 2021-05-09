@@ -40,9 +40,9 @@ export default function PriceFromTo(props: PriceFromToProps) {
   return (
     <div className="price-from-to">
       <span className="price-from-to__text">от</span>
-      <Input width="2.5em" icon={currency.symbol} value={from} onChange={event => setFrom(event.target.value)} />
+      <Input width="2.5em" icon={currency.symbol} value={from} onChange={event => setFrom(Number(event.target.value))} />
       <span className="price-from-to__text">до</span>
-      <Input width="2.5em" icon={currency.symbol} value={to} onChange={event => setTo(event.target.value)} />
+      <Input width="2.5em" icon={currency.symbol} value={to} onChange={event => setTo(Number(event.target.value))} />
     </div>
   )
 }

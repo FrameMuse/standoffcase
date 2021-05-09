@@ -14,7 +14,7 @@ import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/wea
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import { GetCasePageRequest } from "../../app/api/requests"
-import Error from "../../app/components/other/Error";
+import Error, { ErrorObject } from "../../app/components/other/Error";
 import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
 import { connect } from "react-redux";
@@ -37,7 +37,7 @@ interface CasePageProps extends GetCasePageRequest {
 }
 
 export interface CasePageState {
-  error?: number
+  error?: ErrorObject
   loading?: boolean
 
   status: CasePageStatus
@@ -121,7 +121,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, this.props.case.price <= 0))
       .then(({ error, payload }) => {
         if (error || !payload) {
-          this.setState({ error: payload?.error || 0 })
+          this.setState({ error: payload?.error })
           return clearLoadingTimer()
         }
 
@@ -146,7 +146,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     if (this.state.error) {
       return (
         <div className="case-page">
-          <Error code={this.state.error} onClick={() => this.open()} />
+          <Error {...this.state.error} onClick={() => this.open()} />
         </div>
       )
     }

@@ -24,10 +24,13 @@ export default function ErrorsStack() {
   )
 }
 
-export interface ErrorsStackErrorProps<Message = keyof TranslationJSONRaw["notifies"]> {
+type type = "success" | "error"
+type Message = Exclude<keyof TranslationJSONRaw["notifies"], type>
+
+export interface ErrorsStackErrorProps {
   id: number
   message: Message | (String & string) | number
-  type?: "success" | "error"
+  type?: type
 }
 
 function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {

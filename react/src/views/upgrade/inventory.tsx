@@ -57,7 +57,7 @@ function Inventory() {
 
   if (error) {
     return (
-      <Error code={payload?.error || -670001} onClick={() => reload()} />
+      <Error {...payload?.error} onClick={() => reload()} />
     )
   }
   return (
@@ -116,7 +116,7 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
       <CompactFilters onChange={setFilters} display={displayFilters} />
       <BranchContainer>
         {loading && <Loader />}
-        {error && <Error code={payload?.error} />}
+        {error && <Error {...payload?.error} />}
         {!error && !loading && payload && (
           <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[upgrade.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
         )}

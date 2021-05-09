@@ -124,7 +124,7 @@ function ContractSidebar() {
 
   if (error) {
     return (
-      <Error code={payload?.error || -670001} onClick={() => reload()} />
+      <Error {...payload?.error} onClick={() => reload()} />
     )
   }
 
@@ -181,7 +181,7 @@ function ContractToSign() {
   const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
-    return <Error code={weapon?.error} />
+    return <Error {...weapon?.error} />
   }
 
   const quadIdString = (1 / 10 ** 11).toFixed(11).replace(".", "")
@@ -270,7 +270,7 @@ function MaxPossibleDrop() {
   const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
-    return <Error code={weapon?.error} />
+    return <Error {...weapon?.error} />
   }
 
   return (
@@ -331,7 +331,7 @@ function ContractFinal({ wait }: { wait: () => void }) {
   useEffect(() => clear(), [])
 
   if (error) {
-    return <Error code={payload?.error} />
+    return <Error {...payload?.error} />
   }
 
   if (!payload || loading) {

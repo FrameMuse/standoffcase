@@ -4,8 +4,6 @@
 */
 
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
-import { WeaponProps } from "app/components/Standoff/Weapon";
-import { Action } from "react-fetching-library";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
@@ -19,9 +17,8 @@ import { TicketProps } from "../../views/support/Tickets";
 import { UserStatsStats } from "../components/other/UserStats";
 import { BattleBoxProps } from "../components/Standoff/BattleBox";
 import { UpgradeProps } from "../components/Standoff/UpgradeBox";
-import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, GetTicketsListRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
-
-
+import { Action } from "./client";
+import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
 
 export const fetchDailyTop: Action<{ users: TopUserRequest[] }> = {
   endpoint: "/top/day",
@@ -137,14 +134,21 @@ export const fetchWheelItems: Action<WheelRequest> = {
   endpoint: "/wheel/items",
 }
 
-export const fetchWheelSpin = (id: number, promocode?: string | number) => ({
+export const fetchWheelSpin = (id: number) => ({
   method: "POST",
   endpoint: "/wheel/spin",
   body: {
-    id,
-    promocode
+    id
   }
 }) as Action<{ id: number }>
+
+export const fetchWheelPromocode = (promocode: string | number) => ({
+  method: "POST",
+  endpoint: "/wheel/promocode",
+  body: {
+    promocode
+  }
+}) as Action
 
 // Withdraw
 
@@ -358,7 +362,7 @@ export const openCase = (caseId: number, multiplier: number, fast?: boolean, dem
   body: {
     fast
   }
-} as Action<OpenCaseRequest & { error?: number }>)
+} as Action<OpenCaseRequest>)
 
 
 export const postCreateContract = (ids: number[]) => ({

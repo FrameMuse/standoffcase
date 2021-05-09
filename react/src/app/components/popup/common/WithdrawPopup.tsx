@@ -9,11 +9,8 @@ import Snayper from "../../../../assets/images/snayper.png"
 import { useState } from "react";
 import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
-import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
 import { fetchWithdrawItems } from "../../../api/actions";
 import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon";
-import Error from "../../other/Error";
-import Skeleton from "../../../skeletons/skeleton";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import SelectorList from "../../UI/SelectorList";

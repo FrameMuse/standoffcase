@@ -92,7 +92,7 @@ export default function Inventory() {
           </BranchHeader>
           <CompactFilters onChange={setFilters} display={displayFilters} />
           <BranchContainer>
-            {error && <Error code={inventory?.error} />}
+            {error && <Error {...inventory?.error} />}
             {inventoryLoading && <Loader />}
             {!inventoryLoading && inventory?.items?.data && (
               <div className="weapons-container">

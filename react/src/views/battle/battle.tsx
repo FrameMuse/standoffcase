@@ -19,7 +19,7 @@ import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/wea
 import { ClientAPI } from "../../app/api/client"
 import { fetchBattleCancel, postSellItem } from "../../app/api/actions"
 import shuffleArray from "../../resources/utils/shufle"
-import Error from "../../app/components/other/Error"
+import Error, { ErrorObject } from "../../app/components/other/Error"
 import CaseScrolling from "../case/CaseScrolling"
 import { connect } from "react-redux"
 import Weapon from "../../app/components/Standoff/Weapon"
@@ -50,7 +50,7 @@ interface BattleProps {
   items: Array<WeaponItemProps>
 }
 export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDrop" | "opponent"> {
-  error?: number
+  error?: ErrorObject
   status: BattleStatus
   winner: BattleWinner | null
 
@@ -167,7 +167,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
   render() {
     if (this.state.error) {
-      return <Error code={this.state.error} />
+      return <Error {...this.state.error} />
     }
 
     return (
@@ -267,7 +267,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         return this.renderFinal()
 
       default:
-        return <Error text="Неизвестная ошибка: 69" />
+        return <Error message="Неизвестная ошибка: 69" />
     }
   }
 
@@ -352,7 +352,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
     }
 
-    return <Error text="Неизвестная ошибка: 66" />
+    return <Error message="Неизвестная ошибка: 66" />
   }
   renderOpponent() {
     if (this.state.opponentDrop) {
@@ -361,7 +361,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
     }
 
-    return <Error text="Неизвестная ошибка: 67" />
+    return <Error message="Неизвестная ошибка: 67" />
   }
 }
 

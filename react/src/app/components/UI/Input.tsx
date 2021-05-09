@@ -11,7 +11,7 @@ import { classWithModifiers } from '../../../resources/utils'
 
 type InputTypes = "text" | "number"
 
-export interface InputProps extends InputHTMLAttributes<any> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   type?: InputTypes
   icon?: any
   iconColor?: "white" | "broom"

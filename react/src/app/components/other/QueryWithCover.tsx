@@ -5,7 +5,6 @@
 
 import { useEffect } from "react"
 import { Action, QueryResponse } from "react-fetching-library"
-import { useSelector } from "react-redux"
 import useCacheQuery from "../../../resources/hooks/useCacheQuery"
 import AuthRequired from "./AuthRequired"
 import Error from "./Error"
@@ -33,7 +32,7 @@ export function QueryWithCover__UnSafe<C = any, T = any>({ children, action, dep
 
   if (response.error || !response.payload) {
     // return null
-    return <Error code={response.payload?.error} onClick={() => response.reload()} />
+    return <Error {...response.payload?.error} onClick={() => response.reload()} />
   }
 
   return children(response as Required<typeof response>)

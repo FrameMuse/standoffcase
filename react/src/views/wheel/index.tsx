@@ -8,7 +8,7 @@ import "../../assets/scss/views/wheel.scss"
 // IMAGES
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
-import { fetchWheelItems } from "../../app/api/actions";
+import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import WheelInventory from "./WheelInventory";
 import WheelPage, { WheelPageStatus } from "./WheelPage";
@@ -23,6 +23,8 @@ import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
 import useRestrictedArea from "resources/hooks/useRestrictedArea";
 import BrowserHistory from "resources/stores/BrowserHistory";
+import { ClientAPI } from "app/api/client";
+import useAddNotify from "resources/hooks/useAddNotify";
 
 export interface WheelRequest {
   list: number[]
@@ -69,15 +71,30 @@ function Header() {
         </div>
       </div>
       <div>
-        <div className="wheel-promocode">
-          <Input placeholder="Введите промокод" />
-          <Button color="blue" style={{ justifyContent: "center" }}>Активировать</Button>
-          <p className="wheel-promocode__text">
-            Используй промокод и получи больше
-            открытий
-          </p>
-        </div>
+        <WheelPromocode />
       </div>
+    </div>
+  )
+}
+
+function WheelPromocode() {
+  const [code, setCode] = useState<string | null>(null)
+  const addNotify = useAddNotify()
+  function getMore() {
+    if (!code) return
+
+    ClientAPI
+      .query(fetchWheelPromocode(code))
+      .then(() => addNotify("promocodeAcivate", "success"))
+  }
+  return (
+    <div className="wheel-promocode">
+      <Input placeholder="Введите промокод" onChange={event => setCode(event.currentTarget.value)} />
+      <Button color="blue" onClick={getMore}>Активировать</Button>
+      <p className="wheel-promocode__text">
+        Используй промокод и получи больше
+        открытий
+      </p>
     </div>
   )
 }

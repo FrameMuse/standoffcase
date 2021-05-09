@@ -18,7 +18,7 @@ import { connect } from "react-redux"
 import { User } from "../../resources/interfaces/user"
 import FinalDrop from "../case/FinalDrop"
 import Button from "../../app/components/UI/Button"
-import Error from "../../app/components/other/Error"
+import Error, { ErrorObject } from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/other/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
@@ -37,6 +37,7 @@ interface UpgradeMasterProps {
 
 interface UpgradeMasterState {
   status: CasePageStatus
+  error?: ErrorObject
   price: number
   chance: number
   upgradeBy: "id" | "amount"
