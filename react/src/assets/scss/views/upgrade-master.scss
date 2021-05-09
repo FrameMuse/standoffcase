@@ -9,6 +9,12 @@
   @include indent(2.5em);
 }
 
+.upgrade-final {
+  .game-final {
+    margin-bottom: 2.5em;
+  }
+}
+
 .upgrade__container {
   display: flex;
   align-items: center;
@@ -177,14 +183,6 @@
 .upgrade-weapon__image {
   position: absolute;
   top: 0.5em;
-  max-width: 75%;
-  filter: drop-shadow(0 0.5em 0.5em rgba(0, 0, 0, 0.5)) grayscale(1) opacity(0.5) brightness(0.75) sepia(1) hue-rotate(175deg) saturate(0.75);
-  transition: 200ms filter;
-
-  &--filled {
-    top: -4.5em;
-    filter: unset;
-  }
 }
 
 .upgrade-weapon__name {
@@ -214,7 +212,7 @@
 }
 
 .upgrade-circle {
-  $size: 25em;
+  $size: clamp(10vw, 25em, 30em);
   $padding: 2.5em;
   $border-width: 2.5em;
 
@@ -231,7 +229,7 @@
   height: $size + $padding * 2;
 
   padding: $padding;
-  background: #111519 url("../../images/shape-bg.png") no-repeat center/300%;
+  background: color(Dark) url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 100%;
   box-shadow: inset 0 0 1.5em 1.5em hsla(210, 35%, 10%, 0.4);
 
@@ -301,6 +299,17 @@
     opacity: 1;
     transition: opacity 0s 200ms;
   }
+
+  &--lose {
+    &::before {
+      content: unset;
+    }
+
+    .upgrade-circle__inner {
+      background: rgba($color: #d33131, $alpha: 0.3);
+      border-radius: 100%;
+    }
+  }
 }
 
 .upgrade-circle__inner {
@@ -327,8 +336,8 @@
   transform: rotate(0deg);
 
   &--running {
-    transform: rotate(calc(var(--circle-pos) * 3.6deg + 2160deg));
-    transition: transform 12s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: rotate(calc((var(--circle-pos) * 3.6deg) + (360deg * 20)));
+    transition: transform 14s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
   &::before {
@@ -351,9 +360,20 @@
 }
 
 .upgrade-circle__text {
-  @include font(1.25em, 700, 1.25);
-  color: color(Blue-1);
-  text-align: center;
+  @include font(1.25em, 700, 1.25) {
+    color: color(Blue-1);
+    text-align: center;
+  }
+
+  em {
+    color: color(White);
+  }
+}
+
+.upgrade-circle__cross {
+  padding: 2.5em;
+  background: #d33131;
+  border-radius: 100%;
 }
 
 // @keyframes rotate {

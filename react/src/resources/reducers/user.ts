@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { User } from "../interfaces/user"
+import { User, UserEnhancments } from "../interfaces/user"
 
 type Action = { type: string, payload: typeof initState }
 
 // @ts-ignore
-const initState: User & { loaded: boolean } = {
+const initState: User & UserEnhancments & { loaded: boolean } = {
   authed: false,
   balance: 1562,
   bonus_balance: 120,
@@ -38,19 +38,20 @@ const initState: User & { loaded: boolean } = {
   },
 }
 
-// console.log(initState);
+export const CachedUserInfo = {
+  ...initState,
+  ...JSON.parse(localStorage.getItem("UserInfoCache") || "null")
+}
 
-
-// export const CachedUserInfo = JSON.parse(localStorage.getItem("UserInfoCache") || "null") as typeof initState
-
-// eslint-disable-next-line
-export default (state = initState, { type, payload }: Action) => {
+export default (state = CachedUserInfo, { type, payload }: Action) => {
   switch (type) {
-    
-    case "USER_INFO_UPDATE":
+
+    case "USER_INFO_UPDATE": {
+      const newState = { ...state, ...payload, loaded: true }
       // Cache
-      // localStorage.setItem("UserInfoCache", JSON.stringify(state))
-      return { ...state, ...payload, loaded: true }
+      localStorage.setItem("UserInfoCache", JSON.stringify(newState))
+      return newState
+    }
 
     default:
       return state

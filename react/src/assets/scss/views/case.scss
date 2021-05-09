@@ -7,9 +7,20 @@
 
 $case-open-gap: 1.5em;
 
+.case {
+  min-height: 56em;
+}
+
 .case-page {
   display: flex;
   justify-content: center;
+  // min-height: 56em;
+}
+
+.case-page-article {
+  @include Article {
+    padding: 2.5em 5em 1em;
+  }
 }
 
 .case-page__content {
@@ -147,7 +158,9 @@ $case-open-gap: 1.5em;
   }
 }
 
-.case-page-scroll__section {}
+.case-page-scroll__section {
+  @include Perfomance(null);
+}
 
 .case-page-scroll__inner {
   display: flex;
@@ -155,8 +168,11 @@ $case-open-gap: 1.5em;
   transition: transform 15s 250ms cubic-bezier(0.165, 0.84, 0.44, 1);
   @include Perfomance("transform");
   transform: translateX(calc(var(--weapon-scroll-x) * -1));
+  user-select: none;
+  pointer-events: none;
 
-  >* {
+  &>* {
+    width: #{"max(15em, 15vw)"};
     flex-shrink: 0;
     margin-left: 2.5em;
 
@@ -208,14 +224,14 @@ $case-open-gap: 1.5em;
 
 /* Final */
 
-.case-final {
+.game-final {
   // @include grid(2.5em);
   width: 100%;
 }
 
 // Bottom
 
-.case-final__bottom {
+.game-final__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -227,12 +243,12 @@ $case-open-gap: 1.5em;
   border-top: 1px solid color(hr);
 }
 
-.case-final-info {
+.game-final-info {
   display: flex;
   align-items: center;
 }
 
-.case-final-info__circle {
+.game-final-info__circle {
   $size: 5em;
 
   @include display(grid, items, center, center);
@@ -243,13 +259,13 @@ $case-open-gap: 1.5em;
   border-radius: 100%;
 }
 
-.case-final-info__icon {
+.game-final-info__icon {
   @include font(1.5em, 700);
   color: color(Blue-2);
   // user-select: none;
 }
 
-.case-final-info__text {
+.game-final-info__text {
   @include font(1.25em, 600, 1.25);
   color: color(Blue-2);
   margin-left: 1em;
@@ -260,7 +276,7 @@ $case-open-gap: 1.5em;
   }
 }
 
-.case-final-info__buttons {
+.game-final-info__buttons {
   display: flex;
 
   >* {
@@ -274,101 +290,109 @@ $case-open-gap: 1.5em;
 
 // Drop
 
-.case-final-drop {
+.game-final-drop {
   --drop-rarity-color: skyblue;
-
   @include Rarity("--drop-rarity-color");
+
+  display: grid;
+  place-items: center;
+  @include indent(5em);
+  background: url("../../images/bg/particles.png") no-repeat center/cover;
 }
 
-.case-final-drop__container {
+@mixin FlickeringBody {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  @content;
+
+  opacity: 0.75;
+  animation: 5s RadialAnim ease-in-out infinite;
+}
+
+.game-final-drop__radial {
+  @include FlickeringBody {
+    background-image: radial-gradient(80% 100% at center, var(--drop-rarity-color) -25%, transparent 50%);
+  }
+}
+
+.game-final-drop__smoke {
+  @include FlickeringBody {
+    background: url("../../images/bg/smoke.png") no-repeat center/cover;
+  }
+}
+
+@keyframes RadialAnim {
+  0% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0.25;
+  }
+}
+
+.game-final-drop__container {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.case-final-drop__inner {
-  $color: var(--drop-rarity-color);
-  display: grid;
-  align-items: center;
-  justify-items: center;
-
   width: 100%;
-
-  padding: 5em 0;
-  background:
-    linear-gradient(to right, color(Blue-4) 1%, transparent 25%),
-    linear-gradient(to right, transparent 75%, color(Blue-4) 100%),
-    radial-gradient(circle 50em at center 250%, $color 50%, transparent 175%),
-    radial-gradient(circle 50em at center -175%, $color, transparent 150%),
-    url("../../images/shape-bg.png") no-repeat center/200em;
-  border-top: 1px solid color(hr);
-  border-bottom: 1px solid color(hr);
-  overflow: hidden;
-  // box-shadow: inset 0 0 2em 0.5em color(Blue-4);
 }
 
-.case-final-arrow {
+.game-final-arrow {
   position: absolute;
-  bottom: 15em;
 
   padding: 1em;
   background: color(Blue-3);
   border-radius: 100%;
   cursor: pointer;
+  user-select: none;
 
   &--left {
-    left: 10%;
+    left: 0;
     transform: rotate(90deg);
   }
 
   &--right {
-    right: 10%;
+    right: 0;
     transform: rotate(-90deg);
   }
 }
 
-.case-final-arrow__icon {
+.game-final-arrow__icon {
   color: color(Blue-1);
 }
 
-.case-final-drop__scroll {
+.game-final-drop__scroll {
   display: flex;
   overflow: hidden;
   transition: 200ms transform;
-  @include Perfomance("transform");
-  transform: translateX(calc((var(--drop-scroll-index) * (-30em) + (50% - (25em / 2)))));
 }
 
-.case-final-drop__drop {
+.game-final-drop__drop {
   display: grid;
   row-gap: 2em;
   justify-items: center;
 
-  flex-shrink: 0;
-
-  width: 25em;
-
-  @include row-gap(5em);
-
+  width: 100%;
+  overflow: hidden;
   transition: 200ms transform;
 
   @include Rarity("--drop-rarity-color");
-
-  &--hidden {
-    transform: scale(0.5);
-
-    .case-final-drop__triangles,
-    .case-final-drop__name {
-      opacity: 0;
-      transition: 200ms opacity;
-    }
-  }
-
 }
 
-.case-final-drop__triangles {
+.game-final-drop__triangles {
   --icon-size: 1.25em;
   color: var(--drop-rarity-color);
+  animation: 800ms ease SlideDownAnim forwards;
 
   >* {
     fill: currentColor;
@@ -380,29 +404,103 @@ $case-open-gap: 1.5em;
   }
 }
 
-.case-final-drop__name {
+.game-final-drop__name {
   @include font(2em, 700);
+  transform: translateY(-50%);
+  animation: 800ms ease SlideDownAnim forwards;
 }
 
-.case-final-drop__skin {
-  --icon-size: 12em;
-  display: flex;
-  justify-content: center;
-  color: var(--drop-rarity-color);
+@keyframes SlideDownAnim {
+  from {
+    opacity: 0;
+    transform: translateY(-50%);
+  }
 
-  >svg {
-    stroke-width: 0.5px;
-    filter: drop-shadow(2px 0 2em var(--drop-rarity-color)) drop-shadow(2px 0 3em var(--drop-rarity-color)) drop-shadow(2px 0 4em var(--drop-rarity-color));
+  to {
+    opacity: 1;
+    transform: translateY(0%);
   }
 }
 
-.case-final-drop__image {
-  position: absolute;
-  // left: calc(-23%);
-  height: 10em;
+@keyframes SlideUpAnim {
+  from {
+    opacity: 0;
+    transform: translateY(50%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
 }
 
-.case-final-drop__buttons {
+$skinWidth: 15em;
+$dropWidth: 20em;
+
+.game-final-drop__skin {
+  --icon-size: #{$skinWidth};
+
+  display: grid;
+  align-items: center;
+
+  color: var(--drop-rarity-color);
+
+  &>svg {
+    stroke-width: 0.75px;
+    stroke-dasharray: 63;
+    filter: drop-shadow(0 0 0.25em var(--drop-rarity-color));
+    animation: 800ms ease skinAnim forwards;
+  }
+}
+
+@keyframes triangleAnim {
+  from {
+    stroke-dashoffset: 63;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.game-final-drop__images {
+  --active-index: 0;
+
+  $defaultIndent: #{($skinWidth - $dropWidth) / 2};
+  $indent: #{$dropWidth} * var(--active-index);
+
+  position: absolute;
+
+  display: flex;
+  justify-content: flex-start;
+
+  transform: translateX(calc(#{$defaultIndent} - (#{$indent})));
+  transition: 400ms transform;
+}
+
+@keyframes DropAnim {
+  from {
+    opacity: 0.5;
+    transform: scale(0);
+  }
+}
+
+.game-final-drop__image {
+  width: $dropWidth;
+  max-height: 12em;
+  object-fit: contain;
+
+  animation: 800ms DropAnim;
+  transform: scale(0.4);
+  transition: 400ms transform;
+  cursor: pointer;
+
+  &--active {
+    transform: scale(1);
+  }
+}
+
+.game-final-drop__buttons {
   display: flex;
   margin-top: 2em;
 
@@ -413,14 +511,22 @@ $case-open-gap: 1.5em;
   > :first-child {
     margin-left: unset;
   }
+
+  transform: translateY(50%);
+  animation: 800ms ease ButtonAnim forwards;
 }
 
-.case-final-drop__button {
+.game-final-drop__button {
   justify-content: center;
 
   width: 17.5em;
   padding: 1.5em 0;
   background: rgba($color: #9dc1e6, $alpha: 0.15);
+
+  &--yellow {
+    color: color(Dark);
+    background: color(Broom);
+  }
 }
 
 /* Benefits */

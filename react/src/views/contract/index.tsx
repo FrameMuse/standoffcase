@@ -8,21 +8,28 @@ import Features from "../../app/components/formatting/features"
 import Contract from "./contract"
 // SVG
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
+import FrequentQuestions from "views/support/FrequentQuestions"
+import useTranslation from "resources/hooks/useTranslation"
+import Particles from "react-particles-js"
+
+import asdJSON from "./asd.json"
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
+
+const params = JSON.parse(JSON.stringify(asdJSON))
 
 export default () => {
+
   return (
     <>
-      <Article title="Контракт обмена">
-        Отдаёте <em>3 или более</em> предметов - получаете рандомный <br />
-        предмет исходя из стоимости вашего контракта
-      </Article>
+      {/* <Particles width="100%" height="100" style={{ position: "absolute" }} params={params} /> */}
       <Contract />
-      <Features>
+      {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />
         <Features.Feature title="Положите любые предметы в контракт" icon={<SVGIcon />} />
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
-      </Features>
+      </Features> */}
+      <FrequentQuestions defaultQuestion="contracts" />
     </>
   )
 }

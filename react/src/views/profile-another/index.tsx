@@ -22,7 +22,7 @@ export default (props: ViewProps<{ userId: number }>) => {
   return (
     <ProfileContext.Provider value={response}>
       <div className="profile profile--another">
-        <QueryWithCover action={fetchUserProfile(userId)}>
+        <QueryWithCover requireAuth action={fetchUserProfile(userId)}>
           {({ payload }) => (
             <div className="profile__user-and-level">
               <MiniUser user={payload} />

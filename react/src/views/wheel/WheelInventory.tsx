@@ -10,7 +10,7 @@ import { WheelContext } from "./WheelContext"
 
 export default function WheelInventory() {
   const context = useContext(WheelContext)
-  const bonuses = context?.payload || []
+  const bonuses = context?.payload?.list || []
   return (
     <>
       <Article title="Инвентарь" type="center">

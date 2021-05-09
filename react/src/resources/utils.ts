@@ -3,16 +3,29 @@
 ** Full License is in the root directory
 */
 
+// IMAGES
+import ZeroCasesPNG from "assets/images/stats/zero_cases.png"
+import ZeroDropsPNG from "assets/images/stats/zero_drops.png"
+// STAFF
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
+import HTMLParse from 'html-react-parser';
 
-export function getWeaponImage(id: number) {
-    return "/assets/images/weapon/" + id + ".png"
+export function getWeaponImage(id?: number) {
+    if (id && id > 0) {
+        return "/assets/images/weapon/" + id + ".png"
+    }
+
+    return "/assets/images/weapon.png"
 }
 
-export function getBonusImage(id: number) {
-    return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+export function getBonusImage(id?: number) {
+    if (id && id > 0) {
+        return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+    }
+
+    return ZeroCasesPNG
 }
 
 export function getBonusInfo(id: number) {
@@ -36,11 +49,36 @@ export function getRandomNumber(min: number, max: number) {
     return Math.floor(Math.random() * max) + min
 }
 
+export function getRandomChars(length: number) {
+    const chars = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "[", "]", ",", ".", "/", "|", ";", ":"]
+    // const letters = [""]
+    // return Math.floor(Math.random() * max) + min
+}
+
 /*
-
-* Use URL.createObjectURL()
-
+* URL.createObjectURL()
 */
+
+export function inter(text?: string, Vars?: Record<string, string | number | undefined>) {
+    if (!text) {
+        return ""
+    }
+
+    if (Vars) {
+        for (const Var in Vars) {
+            if (Object.prototype.hasOwnProperty.call(Vars, Var)) {
+                text = text.replaceAll(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
+            }
+        }
+    }
+
+    // Search for HTML symbols
+    if (text.search(/<.*>/)) {
+        return HTMLParse(text)
+    }
+
+    return text
+}
 
 export function delay(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms))
@@ -75,11 +113,13 @@ export function scrollIntoView(string: string, smooth: boolean = true): void {
     }
 }
 
-export function getlast<A = unknown>(list: A[]) {
+export function getlast<A = unknown>(list: A[]): A | undefined {
     const lastIndex = list.length - 1
     const lastElement = list[lastIndex]
 
     return lastElement
+
+    return list.slice(-1)[0]
 }
 
 export function stopBubbling(event: any) {
@@ -223,11 +263,18 @@ export const sliceTime = (created_at: any) => created_at.slice(11, 17);
 
 export const toLocaleDate = (date: string | number) => (new Date(typeof date === 'string' ? date + ' UTC' : date)).toLocaleString()
 
-export function unescapeHTMLEnteries(chars: string) {
-    let test = document.createElement("textarea")
+export function unescapeHTMLEnteriesSafe(chars: string) {
+    const test = document.createElement("textarea")
     test.innerHTML = chars
     test.remove()
     return test.value
+}
+
+export function unescapeHTMLEnteries(string: string) {
+    const test = document.createElement("textarea")
+    test.innerHTML = string
+    // test.remove()
+    return test.innerHTML
 }
 
 /**

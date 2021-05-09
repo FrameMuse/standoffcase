@@ -13,23 +13,30 @@ import UpgradeMaster from "./UpgradeMaster"
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import { useState } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
+import AuthRequired from "app/components/other/AuthRequired"
+import FrequentQuestions from "views/support/FrequentQuestions"
+import useTranslation from "resources/hooks/useTranslation"
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default (props: ViewProps) => {
+
+  const upgrade = useTranslation(trans => trans.views.upgrade)
   return (
     <>
-      <Article title="Апгрейд">
-        Отдаёте <em>3 или более</em> предметов - получаете рандомный
-        <br />
-        предмет исходя из стоимости вашего контракта
+      <Article title={upgrade.title}>
+        {upgrade.desc}
       </Article>
+      {/* <AuthRequired> */}
       <UpgradeMaster />
       <Inventory />
-      <Features>
+      {/* </AuthRequired> */}
+      {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />
         <Features.Feature title="Положите любые предметы в контракт" icon={<SVGIcon />} />
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
-      </Features>
+      </Features> */}
+      <FrequentQuestions defaultQuestion="upgrades" />
     </>
   )
 }

@@ -3,6 +3,9 @@
 ** Full License is in the root directory
 */
 
+import ClientSocket from 'app/socket/ClientSocket'
+import { useEffect, useState } from 'react'
+import useTranslation from 'resources/hooks/useTranslation'
 import { getTicketsList } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
 import QueryWithCover from '../../app/components/other/QueryWithCover'
@@ -27,19 +30,33 @@ export interface TicketProps {
 }
 
 export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] }) {
+  const ticketsTrans = useTranslation(trans => trans.views.support.tickets)
+  const [excepts, setExcepts] = useState<number[]>([])
+
+  useEffect(() => {
+    function TicketCloseEvent({ id }: { id: number }) {
+      setExcepts(state => [...state, id])
+    }
+
+    ClientSocket.set("TICKET_CLOSE", TicketCloseEvent)
+    return () => {
+      ClientSocket.remove("TICKET_CLOSE", TicketCloseEvent)
+    }
+  }, [])
+
   return (
-    <QueryWithCover action={getTicketsList}>
+    <QueryWithCover requireAuth action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
-          <Article prefix="support-article" title="Мои обращения" />
+          <Article className="support-article" title={ticketsTrans.title} />
           <div className="support-tickets__container">
-            {/* extraTickets is just-added tickets using SupportForm */}
-            {extraTickets.map((ticket, index) => (
-              <TicketFactory key={"ticket_" + index} {...ticket} />
+            {/* Added by SupportForm */}
+            {extraTickets.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
+              <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
             ))}
-            {/* Tickets loaded by the request */}
-            {payload.data.map(ticket => (
-              <TicketFactory key={ticket.id} {...ticket} />
+            {/* Default */}
+            {payload.data.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
+              <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
             ))}
           </div>
         </div>

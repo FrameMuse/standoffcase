@@ -23,27 +23,25 @@ function LangSelector() {
   const langs = Translation.settings.langs as RegularObject
   const setLang = (lang: string) => dispatch(updateLang(lang))
 
+  const activeLang = (translation?.langCode)?.toLowerCase() || ""
+  const flagImagePath = (lang: string) => "/assets/images/icons/" + lang + ".png"
+
   return (
     <div className="lang-selector" onClick={() => setShow(!show)}>
-      <img src={getFlag(translation.langCode)} alt={translation.langCode + " flag"} className="lang-selector__flag" />
-      <span className="lang-selector__current">{translation.langCode}</span>
+      <div className="lang-selector__current">
+        <img src={flagImagePath(activeLang)} alt={translation.langCode + " flag"} className="lang-selector__flag" />
+        <span className="lang-selector__lang">{translation.langCode}</span>
+      </div>
       <div className={classWithModifiers("lang-selector__menu", [show ? "active" : null])}>
-        {Object.keys(langs).map(lang => (
+        {Object.keys(langs).map(lang => lang !== activeLang && (
           <div className="lang-selector__option" onClick={() => setLang(lang)} key={"lang_" + lang}>
-            <span className="lang-selector__lang">{langs[lang]}</span>
-            <img src={getFlag(lang)} alt={lang + " flag"} className="lang-selector__flag" />
+            <img src={flagImagePath(lang)} alt={lang + " flag"} className="lang-selector__flag" />
+            <span className="lang-selector__lang">{lang}</span>
           </div>
         ))}
       </div>
     </div>
   )
-}
-
-function getFlag(name: string, ext = ".png") {
-  const path = "/assets/images/icons/"
-  const flag = path + name.toLowerCase() + ext
-
-  return flag
 }
 
 export default LangSelector

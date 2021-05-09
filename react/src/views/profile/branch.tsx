@@ -3,25 +3,23 @@
 ** Full License is in the root directory
 */
 
-import { useSelector } from "react-redux";
-import { BrowserRouter, Route, Switch } from "react-router-dom";
-import { ProfileContext } from ".";
-import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch";
-import ButtonTool from "../../app/components/UI/ButtonTool";
-import Skeleton from "../../app/skeletons/skeleton";
-import useTranslation from "../../resources/hooks/useTranslation";
-import BrowserHistory from "../../resources/stores/BrowserHistory";
-import Battles from "./battles";
-import Bonuses from "./bonuses";
-import Contracts from "./contracts";
-import Deposits from "./deposits";
+import { useSelector } from "react-redux"
+import { BrowserRouter, Route, Switch } from "react-router-dom"
+import { ProfileContext } from "."
+import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch"
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import Skeleton from "../../app/skeletons/skeleton"
+import useTranslation from "../../resources/hooks/useTranslation"
+import BrowserHistory from "../../resources/stores/BrowserHistory"
 // Pages
-import Inventory from "./inventory";
-import Referal from "./referal";
-import Settings from "./settings";
-import Upgrades from "./upgrades";
-// SCCS
-// import "../../assets/scss/views/profile/branch.scss"
+import Battles from "./battles"
+import Bonuses from "./bonuses"
+import Contracts from "./contracts"
+import Deposits from "./deposits"
+import Inventory from "./inventory"
+import Referal from "./referal"
+import Settings from "./settings"
+import Upgrades from "./upgrades"
 
 export default function ProfileBranch() {
   const user = useSelector(state => state.user)
@@ -30,7 +28,7 @@ export default function ProfileBranch() {
     <Branch className="profile-branch">
       <BrowserRouter basename="/profile">
         <BranchSidebar>
-          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Баланс:">
+          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Ваш баланс">
             <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </BranchHeader>
           <ProfileContext.Consumer>
@@ -52,7 +50,7 @@ export default function ProfileBranch() {
                 <BranchNav>
                   <BranchLink to="exit" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>Выйти</BranchLink>
                 </BranchNav>
-            </BranchContainer>
+              </BranchContainer>
             )}
           </ProfileContext.Consumer>
         </BranchSidebar>

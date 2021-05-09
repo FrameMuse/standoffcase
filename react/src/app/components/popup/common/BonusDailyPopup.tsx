@@ -1,0 +1,123 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+import Button from "app/components/UI/Button";
+import "assets/scss/popups/bonus-daily.scss"
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import useTranslation from "resources/hooks/useTranslation";
+import { classWithModifiers } from "resources/utils";
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
+import AuthPopup from "./AuthPopup";
+
+export default function BonusDailyPopup() {
+  const user = useSelector(state => state.user)
+  if (!user.authed) {
+    return <AuthPopup />
+  }
+  return (
+    <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em">
+      <section className="bonus-daily__split">
+        <div className="bonus-daily__container">
+          <PopupArticle heading="h3" title="Уровень бонуса">
+            Открывайте кейсы или апгрейдите
+            для получения очков
+        </PopupArticle>
+          <BonusLevel level={2} />
+        </div>
+        <div className="bonus-daily__container">
+          <PopupArticle heading="h3" title="Ваш бонус">
+            Увеличьте уровень для увелечения
+            бонуса
+        </PopupArticle>
+          <BonusOfYours amount={1} next_at={new Date()} />
+        </div>
+      </section>
+      <section>
+        <PopupArticle heading="h3" title="Умножай бонус">
+          Получай ежедневно бонусы в течении 10 дней и на 11 <br />
+          получи бонус в пятикратном размере
+        </PopupArticle>
+        <BonusProgress progress={2} />
+      </section>
+    </PopupDefaultLayout>
+  )
+}
+
+function BonusLevel(props: { level: number }) {
+  // const user = useSelector(state => state.user)
+  // user.standoff_photo
+  return (
+    <div className="bonus-daily-level">
+      <div className="bonus-daily-level-shape">
+        <span className="bonus-daily-level-shape__number">{props.level}</span>
+      </div>
+
+      <div className="progress-bar">
+        <div className="progress-bar__line" style={{ "--progress": 35 }} />
+
+        <div className="progress-bar__info">
+          <span className="progress-bar__text">Очки</span>
+          <span className="progress-bar__text">50 / 900 XP</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function getSvgTextAsBackground(text: string, color = "#1c2229") {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1.75em' height='1em' viewBox='0 0 24 24'><text style='transform: rotate(-25deg); font-weight: 800;' x='-16' y='20' fill='${color}'>${text}</text></svg>`
+  const bg = `data:image/svg+xml,${encodeURIComponent(svg)}`
+  return bg
+}
+
+function BonusOfYours(props: { amount: number; next_at: string | Date }) {
+  const { langCode } = useTranslation()
+  const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
+
+  const [nextAt, setNextAt] = useState(new Date(props.next_at))
+  const time = nextAt.toLocaleDateTime().split(",")[1]
+  useEffect(() => {
+    const interval = setInterval(() => setNextAt(new Date(new Date(props.next_at).getTime() - Date.now())), 250)
+    return () => {
+      clearInterval(interval)
+    }
+  }, [props.next_at])
+  return (
+    <div className="bonus-of-yours">
+      <div className="bonus-of-yours-canvas" style={{ backgroundImage: `url("${background}")` }}>
+        <span className="bonus-of-yours-canvas__price">{props.amount.toPrice()}</span>
+      </div>
+      <Button style={{ justifyContent: "center" }}>
+        <em>Следующий бонус через <span style={{ width: "8ch" }}>{time}</span></em>
+      </Button>
+    </div>
+  )
+}
+
+function BonusProgress(props: { progress: number }) {
+  const entries = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  return (
+    <div className="bonus-progress">
+      <div className="bonus-progress-lane">
+        <div className="bonus-progress-lane__entries">
+          {entries.map((entry, index) => (
+            <div className="bonus-progress-lane-entry" key={"entry_" + index}>
+              <span className={classWithModifiers("bonus-progress-lane-entry__text", [props.progress >= entry && "active"])}>{entry}</span>
+            </div>
+          ))}
+          <div className="bonus-progress-lane-entry">
+            <div className="bonus-progress-lane-entry__cover" />
+            <span className={classWithModifiers("bonus-progress-lane-entry__text", ["extra"])}>5x</span>
+          </div>
+        </div>
+        <div className="bonus-progress-lane__progress" style={{ "--progress": props.progress }} />
+      </div>
+      <p className="bonus-progress__text">
+        Когда шкала дойдёт до конца, вы получите бонус х5
+      </p>
+    </div>
+  )
+}

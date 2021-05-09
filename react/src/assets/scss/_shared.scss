@@ -7,7 +7,7 @@
 @import "vars";
 
 @mixin indent($paddingTopBottom: 0, $marginTop: null, $marginBottom: null) {
-  padding: $paddingTopBottom 5em;
+  padding: $paddingTopBottom 3.5vw;
 
   margin: {
     top: $marginTop;
@@ -43,7 +43,7 @@
   padding: $padding;
   background: $bg;
   border: 1px solid #2a3949;
-  border-radius: 0.5em;
+  border-radius: 0.75em;
 }
 
 // Formation
@@ -57,7 +57,7 @@
   &__title {}
 
   &__text {
-    @include font(1.25em, 500, 1.35);
+    @include font(1.35rem, 500, 1.35);
     color: color(Blue-2);
 
     white-space: pre-line;
@@ -74,7 +74,7 @@
 }
 
 @mixin Paragraph {
-  @include font(1.25em, 600, 1.25);
+  @include font(1.35rem, 600, 1.25);
   color: color(Blue-2);
 
   em {
@@ -125,13 +125,51 @@
   @content;
 }
 
+// Popup
+
+@mixin PopupScrollableContent($height: 100vh, $maxHeightCalc: calc(#{$limitHeight} - 20vh - 10em)) {
+  overflow: hidden;
+  max-height: $maxHeightCalc;
+}
+
 // Perfomance
 @mixin Perfomance($tag: "transform") {
-  perspective: 1000px;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  perspective: 1000px;
   transform: translate3d(0, 0, 0);
+  transform: translateZ(0);
   will-change: #{$tag};
+}
+
+// Hint
+
+@mixin Hint {
+  position: absolute;
+  bottom: 0;
+
+  padding: 0.75em 2em;
+  background: color(Blue-3);
+  border: 1px solid color(hr);
+  border-radius: 0.5em;
+
+  opacity: 0;
+  transform: translateY(0%);
+  transition: 200ms opacity, 200ms transform, 0ms 200ms visibility;
+
+  z-index: 1;
+  white-space: nowrap;
+  pointer-events: none;
+
+  &__text {
+    @include font(1.25rem, 400) {
+      color: color(Blue-1);
+    }
+  }
+
+  @at-root *:hover~& {
+    opacity: 1;
+    transform: translateY(50%);
+  }
 }
 
 // -----------------
@@ -163,10 +201,14 @@
 }
 
 .timer__entry {
+  display: flex;
+  justify-content: center;
+
   padding: 0.5em;
   background: color(Dark);
   border: 1px solid color(hr);
   border-radius: 0.25em;
+  width: calc(1em + 2ch);
 
   @include font(2em, 600);
 }
@@ -174,4 +216,8 @@
 .timer__spliiter {
   margin: 0 0.25em;
   @include font(2em, 600);
+
+  &:last-child {
+    display: none;
+  }
 }

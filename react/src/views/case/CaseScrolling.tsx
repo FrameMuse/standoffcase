@@ -3,7 +3,8 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useRef, useState } from "react";
+import SoundController from "app/controllers/SoundController";
+import { useEffect, useState } from "react";
 import Weapon from "../../app/components/Standoff/Weapon";
 import { randomInt } from "../../resources/utils/random";
 import { CasePageState } from "./CasePage";
@@ -15,6 +16,7 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
 
   function calcIndent(ref: HTMLElement) {
     const target = ref.children[currentDropIndex] as HTMLElement; // currentDropIndex is index of target to scroll to
+    console.log(target, currentDropIndex);
 
     if (!clientContainer) {
       throw new Error("clientContainer is null")
@@ -38,27 +40,25 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
   }
 
   useEffect(() => {
-    if (innerRef) {
-      const calcIndentEvent = () => calcIndent(innerRef);
-      calcIndentEvent();
-
-      // Scroll
-      // document.querySelector(".page-article")?.scrollIntoView({
-      //   block: "start",
-      //   behavior: "smooth"
-      // })
-
-      window.addEventListener("resize", calcIndentEvent);
-      return () => {
-        window.removeEventListener("resize", calcIndentEvent);
-      };
+    function calcEvent() {
+      if (innerRef) {
+        calcIndent(innerRef);
+        SoundController.play("cases", true)
+      }
     }
+
+    calcEvent()
+
+    window.addEventListener("resize", calcEvent);
+    return () => {
+      window.removeEventListener("resize", calcEvent);
+    };
   }, [innerRef]);
 
   return (
     <div className="case-page-scroll" ref={setClientContainer}>
       {scrollWeapons.map((weaponItemList, key) => (
-        <div className="case-page-scroll__section" style={{ "--weapon-scroll-x": indent ? indent + randomInt(-100, 100) + "px" : null } as any} key={"scroll_section" + key}>
+        <div className="case-page-scroll__section" style={{ "--weapon-scroll-x": indent ? indent + randomInt(-100, 100) + "px" : null }} key={"scroll_section" + key}>
           <div className="case-page-scroll__inner" ref={setInnerRef} onTransitionEnd={onScrollingEnd}>
             {weaponItemList.map((item, index) => (
               <Weapon key={"scroll_weapon_" + item.id + index} item={item} />

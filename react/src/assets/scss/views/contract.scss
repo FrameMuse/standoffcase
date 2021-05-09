@@ -5,10 +5,15 @@
 
 @import "../shared";
 
+$slotWidth: Min(15em, 17em);
+$slotHeight: Min(12em, 13em);
+
 .contract {}
 
 .contract-slots {
-  @include grid(2em, null, repeat(4, auto)) {
+  $indent: 2em;
+
+  @include grid($indent, null, repeat(auto-fill, $slotWidth)) {
     justify-content: center;
   }
 }
@@ -16,32 +21,318 @@
 .contract-slots__slot {
   @include display(grid, items, center, center);
 
-  width: $weaponSize;
-  height: 15em;
+  width: $slotWidth;
+  height: $slotHeight;
 
-  background: #111519;
-  border-radius: 0.25em;
+  background: color(Dark);
+  border-radius: 0.5em;
 }
 
 .contract-slots__number {
-  @include font(5em, 800);
+  @include font(5rem, 800);
   color: #52677c;
 }
 
-.contract-create {
-  @include display(flex, items, center);
-  justify-content: space-between;
+.contract-column {
+  @include grid(0.5em);
 }
 
-.contract-create__text {
-  @include font(1.25em, 500);
-  color: color(Blue-2);
+.contract-column__title {
+  @include font(1.25rem, 500) {
+    color: color(Blue-2);
+  }
+}
+
+.contract-column__desc {
+  @include font(1.25rem, 600) {
+    color: color(Blue-1);
+  }
 
   em {
-    @include font(1.5em, 700);
     color: color(White);
-    margin: 0 4px;
   }
+}
+
+.contract-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.contract-create__info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.5em;
+}
+
+.contract-create__button {
+  width: 20em;
+  margin-left: auto;
+}
+
+.contract-create-circle {
+  --icon-size: 2em;
+
+  padding: 0.75em;
+  margin: 0 3em;
+  color: color(Blue-2);
+  border: 2px solid currentColor;
+  border-radius: 100%;
+
+  &>svg {
+    color: currentColor;
+    transform: rotate(-90deg);
+    transition: 200ms color;
+  }
+
+  &--active {
+    color: color(Broom);
+  }
+}
+
+/* User */
+
+.contract-user {
+  display: flex;
+  align-items: center;
+}
+
+.contract-user__name {
+  @include font(1.25rem, 600);
+}
+
+.contract-user__image {
+  margin-right: 1em;
+
+  @include Image(3.5em) {
+    border-radius: 100%;
+  }
+}
+
+/* Level */
+
+.contract-level {
+  display: flex;
+  align-items: center;
+}
+
+.contract-level__level {
+  --level-image-size: 150%;
+  margin-right: 1em;
+}
+
+/* Contract Sign */
+
+.contract-sign {
+  background: color(Blue-4);
+  border-radius: 0.5em;
+  overflow: hidden;
+  letter-spacing: 0.25ch;
+}
+
+.contract-sign-header {
+  display: flex;
+  align-items: center;
+  padding: 1.5em;
+  background: color(Blue-3);
+}
+
+.contract-sign-header__heading {
+  @include font(1.75rem, 700);
+}
+
+.contract-sign-header__date {
+  @include font(1.1rem, 500, 1.35);
+  margin-left: auto;
+}
+
+.contract-sign__container {
+  display: flex;
+  padding: 1.5em;
+  padding-bottom: unset;
+}
+
+.contract-sign__left {
+  width: Max(20em, 70ch);
+}
+
+.contract-sign__right {
+  flex: 1;
+  border-left: 1px solid color(hr);
+}
+
+.contract-sign__content {}
+
+.contract-sign__title {
+  @include font(1.35rem, 600) {
+    color: #6a839d;
+  }
+}
+
+.contract-sign__text {
+  @include font(1.35rem, 600);
+}
+
+.contract-sign__info {
+  display: flex;
+}
+
+.contract-sign__row {
+  @include grid(0.5em) {
+    align-items: baseline;
+  }
+
+  width: 50%;
+  min-height: 7em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid color(hr);
+
+  &:not(:first-child) {
+    padding-left: 1.5em;
+    border-left: 1px solid color(hr);
+  }
+
+  &--0 {
+    width: auto;
+    padding-left: 1.5em;
+    // border-bottom: unset;
+  }
+}
+
+.contract-sign__content {
+  &:not(:first-child) {
+    margin-top: 1.5em;
+  }
+}
+
+.contract-sign-items {
+  @include grid(null, repeat(4, 1fr), repeat(2, 50%)) {
+    grid-auto-flow: column;
+  }
+
+  margin-top: 1.5em;
+  border-top: 1px solid color(hr);
+}
+
+.contract-sign-items__item {
+  display: flex;
+  padding: 1em;
+  border-left: 1px solid color(hr);
+  border-bottom: 1px solid color(hr);
+
+  &:nth-child(-1n + 4) {
+    border-left: unset;
+  }
+
+  @include font(1.25rem, 600);
+
+  &>span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.contract-sign-items__index {
+  width: 2ch;
+  color: #6a839d;
+  margin-right: 1ch;
+}
+
+.contract-sign__field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contract-sign-weapon {
+  @include grid(5em);
+  padding: 0 1.5em;
+}
+
+.contract-sign-weapon__image {
+
+  .weapon-image__triangle {
+    width: 50%;
+  }
+}
+
+.contract-sign-weapon__status {
+  @include font(1.25em, 650);
+}
+
+.contract-sign__bottom {
+  padding: 1.5em 0;
+  margin: 0 1.5em;
+  border-top: 1px solid color(hr);
+
+  p {
+    @include font(1.1em, 650, 1.35) {
+      color: color(Blue-2);
+      text-align: center;
+    }
+  }
+}
+
+/* Max Contract Drop */
+
+.contract-max-drop {
+  --rarity-color: #{color(White)};
+  @include Rarity("--rarity-color");
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: radial-gradient(circle at center -300%, var(--rarity-color) -75%, transparent 75%), url("../../images/bg/max-contract-drop.png") no-repeat center/contain;
+  padding: 1.5em 0;
+  margin-top: 2.5em;
+  border-top: 1px solid color(hr);
+
+  &>* {
+    width: 33.333%;
+  }
+}
+
+.contract-max-drop__title {
+  @include font(1.75em, 700);
+}
+
+.contract-max-drop__weapon {
+  display: grid;
+  height: 10em;
+}
+
+.contract-max-drop__rarity {
+  position: absolute;
+  top: -1.75em;
+
+  width: 100%;
+  height: 0.25em;
+  background: var(--rarity-color);
+  box-shadow: 0 0 10px var(--rarity-color);
+}
+
+.contract-max-drop__image {
+  justify-self: center;
+  max-width: 15em;
+  max-height: 7.5em;
+}
+
+.contract-max-drop__info {
+  display: flex;
+  align-items: center;
+}
+
+.contract-max-drop__name {
+  margin-left: auto;
+  margin-right: 1em;
+  @include font(1.35rem, 600);
+}
+
+.contract-max-drop__price {
+  font-size: 1.25em;
 }
 
 /* Contract Drop */
@@ -86,5 +377,15 @@
 
   &> :first-child {
     margin-left: unset;
+  }
+}
+
+/* Contract Final */
+
+.contract-final {
+  padding: 2.5em 0;
+
+  .game-final__bottom {
+    padding: 2.5em 0;
   }
 }

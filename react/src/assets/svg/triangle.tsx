@@ -8,7 +8,7 @@ import { ComponentProps, memo } from 'react'
 export function TriangleSVGExpensive(props: ComponentProps<"svg">) {
 	return (
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20" id="svg-icon" className="svg-triangle" {...props}>
-			<path d="M11 19L 1 1L 22 1L 11 19Z" />
+			<path id="penis" d="M10 15L 1 1L 22 1L 12 18Z" />
 		</svg>
 	)
 }

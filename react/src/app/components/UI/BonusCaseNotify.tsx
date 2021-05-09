@@ -4,23 +4,57 @@
 */
 
 // SCSS
+import Popup from "app/controllers/Popup";
 import "assets/scss/components/bonus-case-notify.scss"
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 // STAFF
+import useTranslation from "resources/hooks/useTranslation";
 import { getCaseImage } from "resources/utils";
+import { BonusAccessPoint } from "routes/origin";
+import BonusCasePopup from "../popup/common/BonusCasePopup";
+
+const TIMER_TIMEOUT = 1000
+function TimerUpdater({ time }: { time: string | Date }) {
+  const [value, setValue] = useState(new Date(time))
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setValue(new Date(value.getTime() - TIMER_TIMEOUT))
+    }, TIMER_TIMEOUT)
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  })
+  return <>{[value.getHours(), value.getMinutes(), value.getSeconds()].join(":")}</>
+}
 
 export default function BonusCaseNotify() {
+  const user = useSelector(state => state.user)
+  const bonus = useTranslation(trans => trans.popup.bonus)
+
+  if (!user.bonusCase) {
+    return null
+  }
+
   return (
     <div className="bonus-case-notify">
-      <img src={getCaseImage(1)} alt="case" className="bonus-case-notify__case" />
+      <div>
+        <img src={getCaseImage(user.bonusCase.case_id)} alt="case" className="bonus-case-notify__case" />
+        <Link className="ghost" to={"/bonus!" + BonusAccessPoint} />
+      </div>
       <div className="bonus-case-notify__article">
-        <div className="bonus-case-notify__title">Бонусный кейс каждые 2 часа</div>
+        <div className="bonus-case-notify__title">{bonus.title}</div>
         <p className="bonus-case-notify__desc">
-          До появления бонусного кейса
-          осталось 30м12с
+          {bonus.desc}
+          {user.bonusCase.started_at && (
+            <TimerUpdater time={user.bonusCase.started_at} />
+          )}
         </p>
       </div>
       <div className="bonus-case-notify__buttons">
-        <div className="bonus-case-notify-mark">
+        <div className="bonus-case-notify-mark" onClick={() => Popup.open(BonusCasePopup, { id: 1, time: "" })}>
           <span className="bonus-case-notify-mark__mark">?</span>
         </div>
         <div className="bonus-case-notify-mark">

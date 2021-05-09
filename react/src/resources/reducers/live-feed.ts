@@ -5,15 +5,15 @@
 
 import { LiveFeedElementProps } from "../../views/header/live_feed"
 
-type Action = { type: string, payload: typeof initState }
+type Action = { type: "LIVE", payload: typeof initState } | { type: "LIVE/MARK_AS_FAST", payload: number[] }
 
 const initState: Array<LiveFeedElementProps> = []
 
-export default (state = initState, { type, payload }: Action) => {
-  switch (type) {
-    
+export default (state = initState, action: Action) => {
+  switch (action.type) {
+
     case "LIVE":
-      return [...payload, ...state].slice(0, 20)
+      return [...action.payload, ...state].slice(0, 20)
 
     default:
       return state

@@ -4,10 +4,13 @@
 */
 
 // Images
-import OpenCaseBluePNG from "../../assets/images/icons/open-case-blue.png";
-import chevronsUpSVG from "../../assets/svg/chevrons-up.svg";
-import cornerRightUpSVG from "../../assets/svg/corner-right-up.svg";
-import fillTextSVG from "../../assets/svg/fill-text.svg";
+import PNGOpenCaseBlue from "../../assets/images/icons/open-case-blue.png";
+import { ReactComponent as SVGChevronsUp } from "../../assets/svg/chevrons-up.svg";
+import { ReactComponent as SVGCornerRightUp } from "../../assets/svg/corner-right-up.svg";
+import { ReactComponent as SVGFillText } from "../../assets/svg/fill-text.svg";
+import { ReactComponent as SVGShield } from "../../assets/svg/shield.svg";
+import { ReactComponent as SVGWheel } from "../../assets/svg/wheel.svg";
+import { ReactComponent as SVGStar } from "../../assets/svg/star.svg";
 // STAFF
 import { WeaponComponent } from '../../app/components/Standoff/Weapon'
 import { classWithModifiers } from '../../resources/utils'
@@ -46,7 +49,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     const firstIconModifiers: string[] = []
     const secondIconModifiers: string[] = []
 
-    if (this.props.id & 1) {
+    if (this.props.status !== 1) {
       firstIconModifiers.push("locked")
     }
 
@@ -63,22 +66,30 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
           </div>
           <div className="weapon-top__corner">
             <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
-              <img src={cornerRightUpSVG} className="icon" />
+              <SVGCornerRightUp />
             </button>
             {firstIconModifiers.includes("locked") ? (
               <Hint y="4.75em" bottom>
-                <p>Предмет выведен</p>
+                <p>{this.strings.status?.[this.props.status]}</p>
               </Hint>
             ) : (
               <Hint y="4.75em" bottom>
                 <p>Продать предмет</p>
               </Hint>
             )}
-            <div className={classWithModifiers("weapon-icon", secondIconModifiers)}>
-              <img src={OpenCaseBluePNG} className="icon" />
+            <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])}>
+              {this.props.type === 1 && (
+                <img src={PNGOpenCaseBlue} className="icon" />
+              )}
+              {this.props.type === 2 && <SVGFillText />}
+              {this.props.type === 3 && <SVGChevronsUp />}
+              {this.props.type === 4 && <SVGShield />}
+              {this.props.type === 5 && <SVGWheel />}
+              {this.props.type === 6 && <SVGStar />}
+              {this.props.type === 7 && <SVGStar />}
             </div>
             <Hint y="4.75em" right bottom>
-              <p>Выпало из кейса</p>
+              <p>{this.strings.type?.[this.props.type]}</p>
             </Hint>
           </div>
         </div>

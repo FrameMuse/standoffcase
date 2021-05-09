@@ -4,27 +4,49 @@
 */
 
 // SCSS
-import { useHistory } from "react-router-dom"
 import "../../../assets/scss/components/mini-account.scss"
 // STAFF
-import useTranslation from "../../../resources/hooks/useTranslation"
+import { useSelector } from "react-redux"
+import { useHistory } from "react-router-dom"
 import { User } from "../../../resources/interfaces/user"
 import Popup from "../../controllers/Popup"
 import WhatIsBonusPopup from "../popup/common/WhatIsBonusPopup"
 import Button from "../UI/Button"
+import useTranslation from "resources/hooks/useTranslation"
+import Icon from "../UI/Icon"
+import { ClientAPI } from "app/api/client"
+import { fetchGetDemo } from "app/api/actions"
+import useAddNotify from "resources/hooks/useAddNotify"
 
 function MiniAccount(user: User) {
-  useTranslation()
+  const modes = useSelector(state => state.modes)
   const history = useHistory()
+  const topbar = useTranslation(trans => trans.header.topbar)
+  const addNotify = useAddNotify()
+
+  function getDemo() {
+    ClientAPI
+      .query(fetchGetDemo)
+      .then(({ error }) => {
+        if (error) return
+        addNotify(" успешным получением 1000 демо баланса", "success")
+      })
+  }
+
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
-        <span className="mini-account__text">{user.bonus_balance.toLocaleString()} Б</span>
+        <div className="mini-account__text"><span>{user.bonus_balance.toLocaleString()}</span> <Icon name="b" /></div>
       </div>
       <div className="mini-account__label mini-account__label--right-coll">
-        <span className="mini-account__text">{user.balance.toPrice()}</span>
+        <span className="mini-account__text">{(modes.demo ? user.demo_balance : user.balance).toPrice()}</span>
       </div>
-      <Button modify="left-coll" color="orange" padding="1.25em" onClick={() => history.push("/payment")}>Пополнить баланс</Button>
+      <Button
+        style={{ width: "24ch", justifyContent: "center" }}
+        modify="left-coll"
+        color={modes.demo ? "orange" : "green"}
+        padding="1.25em"
+        onClick={() => modes.demo ? getDemo() : history.push("/payment")}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
     </div>
   )
 }

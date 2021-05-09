@@ -14,11 +14,15 @@ import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
 
 export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
   const user = useSelector(state => ({ ...state.user, ...EUser }))
+  const modes = useSelector(state => state.modes)
+  if (modes.demo) {
+    return null
+  }
   const nextExp = (user.lvl + 1) * 10
   return (
     <div className="profile-level">
       <div className="profile-level-line">
-        <div className="profile-level-line__progress" style={{ "--profile-level-progress": (10 + (user.exp - nextExp)) / 10 } as any} />
+        <div className="profile-level-line__progress" style={{ "--profile-level-progress": (10 + (user.exp - nextExp)) / 10 }} />
 
         <div className="profile-level__info">
           <div className="profile-level__current">Уровень {user.lvl}</div>

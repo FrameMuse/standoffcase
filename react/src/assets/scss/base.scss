@@ -8,18 +8,37 @@
 /* Default */
 
 body {
-  background-color: #151a1f;
-  background-image: url("../images/bg/bg.png");
-  background-position-x: 65%;
-  background-position-y: -555px;
+  // background: #12161a;
+  background: #12161a url("../images/bg/bg666.png") no-repeat top/cover;
   background-attachment: fixed;
 }
 
 header {
-  background: linear-gradient(to bottom, hsl(213deg, 20%, 15%), transparent);
+  padding: 2em 0 4em;
+  background: linear-gradient(to top, color(Dark) 60%, #212930);
+  border-bottom: 1px solid color(Blue-3);
+}
+
+main {
+  padding-top: 2.5em;
+  // background: url("../images/bg/bg.png") no-repeat top/contain;
+
+  &>.page-article:first-child {
+    padding-bottom: 2.5em;
+    margin-bottom: 2.5em;
+    border-bottom: 1px solid color(hr);
+  }
+}
+
+[hidden] {
+  display: none !important;
 }
 
 // Text
+
+p {
+  white-space: pre-line;
+}
 
 em {
   font-style: unset;
@@ -39,10 +58,6 @@ h3 {
 
 h4 {
   @include font(1.25em, 600);
-}
-
-header {
-  padding-top: 2.5em;
 }
 
 .flex {
@@ -78,7 +93,10 @@ header {
 }
 
 .row {
-  @include display(flex, items, stretch);
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  row-gap: 1em;
 
   &>* {
     margin-left: var(--row-margin-left);
@@ -91,20 +109,34 @@ header {
 
 // Container
 
+@mixin DropContainer($min-width) {
+  @include grid(2em, null, repeat(auto-fill, minmax(var(--container-min-width, $min-width), 1fr))) {
+    @content;
+  }
+}
+
+.weapons-container {
+  @include DropContainer(17em) {
+    align-content: baseline;
+  }
+
+  min-width: 34em;
+}
+
 .contract-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(35em, 1fr)));
+  @include DropContainer(35em);
 }
 
 .upgrades-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(38em, 1fr)));
+  @include DropContainer(38em);
 }
 
 .battles-container {
-  @include grid(2em, null, repeat(auto-fit, minmax(30em, 1fr)));
+  @include DropContainer(30em);
 }
 
 .bonuses-container {
-  @include grid(2em, null, repeat(auto-fill, minmax(20em, 1fr)));
+  @include DropContainer(20em);
 }
 
 // TextOverflow

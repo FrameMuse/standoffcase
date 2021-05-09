@@ -11,46 +11,55 @@
 
 .popup {
   @include fullscreen(10);
+  display: grid;
   opacity: 0;
   pointer-events: none;
+  overflow: auto;
 
   &--display {
     opacity: 1;
     pointer-events: unset;
   }
 
-  // transition: 175ms opacity ease-in-out;
+  transition: 125ms opacity ease-in-out;
   // @include Perfomance("opacity");
 }
 
+$popupIndent: 10vh;
+
 .popup__container {
-  $indent: 5vh;
   display: grid;
   place-content: center;
-  height: calc(100% - #{$indent * 2});
-  margin: $indent 0;
-}
-
-.popup__cover {
-  @include fullscreen;
+  // height: calc(100% - #{$popupIndent * 2});
+  padding: $popupIndent 0;
   background: hsla(200, 25%, 10%, 0.75);
   cursor: pointer;
-  backdrop-filter: blur(2px);
-  @include Perfomance;
 }
 
 .popup__inner {
-  margin: auto;
-  background: #1c222b;
-  border-radius: 1em;
+  cursor: default;
+
+  &> :only-child {
+    background-color: #1c222b;
+    border-radius: 0.5em;
+  }
 }
 
 .popup-content {
-  padding: 2.5em 5em;
+  padding: 2.5em 3em;
 }
 
 .popup-article {
   @include Article;
+
+  &__text {
+    color: color(Blue-1);
+
+    em {
+      color: color(Broom);
+    }
+  }
+
   width: 100%;
 }
 
@@ -61,13 +70,15 @@
   }
 }
 
-.popup-content__header {
-  border-bottom: 1px solid #29333d;
-}
-
 .popup-content__body {
   display: grid;
   justify-items: baseline;
+
+  &:not(:first-child) {
+    padding-top: 2.5em;
+    margin-top: 2.5em;
+    border-top: 1px solid color(hr);
+  }
 }
 
 .popup-content__footer {

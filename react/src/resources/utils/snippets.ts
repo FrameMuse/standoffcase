@@ -3,11 +3,9 @@
 ** Full License is in the root directory
 */
 
-export function debounce
-<T extends any[] = any[]>
-(fn: (...args: T) => any, ms = 0) {
+export function debounce<T extends any[] = any[]>(fn: (...args: T) => any, ms = 0) {
   let timeoutId: NodeJS.Timeout
-  return function(this: any, ...args: T) {
+  return function (this: any, ...args: T) {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => fn.apply(this, args), ms);
   };

@@ -27,7 +27,7 @@ export default function Statistics() {
 
 function StatisticsEntry({ icon, name }: { icon: string; name: stat }) {
   const stats = useSelector(state => state.statistics)
-  const { statistics: statsTrans } = useTranslation()
+  const statsTrans = useTranslation(trans => trans.statistics)
   return (
     <div className="statistics__element">
       <div className="statistics__circle">

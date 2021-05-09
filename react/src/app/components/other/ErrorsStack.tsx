@@ -8,6 +8,8 @@ import "../../../assets/scss/components/errors-stack.scss"
 // STAFF
 import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers } from "../../../resources/utils"
+import useTranslation from "resources/hooks/useTranslation"
+import { TranslationJSONRaw } from "app/controllers/Translation"
 
 export default function ErrorsStack() {
   const errorsStack = useSelector(state => state.errorsStack)
@@ -22,14 +24,17 @@ export default function ErrorsStack() {
   )
 }
 
+type type = "success" | "error"
+type Message = Exclude<keyof TranslationJSONRaw["notifies"], type>
 
 export interface ErrorsStackErrorProps {
   id: number
-  text: string
-  type?: "error"
+  message: Message | (String & string) | number
+  type?: type
 }
 
-function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
+function ErrorsStackError({ id, type, message }: ErrorsStackErrorProps) {
+  const notifies = useTranslation(trans => trans.notifies)
   const dispatch = useDispatch()
   const RemoveNotify = () => dispatch({
     type: "NOTIFY_STACK/REMOVE",
@@ -39,7 +44,7 @@ function ErrorsStackError({ id, type, text }: ErrorsStackErrorProps) {
   })
   return (
     <div className={classWithModifiers("errors-stack__error", [type])} onClick={RemoveNotify}>
-      <span className="errors-stack__text">{type === "error" && "Произошла ошибка:"} {text}</span>
+      <span className="errors-stack__text">{type && notifies[type]} {notifies[message] || message}</span>
       <div className="errors-stack__bar" onAnimationEnd={RemoveNotify} />
     </div>
   )

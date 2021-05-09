@@ -46,15 +46,29 @@ export interface VKStats {
 
 export interface OtherGeneralInfo {
   wheel_type: number
-  wheelCount: number
+  wheelCount?: number
+  bonusCase: {
+    case_id: number
+    cooldown: number
+    enabled: number // Boolean
+    id: number
+    limit: number
+    started_at: string | null
+    value: number
+  } | null
+  cashback: {
+    end: string
+    value: number
+  } | null
 }
 
 export interface Client {
   authed: boolean
   balance: number
+  demo_balance: number
   bonus_balance: number
   access_level: "default" | "admin" | "moderator"
   standoff_photo: string | null
 }
 
-export interface User extends Person, LevelInfo, Client, UserEnhancments, ReferalInfo, VKStats, OtherGeneralInfo {}
+export interface User extends Person, LevelInfo, Client, ReferalInfo, VKStats, OtherGeneralInfo { }

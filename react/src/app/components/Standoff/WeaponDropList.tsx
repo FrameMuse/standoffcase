@@ -5,8 +5,6 @@
 
 import { WeaponDropProps } from "../../../resources/interfaces/weapon";
 import Weapon, { WeaponProps } from "./Weapon";
-// SCSS
-import '../../../assets/scss/components/weapons-list.scss'
 
 interface WeaponDropListProps {
   action?: WeaponProps["action"]
@@ -17,11 +15,9 @@ interface WeaponDropListProps {
 
 function WeaponDropList({ drops, maxHeight, action, exept }: WeaponDropListProps) {
   return (
-    <div className="weapons-list" style={{ maxHeight }}>
+    <div className="weapons-container" style={{ maxHeight }}>
       {drops.map((drop, index) => !exept?.includes(drop.id) && (
-        <div className="weapons-list__weapon" key={"weapon_key_" + index}>
-          <Weapon action={action} {...drop} />
-        </div>
+        <Weapon action={action} {...drop} key={"weapon_key_" + index} />
       ))}
     </div>
   )

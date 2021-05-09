@@ -27,10 +27,15 @@
   margin-top: 2.5em;
 }
 
+
 .live-feed__header {
   @include display(flex, items, center);
   @include indent;
-  margin-bottom: 2.5em;
+  margin-bottom: 2em;
+}
+
+.live-feed__left {
+  @include display(flex, items, center);
 }
 
 .live-feed__status {
@@ -58,15 +63,35 @@
 
 .live-feed__title {}
 
+.live-feed-filter {
+  margin-left: auto;
+  @include font(1.25rem, 600);
+}
+
+.live-feed-filter__key {
+  color: color(Blue-2);
+}
+
+.live-feed-filter__value {
+  color: color(Blue-3);
+  margin-left: 0.25em;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .live-feed__container {
+  --scrollbar-size: 0px;
+
   display: flex;
   flex-wrap: nowrap;
-  overflow: hidden;
+  overflow: scroll;
+  @include indent;
+  padding-right: unset;
 }
 
 // Live feed element
 
-$transition: 200ms ease-in opacity;
+$transition: 600ms ease opacity;
 
 .live-feed-element {
   --live-feed-element-rarity: null;
@@ -108,7 +133,7 @@ $transition: 200ms ease-in opacity;
     transition: $transition;
   }
 
-  &:hover:not(:active) {
+  &:hover {
     .live-feed-hover__show {
       opacity: 1;
       transition: $transition;
@@ -138,6 +163,10 @@ $transition: 200ms ease-in opacity;
 .live-feed-element__title {
   @include font(1.5em, 600, 1.25);
   transition: $transition;
+  width: 14ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .live-feed-element__timeago {

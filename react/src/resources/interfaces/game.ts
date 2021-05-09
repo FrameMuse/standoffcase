@@ -5,7 +5,7 @@
 
 export interface Participant {
   status: string
-  
+
 }
 
 export interface Filters {

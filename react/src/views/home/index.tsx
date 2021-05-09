@@ -16,11 +16,13 @@ export default () => {
   return (
     <Fragment>
       <Banners />
-      <Filters />
       <QueryWithCover action={getCases}>
         {({ payload }) => (
           <Fragment>
-            <Menu themes={payload.themes} defaultTopic="summer_pack" />
+            <div className="home-filters">
+              <Filters />
+              <Menu themes={payload.themes} defaultTopic="summer_pack" />
+            </div>
             <CasesLists {...payload} />
           </Fragment>
         )}

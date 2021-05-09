@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from "react-redux"
 import "../../assets/scss/views/home-menu.scss"
 // STAFF
 import useTranslation from "../../resources/hooks/useTranslation"
-import { setFilter } from "../../resources/reducers/filters"
+import { setFilter, setMenuChoice } from "../../resources/reducers/filters"
 import { classWithModifiers } from "../../resources/utils"
 
 interface MenuProps {
@@ -19,7 +19,7 @@ interface MenuProps {
 export default function Menu({ themes }: MenuProps) {
   const dispatch = useDispatch()
   const filters = useSelector(state => state.filters)
-  const { themes: themesTranslation } = useTranslation()
+  const themesTranslation = useTranslation(trans => trans.themes)
 
   return (
     <div className="home-menu">
@@ -27,13 +27,13 @@ export default function Menu({ themes }: MenuProps) {
         {themes.map(topic => {
           const modifiers: string[] = []
 
-          if (filters.menuChoice === topic) {
+          if (filters.menuChoice.includes(topic)) {
             modifiers.push("active")
           }
 
           return (
-            <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", modifiers)} onClick={() => dispatch(setFilter("menuChoice", filters.menuChoice === topic ? null : topic))}>
-              <span className="home-menu__text">{themesTranslation[topic].title}</span>
+            <div key={"topic_id_" + topic} className={classWithModifiers("home-menu__item", modifiers)} onClick={() => dispatch(setMenuChoice(topic))}>
+              <span className="home-menu__text">{themesTranslation[topic]?.title}</span>
             </div>
           )
         })}

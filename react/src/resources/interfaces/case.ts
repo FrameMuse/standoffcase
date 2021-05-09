@@ -9,6 +9,7 @@ export interface CasePreviewProps extends CaseOpenState {
   image: string
   price: number
   oldPrice: number
+  payForBonus: number
 }
 
 export interface CaseOpenState {

@@ -5,6 +5,11 @@
 
 // SCSS
 import '../../assets/scss/views/live-feed.scss'
+// IMAGES
+import BattlePNG from "assets/images/stats/battle.png"
+import CasesPNG from "assets/images/stats/cases.png"
+import ContractPNG from "assets/images/stats/contract.png"
+import UpgradePNG from "assets/images/stats/upgrade.png"
 // STAFF
 import TriangleSVG from '../../assets/svg/triangle'
 import { useSelector } from 'react-redux'
@@ -13,23 +18,44 @@ import { classWithModifiers, getCaseImage, getWeaponImage } from '../../resource
 import TimeAgo from 'timeago-react';
 import useTranslation from '../../resources/hooks/useTranslation'
 import { MiniUserTemplate } from '../../app/components/other/MiniUser'
+import { Person } from '../../resources/interfaces/user'
+import { Link } from 'react-router-dom'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
 import { register } from 'timeago.js';
-import { Person } from '../../resources/interfaces/user'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 register("ru", Ru)
 
 function LiveFeed() {
   const liveFeed = useSelector(state => state.liveFeed)
+  const [filter, setFilter] = useState(true)
+  /**
+   * + Works only when 'filter' is true
+   * + Drops all items, except with rarity: Legendary, Arcane
+   */
+  function filterPredicate(element: LiveFeedElementProps) {
+    if (!filter) return true
+    if (!element.payback) return false
+    if (!["Legendary", "Arcane"].includes(element.item.class_name)) {
+      return false
+    }
+
+    return true
+  }
   return (
     <div className="live-feed">
       <div className="live-feed__header">
-        <span className="live-feed__status" />
-        <h2 className="live-feed__title">Live-лента</h2>
+        <div className="live-feed__left">
+          <span className="live-feed__status" />
+          <h2 className="live-feed__title">Live-лента</h2>
+        </div>
+        <div className="live-feed-filter">
+          <span className="live-feed-filter__key">Top</span>
+          <span className="live-feed-filter__value" onClick={() => setFilter(!filter)}>{filter ? "filtered" : "all"}</span>
+        </div>
       </div>
       <div className="live-feed__container">
-        {liveFeed.map((element, index) => (
+        {liveFeed.filter(filterPredicate).map((element, index) => (
           <LiveFeedElement key={"live_feed_element_" + index} {...element} />
         ))}
       </div>
@@ -43,39 +69,37 @@ export interface LiveFeedElementProps {
 
   user_id: number
   case_id?: number
+  bonus_id?: number
   contract_id?: number
   upgrade_id?: number
 
   id: number
-  created_at: string
+  fast: boolean
+  payback: boolean
+  created_at: string | Date
 }
 
 function LiveFeedElement(props: LiveFeedElementProps) {
+  const user = useSelector(state => state.user)
   const translation = useTranslation()
-
-  const caseImage = getCaseImage(props.case_id || 0)
-  const contractImage = getCaseImage(props.contract_id || 0)
-  const upgradeImage = getCaseImage(props.upgrade_id || 0)
-
-  const dropImage = caseImage || contractImage || upgradeImage
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
         <div className="live-feed-element__info">
           <p className="live-feed-element__title live-feed-hover__hide">
-            {props.item.name} - <br />
+            {props.item.name}
+            <br />
             {props.item.subname}
           </p>
           <div className="live-feed-element__user live-feed-hover__show">
-            <MiniUserTemplate user={props.user || {}} />
+            <MiniUserTemplate user={props.user} />
           </div>
-          <time className="live-feed-element__timeago" dateTime={props.created_at}>
-            <TimeAgo
-              datetime={props.created_at}
-              locale={translation.langCode}
-            />
-          </time>
-          <Link className="ghost" to={"/profile/" + props.user_id} />
+          <TimeAgo
+            className="live-feed-element__timeago"
+            datetime={new Date(props.created_at).getTime()}
+            locale={translation.langCode}
+          />
+          <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />
         </div>
         <div className="live-feed-element__imager">
           <div className="live-feed-element__image live-feed-hover__hide">
@@ -85,11 +109,30 @@ function LiveFeedElement(props: LiveFeedElementProps) {
             </div>
             <img src={getWeaponImage(props.item.id)} alt="weapon" className="live-feed-element__weapon-image" />
           </div>
-          <img src={dropImage} alt="drop" className="live-feed-element__case-image live-feed-hover__show" />
-          <Link className="ghost" to={"/case/" + (props.case_id || props.contract_id || props.upgrade_id)} />
+          {props.case_id && (
+            <ImageAndLink image={getCaseImage(props.case_id)} link={"/case/" + props.case_id} />
+          )}
+          {props.contract_id && (
+            <ImageAndLink image={ContractPNG} link="/contract" />
+          )}
+          {props.upgrade_id && (
+            <ImageAndLink image={UpgradePNG} link="/upgrade" />
+          )}
+          {/* {props.bonus_id && (
+            <ImageAndLink image={bonusp} link="/wheel" />
+          )} */}
         </div>
       </div>
     </div>
+  )
+}
+
+function ImageAndLink(props: { image: string; link: string }) {
+  return (
+    <>
+      <img src={props.image} alt="drop" className="live-feed-element__case-image live-feed-hover__show" />
+      <Link className="ghost" to={props.link} />
+    </>
   )
 }
 

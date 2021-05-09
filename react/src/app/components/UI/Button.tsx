@@ -6,7 +6,7 @@
 // SCSS
 import "../../../assets/scss/components/button.scss"
 // STAFF
-import { ButtonHTMLAttributes, memo } from "react"
+import { ButtonHTMLAttributes, memo, useState } from "react"
 import { classAssign, classWithModifiers } from "../../../resources/utils"
 
 interface ButtonProps {
@@ -14,10 +14,16 @@ interface ButtonProps {
   modify?: string
   padding?: string
   children?: any
+  lazyClick?(): Promise<void>
 }
 
 export function ReusableButton(props: ButtonProps & ButtonHTMLAttributes<any>) {
+  const [state, setState] = useState<"pending" | null>(null)
   const modifiers: string[] = []
+
+  if (state) {
+    modifiers.push(state)
+  }
 
   if (props.modify) {
     modifiers.push(props.modify)
@@ -27,15 +33,26 @@ export function ReusableButton(props: ButtonProps & ButtonHTMLAttributes<any>) {
     modifiers.push(props.color)
   }
 
+  async function lazyClick() {
+    if (!props.lazyClick) return
+
+    try {
+      setState("pending")
+      await props.lazyClick()
+    } finally {
+      setState(null)
+    }
+  }
+
   return (
     <button
       {...props}
+      onClick={props.onClick || lazyClick}
       style={{ ...props.style, padding: props.padding }}
-      children={(
-        <div className="button__text">{props.children}</div>
-      )}
       className={classAssign([classWithModifiers("button", modifiers), props.className])}
-    />
+    >
+      <div className="button__text">{props.children}</div>
+    </button>
   )
 }
 

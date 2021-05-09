@@ -16,7 +16,11 @@ $case-width: 25em;
 
 }
 
-.cases-list {}
+.cases-list {
+  &--bonus {
+    background: url("../../images/bg/dada.png") no-repeat center/contain;
+  }
+}
 
 .cases-list__header {
   @include grid(1em 0);
@@ -51,17 +55,28 @@ $case-width: 25em;
   cursor: pointer;
 
   &:hover {
-    background: hsla(210deg, 18%, 8%, 0.5);
+    background: color(HalfDark);
 
     .case-preview__image {
       top: -1em;
     }
 
     .case-preview__price {
-      background: color(Orange-1);
-      box-shadow: 0 0 12px -2px color(Orange-1);
+      color: color(Dark);
+      background: color(Broom);
+      box-shadow: 0 0 12px -2px color(Broom);
+
+      &--orange {
+        color: color(White);
+        background: color(Orange-1);
+        box-shadow: 0 0 12px -2px color(Orange-1);
+      }
     }
   }
+
+  // &--bonus:hover {
+  //   background: unset;
+  // }
 }
 
 .case-preview__image-section {
@@ -110,6 +125,14 @@ $case-width: 25em;
   &--dark {
     color: #445868;
     text-decoration: line-through;
+  }
+}
+
+.case-preview__bonus-price {
+  @include font(1.75rem, 700);
+
+  .icon {
+    --icon-size: 0.75em;
   }
 }
 

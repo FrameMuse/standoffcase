@@ -10,12 +10,9 @@ import useTranslation from '../../resources/hooks/useTranslation'
 import '../../assets/scss/views/banners.scss'
 
 function Banners() {
-  const translation = useTranslation()
   return (
-    <div className="banners">
-      {translation.views.home.banners.map((banner, index) => (
-        <Banner {...banner} key={"banner_id_" + index} img={index + ".png"} />
-      ))}
+    <div className="banner">
+      <div className="banner__inner"></div>
     </div>
   )
 }

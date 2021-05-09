@@ -8,44 +8,31 @@ import "../../assets/scss/views/bonuses.scss"
 // STAFF
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Popup from "../../app/controllers/Popup"
-import WeaponRejectedPopup from "../../app/components/popup/common/WeaponRejectedPopup"
-import WithdrawErrorPopup from "../../app/components/popup/errors/WithdrawErrorPopup"
 import WhatIsBonusPopup from "../../app/components/popup/common/WhatIsBonusPopup"
+import useTranslation from "resources/hooks/useTranslation"
+import { Article } from "app/components/formatting/article"
+import BonusDailyPopup from "app/components/popup/common/BonusDailyPopup"
+import BonusSinglePopup from "app/components/popup/common/BonusSinglePopup"
+import Bonus3kPopup from "app/components/popup/common/Bonus3kPopup"
 
 export default function Bonuses() {
+  const bonuses = useTranslation(trans => trans.views.bonuses)
   return (
     <div className="bonuses">
-      <div className="bonuses__bonus">
-        <div className="bonuses__info">
-          <h3 className="bonuses__title">Ежедневный бонус</h3>
-          <p className="bonuses__desc">
-            Ежедневный бонус от 1 до 2500 рублей <br />
-            каждые 24 часа. Увеличивайте уровень <br />
-            и повышайте свой бонус.
-          </p>
-        </div>
-        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WhatIsBonusPopup)}>Получить бонус</ButtonTool>
+      <div className="bonuses__bonus" onClick={() => Popup.open(BonusDailyPopup)}>
+        <Article className="bonus-article" title={bonuses.daily?.title}>
+          {bonuses.daily?.desc}
+        </Article>
       </div>
-      <div className="bonuses__bonus">
-        <div className="bonuses__info">
-          <h3 className="bonuses__title">Разовый бонус</h3>
-          <p className="bonuses__desc">
-            Разовый бонус дается за выполнение <br />
-            определенных требований. Получить <br />
-            его можно только один раз.
-          </p>
-        </div>
-        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WeaponRejectedPopup)}>Получить бонус</ButtonTool>
+      <div className="bonuses__bonus" onClick={() => Popup.open(BonusSinglePopup)}>
+        <Article className="bonus-article" title={bonuses.single?.title}>
+          {bonuses.single?.desc}
+        </Article>
       </div>
-      <div className="bonuses__bonus">
-        <div className="bonuses__info">
-          <h3 className="bonuses__title">1 000 рублей на баланс</h3>
-          <p className="bonuses__desc">
-            Розыгрыш 1 000 рублей на баланс <br />
-            сайта! Участвуй и побеждай!
-          </p>
-        </div>
-        <ButtonTool type="magic" color="yellow" onClick={() => Popup.open(WithdrawErrorPopup, { value: 25 })}>Получить бонус</ButtonTool>
+      <div className="bonuses__bonus" onClick={() => Popup.open(Bonus3kPopup)}>
+        <Article className="bonus-article" title={bonuses["3k"]?.title}>
+          {bonuses["3k"]?.desc}
+        </Article>
       </div>
     </div>
   )

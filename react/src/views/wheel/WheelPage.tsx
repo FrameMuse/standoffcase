@@ -10,15 +10,16 @@ import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangl
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 // STAFF
 import { PureComponent } from "react"
-import { classWithModifiers, getBonusImage } from "../../resources/utils"
-import ButtonTool from "../../app/components/UI/ButtonTool"
+import { classWithModifiers, delay, getBonusImage } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
 import { fetchWheelSpin } from "../../app/api/actions"
-import Popup from "../../app/controllers/Popup"
-import WheelBonusPopup from "../../app/components/popup/common/WheelBonusPopup"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
+import SoundController from "app/controllers/SoundController"
+import Timer from "app/components/UI/Timer"
+import useTranslation from "resources/hooks/useTranslation"
+import Standoff from "app/controllers/Standoff"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -39,6 +40,25 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   static contextType = WheelContext
   context!: React.ContextType<typeof WheelContext>
 
+  get items() {
+    return this.context?.payload?.wheel || []
+  }
+
+  get indexOfWinBonus() {
+    if (!this.state.winBonusId) {
+      throw new Error("winBonusId is null")
+    }
+    return this.items.indexOf(this.state.winBonusId)
+  }
+
+  useBonus() {
+    if (!this.state.winBonusId) return
+
+    Standoff
+      .activateBonus(this.state.winBonusId)
+      .then(() => this.reset())
+  }
+
   render() {
     const { status } = this.state
 
@@ -53,16 +73,18 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderSite()}
           {this.renderBonuses()}
         </div>
-        <ButtonTool
-          className="wheel-container__button"
-          disabled={status === "running"}
-          children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-          onClick={() => status === "waiting" ? this.run() : this.reset()}
-        />
+        <div className="wheel-container__bottom">
+          <Timer date={new Date()} />
+          <Button
+            className="wheel-container__button"
+            disabled={status === "running"}
+            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+            onClick={() => status === "waiting" ? this.run() : this.reset()}
+          />
+        </div>
       </div>
     )
   }
-
   renderSite() {
     const { status, currentInterTriangle } = this.state
     const layout = [
@@ -96,38 +118,79 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
     )
   }
   renderBonuses() {
-    const bonuses = this.context?.payload || []
     return (
       <div className="wheel-bonuses">
-        {bonuses.map((bonusId, index) => (
+        {this.items.map((bonusId, index) => (
           <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
         ))}
       </div>
     )
   }
-
   renderFinished() {
+    if (!this.state.winBonusId) return null
     return (
       <div className="wheel-container">
         <div className="wheel-finish">
-          <div className="wheel-finish__sidebar"></div>
+          <div className="wheel-finish__sidebar">
+            <div className="wheel-finish__warnings">
+              <WarningBox>
+                Условия получения и ваши текщие
+                бонусывы всегда всегда можете
+                посмотреть в своём профиле
+                в разделе <em>бонусы</em>
+              </WarningBox>
+              <WarningBox>
+                При сследующей прокрутке
+                предыдущие бонусы сгорают!
+                Используйте бонусы во время
+              </WarningBox>
+            </div>
+          </div>
           <div className="wheel-finish__content">
-
             <div className="wheel-finish-bonus">
               <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
               <div className="wheel-finish-bonus__title">Рандомный кейс при пополнении от 200 ₽</div>
             </div>
-
             <div className="wheel-finish__buttons">
-              <Button padding="1.5em 4em">Крутить ещё</Button>
-              <Button padding="1.5em 4em" color="yellow">Использовать</Button>
+              <Button padding="1.5em 4em" onClick={() => this.reset()}>Крутить ещё</Button>
+              <Button padding="1.5em 4em" color="yellow" onClick={() => this.useBonus()}>Использовать</Button>
             </div>
           </div>
-          <div className="wheel-finish__sidebar"></div>
+          <div className="wheel-finish__sidebar">
+            <div className="wheel-finish__terms">
+              <h3>Условия</h3>
+              <BonusTerms id={this.state.winBonusId} />
+            </div>
+          </div>
         </div>
       </div>
     )
   }
+}
+
+function BonusTerms({ id }: { id: number }) {
+  const bonuses = useTranslation(trans => trans.bonuses)
+  const bonus = bonuses.list?.[id]
+  return (
+    // <div className="detail-bonus-terms">
+    <div className="detail-bonus-terms__list">
+      {bonus?.hints?.map((hint, index) => (
+        <li className="detail-bonus-terms__term" key={"hint_" + index}>{hint}</li>
+      ))}
+    </div>
+    // </div>
+  )
+}
+
+function WarningBox(props: { children: any }) {
+  return (
+    <div className="warning-box">
+      {/* <div className="warning-box__circle">
+            <div className="warning-box__i">!</div>
+          </div> */}
+      <p className="warning-box__text">{props.children}</p>
+    </div>
+  )
 }
 
 class WheelPage extends WheelTemplate {
@@ -139,9 +202,17 @@ class WheelPage extends WheelTemplate {
   }
 
   settings = {
-    iterations: 6 * 25,
-    baseDelay: 150,
-    cubicBezier: [0.5, 0, 0, 1],
+    iterations: 2,
+    baseDelay: 50,
+    cubicBezier: [0, 0, 0, 2],
+    speedSet: {
+      0: 100,
+      // 15: 75,
+      30: 50,
+      60: 25,
+      90: 10,
+      95: 5,
+    } as Record<number, number>
   }
 
   constructor(props: any) {
@@ -155,17 +226,6 @@ class WheelPage extends WheelTemplate {
 
   componentDidUpdate() {
     this.context?.state.setStatus(this.state.status)
-  }
-
-  get items() {
-    return this.context?.payload || []
-  }
-
-  get indexOfWinBonus() {
-    if (!this.state.winBonusId) {
-      throw new Error("winBonusId is null")
-    }
-    return this.items.indexOf(this.state.winBonusId)
   }
 
   setStatus(status: WheelPageStatus) {
@@ -190,13 +250,14 @@ class WheelPage extends WheelTemplate {
           status: "running",
           winBonusId: payload.id
         })
+
         this.animateWheelSite(() => {
           this.nextTriangle()
-        }).then(() => {
-          Ttrace("Popup", () => {
-            Popup.open(WheelBonusPopup, { id: this.state.winBonusId || -1 })
-          })
+          SoundController.play("roulette", true)
+        }).then(async () => {
+          await delay(1000)
           this.setStatus("finished")
+          SoundController.play("wheelItem")
         })
       })
   }
@@ -213,21 +274,59 @@ class WheelPage extends WheelTemplate {
     this.setState({ currentInterTriangle })
   }
 
+  // findSpeed(value: number) {
+  //   for (const progress in this.settings.speedSet) {
+  //     const speed = this.settings.speedSet[progress]
+
+
+  //   }
+  // }
+
+  buildSpeedSet() {
+    // function reduce(value: number) {
+    //   return value - 1
+    // }
+
+    let lastSeenSpeed = this.settings.speedSet[0]
+    for (let progress = 0; progress <= 100; progress++) {
+      const speed = this.settings.speedSet[progress]
+      if (speed >= 0) {
+        lastSeenSpeed = speed
+        continue
+      }
+
+      // const speedCoef = progress / lastSeenSpeed
+      // if (speedCoef < 0.75) {
+      //   this.settings.speedSet[progress] = lastSeenSpeed * speedCoef
+      //   continue
+      // }
+
+      this.settings.speedSet[progress] = lastSeenSpeed
+    }
+  }
+
   animateWheelSite(callback: (iteration: number) => void) {
     // const ease = (t: number) => (1 + Math.sin(Math.PI*(2*t - 1))) / 2
     // const ease = (t: number) => 3*t**2 - 2*t**3
     // const ease = (t: number, ...[a, c, b, d]: number[]) => a*t**3 + b*t**2 + c*t + d
     // const ease = (t: number) => 1/t
-    const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
+    // const ease = (s = 1, t: number, ...[P1, P2, P3, P4]: number[]) => (s - t) ** 3 * P1 + 3 * (s - t) ** 2 * t * P2 + (3 * (s - t) * t ** 2 * P3) + (t ** 3 * P4)
+
+    this.buildSpeedSet()
+
     return new Promise<void>((resolve => {
-      const { iterations: baseIterations, baseDelay, cubicBezier } = this.settings
+      const { iterations: baseIterations, speedSet, baseDelay, cubicBezier } = this.settings
       const iterations = baseIterations + this.indexOfWinBonus
       let iteration = 0
 
       function animate() {
-        if (iteration < iterations) {
-          const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
-          setTimeout(animate, delay)
+        const progress = Math.round(iteration / iterations * 100)
+        const speed = (100 / 2) / speedSet[progress]
+        console.log(progress, speed, baseDelay * speed);
+
+        if (iteration <= iterations) {
+          // const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)
+          setTimeout(animate, baseDelay * speed)
           callback(iteration++)
         } else {
           resolve()

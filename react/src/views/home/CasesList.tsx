@@ -3,15 +3,27 @@
 ** Full License is in the root directory
 */
 
+import { memo, useMemo } from "react";
 import { useSelector } from "react-redux";
+import { classWithModifiers } from "resources/utils";
 import useTranslation from "../../resources/hooks/useTranslation";
 import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case";
 import CasePreview from "./CasePreview";
 
-export default function CasesList(props: CasesListProps) {
-  const { themes, cases } = useTranslation()
+export default function CasesList(props: CasesListProps & { hidden?: boolean }) {
+  const modes = useSelector(state => state.modes)
   const { fromToRange, search } = useSelector(state => state.filters)
-  const themeTranslation = themes[props.theme]
+
+  const cases = useTranslation(trans => trans.cases)
+  const themeTranslation = useTranslation(trans => trans.themes[props.theme])
+
+  function dropZeroPrice(caseProps: CasePreviewProps) {
+    if (!modes.demo) {
+      return true
+    }
+
+    return caseProps.price > 0
+  }
 
   /**
    * 
@@ -35,7 +47,7 @@ export default function CasesList(props: CasesListProps) {
   }
 
   function caseNameSearch(caseProps: CasePreviewProps): boolean {
-    const caseTitle = cases[caseProps.id]["title"].toLowerCase()
+    const caseTitle = cases[caseProps.id]?.["title"]?.toLowerCase() || [""]
 
     for (const letter of search.toLowerCase()) {
       if (!caseTitle.includes(letter)) {
@@ -46,23 +58,20 @@ export default function CasesList(props: CasesListProps) {
     return true
   }
 
-  const filteredCases = props.cases.filter(casePriceRange).filter(caseNameSearch)
-
-  if (filteredCases.length === 0) {
-    return null
-  }
-
+  // const filteredCases = props.cases.filter(dropZeroPrice).filter(casePriceRange).filter(caseNameSearch)
+  const filteredCases = props.cases.filter(Case => caseNameSearch(Case) && casePriceRange(Case) && dropZeroPrice(Case))
   return (
-    <div className="cases-list">
+    <div className={classWithModifiers("cases-list", [props.theme])} hidden={props.hidden || filteredCases.length <= 0}>
       <div className="cases-list__header">
         <h2 className="cases-list__title">{themeTranslation.title}</h2>
         <p className="cases-list__desc">{themeTranslation.desc}</p>
       </div>
       <div className="cases-list__container">
-        {filteredCases.map((caseProps, key) => {
+        {props.cases.map(caseProps => {
           const caseTranslation = cases[caseProps.id]
+          const shoudBeHidden = !(caseNameSearch(caseProps) && casePriceRange(caseProps) && dropZeroPrice(caseProps))
           return (
-            <CasePreview key={"case_preview_" + key} {...caseTranslation} {...caseProps} />
+            <CasePreview hidden={shoudBeHidden} key={"case_preview_" + caseProps.id} {...caseTranslation} {...caseProps} />
           )
         })}
       </div>

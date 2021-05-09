@@ -3,11 +3,15 @@
 ** Full License is in the root directory
 */
 
-import { Action, Client, createClient, QueryResponse } from 'react-fetching-library';
+import { ErrorObject } from 'app/components/other/Error';
+import { Action as BaseAction, Client, createClient, QueryResponse } from 'react-fetching-library';
+import { addNotify } from 'resources/reducers/errors-stack';
 import WebStore from '../../resources/stores/store';
 import { СacheProvider } from './cache';
 
-export const requestHostInterceptor = (host: string) => () => async (action: Action) => {
+export type Action<T extends object = {}> = BaseAction<T & { error?: ErrorObject }>
+
+const requestHostInterceptor = (host: string) => () => async (action: Action) => {
   return {
     ...action,
     headers: {
@@ -20,7 +24,13 @@ export const requestHostInterceptor = (host: string) => () => async (action: Act
   } as Action
 }
 
-export const responseInterceptor = () => async (action: Action, response: QueryResponse) => {
+function requestErrorHandler(client: Client) {
+
+
+  return async (action: Action) => action
+}
+
+const responseInterceptor = () => async (_action: Action, response: QueryResponse<{ error?: ErrorObject }>) => {
 
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
@@ -28,30 +38,17 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
     }
   }
 
-  if (response.payload.error) {
-    WebStore.store.dispatch({
-      type: "NOTIFY_STACK/ADD",
-      payload: {
-        type: "error",
-        text: response.payload.error
-      }
-    })
+  if (response.error) {
+    WebStore.store.dispatch(addNotify(response.errorObject?.name || "unknown", "error"))
+  }
+
+  if (response.payload?.error) {
+    WebStore.store.dispatch(addNotify(response.payload.error.code, "error"))
 
     return {
       ...response,
-      // ...response.payload.error,
       error: true
     }
-  }
-
-  if (response.error) {
-    WebStore.store.dispatch({
-      type: "NOTIFY_STACK/ADD",
-      payload: {
-        type: "error",
-        text: "неизвестная ошибка"
-      }
-    })
   }
 
   return response
@@ -59,10 +56,10 @@ export const responseInterceptor = () => async (action: Action, response: QueryR
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api')],
+  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api'), requestErrorHandler],
   responseInterceptors: [responseInterceptor],
   cacheProvider: СacheProvider,
   // fetch() {
-  //   console.log(arguments)
+
   // },
 })

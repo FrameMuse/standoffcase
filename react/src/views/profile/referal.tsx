@@ -72,7 +72,7 @@ export default function Referal() {
   )
 }
 
-function ReferalMain(props: {
+interface ReferalMainProps {
   count: number
   lvls: Array<{
     exp: number
@@ -86,9 +86,12 @@ function ReferalMain(props: {
     exp: number
     level: number
   }
-}) {
+}
+
+function ReferalMain(props: ReferalMainProps) {
   const addNotify = useAddNotify()
   const [code, setCode] = useState(props.user.code)
+
   function Copy(clip: string) {
     navigator.permissions.query({ name: "clipboard-write" as any }).then(result => {
       if (["granted", "prompt"].includes(result.state)) {
@@ -102,22 +105,38 @@ function ReferalMain(props: {
       }
     });
   }
+
   function UpdateCode(code: string) {
     if (code.length < 3) return
     ClientAPI
       .query(fetchReferalCodeUpdate(code))
-      .then(() => setCode(code))
+      .then(() => {
+        setCode(code)
+        addNotify("Новый инвайт-код сохранен!", "success")
+      })
   }
+
   function ActivateCode(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const codeInput = event.currentTarget.elements.namedItem("invite-code") as HTMLInputElement | null
-    if (!codeInput?.value || codeInput.value.length < 3) return
+    const codeInput = event.currentTarget.elements.namedItem("invite-code") as HTMLInputElement
+    if (String(codeInput.value).length < 3) {
+      addNotify("Минимум 3 символа", "error")
+
+      return
+    }
+
     ClientAPI
       .query(fetchReferalCodeActive(codeInput.value))
+      .then(({ error }) => {
+        if (error) return
+
+        addNotify("Код был успешно активирован!", "success")
+      })
   }
-  const curRefLvl = props.lvls[props.user.level] // Current referal level
-  const nextRefLvl = props.lvls[props.user.level] // Next referal level from current
-  const inviteHref = window.location.origin + "/invite/" + code
+
+  const currentReferalLevel = props.lvls[props.user.level]
+  const nextReferaLevel = props.lvls[props.user.level]
+  const inviteUrl = window.location.origin + "/invite/" + code
   return (
     <BranchContainer>
       <div className="referal-main">
@@ -125,14 +144,14 @@ function ReferalMain(props: {
           <div className="referal-flag__title">Ваш уровень</div>
           <img src={getRankImage(props.user.level)} alt="rang flag image" className="referal-flag__image" />
           <div className="referal-flag__completion">
-            <div className="referal-flag__title">{props.user.exp} из {nextRefLvl.exp}</div>
+            <div className="referal-flag__title">{props.user.exp} из {nextReferaLevel.exp}</div>
             <div className="referal-flag__text">до уровня {props.user.level + 1}</div>
           </div>
         </div>
         <div className="referal-main__container">
           <div className="referal-stats">
             <div className="referal-stats__entry">
-              <div className="referal-stats__value">{curRefLvl.percent}%</div>
+              <div className="referal-stats__value">{currentReferalLevel.percent}%</div>
               <div className="referal-stats__key">Текущий процент от пополения</div>
             </div>
             <div className="referal-stats__entry">
@@ -158,7 +177,7 @@ function ReferalMain(props: {
 
             <div className="referal-invite__section">
               <div className="referal-invite__title">Ваша инвайт-ссылка</div>
-              <div className="referal-invite__invite" onClick={() => Copy(inviteHref)}>
+              <div className="referal-invite__invite" onClick={() => Copy(inviteUrl)}>
                 <Input
                   readOnly
                   value={window.location.origin + "/invite/" + code}
@@ -173,7 +192,7 @@ function ReferalMain(props: {
               <div className="referal-invite__title">Есть инвайт-код?</div>
               <form className="referal-invite__row" onSubmit={ActivateCode}>
                 <Input className="referal-invite__input" name="invite-code" width="100%" placeholder="Введите инвайт-код" />
-                <Button className="referal-invite__button">Активировать</Button>
+                <Button className="referal-invite__button" type="submit">Активировать</Button>
               </form>
               <p className="referal-invite__desc">
                 Инвайт-код можно получить от друга и ввести лишь 1 раз. Вы не можете вводить свой код.

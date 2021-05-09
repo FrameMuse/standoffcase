@@ -7,12 +7,13 @@
 
 .page-article {
   @include Article {
-    @include indent(3.5em, 2.5em);
-    border-top: 1px solid color(hr);
-    // border-bottom: 1px solid color(hr);
+    @include indent {
+      padding-bottom: 2.5em;
+    }
 
     &--center {
       justify-items: center;
+
       .page-article__text {
         text-align: center;
       }

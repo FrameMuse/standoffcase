@@ -7,13 +7,21 @@
 
 footer {
   @include grid(3.5em);
-  @include indent(3.5em);
+  @include indent(3.5em, 10em);
   background: #1b2229;
 
   section {
     @include display(flex, items, center) {
       justify-content: space-between;
     }
+  }
+}
+
+.footer__logos {
+  display: flex;
+
+  &>* {
+    @include row-gap(2em);
   }
 }
 
@@ -25,6 +33,7 @@ footer {
 .footer-links {
   &__link {
     @include row-gap(2rem);
+
     @include font(1.25em, 600) {
       color: color(Blue-1);
     }

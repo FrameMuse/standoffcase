@@ -5,19 +5,27 @@
 
 @import "../shared";
 
-.home-menu {
+.home-filters {
   @include indent;
+  // padding-top: 2.5em;
+  background: color(HalfDark);
+  border-top: 1px solid color(hr);
+}
+
+.home-menu {
+  margin-top: 2.5em;
 }
 
 .home-menu__inner {
   display: flex;
+  flex-wrap: wrap;
   padding: 1.5em 0;
   border-top: 1px solid color(hr);
 }
 
 .home-menu__item {
   padding: 1em;
-  margin-left: 1em;
+  @include row-gap(1em);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 0.5em;
@@ -28,11 +36,9 @@
     background: rgba(52, 106, 168, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
   }
-  &:first-child {
-    margin-left: unset;
-  }
 
-  @at-root &--active, &--active:hover {
+  @at-root &--active,
+  &--active:hover {
     background: color(Blue-4);
     border-color: color(Blue-2);
   }

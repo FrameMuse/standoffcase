@@ -3,59 +3,82 @@
 ** Full License is in the root directory
 */
 
-import { Article } from "../../app/components/formatting/article";
-import { ViewProps } from "../../resources/interfaces/router";
-import CasePage from "./CasePage";
-import Inventory from "./inventory";
-import { getCasePage } from "../../app/api/actions";
-import useTranslation from "../../resources/hooks/useTranslation";
 // SCSS
 import "../../assets/scss/views/case.scss"
-import QueryWithCover from "../../app/components/other/QueryWithCover";
-import { useState } from "react";
-import CaseContext from "./CaseContext";
-import { classWithModifiers } from "../../resources/utils";
+// STAFF
+import { Article } from "../../app/components/formatting/article"
+import { ViewProps } from "../../resources/interfaces/router"
+import CasePage from "./CasePage"
+import Inventory from "./inventory"
+import { getCasePage } from "../../app/api/actions"
+import useTranslation from "../../resources/hooks/useTranslation"
+import QueryWithCover from "../../app/components/other/QueryWithCover"
+import { createElement, useState } from "react"
+import CaseContext from "./CaseContext"
+import { classWithModifiers } from "../../resources/utils"
+import FrequentQuestions from "views/support/FrequentQuestions"
+import { useSelector } from "react-redux"
+import { TemperateCashback } from "./CaseState"
+import BonusLevel from "app/components/other/BonusLevel"
+import { view } from "app/Router"
 
-export default (props: ViewProps<{ caseId: number }>) => {
-  const { caseId } = props.match.params
+export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
+  const { caseId, isBonus } = props.match.params
+  const bonusId = useSelector(state => state.user.bonusCase?.case_id)
+  const modes = useSelector(state => state.modes)
 
-  const translation = useTranslation()
-  const casePageTranslation = (translation.cases as any)[caseId] || {}
+  const casePageTrans = useTranslation(trans => trans.views.case)
+  const caseTranslation = useTranslation(trans => trans.cases[caseId])
 
   const [pageArticle, setPageArticle] = useState(true)
+
+  if (Number(caseId) === bonusId && !isBonus) {
+    return createElement(view("errors/404"))
+  }
+
   return (
     <QueryWithCover action={getCasePage(caseId)}>
       {({ payload }) => (
-        <CaseContext.Provider value={{ setPageArticle }}>
-          {pageArticle && (
-            <Article title={casePageTranslation.title} type="center">
-              {casePageTranslation.desc}
-            </Article>
-          )}
-          {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && (
-            <div className="case-benefits">
-              <div className="case-benefits__container">
-                {Boolean(payload.case.is_cashback) && (
-                  <CaseBenefit symbol="B" color="green" desc={"+" + payload.case.cashback.toPrice() + " Б за открытие этого кейса"} />
-                )}
-                {Boolean(payload.case.is_bonus) && (
-                  <CaseBenefit symbol="%" color="orange" desc={"+" + (payload.case.price * 0.1).toFixed(2) + " за открытие этого кейса"} />
-                )}
-              </div>
+        <>
+          <CaseContext.Provider value={{ setPageArticle }}>
+            <div className="case">
+              {pageArticle && (
+                <Article title={caseTranslation.title} type="center" className="case-page-article">
+                  {caseTranslation.desc}
+                </Article>
+              )}
+              {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
+                <div className="case-benefits">
+                  <div className="case-benefits__container">
+                    {Boolean(payload.case.is_cashback) && (
+                      <CaseBenefit symbol="%" color="green">
+                        + <TemperateCashback extraValue={payload.case.cashback} /> {casePageTrans.benefitText}
+                      </CaseBenefit>
+                    )}
+                    {Boolean(payload.case.is_bonus) && (
+                      <CaseBenefit symbol="B" color="orange">
+                        +{(payload.case.price * 0.1).toFixed(2)} B {casePageTrans.benefitText}
+                      </CaseBenefit>
+                    )}
+                  </div>
+                </div>
+              )}
+              <CasePage {...payload} />
+              <BonusLevel />
             </div>
-          )}
-          <CasePage {...payload} />
+          </CaseContext.Provider>
           <Inventory items={payload.items} />
-        </CaseContext.Provider>
+          <FrequentQuestions defaultQuestion="cases" />
+        </>
       )}
     </QueryWithCover>
-  );
+  )
 }
 
 interface CaseBenefitProps {
-  symbol: string;
-  color?: "orange" | "green";
-  desc: string;
+  symbol: string
+  color?: "orange" | "green"
+  children: any
 }
 
 function CaseBenefit(props: CaseBenefitProps) {
@@ -64,7 +87,7 @@ function CaseBenefit(props: CaseBenefitProps) {
       <div className={classWithModifiers("case-benefits__circle", [props.color])}>
         <span className="case-benefits__symbol">{props.symbol}</span>
       </div>
-      <span className="case-benefits__desc">{props.desc}</span>
+      <span className="case-benefits__desc">{props.children}</span>
     </div>
   )
 }

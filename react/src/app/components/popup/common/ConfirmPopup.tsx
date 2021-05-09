@@ -10,7 +10,7 @@ import usePopupContext from "../../../../resources/hooks/usePopupContext";
 export default function ConfirmPopup({ onSubmit }: { onSubmit: Function }) {
   const { Resolve } = usePopupContext()
   return (
-    <PopupDefaultLayout width="65em" rowGap="3.5em">
+    <PopupDefaultLayout width="50em" rowGap="3.5em">
       <PopupArticle title="Подтверждение действия!">
         <em>Прежде чем Вы сможете продолжить подтвердите действие:</em>
       </PopupArticle>

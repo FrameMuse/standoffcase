@@ -3,8 +3,9 @@
 ** Full License is in the root directory
 */
 
-import { Action } from "react-fetching-library";
+import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
+import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
 import { Person, User } from "../../resources/interfaces/user";
@@ -16,9 +17,8 @@ import { TicketProps } from "../../views/support/Tickets";
 import { UserStatsStats } from "../components/other/UserStats";
 import { BattleBoxProps } from "../components/Standoff/BattleBox";
 import { UpgradeProps } from "../components/Standoff/UpgradeBox";
-import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, GetTicketsListRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
-
-
+import { Action } from "./client";
+import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
 
 export const fetchDailyTop: Action<{ users: TopUserRequest[] }> = {
   endpoint: "/top/day",
@@ -62,6 +62,7 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   method: "GET",
   endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
 }) as Action<{
+  bonus: number
   count: number
   items: PaginationType<WeaponItemProps[]>
 }>
@@ -100,6 +101,11 @@ export const fetchBattleCreate = (case_id: number) => ({
   }
 }) as Action<{ battle_id: number }>
 
+export const fetchGetDemo: Action = {
+  method: "POST",
+  endpoint: "/user/get/demo",
+}
+
 export const fetchBattleCancel = (id: number) => ({
   method: "POST",
   endpoint: "/battle/cancel",
@@ -123,19 +129,26 @@ export const fetchBattleJoin = (case_id: number) => ({
 
 // Wheel
 
-export const fetchWheelItems: Action<number[]> = {
+export const fetchWheelItems: Action<WheelRequest> = {
   method: "GET",
   endpoint: "/wheel/items",
 }
 
-export const fetchWheelSpin = (id: number, promocode?: string | number) => ({
+export const fetchWheelSpin = (id: number) => ({
   method: "POST",
   endpoint: "/wheel/spin",
   body: {
-    id,
-    promocode
+    id
   }
 }) as Action<{ id: number }>
+
+export const fetchWheelPromocode = (promocode: string | number) => ({
+  method: "POST",
+  endpoint: "/wheel/promocode",
+  body: {
+    promocode
+  }
+}) as Action
 
 // Withdraw
 
@@ -231,9 +244,15 @@ export const fetchReferalCodeActive = (code: string) => ({
 
 
 
+export const fetchBonusActivation = (item_id: number) => ({
+  method: "GET",
+  endpoint: `/bonus/${item_id}/active`
+}) as Action<{ percent: number }>
 
-
-
+export const fetchPaymentPromocode = (promocode: string | number) => ({
+  method: "GET",
+  endpoint: "/payment/promocode?code=" + promocode
+}) as Action<{ percent: number }>
 
 // Profile
 
@@ -248,7 +267,7 @@ export const fetchUserProfile = (userId: number) => ({
 export const fetchUserBonuses = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/bonuses",
-}) as Action<PaginationType<Array<{ item_id: number; status: number }>>>
+}) as Action<Array<{ item_id: number; status: number }>>
 
 export const fetchPaymentBonuses: Action<{
   id: number
@@ -270,10 +289,7 @@ export const getUserContracts = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/contracts",
 } as Action<PaginationType<Array<{
-  item_list: Array<{
-    contract_id: number
-    item_id: number
-  }>
+  item_list: ContractBoxProps["weaponList"]
   win_item: WeaponItemProps
   price: number
 }>>>)
@@ -340,18 +356,28 @@ export const getCasePage = (caseId: number) => ({
 
 
 
-export const openCase = (caseId: number, multiplier: number) => ({
+export const openCase = (caseId: number, multiplier: number, fast?: boolean, demo?: boolean, bonus?: boolean) => ({
   method: "POST",
-  endpoint: "/case/open/" + caseId + "/" + multiplier,
-} as Action<OpenCaseRequest & { error?: number }>)
-
+  endpoint: "/case/open/" + (demo ? "demo/" : "") + (bonus ? ("bonus/" + caseId) : (caseId + "/" + multiplier)),
+  body: {
+    fast
+  }
+} as Action<OpenCaseRequest>)
 
 
 export const postCreateContract = (ids: number[]) => ({
   method: "POST",
   endpoint: "/contract/create",
-  body: { ids },
+  body: {
+    ids
+  },
 } as Action<CreateContractRequest>)
+
+export const fetchMaxContractDrop = (ids: number[]) => ({
+  method: "POST",
+  endpoint: "/contract/maxItem ",
+  body: { ids },
+} as Action<WeaponItemProps>)
 
 
 

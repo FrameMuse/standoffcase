@@ -36,7 +36,7 @@
   justify-content: center;
 
   .button__text {
-    @include font(1.25em, 800) {
+    @include font(800) {
       color: color(Blue-4);
     }
   }
@@ -52,6 +52,7 @@
 
 .detail-bonus__container {
   display: grid;
+  height: 100%;
 }
 
 .detail-bonus__header {
@@ -114,7 +115,8 @@
 }
 
 .detail-bonus__image {
-  height: 10em;
+  max-width: 75%;
+  max-height: 10em;
   justify-self: center;
 }
 
@@ -125,9 +127,7 @@
 }
 
 .detail-bonus__text {
-  @include font(1.25em, 600) {
-    text-align: center;
-  }
+  @include font(1.25em, 400, 1.25);
 }
 
 /// Question mark

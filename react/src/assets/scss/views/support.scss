@@ -31,7 +31,7 @@
 .support-sections__sidebar {
   padding: 2.5em 0;
   padding-right: 3.5em;
-  
+
   width: 100%;
   max-width: 60em;
   border-right: 1px solid color(hr);
@@ -74,12 +74,14 @@
   border-radius: 0.5em;
   cursor: pointer;
 
-  &:hover, &--deployed {
+  &:hover,
+  &--deployed {
     border-color: color(Blue-2);
     transition: border-color 100ms;
   }
 
-  &:active, &--deployed {
+  &:active,
+  &--deployed {
     background: #364352;
     transition: background-color 100ms;
   }
@@ -133,4 +135,14 @@
   padding: 2.5em;
   background: color(Dark);
   border-radius: 0 0 0.5em 0.5em;
+}
+
+/// FQ
+
+.frequent-questions {
+  padding-top: 2.5em;
+}
+
+.frequent-questions__container {
+  @include indent;
 }

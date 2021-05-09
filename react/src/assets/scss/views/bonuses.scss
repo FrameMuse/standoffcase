@@ -8,43 +8,65 @@
 .bonuses {
   @include indent(3.5em);
   display: flex;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .bonuses__bonus {
-  @include display(grid, content, space-between);
-  justify-items: baseline;
+  display: grid;
+  align-content: baseline;
+  justify-items: center;
 
-  width: 35em;
-  height: 30em;
-
-  padding: 2em;
-  margin-left: 2em;
-  background: #111519 url("../../images/bonuses/bonus-1.png") no-repeat center/contain;
-  background-position: 12.5em 7em;
+  width: 25em;
+  min-height: 40em;
+  padding: 3.5em 2em;
+  @include row-gap(2em);
+  background: color(Dark) no-repeat center bottom/contain;
   border-radius: 0.75em;
-  overflow: hidden;
+  cursor: pointer;
 
-  &:first-child {
-    margin-left: unset;
+  &:nth-child(1) {
+    background-image: url("../../images/bg/bonus-1.png");
+  }
+
+  &:nth-child(2) {
+    background-image: url("../../images/bg/bonus-2.png");
+    background-size: 75%;
+  }
+
+  &:nth-child(3) {
+    background-image: url("../../images/bg/bonus-3.png");
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -11em;
+
+    width: 5em;
+    height: 7.5em;
+
+    color: transparent;
+
+    background: currentColor;
+    border-radius: 100%;
+    box-shadow: 0 0 3.5em 3.5em;
+    opacity: 0.5;
+    transition: 200ms color;
+  }
+
+  &:hover::before {
+    color: color(Blue-1);
   }
 }
 
-.bonuses__info {
-  margin-bottom: auto;
+.bonus-article {
+  @include Article(1.5em) {
+    text-align: center;
+  }
 }
 
-.bonuses__title {
-  @include font(1.5em, 700);
-}
-
-.bonuses__desc {
-  @include font(1.25em, 600, 1.25);
-  color: color(Blue-2);
-  margin-top: 1.5em;
-  margin-bottom: auto;
-}
-
-//// Faq
+/// Faq
 
 .faq-container {
   margin-bottom: 10em;

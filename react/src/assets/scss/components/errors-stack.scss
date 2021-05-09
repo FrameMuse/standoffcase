@@ -29,6 +29,14 @@
   overflow: hidden;
   cursor: pointer;
 
+  &--success {
+    background: color(Green-2);
+
+    .errors-stack__text {
+      color: color(White);
+    }
+  }
+
   &--error {
     background: color(Red-2);
 
@@ -41,6 +49,7 @@
 .errors-stack__text {
   display: block;
   padding: 1.25rem 1.5rem;
+
   @include font(1.25em, 700) {
     color: color(Blue-1);
   }

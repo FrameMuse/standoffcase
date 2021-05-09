@@ -10,16 +10,22 @@ import "../../../assets/scss/components/article.scss"
 export interface ArticleProps {
   title: any
   type?: "left" | "center" | "dependent"
-  prefix?: string
+  heading?: "h2" | "h3"
+  className?: string
   children?: any
 }
 
 export function Article(props: ArticleProps) {
-  const rootClassName = props.prefix || "page-article"
+  const Heading = props.heading as keyof JSX.IntrinsicElements;
   return (
-    <div className={classWithModifiers(rootClassName, [props.type || "left"])}>
-      <h2 className={rootClassName + "__title"}>{props.title}</h2>
-      {props.children && <p className={rootClassName + "__text"}>{props.children}</p>}
+    <div className={classWithModifiers(props.className || "", [props.type || "left"])}>
+      <Heading className={props.className + "__title"}>{props.title}</Heading>
+      {props.children && <p className={props.className + "__text"}>{props.children}</p>}
     </div>
   )
 }
+
+Article.defaultProps = {
+  heading: "h2",
+  className: "page-article"
+} as ArticleProps

@@ -16,7 +16,7 @@ export default (state = initState, { type, payload }: Action) => {
     case "NOTIFY_STACK/ADD":
       errorsCount += 1
       return [...state, { ...payload, id: errorsCount }]
-    
+
     case "NOTIFY_STACK/REMOVE":
       return state.filter(error => error.id !== payload.id)
 
@@ -24,3 +24,11 @@ export default (state = initState, { type, payload }: Action) => {
       return state
   }
 }
+
+export const addNotify = (message: ErrorsStackErrorProps["message"], type: ErrorsStackErrorProps["type"]) => ({
+  type: "NOTIFY_STACK/ADD",
+  payload: {
+    type,
+    message
+  }
+})

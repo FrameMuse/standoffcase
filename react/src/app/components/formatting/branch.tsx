@@ -9,6 +9,7 @@ import { NavLink } from 'react-router-dom'
 // SCSS
 import "../../../assets/scss/components/branch.scss"
 import { classAssign, classWithModifiers } from '../../../resources/utils'
+import { Article } from './article'
 
 interface BranchElement {
   children?: any
@@ -40,14 +41,11 @@ export default function Branch({ className, children }: Branch) {
   )
 }
 
-export function BranchHeader({ title, desc, children, type, reverse }: BranchHeader) {
+export function BranchHeader({ title, desc, children }: BranchHeader) {
   return (
-    <div className="branch-header">
-      <div className={classWithModifiers("branch-header__column", [type, reverse ? "reverse" : null])}>
-        <div className="branch-header__title">{title}</div>
-        <div className="branch-header__desc">{desc}</div>
-      </div>
-      <div className="branch-header__content">{children}</div>
+    <div className="branch__header">
+      <Article className="branch-article" title={title}>{desc}</Article>
+      {children}
     </div>
   )
 }

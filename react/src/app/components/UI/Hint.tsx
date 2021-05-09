@@ -8,7 +8,6 @@ import { useLayoutEffect, useState } from "react"
 // STAFF
 import "../../../assets/scss/components/hint.scss"
 import { classWithModifiers } from "../../../resources/utils"
-import { debounce } from "../../../resources/utils/snippets"
 
 interface HintProps {
   x?: string
@@ -45,30 +44,19 @@ export default function Hint({ x, y, right, bottom, children }: HintProps) {
     function getNewPostion() {
       if (hintRef) {
         const rects = hintRef.getBoundingClientRect()
-        const offset = rects.right - (position.left || 0) + 12 // 12 for scrollbar
+        const offset = rects.right - (position.left || 0) + 36 // 36 for scrollbar
 
         if (offset > window.innerWidth) {
           setPosition({
             left: window.innerWidth - offset
           })
-          console.log('====================================');
-          console.log("pos", window.innerWidth - offset, rects, hintRef);
-          console.log('====================================');
         } else {
           setPosition({})
-          console.log("nopos", window.innerWidth - offset, rects, hintRef);
         }
       }
     }
 
     getNewPostion()
-
-    // const event = () => setTimeout(() => getNewPostion(), 0)
-
-    // window.addEventListener("resize", event)
-    // return () => {
-    //   window.removeEventListener("resize", event)
-    // }
   }, [hintRef, state])
   return (
     <div className={classWithModifiers("hint", [right && "right"])} style={style} ref={setHintRef}>

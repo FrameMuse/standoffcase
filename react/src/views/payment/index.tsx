@@ -4,19 +4,22 @@
 */
 
 // STAFF
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
+import FrequentQuestions from "views/support/FrequentQuestions"
 import { Article } from "../../app/components/formatting/article"
 import useTranslation from "../../resources/hooks/useTranslation"
 import Payment from "./Payment"
 
 export default () => {
-  useTranslation()
+
+  const payment = useTranslation(trans => trans.views.payment)
   return (
     <>
-      <Article title="Пополнение баланса">
-        Отдаёте <em>3 или более</em> предметов - получаете рандомный <br />
-        предмет исходя из стоимости вашего контракта
+      <Article title={payment.title}>
+        {payment.desc}
       </Article>
       <Payment />
+      <FrequentQuestions defaultQuestion="topUp" />
     </>
   )
 }

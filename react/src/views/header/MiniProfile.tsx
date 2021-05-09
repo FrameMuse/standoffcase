@@ -27,7 +27,7 @@ function MiniProfile(user: User) {
         </div>
         <Link className="ghost" to="/profile" />
       </div>
-      <div className="mini-profile__icon" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>
+      <div className="mini-profile__icon" onClick={() => window.location = process.env.REACT_APP_SITE_AUTH_URL + "/logout" as any}>
         <ExitSVG />
       </div>
     </div>

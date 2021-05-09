@@ -9,18 +9,18 @@ interface StaticContext {
   statusCode?: number;
 }
 
-export type View = ((props: any) => JSX.Element) | React.LazyExoticComponent<React.ComponentType<any>>
+export type View<P = {}> = ((props: ViewProps<P>) => JSX.Element) | React.LazyExoticComponent<React.ComponentType<any>>
 export type ViewProps<Params = {}> = RouteComponentProps<Params, StaticContext, unknown>
 
-export type RouteFlag = "AuthedOnly" | "ExactPath" | "SendSession"
-export type Routes = Record<string, Route>
+export type RouteFlag = "DemoExclude" | "ExactPath"
+export type Routes = Record<string, RouterComponentProps>
 
 export interface RouterProps {
   lazy?: boolean
   loginByPassword?: string
 }
 
-export interface Route {
+export interface RouterComponentProps {
   path: string | string[],
   view: View,
   flags: RouteFlag[]

@@ -6,7 +6,7 @@
 @import "../shared";
 
 .filters {
-  @include indent(2.5em);
+  margin-top: 2.5em;
 }
 
 .filters__inner {
@@ -15,6 +15,7 @@
 
 .filters__filter {
   margin-left: 2em;
+
   &:first-child {
     margin-left: unset;
   }

@@ -6,24 +6,15 @@
 @mixin fullscreen($z-index: null) {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: $z-index;
 }
 
 @mixin font($size: null, $weight: null, $line-height: null) {
-  @if ($size==1em or $size==12px) {
-    font: {
-      weight: $weight;
-    }
-  }
-
-  @else {
-    font: {
-      size: $size;
-      weight: $weight;
-    }
+  font: {
+    size: $size;
+    weight: $weight;
   }
 
   line-height: $line-height;

@@ -6,6 +6,7 @@
 // IMAGES
 import Fist from "../../assets/images/icons/fist.png"
 import HistoryLane from "../../assets/images/icons/history-line.png"
+import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
 // STAFF
 import { useHistory } from "react-router-dom"
 import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList } from "../../app/api/actions"
@@ -17,52 +18,114 @@ import UserStats from "../../app/components/other/UserStats"
 import Button from "../../app/components/UI/Button"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { getCaseImage } from "../../resources/utils"
+import SelectorPoints from "app/components/UI/SelectorPoints"
+import { PriceRange } from "app/helpers/PriceRange"
+import { useState } from "react"
+import Input from "app/components/UI/Input"
+import FrequentQuestions from "views/support/FrequentQuestions"
+import Search from "app/components/UI/Search"
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default () => {
+
+
+  const [search, setSearch] = useState("")
+  const [priceRange, setPriceRange] = useState<PriceRange | null>(null)
+
+  const cases = useTranslation(trans => trans.cases)
+  const battles = useTranslation(trans => trans.views.battles)
+
+  /**
+   * 
+   * Filter predicate
+   * + Drop all cases which aren't in price range
+   */
+  function casePriceRange(caseProps: BattleCase): boolean {
+    if (!priceRange || caseProps.price <= 0) {
+      return true
+    }
+
+    if (caseProps.price < priceRange.from) {
+      return false
+    }
+
+    if (priceRange.to && (caseProps.price > priceRange.to)) {
+      return false
+    }
+
+    return true
+  }
+
+  function caseNameSearch(caseProps: BattleCase): boolean {
+    const caseTitle = cases?.[caseProps.id]?.["title"]?.toLowerCase() || [""]
+
+    for (const letter of search.toLowerCase()) {
+      if (!caseTitle.includes(letter)) {
+        return false
+      }
+    }
+
+    return true
+  }
   return (
-    <main>
-      <Article title="Сражения">
-        Соревнуйся с игроками в открытых дуэлях! <br />
-        Победитель забирает все!
+    <>
+      <Article title={battles.article?.title}>
+        {battles.article?.desc}
       </Article>
-      <QueryWithCover action={fetchBattlesList}>
+      <QueryWithCover requireAuth action={fetchBattlesList}>
         {({ payload }) => (
           <div className="battles">
+            <div className="battles__filters">
+              <Search onChange={event => setSearch(event.target.value)} />
+              <SelectorPoints
+                nulish
+                className="filters__filter"
+                onSelect={setPriceRange}
+                options={[
+                  new PriceRange(1, 19),
+                  new PriceRange(20, 49),
+                  new PriceRange(50, 99),
+                  new PriceRange(100)
+                ]}
+              />
+            </div>
+            <br />
             <div className="battle__header">
               <div className="battles__user-stats">
                 <UserStats {...payload.userStats} />
               </div>
               <div className="battles__stats">
 
-                <div className="battles-stat">
-                  <div className="battles-stat__circle">
-                    <img src={Fist} alt="fist" className="icon"/>
+                <div className="battles-box">
+                  <div className="battles-box__circle">
+                    <img src={Fist} alt="fist" className="icon" />
                   </div>
-                  <div className="battles-stat__entry">
-                    <div className="battles-stat__value">{payload.active}</div>
-                    <div className="battles-stat__key">Активных</div>
+                  <div className="battles-box__entry">
+                    <div className="battles-box__value">{payload.active}</div>
+                    <div className="battles-box__key">{battles.stats?.active}</div>
                   </div>
                 </div>
 
-                <div className="battles-stat">
-                  <div className="battles-stat__circle">
-                    <img src={HistoryLane} alt="fist" className="icon"/>
+                <div className="battles-box">
+                  <div className="battles-box__circle">
+                    <img src={HistoryLane} alt="fist" className="icon" />
                   </div>
-                  <div className="battles-stat__entry">
-                    <div className="battles-stat__value">{payload.total}</div>
-                    <div className="battles-stat__key">Сражений всего</div>
+                  <div className="battles-box__entry">
+                    <div className="battles-box__value">{payload.total}</div>
+                    <div className="battles-box__key">{battles.stats?.total}</div>
                   </div>
                 </div>
 
               </div>
             </div>
             <div className="battles__table">
-              <BattlesTable battleCases={payload.cases} />
+              <BattlesTable battleCases={payload.cases.filter(casePriceRange).filter(caseNameSearch)} />
             </div>
           </div>
         )}
       </QueryWithCover>
-    </main>
+      <FrequentQuestions defaultQuestion="battles" />
+    </>
   )
 }
 
@@ -109,28 +172,29 @@ export function useBattleConnection() {
 
 function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
   const { CreateBattle, JoinBattle } = useBattleConnection()
-  const translation = useTranslation()
-  const cases = translation.cases as any
+
+  const cases = useTranslation(trans => trans.cases)
+  const battles = useTranslation(trans => trans.views.battles)
 
   return (
-    <Table thead="Кейс, Активные комнаты, Стоимость, Действие">
+    <Table thead={battles.table?.menu || ["Not translated"]}>
       {battleCases.map(battleCase => (
         <tr key={"battle_" + battleCase.id}>
           <td>
             <div className="battles-case" style={{ marginRight: "5em" }}>
-              <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image"/>
-              <div className="battles-case__title">{cases[battleCase.id].title}</div>
+              <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image" />
+              <div className="battles-case__title">{cases[battleCase.id]?.title}</div>
             </div>
           </td>
           <td align="center">
             <span style={{ width: "15em" }}>{battleCase.battles_count}</span>
           </td>
-          <td align="center">{battleCase.price}</td>
+          <td align="center">{battleCase.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              <Button color="green" onClick={() => JoinBattle(battleCase.id)}>Войти</Button>
+              <Button color="green" onClick={() => JoinBattle(battleCase.id)}>{battles.table?.buttons?.join}</Button>
               <button className="button" onClick={() => CreateBattle(battleCase.id)}>
-                <span className="button__text">Создать</span>
+                <span className="button__text">{battles.table?.buttons?.create}</span>
                 <div className="add-icon" style={{ marginLeft: "1rem" }}>
                   <span className="add-icon__text">+</span>
                 </div>

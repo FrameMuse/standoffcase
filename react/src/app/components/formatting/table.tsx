@@ -6,19 +6,22 @@
 import { User } from "../../../resources/interfaces/user"
 // SCSS
 import "../../../assets/scss/components/table.scss"
+import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
 
 interface TableProps {
-  thead: string
+  thead: string | string[]
   children?: any
   theadExtra?: any
 }
 
-function Table({ thead, theadExtra, children }: TableProps) {
+function Table({ thead: rawThead, theadExtra, children }: TableProps) {
+  const thead = typeof rawThead === "string" ? rawThead.split(", ") : rawThead
   return (
     <table className="usual-table">
       <thead>
         <tr>
-          {thead.split(", ").map((th, key) => (
+          {thead.map((th, key) => (
             <th key={"usual_table_thead_td_id_" + key}>{th}</th>
           ))}
         </tr>
@@ -29,12 +32,14 @@ function Table({ thead, theadExtra, children }: TableProps) {
   )
 }
 
-export function TableUser(user: Pick<User, "photo" | "firstname" | "lastname">) {
+export function TableUser(user: Pick<User, "id" | "photo" | "firstname" | "lastname">) {
+  const currentUser = useSelector(state => state.user)
   return (
     <td>
       <div className="usual-table__user">
         <img src={user.photo} alt="avatar" className="usual-table__avatar" />
         <span>{user.firstname} {user.lastname}</span>
+        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
       </div>
     </td>
   )

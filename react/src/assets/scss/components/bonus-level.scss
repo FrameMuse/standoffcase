@@ -11,7 +11,7 @@
   display: grid;
   @include indent($indent, $indent, $indent);
 
-  border-top: 1px solid color(hr);
+  // border-top: 1px solid color(hr);
 }
 
 .bonus-level-article {
@@ -53,7 +53,7 @@
   display: flex;
   flex: 1;
 
-  & > .bonus-level-bar {
+  &>.bonus-level-bar {
     flex-grow: 1;
     justify-items: unset;
     border-radius: 10em;
@@ -73,16 +73,17 @@
     &:not(:last-child) {
       flex-shrink: 0;
     }
+
     justify-items: right;
   }
-  
+
   &:first-child &__line {
     border-radius: 10em 0 0 10em;
   }
 }
 
 .bonus-level__level {
-  --mini-level-size: 125%;
+  --level-image-size: 150%;
 }
 
 .bonus-level-bar__line {

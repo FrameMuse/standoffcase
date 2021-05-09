@@ -8,10 +8,12 @@ import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
 import { memo, PureComponent } from 'react'
-import { WeaponDropProps } from '../../../resources/interfaces/weapon'
-import { classWithModifiers, getWeaponImage } from '../../../resources/utils'
+import { WeaponDropProps, WeaponItemProps, WeaponRarity } from '../../../resources/interfaces/weapon'
+import { classWithModifiers } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
 import TextOverflow from '../formatting/TextOverflow'
+import WeaponImage from './WeaponImage'
+import { Translate } from 'app/controllers/Translation'
 
 // const SVGTriangle = memo(TriangleSVG)
 
@@ -23,47 +25,10 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
 
 export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
+  strings = Translate(trans => trans.general.case)
 
-  get status() {
-    switch (this.props.status) {
-      // case 1:
-      //   return "Продан"
-      case 2:
-        return "Продано"
-      // case 3:
-      //   return "Продан"
-      // case 4:
-      //   return "Продан"
-      // case 5:
-      //   return "Продан"
-      case 6:
-        return "Выведен"
-
-      default:
-        return null
-    }
-  }
-
-  /**
-   * @returns a number which determines rarity
-   */
   get trianglesCount() {
-    switch (this.props.item.class_name.toLowerCase()) {
-      case "common":
-      case "uncommon":
-        return 1
-
-      case "rare":
-      case "epic":
-        return 2
-
-      case "legendary":
-      case "arcane":
-        return 3
-
-      default:
-        return 0
-    }
+    return trianglesCount(this.props.item.class_name)
   }
 
   renderTop() {
@@ -77,7 +42,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
             </div>
           </div>
         </div>
-        {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>}
+        {/* {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>} */}
       </div>
     )
   }
@@ -92,12 +57,9 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
       <div className={classWithModifiers("weapon", this.modifiers)}>
         <div className="weapon__layout">
           {this.renderTop()}
-          <div className="weapon-image">
-            <div className="weapon-image__triangle">
-              <TriangleSVG />
-            </div>
-            <img src={getWeaponImage(item.id)} alt="weapon image" className="weapon-image__image" />
-          </div>
+          <WeaponImage {...this.props.item}>
+            <a className="ghost" rel="noreferrer noopener" target="_blank" href="https://standoffmarket.ru/" />
+          </WeaponImage>
           {this.renderBottom()}
         </div>
       </div>
@@ -110,7 +72,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
     return (
       <div className="weapon__bottom">
         <div className="weapon__label">
-          <span className="weapon__name">{item.name}</span>
+          <TextOverflow className="weapon__name">{(Boolean(item.StatTrack) ? "StatTrack - " : "") + item.name}</TextOverflow>
           <TextOverflow className="weapon-subname">{item.subname}</TextOverflow>
         </div>
         <div className="weapon__rarity">
@@ -157,12 +119,34 @@ class Weapon extends WeaponComponent<WeaponComponentProps> {
             )}
           </div>
         </div>
-        {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>}
+        {/* {this.status && <span className={classWithModifiers("weapon__status", this.modifiers)}>{this.status}</span>} */}
       </div>
     )
   }
 }
 
 export type WeaponProps = Weapon["props"]
+
+/**
+* @returns a number which determines triangles rarity
+*/
+export function trianglesCount(weaponRarity: WeaponItemProps["class_name"]) {
+  switch (weaponRarity.toLowerCase()) {
+    case "common":
+    case "uncommon":
+      return 1
+
+    case "rare":
+    case "epic":
+      return 2
+
+    case "legendary":
+    case "arcane":
+      return 3
+
+    default:
+      return 0
+  }
+}
 
 export default memo(Weapon)

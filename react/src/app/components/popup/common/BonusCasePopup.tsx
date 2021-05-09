@@ -8,7 +8,6 @@ import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import { getCaseImage } from "resources/utils";
 
 export default function BonusCasePopup(props: { time: string }) {
-  const { Resolve } = usePopupContext()
   return (
     <div style={{ display: "grid" }}>
       <img src={getCaseImage(1)} style={{ height: "20em", margin: "-10em auto 0", transform: "scale(1)" }} />
@@ -20,13 +19,7 @@ export default function BonusCasePopup(props: { time: string }) {
           которые поялвяются на сайтекаждые 2 часа. <br />
           </em>
         </PopupArticle>
-        <div className="timer" style={{ margin: "auto" }}>
-          <div className="timer__entry">01</div>
-          <div className="timer__spliiter">:</div>
-          <div className="timer__entry">03</div>
-          <div className="timer__spliiter">:</div>
-          <div className="timer__entry">54</div>
-        </div>
+        TO-DO: [TIMER]
       </PopupDefaultLayout>
     </div>
   )

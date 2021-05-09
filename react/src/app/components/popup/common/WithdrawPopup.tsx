@@ -9,15 +9,14 @@ import Snayper from "../../../../assets/images/snayper.png"
 import { useState } from "react";
 import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
-import useCacheQuery from "../../../../resources/hooks/useCacheQuery";
 import { fetchWithdrawItems } from "../../../api/actions";
 import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon";
-import Error from "../../other/Error";
-import Skeleton from "../../../skeletons/skeleton";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import SelectorList from "../../UI/SelectorList";
 import Standoff from "../../../controllers/Standoff";
+import QueryWithCover from "app/components/other/QueryWithCover";
+import { PopupDefaultLayout } from "../PopupProvider";
 
 export class Skin {
   item: WeaponItemProps
@@ -37,7 +36,6 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   const { Resolve } = usePopupContext()
   const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
   const [skin, setSkin] = useState<Skin>()
-  const { loading, error, payload: skins } = useCacheQuery(fetchWithdrawItems)
 
   function submit() {
     Standoff
@@ -48,14 +46,21 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
       })
   }
 
-  if (error) {
-    return <Error text="An error occured" />
+  if (props.weaponDrop.item.price < 25) {
+    return (
+      <PopupDefaultLayout title="Ошибка" desc={<em>Вывод доступен от 25 голды</em>}>
+        <br />
+        <br />
+        <Button color="green" onClick={Resolve}>Понял</Button>
+      </PopupDefaultLayout>
+    )
   }
+
   return (
     <div className="withdraw">
       <div className="withdraw__inner">
         <div className="withdraw__content">
-          <Article prefix="withdraw-article" title="Вывод предмета">
+          <Article className="withdraw-article" title="Вывод предмета">
             <em>Для вывода предмета в виде голды необходимо:</em>
           </Article>
           <div className="withdraw__section">
@@ -65,7 +70,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
               </p>
               <p title="Выбрать любой скин">
                 Из списка ниже и выставить его на продажу
-                на рынок по цене <span className="yellow-color">{((skin?.item?.price || 0) + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
+                на рынок по цене <span className="yellow-color">{(props.weaponDrop.item.price + randomPrice).toFixed(2)}</span> <span className="white-color">голды</span>. Если у вас
                 нет ни одного из представленных
                 предметов, рекомендуем приобрести
                 его на рынке Standoff 2.
@@ -75,12 +80,14 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
           <div className="withdraw__section">
             <div className="withdraw-selector">
               <div className="withdraw-selector__title">Выбрать любой скин</div>
-              <div className="withdraw-selector__selector">
-                {loading && <Skeleton width="25em" height="2em" />}
-                {!loading && skins && (
-                  <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
+              <QueryWithCover action={fetchWithdrawItems}>
+                {({ payload: skins }) => (
+                  <div className="withdraw-selector__selector">
+                    {/* <Skeleton width="25em" height="2em" /> */}
+                    <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
+                  </div>
                 )}
-              </div>
+              </QueryWithCover>
             </div>
           </div>
           <div className="withdraw__section">

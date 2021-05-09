@@ -3,19 +3,23 @@
 ** Full License is in the root directory
 */
 
-import { useEffect } from "react"
+import { useMemo } from "react"
 import { useSelector } from "react-redux"
 import { TranslationJSON } from "../../app/controllers/Translation"
 import Price from "../../app/helpers/Price"
 
-function useTranslation<Trans = TranslationJSON, Selected = Trans>(selector?: (trans: Trans) => Selected): Selected {
+function useTranslation<Selected extends object = TranslationJSON>(selector?: (trans: TranslationJSON) => Selected): Partial<Selected> {
   const translation = useSelector(state => state.translation)
-
-  useEffect(() => {
+  const modes = useSelector(state => state.modes)
+  // @ts-expect-error
+  return useMemo(() => {
     Price.currency = translation.currency
+    Price.currencyDemo = modes.demo
+    if (selector) {
+      return selector(translation) || {}
+    }
+    return translation
   }, [translation])
-
-  return selector ? selector(translation as any) : (translation as any)
 }
 
 export default useTranslation

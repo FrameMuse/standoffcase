@@ -34,7 +34,7 @@ export default abstract class SelectorComponent<T>
   setChoice(value: number) {
     const choice = (value === this.state.choice && this.props.nulish) ? null : value
 
-    this.setState({ choice })
+    this.setState({ choice, displayMenu: false })
 
     if (this.props.onSelect) {
       if (choice === null) {
@@ -60,12 +60,12 @@ export default abstract class SelectorComponent<T>
       return this.choice
     }
 
-    if (option.props) {
+    if (option?.props) {
       return option
     }
 
     return (
-      <div className="selector__text">{(option as any).toString()}</div>
+      <div className="selector__text">{option?.toString()}</div>
     )
   }
 }

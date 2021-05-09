@@ -28,35 +28,28 @@
 .selector__current {
   @include display(flex, items, center);
 
-  padding: 1.25em;
+  padding: 1em;
   background: color(Blue-3);
-  border-radius: 0.75em;
-  cursor: pointer;
+  border-radius: 0.5em;
+
+  @include font(1.25rem, 600) {
+    cursor: pointer;
+  }
 }
 
 .selector__option {
-  padding: 1.25em;
-  margin-left: 2px;
+  padding: 1em;
   background: color(Blue-3);
-  cursor: pointer;
-  transition: 200ms background-color;
+  transition: 200ms color, 200ms background-color;
 
-  &:first-child {
-    margin-left: unset;
+  @include font(1.25rem, 600) {
+    cursor: pointer;
   }
 
-  @at-root &--active {
+  &--active {
+    color: color(Blue-4);
     background: color(Broom);
-
-    .selector__text {
-      color: color(Blue-4);
-      transition: 200ms color;
-    }
   }
-}
-
-.selector__text {
-  @include font(1.25em, 600);
 }
 
 .selector__icon {
@@ -75,11 +68,14 @@
   display: inline-block;
 
   vertical-align: middle;
+  margin-left: 0.25em;
   margin-right: 1em;
 
-  width: 6px;
-  height: 6px;
-  background: $color;
+  width: 0.5em;
+  height: 0.5em;
+  background: currentColor;
   border-radius: 100%;
-  box-shadow: 0 0 6px 2px $color;
+  box-shadow: 0 0 0.5em 0.1em currentColor;
+
+  @include Rarity;
 }

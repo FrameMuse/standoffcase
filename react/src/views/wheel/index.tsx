@@ -8,7 +8,7 @@ import "../../assets/scss/views/wheel.scss"
 // IMAGES
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
-import { fetchWheelItems } from "../../app/api/actions";
+import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
 import QueryWithCover from "../../app/components/other/QueryWithCover";
 import WheelInventory from "./WheelInventory";
 import WheelPage, { WheelPageStatus } from "./WheelPage";
@@ -21,14 +21,24 @@ import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
+import useRestrictedArea from "resources/hooks/useRestrictedArea";
+import BrowserHistory from "resources/stores/BrowserHistory";
+import { ClientAPI } from "app/api/client";
+import useAddNotify from "resources/hooks/useAddNotify";
+
+export interface WheelRequest {
+  list: number[]
+  wheel: number[]
+}
 
 export default () => {
   useTranslation()
+
   const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">
       <Header />
-      <QueryWithCover action={fetchWheelItems}>
+      <QueryWithCover requireAuth action={fetchWheelItems}>
         {payload => (
           <WheelContext.Provider value={{ ...payload, state: { status, setStatus } }}>
             <WheelPage />
@@ -45,30 +55,46 @@ function Header() {
   const user = useSelector(state => state.user)
   return (
     <div className="wheel-page__header">
-      <Article prefix="wheel-page-article" title="Колесо фортуны">
+      <Article className="wheel-page-article" title="Барабан бонусов">
         <em>
-          Крути колесо фортуны бесплатно 1 раз в 5 дней или вводи
-            <br />
-            секретный код для открытия
-          </em>
+          Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
+          <br />
+          секретный код для открытия, каждое новое открытие
+генерирует 6 случайных бонусов!
+        </em>
       </Article>
       <div className="wheel-open-counter">
         <span className="wheel-open-counter__icon icon" />
         <div className="wheel-open-counter__inner">
-          <span className="wheel-open-counter__value">{user.wheelCount}</span>
+          <span className="wheel-open-counter__value">{user.wheelCount || 0}</span>
           <span className="wheel-open-counter__text">Доступно вращений</span>
         </div>
       </div>
       <div>
-        <div className="wheel-promocode">
-          <Input placeholder="Введите промокод" />
-          <Button color="blue" style={{ justifyContent: "center" }}>Активировать</Button>
-          <p className="wheel-promocode__text">
-            Используй промокод и получи больше
-            открытий
-          </p>
-        </div>
+        <WheelPromocode />
       </div>
+    </div>
+  )
+}
+
+function WheelPromocode() {
+  const [code, setCode] = useState<string | null>(null)
+  const addNotify = useAddNotify()
+  function getMore() {
+    if (!code) return
+
+    ClientAPI
+      .query(fetchWheelPromocode(code))
+      .then(() => addNotify("promocodeAcivate", "success"))
+  }
+  return (
+    <div className="wheel-promocode">
+      <Input placeholder="Введите промокод" onChange={event => setCode(event.currentTarget.value)} />
+      <Button color="blue" onClick={getMore}>Активировать</Button>
+      <p className="wheel-promocode__text">
+        Используй промокод и получи больше
+        открытий
+      </p>
     </div>
   )
 }
@@ -97,7 +123,7 @@ function ExtraSection() {
       <div className="wheel-last-bonus">
         <div className="wheel-last-bonus__title">Последний бонус</div>
         <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} count={3} onClick={() => { }} />
+          <DetailBonusBox id={10} onClick={() => BrowserHistory.push("/profile/bonuses")} />
         </div>
       </div>
     </div>

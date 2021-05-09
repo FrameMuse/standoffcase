@@ -5,26 +5,30 @@
 
 import React from "react"
 import { memo } from "react"
-import { Route as DOMRoute, Switch } from "react-router-dom"
-import { RouteFlag, RouterProps, Routes, View } from "../resources/interfaces/router"
+import { Route as DOMRoute, RouteComponentProps, Switch } from "react-router-dom"
+import useRestrictedArea from "resources/hooks/useRestrictedArea"
+import { RouteFlag, RouterComponentProps, RouterProps, Routes, View } from "../resources/interfaces/router"
+
+function RouterComponent(combinedProps: RouterComponentProps & RouteComponentProps) {
+  useRestrictedArea(combinedProps.flags.includes("DemoExclude"))
+  return (
+    <combinedProps.view {...combinedProps} />
+  )
+}
 
 function Router(props: RouterProps) {
-  const routesKeys = Object.keys(Route.routes)
-  // Resolve props promises
   ResolveRouterProps(props)
-  // Render routes
+  const routesKeys = Object.getOwnPropertyNames(Route.routes)
   return (
     <Switch>
-      {routesKeys.map(routeKey => {
+      {routesKeys.map((routeKey, index) => {
         const route = Route.routes[routeKey]
-        const flagsToProps = ResolveRouteFlags(route.flags)
-        // Render route view
         return (
           <DOMRoute
-            key={"route_" + routeKey}
+            key={"route_" + index}
             path={route.path}
             exact={route.flags.includes("ExactPath")}
-            render={props => <route.view {...props} {...flagsToProps} />}
+            render={props => <RouterComponent {...route} {...props} />}
           />
         )
       })}
@@ -56,11 +60,7 @@ function ResolveRouterProps(props: RouterProps): boolean {
   return true
 }
 
-function ResolveRouteFlags(flags: RouteFlag[]) {
-  
-}
-
-export function view(page: string): View {
+export function view<P = {}>(page: string): View<P> {
   try {
     if (Route.lazy) {
       return React.lazy(() => import("../views/" + page))
@@ -95,4 +95,4 @@ export class Route {
 require("../routes/admin")
 require("../routes/origin")
 
-export default memo(Router)
+export default Router

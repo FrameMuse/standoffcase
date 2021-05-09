@@ -6,13 +6,20 @@
 // SCSS
 import "../../assets/scss/components/case-state.scss"
 // STAFF
-import { Fragment, memo } from "react"
+import { Fragment, memo, useEffect, useState } from "react"
 import { classAssign, classWithModifiers } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
 import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
 import useTranslation from "../../resources/hooks/useTranslation"
+import { useSelector } from "react-redux"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
+  const user = useSelector(state => state.user)
+
+  if (!user.authed) {
+    return null
+  }
+
   return (
     <div className="case-state">
       <span className={classAssign([classWithModifiers("case-state__icon", [icon]), "icon"])} />
@@ -54,36 +61,36 @@ export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>
 }
 
 export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
-  const { caseStates } = useTranslation()
+  const caseStates = useTranslation(trans => trans.caseStates)
 
   function ConditionFragment() {
     switch (type) {
       case 1: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
-            <p className="case-state__text">{caseCondition.text}</p>
-            <Button>{caseCondition.button}</Button>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Button>{caseCondition?.button}</Button>
           </Fragment>
         )
       }
 
       case 2: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
-            <p className="case-state__text">{caseCondition.text}</p>
-            <Button>{caseCondition.button}</Button>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Button>{caseCondition?.button}</Button>
           </Fragment>
         )
       }
 
       case 3: {
-        const caseCondition = caseStates.conditions[type]
+        const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
             <CaseProgressBar values={[value, threshold]} />
-            <p className="case-state__text">{caseCondition.text}</p>
+            <p className="case-state__text">{caseCondition?.text}</p>
           </Fragment>
         )
       }
@@ -98,6 +105,25 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       <ConditionFragment />
     </CaseStateTemplate>
   )
+}
+
+export function TemperateCashback({ extraValue = 0 }: { extraValue?: number }) {
+  const cashback = useSelector(state => state.user.cashback)
+  const [value, setValue] = useState(extraValue + (cashback?.value || 0))
+
+  useEffect(() => {
+    if (!cashback) return
+
+    const timeout = setTimeout(() => {
+      setValue(0)
+    }, (new Date(cashback.end).getTime() - Date.now()))
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [cashback?.end])
+
+  return <>{value.toPrice()}</>
 }
 
 export default CaseStateTemplate

@@ -10,7 +10,7 @@ import { TicketProps } from './Tickets';
 
 const TicketStatus = ["open", "closed", "deleted"]
 
-export default function TicketTemplate({ id, status, title, messages, created_at }: TicketProps) {
+export default function TicketTemplate({ id, status, title, created_at }: TicketProps) {
   const [deployed, setDeployed] = useState<boolean>(false);
   const [height, setHeight] = useState<number | undefined>();
 

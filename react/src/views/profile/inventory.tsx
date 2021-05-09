@@ -8,7 +8,7 @@ import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import If from "../../app/components/UI/If";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
 import { ProfileContext } from ".";
@@ -24,10 +24,29 @@ import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
 import Loader from "../../app/components/other/Loader";
 import ProfileDrop from "./drop";
+import useAddNotify from "resources/hooks/useAddNotify";
+import Popup from "app/controllers/Popup";
+import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
+import Empty from "app/components/other/Empty";
+
+export function CompactFilters({ onChange, display }: { onChange: (filters: Partial<Filters>) => void, display: boolean }) {
+  const [innerFilters, setInnerFilters] = useState<Partial<Filters>>({})
+  useEffect(() => onChange(innerFilters), [innerFilters, onChange])
+  return (
+    <BranchContainer style={{ display: display ? undefined : "none" }}>
+      <Row>
+        <Search width="15em" placeholder="Название скина" onChange={event => setInnerFilters({ ...innerFilters, name: event.target.value })} />
+        <PriceFromTo from="0" to="0" onChange={data => setInnerFilters({ ...innerFilters, ...data })} />
+        <RaritySelector onSelect={rarity => setInnerFilters({ ...innerFilters, rarity })} />
+        <Button onClick={() => setInnerFilters({})}><em className="red-color">Сброс</em></Button>
+      </Row>
+    </BranchContainer>
+  )
+}
 
 export default function Inventory() {
   useTranslation()
-
+  const addNotify = useAddNotify()
 
   const user = useSelector(state => state.user)
   const [except, setExcept] = useState<number[]>([])
@@ -43,11 +62,19 @@ export default function Inventory() {
   }
 
   function sellAllWeapons() {
-    if (inventory) {
-      Standoff
-        .sellAll()
-        .then(() => reload())
+    if (!inventory?.items?.total) {
+      addNotify("Невозможно продать все вещи")
+
+      return
     }
+
+    Popup.open(ConfirmPopup, {
+      onSubmit() {
+        Standoff
+          .sellAll()
+          .then(() => reload())
+      }
+    })
   }
 
   return (
@@ -56,34 +83,28 @@ export default function Inventory() {
         <BranchSection>
           <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
             <Row>
-              <Button onClick={() => sellAllWeapons()}>
+              <Button onClick={sellAllWeapons}>
                 <span>Продать все предметы </span>
                 <span className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</span>
               </Button>
-              <DisplayButton onChange={setDisplayFilters}>Спрятать фильтры</DisplayButton>
+              <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
             </Row>
           </BranchHeader>
-          <If state={displayFilters}>
-            <BranchContainer>
-              <Row>
-                <Search width="15em" placeholder="Название скина" onChange={event => setFilters({ ...filters, name: event.target.value })} />
-                <PriceFromTo from="0" to="0" onChange={data => setFilters({ ...filters, ...data })} />
-                <RaritySelector />
-                <Button onClick={() => setFilters(undefined)}><em className="red-color">Сброс</em></Button>
-              </Row>
-            </BranchContainer>
-          </If>
+          <CompactFilters onChange={setFilters} display={displayFilters} />
           <BranchContainer>
-            {error && <Error code={inventory?.error} />}
+            {error && <Error {...inventory?.error} />}
             {inventoryLoading && <Loader />}
-            {inventory?.items?.data && (
-              <div className="weapons-list">
+            {!inventoryLoading && inventory?.items?.data && (
+              <div className="weapons-container">
                 {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
-                  <div className="weapons-list__weapon" key={"weapon_" + index}>
-                    <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} />
-                  </div>
+                  <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
                 ))}
               </div>
+            )}
+            {!error && !inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
+              <Empty>
+                Как видино - ничего нету
+              </Empty>
             )}
           </BranchContainer>
         </BranchSection>

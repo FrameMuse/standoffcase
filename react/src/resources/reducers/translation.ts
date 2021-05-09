@@ -9,7 +9,6 @@ export const UPDATE_LANG = 'LANG/UPDATE'
 
 type Action = { type: string, payload: { lang: string } }
 
-// eslint-disable-next-line
 export default (state = Translation.get(), { type, payload }: Action) => {
   switch (type) {
 
@@ -27,4 +26,3 @@ export const updateLang = (lang: string) => ({
     lang
   }
 })
-

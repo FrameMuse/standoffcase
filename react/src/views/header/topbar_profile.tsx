@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
+import AuthRequired from "app/components/other/AuthRequired"
 import { useSelector } from "react-redux"
 import MiniAccount from "../../app/components/other/MiniAccount"
 import MiniProfile from "./MiniProfile"
-import ButtonTool from "../../app/components/UI/ButtonTool"
 
 function auth() {
   const url = "https://api.standoff-case.ru/auth/vk"
@@ -22,21 +22,14 @@ function auth() {
 
 function TopbarProfile() {
   const user = useSelector(state => state.user)
-
-  if (user.authed) {
-    return (
-      <div className="topbar__section">
+  return (
+    <div className="topbar__section">
+      <AuthRequired onlyButton>
         <MiniAccount {...user} />
         <MiniProfile {...user} />
-      </div>
-    )
-  } else {
-    return (
-      <div className="topbar__section">
-        <ButtonTool color="yellow" onClick={auth}>Авторизоваться</ButtonTool>
-      </div>
-    )
-  }
+      </AuthRequired>
+    </div>
+  )
 }
 
 export default TopbarProfile

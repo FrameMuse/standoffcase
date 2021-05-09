@@ -8,7 +8,7 @@ import "../../../assets/scss/components/mini-user.scss"
 // STAFF
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { LevelInfo, Person } from '../../../resources/interfaces/user'
+import { LevelInfo, Person, User } from '../../../resources/interfaces/user'
 import LevelImage from "../UI/LevelImage"
 
 export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
@@ -30,7 +30,7 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
 }
 
 interface MiniUserTemplateProps {
-  user: Person
+  user: Person & { lvl?: number }
   status?: string
 }
 
@@ -39,6 +39,11 @@ export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
     <div className="mini-user">
       <div className="mini-user__image">
         <img src={user.photo} alt="avatar" className="mini-user__photo" />
+        {user.lvl && (
+          <div className="mini-user__level">
+            <LevelImage type="filled" level={user.lvl} />
+          </div>
+        )}
       </div>
       <div className="mini-user__info">
         <div className="mini-user__name">{user.firstname} {user.lastname}</div>

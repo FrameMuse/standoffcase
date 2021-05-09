@@ -17,10 +17,19 @@ import useCacheQuery from "../../resources/hooks/useCacheQuery"
 import { UserRewardsRequest } from "../../app/api/requests"
 import { QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
+import AuthRequired from "app/components/other/AuthRequired"
 
 export const ProfileContext = createContext<QueryResponse<UserRewardsRequest> & { loading: boolean }>({ error: false, loading: true })
 
 export default () => {
+  return (
+    <AuthRequired>
+      <Profile />
+    </AuthRequired>
+  )
+}
+
+function Profile() {
   const user = useSelector(state => state.user)
   const response = useCacheQuery(getUserStats(user.id))
   return (

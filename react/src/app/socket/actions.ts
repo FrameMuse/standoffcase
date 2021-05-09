@@ -3,18 +3,61 @@
 ** Full License is in the root directory
 */
 
-import { User } from "../../resources/interfaces/user";
-import { WeaponItemProps } from "../../resources/interfaces/weapon";
-import { BattleJoin } from "../../views/battle/battle";
-import { stat } from "../../views/footer/Statistics";
+import WebStore from "resources/stores/store";
+import { delay } from "resources/utils";
+import { TicketContext } from "views/support/TicketFactory";
+import ClientSocket, { SocketActions } from "./ClientSocket";
 
-export interface SocketActions {
-  LIVE: WeaponItemProps[],
-  USER_INFO_UPDATE: User,
-  STATISTIC_UPDATE: Record<stat, number>,
-  BATTLES_JOIN: BattleJoin
+const { dispatch } = WebStore.store
+
+async function dispatchLazyLiveEvent(payload: SocketActions["LIVE"], timeDelay: number) {
+  if (timeDelay > 0) {
+    await delay(timeDelay)
+  }
+
+  dispatch({
+    type: "LIVE",
+    payload
+  })
 }
 
-// ClientSocket.set("USER_INFO_UPDATE", (type) => {
-//   // WebStore.store.dispatch("USER_INFO_UPDATE")
-// })
+function dispatchLiveEvent(payload: SocketActions["LIVE"]) {
+  dispatch({
+    type: "LIVE",
+    payload
+  })
+}
+
+const TIME_DIFF_THRESHOLD = 200 // 200ms
+function LiveMiddleWare(ItemList: SocketActions["LIVE"]) {
+  const itemsShouldAwait: SocketActions["LIVE"] = []
+
+  for (const item in ItemList) {
+    const element = ItemList[item];
+
+    if (element.fast) {
+      dispatchLiveEvent([element])
+      continue
+    }
+
+    const created_at = new Date(element.created_at)
+    const delayedUntill = created_at.getTime() + (15 * 1000) // For 15 seconds
+    const timeDiff = delayedUntill - Date.now()
+
+    // Qualing time
+    element.created_at = new Date(delayedUntill)
+
+    if (timeDiff >= TIME_DIFF_THRESHOLD) {
+      dispatchLazyLiveEvent([element], timeDiff)
+      continue
+    }
+
+    itemsShouldAwait.push(element)
+  }
+
+  dispatchLazyLiveEvent(itemsShouldAwait, TIME_DIFF_THRESHOLD)
+}
+
+ClientSocket.set("LIVE", (payload) => {
+  LiveMiddleWare(payload)
+})

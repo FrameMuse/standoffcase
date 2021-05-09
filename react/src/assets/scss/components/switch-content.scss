@@ -10,14 +10,15 @@
   border-top: 1px solid color(hr);
 
   &--dependent {
-    padding: unset; 
-    margin: unset; 
+    padding: unset;
+    margin: unset;
     border: unset;
   }
 
   &--custom-content {
     padding: unset;
     margin: unset;
+
     .switch-content-menu {
       @include indent(1em, 1em);
     }
@@ -30,6 +31,7 @@
 
 .switch-content-menu {
   display: flex;
+  flex-wrap: wrap;
 
   &::before {
     content: "";

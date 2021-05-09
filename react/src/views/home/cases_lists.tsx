@@ -17,6 +17,7 @@ interface CasesListsProps {
 }
 
 function CasesLists(props: CasesListsProps) {
+  const user = useSelector(state => state.user)
   const filters = useSelector(state => state.filters)
 
   /**
@@ -24,7 +25,7 @@ function CasesLists(props: CasesListsProps) {
    * + Should filter themes that isn't chosen
    */
   function listsFilter(list: CasesListProps): boolean {
-    if (filters.menuChoice && (list.theme !== filters.menuChoice)) {
+    if (filters.menuChoice.length > 0 && !filters.menuChoice.includes(list.theme)) {
       return false
     }
 
@@ -37,26 +38,27 @@ function CasesLists(props: CasesListsProps) {
    * Add bonus case at a random place in a random list
    */
   function AddBonusToArray(listArray: CasesListProps["cases"], listIndex: number): CasesListProps["cases"] {
-
+    if (!user.bonusCase?.enabled) {
+      return listArray
+    }
     // Check if this list fit
     if (listIndex !== randomNumber1) {
       return listArray
     }
 
     // Then place item in the array 
-
     const randomNumber2 = getRandomNumber(0, listArray.length)
 
     const arrayChunk1 = listArray.slice(0, randomNumber2)
-    const arrayChunk2 = listArray.slice(randomNumber2, -1)
+    const arrayChunk2 = listArray.slice(randomNumber2)
 
     return [...arrayChunk1, props.bonusCase, ...arrayChunk2]
   }
 
   return (
     <div className="cases-lists">
-      {props.lists.filter(listsFilter).map((list, index) => (
-        <CasesList key={"cases_list_id_" + list.id} {...list} cases={AddBonusToArray(list.cases, index)} />
+      {props.lists.map((list, index) => (
+        <CasesList hidden={!listsFilter(list)} key={"cases_list_id_" + list.id} {...list} cases={AddBonusToArray(list.cases, index)} />
       ))}
     </div>
   )

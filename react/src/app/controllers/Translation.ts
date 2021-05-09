@@ -10,11 +10,12 @@ import { ValueOf } from "../../resources/interfaces/Object"
 /**
  * Loop in object deeply and make it accessible with variables of types: string | number
  */
- type P<O extends string | number | object | undefined> = {
+type P<O extends string | number | object | undefined> = {
   [K in keyof O]: O[K] extends object ? P<O[K]> & { [x in string | number]: ValueOf<O[K]> } : O[K]
 }
 
-export type TranslationJSON = P<typeof _lang>
+export type TranslationJSONRaw = typeof _lang
+export type TranslationJSON = P<TranslationJSONRaw>
 
 class Translation {
   private static cache = new Map()
@@ -39,7 +40,7 @@ class Translation {
     }
   }
 
-  public static get() {
+  public static get(): TranslationJSON {
     return Translation.ResolveAndSave(Translation.lang)
   }
 
@@ -56,6 +57,11 @@ class Translation {
 
     return Translation.cache.get(lang)
   }
+}
+
+export function Translate<Selected extends object = TranslationJSON>(selector: (trans: TranslationJSON) => Selected): Partial<Selected> {
+  const translation = Translation.get()
+  return selector(translation) || {}
 }
 
 export default Translation

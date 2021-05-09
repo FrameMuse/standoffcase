@@ -3,8 +3,25 @@
 ** Full License is in the root directory
 */
 
-import SetupSocket from "./master";
+import SocketIO from "./master";
+import { Person, User } from "../../resources/interfaces/user";
+import { BattleJoin } from "../../views/battle/battle";
+import { stat } from "../../views/footer/Statistics";
+import { LiveFeedElementProps } from "views/header/live_feed";
+import { TicketChatMessage } from "views/support/Tickets";
 
-export default SetupSocket({
+export default new SocketIO({
   reconnectionDelay: 10
 })
+
+export interface SocketActions {
+  LIVE: LiveFeedElementProps[],
+  USER_INFO_UPDATE: User,
+  STATISTIC_UPDATE: Record<stat, number>,
+  BATTLES_JOIN: BattleJoin,
+  TICKET_CLOSE: { id: number }
+  TICKET_MSG: TicketChatMessage
+}
+
+// Load socket actions
+require("./actions")

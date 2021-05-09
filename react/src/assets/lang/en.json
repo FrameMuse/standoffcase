@@ -4,33 +4,226 @@
   "currency": {
     "name": "usd",
     "symbol": "$",
-    "convertion": 0.0135
+    "convertion": 0.01
   },
-  "navigation": {
-    "home": "Cases",
-    "contract": "Contracts",
-    "upgrade": "Upgrades",
-    "bonuses": "Bonuses",
-    "top": "Top",
-    "battles": "Battles",
-    "support": "Support",
-    "battle_pass": "Season Pass"
+  "general": {
+    "rarity": {
+      "common": "Обычное",
+      "uncommon": "Необычное",
+      "rare": "Редкое",
+      "epic": "Эпичное",
+      "legendary": "Легендарное",
+      "arcane": "Аркана"
+    }
+  },
+  "header": {
+    "topbar": {
+      "navigation": {
+        "home": "Cases",
+        "contract": "Contracts",
+        "upgrade": "Upgrades",
+        "bonuses": "Bonuses",
+        "top": "Top",
+        "battles": "Battles",
+        "support": "Support",
+        "battle_pass": "Season Pass"
+      },
+      "demo": {
+        "title": "Демо-режим",
+        "desc": "Попробуй все фишки нашего сайта абсолютно бесплатно"
+      },
+      "bonusLetter": "B",
+      "buttons": {
+        "topUp": "Top up",
+        "getDemo": "Get Demo"
+      }
+    }
+  },
+  "footer": {
+    "desc": "На нашем сайте вы можете открыть различные кейсы по игре Standoff 2 и самым выгодным ценам",
+    "links": {
+      "termsContracts": "Пользовательское соглашение и контакты"
+    }
   },
   "views": {
-    "home": {
-      "banners": [
+    "battle": {
+      "article": {
+        "pageTitle": "Сражение",
+        "inventoryTitle": "Ты можешь получить"
+      },
+      "bottom": {
+        "text": "Вы открывайте кейс",
+        "buttons": {
+          "cancel": "Отменить",
+          "sellAll": "Продать всё"
+        }
+      }
+    },
+    "battles": {
+      "article": {
+        "title": "Сражения",
+        "desc": "Соревнуйся с игроками в открытых дуэлях! \n Победитель забирает все!"
+      },
+      "stats": {
+        "active": "Активных",
+        "total": "Сражений всего"
+      },
+      "table": {
+        "menu": [
+          "Кейс",
+          "Активные комнаты",
+          "Стоимость",
+          "Действие"
+        ],
+        "buttons": {
+          "join": "Войти",
+          "create": "Создать"
+        }
+      }
+    },
+    "bonuses": {
+      "article": {
+        "title": "Бонусы",
+        "desc": "asd"
+      },
+      "list": [
         {
-          "title": "Season Pass",
-          "desc": "Complete tasks and get super prizes"
+          "title": "Ежедневный бонус",
+          "desc": "Ежедневный бонус от 1 до 2500 рублей \n каждые 24 часа. Увеличивайте уровень \n и повышайте свой бонус."
         },
         {
-          "title": "Demo Mode",
-          "desc": "Try all the features of our site absolutely free"
+          "title": "Разовый бонус",
+          "desc": "Разовый бонус дается за выполнение \n определенных требований. Получить \n его можно только один раз."
+        },
+        {
+          "title": "1 000 рублей на баланс",
+          "desc": "Розыгрыш 1 000 рублей на баланс \n сайта! Участвуй и побеждай!"
         }
       ],
+      "button": "Получить бонус"
+    },
+    "top": {
+      "article": {
+        "title": "Топ пользователей",
+        "desc": {
+          "0": "Отдаёте предметов",
+          "em": "3 или более",
+          "1": "получаете рандомный \n предмет исходя из стоимости вашего контракта"
+        }
+      },
+      "tops": {
+        "common": "Общий топ",
+        "daily": "Топ дня"
+      },
+      "stats": {
+        "cases": "Кейсов",
+        "contracts": "Контрактов",
+        "battles": "Сражений",
+        "upgrades": "Апгрейды"
+      },
+      "daily": {
+        "title": "Главный приз на сегодня",
+        "desc": [
+          "А также",
+          "за 2-е и",
+          "за 3-е место"
+        ],
+        "articles": [
+          {
+            "title": "Что такое топ дня?",
+            "desc": "Попадая в число первых 3-х игроков топа дня, \n вы гарантировано получаете денежные призы на сайте! \n Выдача баланса топ пользователямдня выдается \n каждый день в 23:59 по МСК!"
+          },
+          {
+            "title": "Как попасть в топ дня?",
+            "desc": "Открывай кейсы. Больше профит - выше строчка топа"
+          }
+        ],
+        "button": "Открыть кейсы"
+      },
+      "table": {
+        "menu": [
+          "Место",
+          "Пользователь",
+          "Кейсы",
+          "Контракты",
+          "Апгрейды",
+          "Сражения",
+          "Профит"
+        ],
+        "buttons": {
+          "join": "Войти",
+          "create": "Создать"
+        }
+      }
+    },
+    "battle3": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle4": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle5": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle6": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle7": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle8": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle9": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "battle22": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "home": {
       "filters": {
         "search": "Case name",
         "checkbox": "Only with bonuses for opening"
+      }
+    },
+    "case": {
+      "article": {
+        "title": "",
+        "desc": ""
+      }
+    },
+    "profile": {
+      "rewards": {
+        "cases": "Всего кейсов октрыто",
+        "contracts": "Всего контрактов подписано",
+        "battles": "Сражения (победа / поражения / ничьи)",
+        "upgrades": "Апгрейды (победа / поражения)",
+        "bestCase": "Любимый кейс игрока",
+        "bestDrop": "Лучший дроп игрока"
       }
     }
   },
@@ -58,6 +251,14 @@
     "farms": {
       "title": "Farm boxes",
       "desc": "Boxes from which you can cheaply knock out expensive skins"
+    },
+    "youtubers": {
+      "title": "Ютуберские ящики",
+      "desc": "Ящики ютуберов по Standoff 2"
+    },
+    "standart": {
+      "title": "Стандартные ящики",
+      "desc": "Все коллекции ящиков из Standoff 2"
     }
   },
   "caseStates": {
@@ -338,16 +539,327 @@
     "170": {
       "title": "Farm Gloves Neuro",
       "desc": "A box in which you can knock out cheaply Gloves Neuro!"
+    },
+    "180": {
+      "title": "Соревновательный режим",
+      "desc": "Ящик для тех, кто любит играть в соревновательный режим!"
+    },
+    "181": {
+      "title": "Раб",
+      "desc": "Ящик для тех, кто никогда не хочет стать рабом!"
+    },
+    "182": {
+      "title": "Цыганский",
+      "desc": "Ящик для тех, кто не хочет попадаться на цыган!"
+    },
+    "183": {
+      "title": "Мажорный",
+      "desc": "Ящик для тех, кто хочет играть с лучшими скинами!"
+    },
+    "184": {
+      "title": "Помойный",
+      "desc": "Ящик в честь троллинга игры Standoff 2!"
+    },
+    "185": {
+      "title": "StandoffMarket.ru",
+      "desc": "Ящик сайта StandoffMarket.ru на котором можно купить и продать голду!"
+    },
+    "186": {
+      "title": "Наклейки",
+      "desc": "Ящик в котором собраны все наклейки игры!"
+    },
+    "187": {
+      "title": "Брелки",
+      "desc": "Ящик в котором собраны все брелки игры!"
+    },
+    "188": {
+      "title": "Nameless",
+      "desc": "Ящик в котором собраны все скины коллекции Nameless!"
+    },
+    "189": {
+      "title": "StatTrack",
+      "desc": "Ящик в котором собраны все StatTrack скины!"
+    },
+    "190": {
+      "title": "Коронавирус уйди!",
+      "desc": "Ящик в честь того, чтобы коронавирус скорее ушел!"
+    },
+    "191": {
+      "title": "Тик Ток",
+      "desc": "Ящик для любителей посмотреть Тик Ток!"
+    },
+    "192": {
+      "title": "Origin",
+      "desc": "Ящик в котором собраны все скины коллекции Origin!"
+    },
+    "193": {
+      "title": "Furious",
+      "desc": "Ящик в котором собраны все скины коллекции Furious!"
+    },
+    "194": {
+      "title": "Rival",
+      "desc": "Ящик в котором собраны все скины коллекции Rival!"
+    },
+    "195": {
+      "title": "Scorpion",
+      "desc": "Ящик в котором собраны все скины коллекции Scorpion!"
+    },
+    "196": {
+      "title": "Fable",
+      "desc": "Ящик в котором собраны все скины коллекции Fable!"
+    },
+    "197": {
+      "title": "Z9 Project",
+      "desc": "Ящик в котором собраны все скины коллекции Z9 Project!"
+    },
+    "198": {
+      "title": "Revival",
+      "desc": "Ящик в котором собраны все скины коллекции Revival!"
+    },
+    "199": {
+      "title": "Бездомный",
+      "desc": "Ящик в честь того, чтобы всегда были скины и дом!"
+    },
+    "200": {
+      "title": "Забаненный",
+      "desc": "Ящик в честь того, чтобы не давали баны просто так!"
+    },
+    "201": {
+      "title": "Абовен",
+      "desc": "Ящик ютубера Абовена!"
+    },
+    "202": {
+      "title": "Рик",
+      "desc": "Ящик ютубера Рика!"
+    },
+    "203": {
+      "title": "Веля",
+      "desc": "Ящик ютубера Веля!"
+    },
+    "204": {
+      "title": "Тик Так",
+      "desc": "Ящик ютубера Тик Така!"
+    },
+    "205": {
+      "title": "Люсик",
+      "desc": "Ящик ютубера Люсика!"
+    },
+    "206": {
+      "title": "Сней",
+      "desc": "Ящик ютубера Снея!"
+    },
+    "207": {
+      "title": "Бустер",
+      "desc": "Ящик ютубера Бустера!"
+    },
+    "208": {
+      "title": "Мультики",
+      "desc": "Ящик для любителей мультиков!"
+    },
+    "209": {
+      "title": "Вакцина",
+      "desc": "Ящик в честь разработку вакцины!"
     }
   },
   "bonuses": {
-    "10": "pizdec 100 rubley nado vkinut'"
+    "10": {
+      "hints": [
+        "Дроп доступен при минимальном пополнении на 250₽",
+        "Мин. цена 50₽",
+        "Дроп можно использовать в апгрейдах"
+      ]
+    }
   },
   "battle": {
     "user_status": {
-      "host": "The creator",
-      "opponent": "Enemy",
-      "searching": "Search for an enemy..."
+      "host": "Создатель",
+      "opponent": "Противник",
+      "searching": "Поиск противника..."
+    }
+  },
+  "statistics": {
+    "cases": "asd",
+    "contracts": "asd",
+    "battles": "asd",
+    "upgrades": "asd",
+    "users": "asd",
+    "online": "asd"
+  },
+  "frequentQuestions": {
+    "article": {
+      "title": "Часто задаваемые вопросы",
+      "desc": "Ответы на все оставшиеся вопросы по работе сайта. Для удобства \n ответы разбиты по категориям"
+    },
+    "pages": {
+      "cases": {
+        "title": "Кейсы",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "battles": {
+        "title": "Сражения",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "upgrades": {
+        "title": "Апгрейды",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "bonuses": {
+        "title": "Бонусы",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "contracts": {
+        "title": "Контракты",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "top": {
+        "title": "Топ",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "battlePass": {
+        "title": "Сезонный пропуск",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "withdraw": {
+        "title": "Вывод",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "topUp": {
+        "title": "Пополнение",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "support": {
+        "title": "Поддрежка",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      },
+      "other": {
+        "title": "Другое",
+        "questions": [
+          {
+            "question": "Anal?1",
+            "answer": "Penis!1"
+          },
+          {
+            "question": "Anal?2",
+            "answer": "Penis!2"
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "final": {
+      "article": {
+        "title": "Ваш дроп",
+        "desc": "Вы выиграли следующие скины"
+      },
+      "text": "Все выигранные предметы можно вывести \n в вашем",
+      "link": "профиле",
+      "buttons": {
+        "again": "Попробовать еще",
+        "sellFor": "Продать за",
+        "sellAllFor": "Продать всё за",
+        "addToContract": "В контракт",
+        "inContracts": "Уже в контракте"
+      }
+    }
+  },
+  "popup": {
+    "miniWheel": {
+      "desc": "Доступно вращений"
+    },
+    "bonus": {
+      "title": "Бонусный кейс каждые 2 часа",
+      "desc": "До появления бонусного кейса \n осталось"
     }
   }
 }

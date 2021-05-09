@@ -5,7 +5,7 @@
 
 import { CaseOpenState, CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
 import { PaginationType } from "../../resources/interfaces/Object"
-import { User } from "../../resources/interfaces/user"
+import { GameStats, User } from "../../resources/interfaces/user"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { TicketChatMessage } from "../../views/support/Tickets"
 
@@ -35,6 +35,7 @@ export interface GetCasePageRequest {
   case: {
     id: number
     price: number
+    payForBonus: number // Boolean
   } & CaseOpenState
   items: WeaponItemProps[]
 }
@@ -62,34 +63,31 @@ export interface UserRewardsRequest {
   items: number
   rewards: {
     battles: {
-      win: number,
+      win: number
       lose: number
+      draw: number
     }
     bestCase: {
       id: number
     }
-    bestItem: {
-      id: number,
-      class_name: string,
-      name: string,
-      subname: string,
-      price: number
+    bestCaseBattles: {
+      id: number
     }
+    bestItemCases: WeaponItemProps
+    bestItemBattles: WeaponItemProps
+    bestItemUpgrades: WeaponItemProps
+    bestItemContracts: WeaponItemProps
     cases: number
     contracts: number
     upgrades: {
-      win: number,
+      win: number
       lose: number
     }
   }
 }
 
-export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo"> {
-  battles: number
-  cases: number
-  contracts: number
+export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo">, GameStats {
   profit: number
-  upgrades: number
 }
 
 // export asd 

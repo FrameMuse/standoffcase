@@ -13,3 +13,18 @@
 .logo__image {
   height: 4.5em;
 }
+
+.standoff-logo {
+  display: grid;
+  place-items: center;
+}
+
+.standoff-logo__text {
+  height: 2em;
+}
+
+.standoff-logo__case {
+  position: absolute;
+  top: 0;
+  width: 55%;
+}
