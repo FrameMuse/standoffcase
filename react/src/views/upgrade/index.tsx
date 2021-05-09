@@ -26,17 +26,19 @@ export default (props: ViewProps) => {
       <Article title={upgrade.title}>
         {upgrade.desc}
       </Article>
-      {/* <AuthRequired> */}
-      <UpgradeMaster />
-      <Inventory />
-      {/* </AuthRequired> */}
-      {/* <Features>
+      <div className="upgrade">
+        {/* <AuthRequired> */}
+        <UpgradeMaster />
+        <Inventory />
+        {/* </AuthRequired> */}
+        {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />
         <Features.Feature title="Положите любые предметы в контракт" icon={<SVGIcon />} />
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
       </Features> */}
-      <FrequentQuestions defaultQuestion="upgrades" />
+        <FrequentQuestions defaultQuestion="upgrades" />
+      </div>
     </>
   )
 }

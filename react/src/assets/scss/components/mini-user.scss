@@ -63,6 +63,8 @@
 }
 
 .level-image__shape {
+  --shape-opacity: 0.4;
+
   @mixin addSetting($setting-name) {
     #{"&--" + $setting-name} {
       @content;
@@ -78,7 +80,7 @@
       }
 
       .fill-color-2 {
-        fill: rgba($color: $hex, $alpha: 0.4);
+        fill: rgba($color: $hex, $alpha: var(--shape-opacity));
       }
 
       .stroke-color-1 {
@@ -86,7 +88,7 @@
       }
 
       .stroke-color-2 {
-        stroke: rgba($color: $hex, $alpha: 0.4);
+        stroke: rgba($color: $hex, $alpha: var(--shape-opacity));
       }
     }
   }
@@ -105,13 +107,14 @@
 
   // Modifiers
   @include addSetting("filled") {
-    .fill-color-2 {
-      fill: currentColor;
-    }
+    --shape-opacity: 0.6;
+    // .fill-color-2 {
+    //   fill: currentColor;
+    // }
 
-    .stroke-color-2 {
-      stroke: currentColor;
-    }
+    // .stroke-color-2 {
+    //   stroke: currentColor;
+    // }
   }
 }
 

@@ -45,14 +45,14 @@ function ButtonTool(props: ButtonDefaultProps | ButtonActionProps) {
       const { key, repeat, ctrlKey, shiftKey, isTrusted } = event
       if (!repeat && isTrusted) {
         // if (ctrlKey && shiftKey) {
-          const keys = props.keyPress instanceof Array ? props.keyPress : [props.keyPress]
-          if (keys.includes(key)) {
-            // alert(props.keyPress)
-            // console.log(buttonRef.current);
-            
-            buttonRef.current && (buttonRef.current as unknown as HTMLElement).click()
-            // props.onClick && props.onClick(event)
-          }
+        const keys = props.keyPress instanceof Array ? props.keyPress : [props.keyPress]
+        if (keys.includes(key)) {
+          // alert(props.keyPress)
+          // console.log(buttonRef.current);
+
+          buttonRef.current && (buttonRef.current as unknown as HTMLElement).click()
+          // props.onClick && props.onClick(event)
+        }
         // }
       }
     }
@@ -88,7 +88,7 @@ function ButtonTool(props: ButtonDefaultProps | ButtonActionProps) {
     <button
       ref={buttonRef}
       type={props.submit ? "submit" : undefined}
-      disabled={props.disabled}
+      disabled={props.disabled || loading}
       style={{ padding: props.padding }}
       className={classAssign([props.className, BasicClassName])}
       onClick={clickEvent}
@@ -114,10 +114,10 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
   // Button Action
   function ButtonAction(event: A, callback: (finish: Function, form: HTMLFormElement) => Promise<any> | undefined) {
     stopBubbling(event)
-    
-    
+
+
     const { current: button } = buttonRef
-    
+
 
     return new Promise<void>(async (resolve, reject) => {
       if (!button) {
@@ -147,7 +147,7 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
           // if (button) {
           //   button.style.width = "";
           // }
-          
+
           resolve()
           return false
         });

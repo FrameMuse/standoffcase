@@ -20,27 +20,25 @@ export default (props: ViewProps) => {
   const support = useTranslation(trans => trans.views.support)
   return (
     <div className="support">
-      <div>
-        <Article title={support.title}>
-          {support.desc}
-        </Article>
-        <div className="support-sections">
-          <div className="support-sections__sidebar">
-            <Article className="support-article" title={support.issues?.title}>
-              {support.issues?.desc}
-            </Article>
+      <Article title={support.title}>
+        {support.desc}
+      </Article>
+      <div className="support-sections">
+        <div className="support-sections__sidebar">
+          <Article className="support-article" title={support.issues?.title}>
+            {support.issues?.desc}
+          </Article>
 
-            <FAQ>
-              {support.issues?.list?.map((issue, index) => (
-                <FAQClause summary={issue.summary} key={"issue_" + index}>{issue.content}</FAQClause>
-              ))}
-            </FAQ>
+          <FAQ>
+            {support.issues?.list?.map((issue, index) => (
+              <FAQClause summary={issue.summary} key={"issue_" + index}>{issue.content}</FAQClause>
+            ))}
+          </FAQ>
 
-          </div>
-          <AuthRequired>
-            <MainSection />
-          </AuthRequired>
         </div>
+        <AuthRequired>
+          <MainSection />
+        </AuthRequired>
       </div>
       <FrequentQuestions defaultQuestion="upgrades" />
     </div>

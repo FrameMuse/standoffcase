@@ -9,8 +9,9 @@
 
 body {
   // background: #12161a;
-  background: #12161a url("../images/bg/bg666.png") no-repeat top/cover;
-  background-attachment: fixed;
+  background: #12161a url("../images/bg/bg666.png") no-repeat top/100%;
+  background-blend-mode: luminosity;
+  // background-attachment: fixed;
 }
 
 header {
@@ -20,11 +21,11 @@ header {
 }
 
 main {
-  padding-top: 2.5em;
+  // padding-top: 2.5em;
   // background: url("../images/bg/bg.png") no-repeat top/contain;
+  // background: hsla(0, 0, 0, 0.2); 
 
   &>.page-article:first-child {
-    padding-bottom: 2.5em;
     margin-bottom: 2.5em;
     border-bottom: 1px solid color(hr);
   }

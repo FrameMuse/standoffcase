@@ -6,10 +6,12 @@
 @import "../shared";
 
 .bonuses {
-  @include indent(3.5em);
   display: flex;
   justify-content: center;
   overflow: hidden;
+
+  @include indent(3.5em);
+  border-bottom: 1px solid color(hr);
 }
 
 .bonuses__bonus {

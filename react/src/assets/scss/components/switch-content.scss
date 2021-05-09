@@ -6,8 +6,8 @@
 @import "../shared";
 
 .switch-content {
-  @include indent(1em, 1em);
-  border-top: 1px solid color(hr);
+  @include indent();
+  // border-top: 1px solid color(hr);
 
   &--dependent {
     padding: unset;

@@ -5,9 +5,7 @@
 
 @import "../shared";
 
-.upgrade {
-  @include indent(2.5em);
-}
+.upgrade {}
 
 .upgrade-final {
   .game-final {
@@ -19,6 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  @include indent;
 }
 
 /* Upgrade Balance Range */
@@ -208,11 +207,11 @@
   display: grid;
   row-gap: 2.5em;
   justify-items: center;
-  margin-top: 2.5em;
+  margin: 2.5em 0;
 }
 
 .upgrade-circle {
-  $size: clamp(10vw, 25em, 30em);
+  $size: 25em;
   $padding: 2.5em;
   $border-width: 2.5em;
 

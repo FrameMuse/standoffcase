@@ -8,7 +8,9 @@
 $slotWidth: Min(15em, 17em);
 $slotHeight: Min(12em, 13em);
 
-.contract {}
+.contract {
+  background: hsla(0, 0, 0, 0.2);
+}
 
 .contract-slots {
   $indent: 2em;
