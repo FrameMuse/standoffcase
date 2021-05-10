@@ -77,6 +77,12 @@
   margin-left: 0.25em;
   cursor: pointer;
   text-decoration: underline;
+
+  &--active {
+    color: color(Blue-2);
+    text-decoration: unset;
+    cursor: default;
+  }
 }
 
 .live-feed__container {

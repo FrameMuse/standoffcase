@@ -39,7 +39,6 @@
 }
 
 .svg-triangle {
-  height: auto !important;
   fill: none;
   // stroke: #3248d3;
   stroke: currentColor;
@@ -67,20 +66,17 @@
 }
 
 .svg-chevron {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   transition: transform 200ms;
 
   &--up {
-    transform: rotateZ(-90deg) rotateY(-180deg);
-    will-change: transform;
+    transform: rotate(-90deg);
+    // will-change: transform;
   }
 
   &--down {
-    transform: rotateZ(90deg) rotateY(180deg);
-    will-change: transform;
+    transform: rotate(90deg);
+    // will-change: transform;
   }
+
+  z-index: 1;
 }

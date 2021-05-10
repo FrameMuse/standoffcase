@@ -14,7 +14,15 @@ export default function Loader(props: { overlap?: boolean }) {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFilled(filled => filled + getRandomNumber(0, 5))
+      setFilled(filled => {
+        const value = filled + getRandomNumber(0, 5)
+
+        if (value > 99) {
+          return 99
+        }
+
+        return value
+      })
     }, getRandomNumber(0, 100) * 10)
 
     return () => {

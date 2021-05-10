@@ -15,7 +15,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
   return (
     <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
       <SwitchContentRoute path="Предметы">
-        <QueryWithCover requireAuth action={getUserInventory(userId, "active")}>
+        <QueryWithCover requireAuth action={getUserInventory(userId, "history")}>
           {({ payload }) => (
             <WeaponList items={payload.items.data.map(item => item.item)} />
           )}

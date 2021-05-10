@@ -35,12 +35,12 @@ export default function BonusLevel() {
                 <div className={classWithModifiers("bonus-level-bar__line", [])} />
                 <div className="bonus-level-bar__dataset">
                   <div className="bonus-level-bar__text">0 XP</div>
-                  <div className="bonus-level-bar__text" style={{ right: "2.5em" }}>1 700 XP</div>
+                  <div className="bonus-level-bar__text">Осталось 100 XP</div>
                 </div>
               </div>
               <div className="bonus-level__bars">
-                <XPBar xp={900} percent={50} color="yellow" />
-                <XPBar xp={600} percent={35} color="green" />
+                <XPBar prefix="У вас" xp={900} percent={50} color="yellow" />
+                <XPBar prefix="Будет" xp={1200} percent={35} color="green" />
               </div>
             </div>
             <div className="bonus-level__level">
@@ -58,7 +58,7 @@ export default function BonusLevel() {
   )
 }
 
-function XPBar({ xp, percent, color }: { xp: number, percent: number, color?: "yellow" | "green" }) {
+function XPBar({ xp, percent, color, prefix }: { prefix?: string; xp: number, percent: number, color?: "yellow" | "green" }) {
   if (xp === 0 || percent === 0) return null
   const modifiers: string[] = []
 
@@ -72,7 +72,7 @@ function XPBar({ xp, percent, color }: { xp: number, percent: number, color?: "y
 
   return (
     <div className="bonus-level-bar" style={{ width: percent + "%" }}>
-      <div className="bonus-level-bar__text">+ {xp} XP</div>
+      <div className="bonus-level-bar__text">{prefix} {xp} XP</div>
       <div className={classWithModifiers("bonus-level-bar__line", modifiers)} />
       <div />
     </div>

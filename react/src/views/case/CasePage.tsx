@@ -28,6 +28,8 @@ import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
 import WebStore from "resources/stores/store"
 import Timer from "app/components/UI/Timer"
+import SoundController from "app/controllers/SoundController"
+import BrowserHistory from "resources/stores/BrowserHistory"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -136,7 +138,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           this.finish(clearLoadingTimer)
           this.putFastMark(payload.items.map(item => item.id))
         } else {
-          this.run(clearLoadingTimer)
+          this.run(() => {
+            clearLoadingTimer()
+            SoundController.play("cases", true)
+          })
         }
       })
   }
@@ -325,12 +330,28 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   }
 
   renderFinal() {
+    const exit = () => {
+      if (this.props.user.bonusCase?.enabled && this.props.case.id === this.props.user.bonusCase?.case_id) {
+        BrowserHistory.push("/")
+        return
+      }
+
+      this.wait()
+    }
+    const sellDrop = (id: number) => {
+      if (this.props.user.bonusCase?.enabled && this.props.case.id === this.props.user.bonusCase?.case_id) {
+        BrowserHistory.push("/")
+        return
+      }
+
+      this.sellDrop(id)
+    }
     return (
       <Game.Final
         playSound="getItem"
         drops={this.state.drops}
-        onExit={() => this.wait()}
-        onSellDrop={id => this.sellDrop(id)}
+        onExit={exit}
+        onSellDrop={sellDrop}
       />
     )
   }

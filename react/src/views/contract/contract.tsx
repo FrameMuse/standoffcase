@@ -60,38 +60,9 @@ function useContractSlots() {
   return { slots, mockSlots, add, remove, clear }
 }
 
-// function createContract() {
-//   if (!payload) return
-
-//   const ids = slots.map(slot => slot.id)
-//   ClientAPI
-//     .query(postCreateContract(ids))
-//     .then(({ error, payload: dropPayload }) => {
-//       if (error || !dropPayload) return
-
-//       reload()
-//       setDrop(dropPayload)
-//       setStatus("finished")
-//       clear()
-//     })
-// }
-
-// function sellDrop() {
-//   if (!drop) return
-
-//   Standoff
-//     .sell(drop.id)
-//     .then(() => {
-//       reload()
-//       setDrop(null)
-//       setStatus("waiting")
-//     })
-// }
-
 function Contract() {
   const contract = useTranslation(trans => trans.views.contract)
   const { clear } = useContractSlots()
-
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
@@ -183,7 +154,7 @@ function ContractToSign() {
     return <Error {...weapon?.error} />
   }
 
-  const quadIdString = (1 / 10 ** 11).toFixed(11).replace(".", "")
+  const quadIdString = ((weapon?.id || 0) / 10 ** 11).toFixed(11).replace(".", "")
   const quadIdArray = quadIdString.match(/\d{4}/g)
   return (
     <BranchContainer>
@@ -283,7 +254,13 @@ function MaxPossibleDrop() {
       )}
       <div className="contract-max-drop__info">
         <div className="contract-max-drop__name">
-          {(!loading && weapon) ? `${weapon.name} - ${weapon.subname}` : <Skeleton />}
+          {(!loading && weapon) ? (
+            <>
+              {weapon.name}
+              <br />
+              {weapon.subname}
+            </>
+          ) : <Skeleton />}
         </div>
         <div className="weapon-price contract-max-drop__price">
           {(!loading && weapon) ? weapon.price.toPrice() : <Skeleton />}

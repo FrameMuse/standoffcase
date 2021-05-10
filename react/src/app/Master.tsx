@@ -28,6 +28,23 @@ const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
 const PopupProvider = React.lazy(() => import("./components/popup/PopupProvider"))
 
+// ------ Safari audio fix
+function unlockAudio() {
+  const sound1 = new Audio();
+
+  sound1.play();
+  sound1.pause();
+  sound1.currentTime = 0;
+
+  document.body.removeEventListener('keydown', unlockAudio)
+  document.body.removeEventListener('mousedown', unlockAudio)
+  document.body.removeEventListener('touchstart', unlockAudio)
+}
+
+document.body.addEventListener('keydown', unlockAudio);
+document.body.addEventListener('mousedown', unlockAudio);
+document.body.addEventListener('touchstart', unlockAudio);
+// ------ Safari audio fix
 export default function App() {
   return (
     <StrictMode>

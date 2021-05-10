@@ -37,6 +37,7 @@
 
 .weapon__layout {
   display: grid;
+  // align-items: baseline;
   padding: $weaponPadding;
 }
 
@@ -45,8 +46,8 @@
 .weapon-overlap {
   position: absolute;
   display: grid;
+  align-self: flex-end;
   width: 100%;
-  height: 100%;
   padding: inherit;
 }
 
@@ -209,8 +210,9 @@ button.weapon-icon {
 // Bottom
 
 .weapon__bottom {
-  @include display(flex, content, null, space-between);
+  display: flex;
   align-items: flex-end;
+  justify-content: space-between;
 }
 
 .weapon__label {

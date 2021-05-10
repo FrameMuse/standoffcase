@@ -11,8 +11,10 @@ let lastPromise: Promise<any> | null = null
 let lastEndpoint: Action["endpoint"] | null = null
 
 function useCacheQuery<C = any, T = any>(action: Action<T, C>): QueryResponse<{ error?: ErrorObject } & T> & { loading: boolean, reload: Function } {
-  const response = useQuery(action, false)
+  const response = useQuery(action, action.method === "POST")
   useEffect(() => {
+    if (action.method === "POST") return
+
     (async () => {
       if (lastEndpoint === action.endpoint) {
         await lastPromise

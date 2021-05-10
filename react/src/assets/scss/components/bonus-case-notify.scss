@@ -12,7 +12,7 @@
   z-index: 7;
 
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   @include Box;
   background-image: radial-gradient(circle at top left, #9a0abf -10%, transparent 30%);
 }
@@ -22,7 +22,10 @@
 }
 
 .bonus-case-notify__article {
-  @include grid(0.5em);
+  @include grid(0.5em) {
+    align-content: flex-start;
+  }
+
   width: 31ch;
   margin: 0 1em;
 }

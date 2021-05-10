@@ -21,6 +21,10 @@ export interface SocketActions {
   BATTLES_JOIN: BattleJoin,
   TICKET_CLOSE: { id: number }
   TICKET_MSG: TicketChatMessage
+  CASE_LIMIT: {
+    case_id: number
+    value: number
+  }
 }
 
 // Load socket actions

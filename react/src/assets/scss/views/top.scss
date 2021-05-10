@@ -148,6 +148,12 @@
   &:first-child {
     margin-left: unset;
   }
+
+  &:last-child {
+    @media screen and (max-width: 1600px) {
+      display: none;
+    }
+  }
 }
 
 .top-place-entries__value {

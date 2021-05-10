@@ -48,7 +48,7 @@ export default function ProfileBranch() {
                   <BranchLink to="referal">Реферальная система</BranchLink>
                 </BranchNav>
                 <BranchNav>
-                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoff-case.ru/auth/logout" as any}>Выйти</BranchLink>
+                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>Выйти</BranchLink>
                 </BranchNav>
               </BranchContainer>
             )}

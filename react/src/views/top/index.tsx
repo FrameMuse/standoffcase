@@ -37,7 +37,7 @@ export default (props: ViewProps) => {
               <div className="switch-content-menu__text">{top.tops?.daily}</div>
             </div>
           </div>
-          <QueryWithCover action={page === "common" ? fetchTotalTop : fetchDailyTop}>
+          <QueryWithCover animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
             {({ payload }) => {
               if (page === "daily") {
                 return <DailyPrize />

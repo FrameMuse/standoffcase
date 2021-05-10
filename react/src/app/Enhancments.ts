@@ -26,6 +26,8 @@ declare global {
 
 export default function Enhancments() {
   const history = useHistory()
+  // History
+  let prevLocation: any
 
   useEffect(() => {
     // Viewport
@@ -42,12 +44,10 @@ export default function Enhancments() {
       "(max-width: 560px)": "mobile"
     })
 
-    // History
-    let prevLocation = window.location as any
 
     history.listen((location) => {
       if (!location) return null
-      if (location.pathname !== prevLocation.pathname) {
+      if (location.pathname !== prevLocation?.pathname) {
         // console.log(location);
 
         window.scrollTo(0, 0)

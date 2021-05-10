@@ -9,7 +9,7 @@ import MiniAccount from "../../app/components/other/MiniAccount"
 import MiniProfile from "./MiniProfile"
 
 function auth() {
-  const url = "https://api.standoff-case.ru/auth/vk"
+  const url = "https://api.standoffpay.ru/auth/vk"
   const { outerHeight, innerHeight, innerWidth } = window
   // Config
   const width = 500

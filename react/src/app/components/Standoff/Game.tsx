@@ -88,8 +88,12 @@ namespace Game {
     const dispatch = useDispatch()
     const contracts = useSelector(state => state.contracts)
 
-    const [activeDrop, setActiveDrop] = useState(drops[0])
+    const [activeDrop, setActiveDrop] = useState(getInitDrop())
     const activeDropIndex = drops.indexOf(activeDrop)
+
+    function getInitDrop() {
+      return drops[Math.trunc((drops.length - 1) / 2)]
+    }
 
     function checkIfExists(dropIndex: number) {
       return Boolean(drops[dropIndex])
@@ -140,7 +144,7 @@ namespace Game {
     }, [playSound])
 
     useEffect(() => {
-      setActiveDrop(drops[Math.trunc((drops.length - 1) / 2)])
+      setActiveDrop(getInitDrop())
     }, [drops])
 
     const SHOW_LEFT_ARROW = activeDropIndex > 0

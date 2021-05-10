@@ -3,6 +3,9 @@
 ** Full License is in the root directory
 */
 
+import { addNotify } from "resources/reducers/errors-stack"
+import WebStore from "resources/stores/store"
+
 export type SoundName = "cases" | "contract" | "getItem" | "roulette" | "wheelItem" | "notice"
 
 export class AudioTools {
@@ -39,7 +42,8 @@ class SoundController extends AudioTools {
   private static createSoundRef(name: SoundName) {
     const soundPath = this.getSoundPath(name)
     const soundRef = new Audio(soundPath)
-
+    // // Safari fix
+    // soundRef.src = soundPath
     this.soundsRef.set(name, soundRef)
   }
 
@@ -58,10 +62,25 @@ class SoundController extends AudioTools {
         throw new Error("Security Policy Violation - SPV")
       }
 
-      return soundRef.play()
+      const promise = soundRef.play()
+
+      promise
+        .catch(() => {
+          WebStore.store.dispatch(addNotify("audioNotAllowed", "error"))
+          soundRef.src = this.getSoundPath(name)
+          soundRef.play().catch(() => { })
+        })
+
+      return promise
     } catch (error) {
 
     }
+  }
+
+  public static pause(name: SoundName) {
+    const soundRef = this.getSoundRef(name)
+
+    soundRef?.pause()
   }
 }
 

@@ -17,6 +17,15 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   // account_type: "VK",
   // created_at: 0,
   // dist_id: 0,
+  bonusCase: {
+    case_id: 0,
+    cooldown: 0,
+    enabled: 0,
+    id: 0,
+    limit: 0,
+    started_at: null,
+    value: 0
+  },
   firstname: "FrameMuse",
   id: 0,
   lastname: "Фреймъюсович",

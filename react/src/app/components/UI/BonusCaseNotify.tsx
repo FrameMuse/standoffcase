@@ -16,44 +16,58 @@ import { BonusAccessPoint } from "routes/origin";
 import BonusCasePopup from "../popup/common/BonusCasePopup";
 
 const TIMER_TIMEOUT = 200
-function TimerUpdater({ date }: { date: Date | string | number }) {
-  const [value, setValue] = useState(new Date(date))
-  const time = value.toLocaleDateTime().split(",")[1]
+export default function BonusCaseNotify() {
+  const user = useSelector(state => state.user)
+  const bonus = useTranslation(trans => trans.popup.bonus)
+  const [display, setDisplay] = useState(user.bonusCase)
+
+  const [value, setValue] = useState(getTime())
+  function getTime() {
+    return new Date(new Date(user?.bonusCase?.started_at || 0).getTime() - Date.now())
+  }
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setValue(new Date(new Date(date).getTime() - Date.now()))
+      setValue(getTime())
     }, TIMER_TIMEOUT)
 
     return () => {
       clearTimeout(timeout)
     }
-  })
-  return <>{time}</>
-}
+  }, [getTime])
 
-export default function BonusCaseNotify() {
-  const user = useSelector(state => state.user)
-  const bonus = useTranslation(trans => trans.popup.bonus)
+  useEffect(() => {
+    if (value.getTime() < 1800 && value.getTime() > 1500) setDisplay(true)
+    if (value.getTime() < 900) setDisplay(true)
+  }, [value])
 
-  if (!user.bonusCase) {
+  if (!display || isNaN(value.getTime()) || !user.authed) {
     return null
   }
+
+  // alert(value)
 
   return (
     <div className="bonus-case-notify">
       <div>
-        <img src={getCaseImage(user.bonusCase.case_id)} alt="case" className="bonus-case-notify__case" />
-        <Link className="ghost" to={"/bonus!" + BonusAccessPoint} />
+        <img src={getCaseImage(user.bonusCase?.case_id)} alt="case" className="bonus-case-notify__case" />
+        {/* <Link className="ghost" to={"/bonus!" + BonusAccessPoint} /> */}
       </div>
       <div className="bonus-case-notify__article">
         <div className="bonus-case-notify__title">{bonus.title}</div>
-        <p className="bonus-case-notify__desc">
-          {bonus.desc}
-          {user.bonusCase.started_at && (
-            <TimerUpdater date={user.bonusCase.started_at} />
-          )}
-        </p>
-      </div>
+        {(user.bonusCase?.enabled || (value.getTime() <= 0)) ? (
+          <p className="bonus-case-notify__desc">
+            Уже появился в случайном месте!
+            Открыть успеют первые 100 игроков!
+          </p>
+        ) : (
+          <>
+            <p className="bonus-case-notify__desc">
+              {bonus.desc} {value.toISOString().split("T")[1].slice(0, 8)}
+            </p>
+          </>
+        )
+        }
+      </div >
       <div className="bonus-case-notify__buttons">
         <div className="bonus-case-notify-mark" onClick={() => Popup.open(BonusCasePopup, { id: 1, time: "" })}>
           <span className="bonus-case-notify-mark__mark">?</span>
@@ -62,6 +76,6 @@ export default function BonusCaseNotify() {
           <span className="bonus-case-notify-mark__mark">&#10006;</span>
         </div>
       </div>
-    </div>
+    </div >
   )
 }

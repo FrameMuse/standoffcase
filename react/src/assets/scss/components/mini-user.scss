@@ -56,8 +56,9 @@
   --icon-size: 3em;
   // --level-image-size: 100%;
 
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  // place-items: center;
 
   font-size: var(--level-image-size); // For scalling
 }
@@ -120,6 +121,8 @@
 
 .level-image__level {
   position: absolute;
+  align-self: center;
+  transform: translate3d(0, 0, 0);
   // top: 0;
   // left: 0;
   @include font(1em, 700);

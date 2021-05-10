@@ -50,7 +50,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api')],
+  requestInterceptors: [requestHostInterceptor('https://api.standoffpay.ru/api')],
   responseInterceptors: [responseInterceptor],
   cacheProvider: СacheProvider,
   // fetch() {

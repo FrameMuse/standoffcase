@@ -27,8 +27,6 @@ import Search from "app/components/UI/Search"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
 
 export default () => {
-
-
   const [search, setSearch] = useState("")
   const [priceRange, setPriceRange] = useState<PriceRange | null>(null)
 
@@ -133,6 +131,9 @@ export interface BattleCase {
   id: number
   price: number
   battles_count: number
+  my_battles: {
+    id: number
+  }
 }
 
 export function useBattleConnection() {
@@ -154,51 +155,58 @@ export function useBattleConnection() {
     ClientAPI
       .query(fetchBattleJoin(id))
       .then(({ error, payload }) => {
-        if (error) {
-          alert("Jdi v prdel")
-          return
-        } else {
-          // alert("Joined!")
-        }
+        if (error) return
+
         history.push("/battles/playing", payload)
       })
   }
 
+  function Connect(battle_id: number) {
+    history.push("/battles/playing", { battle_id })
+  }
+
   return {
     CreateBattle,
-    JoinBattle
+    JoinBattle,
+    Connect
   }
 }
 
 function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
-  const { CreateBattle, JoinBattle } = useBattleConnection()
+  const { CreateBattle, JoinBattle, Connect } = useBattleConnection()
 
   const cases = useTranslation(trans => trans.cases)
   const battles = useTranslation(trans => trans.views.battles)
 
   return (
     <Table thead={battles.table?.menu || ["Not translated"]}>
-      {battleCases.map(battleCase => (
-        <tr key={"battle_" + battleCase.id}>
+      {battleCases.map(battle => (
+        <tr key={"battle_" + battle.id}>
           <td>
             <div className="battles-case" style={{ marginRight: "5em" }}>
-              <img src={getCaseImage(battleCase.id)} alt="" className="battles-case__image" />
-              <div className="battles-case__title">{cases[battleCase.id]?.title}</div>
+              <img src={getCaseImage(battle.id)} alt="" className="battles-case__image" />
+              <div className="battles-case__title">{cases[battle.id]?.title}</div>
             </div>
           </td>
           <td align="center">
-            <span style={{ width: "15em" }}>{battleCase.battles_count}</span>
+            <span style={{ width: "15em" }}>{battle.battles_count}</span>
           </td>
-          <td align="center">{battleCase.price.toPrice()}</td>
+          <td align="center">{battle.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              <Button color="green" onClick={() => JoinBattle(battleCase.id)}>{battles.table?.buttons?.join}</Button>
-              <button className="button" onClick={() => CreateBattle(battleCase.id)}>
-                <span className="button__text">{battles.table?.buttons?.create}</span>
-                <div className="add-icon" style={{ marginLeft: "1rem" }}>
-                  <span className="add-icon__text">+</span>
-                </div>
-              </button>
+              {Boolean(battle.battles_count) && (
+                <Button color="green" onClick={() => JoinBattle(battle.id)}>{battles.table?.buttons?.join}</Button>
+              )}
+              {battle.my_battles ? (
+                <Button color="green" onClick={() => Connect(battle.my_battles.id)}>{battles.table?.buttons?.back}</Button>
+              ) : (
+                <button className="button" onClick={() => CreateBattle(battle.id)}>
+                  <span className="button__text">{battles.table?.buttons?.create}</span>
+                  <div className="add-icon" style={{ marginLeft: "1rem" }}>
+                    <span className="add-icon__text">+</span>
+                  </div>
+                </button>
+              )}
             </div>
           </td>
         </tr>

@@ -52,9 +52,10 @@ export function CaseStateFulfilled() {
 }
 
 export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>) {
+  const caseLimit = useSelector(state => state.caseLimit[props.id] || props.value)
   return (
     <CaseStateTemplate title="Ограниченная серия!" icon="timer">
-      <CaseProgressBar values={[props.value, props.limit]} />
+      <CaseProgressBar values={[caseLimit, props.limit]} />
       <p className="case-state__text">Кейсов осталось</p>
     </CaseStateTemplate>
   )
