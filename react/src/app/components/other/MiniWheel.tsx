@@ -7,6 +7,8 @@
 import "../../../assets/scss/components/mini-wheel.scss"
 // IMAGES
 import WheelImage from "../../../assets/images/mini-wheel.png"
+import { ReactComponent as SVGBonusHeading } from "../../../assets/svg/bonus-heading.svg"
+// STAFF
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
@@ -24,8 +26,15 @@ export default function MiniWheel() {
     <div className="mini-wheel">
       <div className="mini-wheel__content">
         <div className="mini-wheel__shadow" />
-        <span className="mini-wheel__count">{user.wheelCount || 0}</span>
-        <p className="mini-wheel__desc">{miniWheel.desc}</p>
+        {Boolean(0) && (
+          <>
+            <span className="mini-wheel__count">{user.wheelCount}</span>
+            <p className="mini-wheel__desc">{miniWheel.desc}</p>
+          </>
+        )}
+        {Boolean(1) && (
+          <SVGBonusHeading className="mini-wheel__heading" />
+        )}
         <img src={WheelImage} alt="wheel image" className="mini-wheel__image" />
       </div>
       <Link className="ghost" to="/wheel/free" />
