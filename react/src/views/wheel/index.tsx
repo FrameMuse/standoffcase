@@ -85,7 +85,10 @@ function WheelPromocode() {
 
     ClientAPI
       .query(fetchWheelPromocode(code))
-      .then(() => addNotify("promocodeAcivate", "success"))
+      .then(({ error }) => {
+        if (error) return
+        addNotify("promocodeAcivate", "success")
+      })
   }
   return (
     <div className="wheel-promocode">

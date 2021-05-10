@@ -26,13 +26,13 @@ export default function MiniWheel() {
     <div className="mini-wheel">
       <div className="mini-wheel__content">
         <div className="mini-wheel__shadow" />
-        {Boolean(0) && (
+        {Boolean(user.wheelCount) && (
           <>
             <span className="mini-wheel__count">{user.wheelCount}</span>
             <p className="mini-wheel__desc">{miniWheel.desc}</p>
           </>
         )}
-        {Boolean(1) && (
+        {!Boolean(user.wheelCount) && (
           <SVGBonusHeading className="mini-wheel__heading" />
         )}
         <img src={WheelImage} alt="wheel image" className="mini-wheel__image" />

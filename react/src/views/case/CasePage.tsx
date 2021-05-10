@@ -27,6 +27,7 @@ import Game from "app/components/Standoff/Game";
 import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
 import WebStore from "resources/stores/store"
+import Timer from "app/components/UI/Timer"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -272,7 +273,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
-                  {caseTrans.exceptions?.limit?.desc}
+                  <Timer date={new Date(this.props.user?.bonusCase?.started_at || "")} />
                 </em>
               </Article>
             </div>

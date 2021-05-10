@@ -8,7 +8,7 @@ import { CSSProperties, Fragment, useEffect, useState } from "react";
 // type TimerTemplate = "seconds" | "minutes" | "hours" | "day" | "month" | "year"
 
 interface TimerProps {
-  date: Date;
+  date: Date | string | number;
   // entries: TimerTemplate[];
   autoUpdate?: number;
   style?: CSSProperties;
@@ -19,7 +19,7 @@ export default function Timer(props: TimerProps) {
   const time = diffDate.toLocaleDateTime().split(",")[1]
   function getNewDiffDate() {
     return (
-      new Date((props.date.getTime() - Date.now()) || 0)
+      new Date(new Date(props.date).getTime() - Date.now())
     )
   }
   // function getDateEntry(template: TimerTemplate) {
@@ -35,7 +35,7 @@ export default function Timer(props: TimerProps) {
   useEffect(() => {
     const interval = setInterval(() => {
       setDiffDate(getNewDiffDate())
-    }, props.autoUpdate || 250)
+    }, props.autoUpdate || 200)
 
     return () => {
       clearInterval(interval)

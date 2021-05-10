@@ -15,19 +15,20 @@ import { getCaseImage } from "resources/utils";
 import { BonusAccessPoint } from "routes/origin";
 import BonusCasePopup from "../popup/common/BonusCasePopup";
 
-const TIMER_TIMEOUT = 1000
-function TimerUpdater({ time }: { time: string | Date }) {
-  const [value, setValue] = useState(new Date(time))
+const TIMER_TIMEOUT = 200
+function TimerUpdater({ date }: { date: Date | string | number }) {
+  const [value, setValue] = useState(new Date(date))
+  const time = value.toLocaleDateTime().split(",")[1]
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setValue(new Date(value.getTime() - TIMER_TIMEOUT))
+      setValue(new Date(new Date(date).getTime() - Date.now()))
     }, TIMER_TIMEOUT)
 
     return () => {
       clearTimeout(timeout)
     }
   })
-  return <>{[value.getHours(), value.getMinutes(), value.getSeconds()].join(":")}</>
+  return <>{time}</>
 }
 
 export default function BonusCaseNotify() {
@@ -49,7 +50,7 @@ export default function BonusCaseNotify() {
         <p className="bonus-case-notify__desc">
           {bonus.desc}
           {user.bonusCase.started_at && (
-            <TimerUpdater time={user.bonusCase.started_at} />
+            <TimerUpdater date={user.bonusCase.started_at} />
           )}
         </p>
       </div>
