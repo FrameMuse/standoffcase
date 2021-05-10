@@ -6,9 +6,7 @@
 // SCSS
 import "../../assets/scss/views/bonuses.scss"
 // STAFF
-import ButtonTool from "../../app/components/UI/ButtonTool"
 import Popup from "../../app/controllers/Popup"
-import WhatIsBonusPopup from "../../app/components/popup/common/WhatIsBonusPopup"
 import useTranslation from "resources/hooks/useTranslation"
 import { Article } from "app/components/formatting/article"
 import BonusDailyPopup from "app/components/popup/common/BonusDailyPopup"

@@ -9,9 +9,9 @@ import { addNotify } from 'resources/reducers/errors-stack';
 import WebStore from '../../resources/stores/store';
 import { СacheProvider } from './cache';
 
-export type Action<T extends object = {}> = BaseAction<T & { error?: ErrorObject }>
+export type Action<T = {}> = BaseAction<T & { error?: ErrorObject }>
 
-const requestHostInterceptor = (host: string) => () => async (action: Action) => {
+const requestHostInterceptor = (host: string) => (_client: Client) => async (action: Action) => {
   return {
     ...action,
     headers: {
@@ -22,12 +22,6 @@ const requestHostInterceptor = (host: string) => () => async (action: Action) =>
     credentials: "include",
     endpoint: `${host}${action.endpoint}`,
   } as Action
-}
-
-function requestErrorHandler(client: Client) {
-
-
-  return async (action: Action) => action
 }
 
 const responseInterceptor = () => async (_action: Action, response: QueryResponse<{ error?: ErrorObject }>) => {
@@ -56,7 +50,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api'), requestErrorHandler],
+  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api')],
   responseInterceptors: [responseInterceptor],
   cacheProvider: СacheProvider,
   // fetch() {

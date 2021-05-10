@@ -7,7 +7,7 @@
 
 footer {
   @include grid(3.5em);
-  @include indent(3.5em, 10em);
+  @include indent(3.5em);
   background: #1b2229;
 
   section {

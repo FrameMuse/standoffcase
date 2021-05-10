@@ -34,14 +34,18 @@ function Profile() {
   const response = useCacheQuery(getUserStats(user.id))
   return (
     <ProfileContext.Provider value={response}>
-      <div className="profile">
-        <div className="profile__user-and-level">
-          <MiniUser />
-          <Level />
+      <section className="section section--emphasize">
+        <div className="profile">
+          <div className="profile__user-and-level">
+            <MiniUser />
+            <Level />
+          </div>
+          <Rewards />
         </div>
-        <Rewards />
-      </div>
-      <ProfileBranch />
+      </section>
+      <section className="section">
+        <ProfileBranch />
+      </section>
     </ProfileContext.Provider>
   )
 }

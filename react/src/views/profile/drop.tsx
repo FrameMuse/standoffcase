@@ -57,7 +57,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <button className="weapon-price" onClick={() => this.sellDrop()}>
+            <button className="weapon-price weapon-price--green" onClick={() => this.sellDrop()}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
             <Hint y="4.75em" bottom>

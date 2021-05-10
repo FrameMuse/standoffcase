@@ -7,11 +7,15 @@
 
 .error {
   @include grid(1em) {
-    align-content: baseline;
-    justify-items: center
+    place-items: center;
+    // align-content: baseline;
+    // justify-items: center
   }
-  margin: 10em auto;
-  width: 25em;
+
+  padding: 10em;
+  width: 100%;
+
+  @include overlap;
 }
 
 .error__title {

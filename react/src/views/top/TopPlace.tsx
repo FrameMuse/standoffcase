@@ -20,7 +20,7 @@ const colors = ["yellow", "silver", "bronze"];
 function TopPlace({ user, place }: TopPlaceProps) {
   const top = useTranslation(trans => trans.views.top)
   const currentUser = useSelector(state => state.user)
-  const placeColor = place && colors[+place - 1];
+  const placeColor = place && colors[Number(place) - 1];
   return (
     <div className={classWithModifiers("top-place", [placeColor])}>
       <h3 className="top-place__title">{place} место</h3>
@@ -28,10 +28,8 @@ function TopPlace({ user, place }: TopPlaceProps) {
         <div className="top-place__bg">
           <SVGBG color="currentColor" />
         </div>
-        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
         <img src={user.photo} alt="avatar" className="top-place__image" />
-        <div>
-        </div>
+        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
       </div>
       <div className="top-place__user">
         <div className="top-place__name">{user.firstname} {user.lastname}</div>

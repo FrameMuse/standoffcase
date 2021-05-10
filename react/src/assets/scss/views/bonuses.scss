@@ -10,8 +10,8 @@
   justify-content: center;
   overflow: hidden;
 
-  @include indent(3.5em);
-  border-bottom: 1px solid color(hr);
+  @include indent;
+  // border-bottom: 1px solid color(hr);
 }
 
 .bonuses__bonus {
@@ -57,9 +57,16 @@
     transition: 200ms color;
   }
 
+  transition: 450ms background-position-y;
+
+  &:hover {
+    background-position-y: 90%;
+  }
+
   &:hover::before {
     color: color(Blue-1);
   }
+
 }
 
 .bonus-article {

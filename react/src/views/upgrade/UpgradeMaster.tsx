@@ -163,7 +163,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
 
     return (
-      <>
+      <div className="upgrade">
         <div className="upgrade__container">
           {this.renderUpgradeFrom()}
           {this.renderCircle()}
@@ -179,7 +179,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
             <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.setStatus("waiting") : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
           </AuthRequired>
         </div>
-      </>
+      </div>
     )
   }
 

@@ -25,9 +25,31 @@ main {
   // background: url("../images/bg/bg.png") no-repeat top/contain;
   // background: hsla(0, 0, 0, 0.2); 
 
-  &>.page-article:first-child {
-    margin-bottom: 2.5em;
+  // &>.page-article:first-child {
+  //   margin-bottom: 2.5em;
+  //   border-bottom: 1px solid color(hr);
+  // }
+}
+
+section.section {
+  padding-bottom: 2.5em;
+  // margin-bottom: 2.5em;
+
+  &:not(:last-child) {
     border-bottom: 1px solid color(hr);
+  }
+
+  &--1 {
+    padding-bottom: 5em;
+  }
+
+  &--2 {
+    padding-bottom: 2.5em;
+    margin-bottom: 2.5em;
+  }
+
+  &--emphasize {
+    background: hsla(0, 0, 0, 0.2);
   }
 }
 

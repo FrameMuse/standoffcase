@@ -4,11 +4,24 @@
 */
 
 import { ErrorObject } from "app/components/other/Error";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Action, QueryResponse, useQuery } from "react-fetching-library";
 
+let lastPromise: Promise<any> | null = null
+let lastEndpoint: Action["endpoint"] | null = null
+
 function useCacheQuery<C = any, T = any>(action: Action<T, C>): QueryResponse<{ error?: ErrorObject } & T> & { loading: boolean, reload: Function } {
-  const response = useQuery(action)
+  const response = useQuery(action, false)
+  useEffect(() => {
+    (async () => {
+      if (lastEndpoint === action.endpoint) {
+        await lastPromise
+      }
+
+      lastPromise = response.query()
+      lastEndpoint = action.endpoint
+    })()
+  }, [action.endpoint])
   return useMemo(() => ({
     ...response,
     reload: response.query

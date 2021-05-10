@@ -7,9 +7,9 @@ import "../../../assets/scss/components/loader.scss"
 
 import { useEffect, useState } from "react";
 import Logo from "../UI/Logo";
-import { getRandomNumber } from "../../../resources/utils";
+import { classWithModifiers, getRandomNumber } from "../../../resources/utils";
 
-export default function Loader() {
+export default function Loader(props: { overlap?: boolean }) {
   const [filled, setFilled] = useState(30);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function Loader() {
   }, []);
 
   return (
-    <div className="loader">
+    <div className={classWithModifiers("loader", [props.overlap && "overlap"])}>
       <Logo unlink />
       <div className="loader-container">
         <div className="loader-progress">

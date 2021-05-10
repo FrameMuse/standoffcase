@@ -144,11 +144,10 @@ function ContractSidebar() {
         <RaritySelector onSelect={setRarity} />
       </div>
       <BranchContainer>
-        {(loading || !payload) ? (
-          <Loader />
-        ) : (
+        {payload && (
           <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
         )}
+        {loading && <Loader overlap />}
       </BranchContainer>
     </>
   )

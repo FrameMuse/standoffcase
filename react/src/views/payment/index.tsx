@@ -14,12 +14,12 @@ export default () => {
 
   const payment = useTranslation(trans => trans.views.payment)
   return (
-    <>
+    <div>
       <Article title={payment.title}>
         {payment.desc}
       </Article>
       <Payment />
       <FrequentQuestions defaultQuestion="topUp" />
-    </>
+    </div>
   )
 }

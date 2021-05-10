@@ -6,13 +6,42 @@
 @import "../shared";
 
 .top {
-  padding-bottom: 2.5em;
-  border-bottom: 1px solid color(hr);
+  // padding-bottom: 2.5em;
+  // border-bottom: 1px solid color(hr);
+  @include indent;
 }
 
 .top__table {
-  @include indent(1em);
-  border-top: 1px solid color(hr);
+  $speed: 2s;
+  @include indent;
+  // border-top: 1px solid color(hr);
+
+  // &-enter {
+  //   position: absolute;
+  //   transform: translateX(-110%);
+  // }
+
+  // &-enter-active {
+  //   transform: translateX(0%);
+  //   transition: all $speed ease;
+  // }
+
+  // &-exit {
+  //   position: absolute;
+  // }
+
+  // &-exit-active {
+  //   transform: translateX(-110%);
+  //   transition: all $speed ease;
+  // }
+}
+
+.content-transition {
+  height: var(--height, 15em);
+  transition: var(--speed, 2s) height;
+  overflow: hidden;
+
+  &--entered {}
 }
 
 .top__places {
