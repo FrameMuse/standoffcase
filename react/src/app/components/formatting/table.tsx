@@ -27,7 +27,14 @@ function Table({ thead: rawThead, theadExtra, children }: TableProps) {
         </tr>
         {theadExtra}
       </thead>
-      <tbody>{children}</tbody>
+      <tbody>
+        {children?.length ? children : (
+          <tr>
+            <td className="usual-table__empty">Ничего нету</td>
+            <td className="usual-table__empty">Ничего нету</td>
+          </tr>
+        )}
+      </tbody>
     </table>
   )
 }
