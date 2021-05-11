@@ -210,10 +210,17 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const outOfLimit = Case.limit && ((Case.limit.value + openCount) >= Case.limit.limit)
 
     const modifiers: string[] = []
-    if (!user.authed || user.balance < totalCost || outOfLimit) {
-      if (this.props.demo) return
 
-      modifiers.push("locked")
+    shouldBeLocked: {
+      if (this.props.demo) break shouldBeLocked
+
+      if (!user.authed) modifiers.push("locked")
+      if (user.balance < totalCost) modifiers.push("locked")
+      if (outOfLimit) modifiers.push("locked")
+
+      if (Case.conditions?.some(condition => !condition.data.done)) {
+        modifiers.push("locked")
+      }
     }
 
     const caseTrans = Translate(trans => trans.views.case)

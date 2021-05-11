@@ -118,6 +118,7 @@ $transition: 600ms ease opacity;
 
     @include Image(6em) {
       filter: blur(2em) brightness(2.5);
+      will-change: transform;
     }
 
     background-color: var(--live-feed-element-rarity);

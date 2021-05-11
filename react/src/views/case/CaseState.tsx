@@ -31,7 +31,7 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-export function CaseProgressBar({ values }: { values: [number, number] }) {
+export function CaseProgressBar({ values }: { values: [any, any] }) {
   return (
     <div className="case-progress-bar">
       <div className="case-progress-bar__line" style={{ "--progress": values[0] / values[1] }} />
@@ -90,8 +90,8 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
-            <CaseProgressBar values={[value, threshold]} />
             <p className="case-state__text">{caseCondition?.text}</p>
+            <CaseProgressBar values={[value.toPrice(), threshold.toPrice()]} />
           </Fragment>
         )
       }
