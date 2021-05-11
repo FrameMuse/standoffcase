@@ -25,7 +25,7 @@ export default function ProfileBranch() {
   const user = useSelector(state => state.user)
   useTranslation()
   return (
-    <Branch className="profile-branch">
+    <Branch id="branch" className="profile-branch">
       <BrowserRouter basename="/profile">
         <BranchSidebar>
           <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Ваш баланс">

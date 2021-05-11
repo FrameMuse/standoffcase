@@ -7,7 +7,7 @@
 import "../../assets/scss/components/case-state.scss"
 // STAFF
 import { Fragment, memo, useEffect, useState } from "react"
-import { classAssign, classWithModifiers, inter } from "../../resources/utils"
+import { classAssign, classWithModifiers, inter, scrollIntoView } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
 import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
 import useTranslation from "../../resources/hooks/useTranslation"
@@ -62,10 +62,10 @@ export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>
     </CaseStateTemplate>
   )
 }
-function Follow(props: { to?: string; children: any }) {
+function Follow(props: { to?: string; children: any; scrollToId?: string }) {
   const history = useHistory()
   return (
-    <Button className="case-state__button" onClick={() => history.push(props.to || "/")}>{props.children}</Button>
+    <Button className="case-state__button" onClick={() => Promise.all([history.push(props.to || "/")]).then(() => scrollIntoView(props.scrollToId || "", true))}>{props.children}</Button>
   )
 }
 export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
@@ -110,7 +110,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/profile/referal">{caseCondition?.button}</Follow>
+            <Follow to="/profile/referal" scrollToId="branch">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )

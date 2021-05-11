@@ -35,9 +35,9 @@ interface BranchLink extends BranchElement {
   onClick?(event: React.MouseEvent<HTMLAnchorElement, MouseEvent>): void
 }
 
-export default function Branch({ className, children }: Branch) {
+export default function Branch({ id, className, children }: Branch & { id?: string }) {
   return (
-    <div className={classAssign(["branch", className])}>{children}</div>
+    <div className={classAssign(["branch", className])} id={id}>{children}</div>
   )
 }
 
