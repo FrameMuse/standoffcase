@@ -13,6 +13,8 @@ import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfac
 import useTranslation from "../../resources/hooks/useTranslation"
 import { useSelector } from "react-redux"
 import { useHistory } from "react-router"
+import Popup from "app/controllers/Popup"
+import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
   const user = useSelector(state => state.user)
@@ -32,12 +34,13 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-export function CaseProgressBar({ forceProgress, values }: { forceProgress?: number; values: [any, any] }) {
+export function CaseProgressBar({ forceProgress, to, values }: { forceProgress?: number; to?: boolean; values: [any, any] }) {
   const progress = forceProgress ?? (values[0] / values[1])
+  const formation = useTranslation(trans => trans.general.formation)
   return (
     <div className="case-progress-bar">
       <div className="case-progress-bar__line" style={{ "--progress": progress }} />
-      <div className="case-progress-bar__counter">{values[0]} из {values[1]}</div>
+      <div className="case-progress-bar__counter">{values[0]} {to ? formation.to : formation.among} {values[1]}</div>
     </div>
   )
 }
@@ -62,10 +65,18 @@ export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>
     </CaseStateTemplate>
   )
 }
-function Follow(props: { to?: string; children: any; scrollToId?: string }) {
+function Follow(props: { to?: string; children: any; scrollToId?: string; onClick?: () => void }) {
   const history = useHistory()
+  async function click() {
+    if (props.to) {
+      await Promise.all([history.push(props.to || "/")])
+    }
+
+    props.onClick?.()
+    scrollIntoView(props.scrollToId || "", true)
+  }
   return (
-    <Button className="case-state__button" onClick={() => Promise.all([history.push(props.to || "/")]).then(() => scrollIntoView(props.scrollToId || "", true))}>{props.children}</Button>
+    <Button className="case-state__button" onClick={click}>{props.children}</Button>
   )
 }
 export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
@@ -73,7 +84,6 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
   const caseStates = useTranslation(trans => trans.caseStates)
 
   function ConditionFragment() {
-
     switch (type) {
       case 1: {
         const caseCondition = caseStates.conditions?.[type]
@@ -95,12 +105,13 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         )
       }
 
-      case 3: {
+      case 30: {
         const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <CaseProgressBar forceProgress={0} values={[user.lvl, user.lvl + 1]} />
+            <CaseProgressBar forceProgress={0} to values={[user.lvl, user.lvl + 1]} />
+            <Follow onClick={() => Popup.open(LevelDescPopup)}>{caseCondition?.button}</Follow>
           </Fragment>
         )
       }
@@ -121,7 +132,106 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <CaseProgressBar values={[value.toPrice(), threshold.toPrice()]} />
+            <Follow onClick={() => Popup.open(LevelDescPopup)}>{caseCondition?.button}</Follow>
+            <CaseProgressBar to values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 6: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 7: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/contract">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 8: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/upgrade">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 9: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/battles">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 10: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/profile/referal" scrollToId="branch">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 11: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/profile" scrollToId="branch">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+      case 12: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/profile" scrollToId="branch">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 13: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/payment">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 14: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
       }

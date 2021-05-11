@@ -32,7 +32,7 @@ const TIME_DIFF_THRESHOLD = 200 // 200ms
 function LiveMiddleWare(ItemList: SocketActions["LIVE"]) {
   const itemsShouldAwait: SocketActions["LIVE"] = []
 
-  for (const item in ItemList) {
+  for (const item in ItemList.reverse()) {
     const element = ItemList[item];
 
     if (element.fast) {
@@ -47,15 +47,8 @@ function LiveMiddleWare(ItemList: SocketActions["LIVE"]) {
     // Qualing time
     element.created_at = new Date(delayedUntill)
 
-    if (timeDiff >= TIME_DIFF_THRESHOLD) {
-      dispatchLazyLiveEvent([element], timeDiff)
-      continue
-    }
-
-    itemsShouldAwait.push(element)
+    dispatchLazyLiveEvent([element], timeDiff)
   }
-
-  dispatchLazyLiveEvent(itemsShouldAwait, TIME_DIFF_THRESHOLD)
 }
 
 ClientSocket.set("LIVE", (payload) => {

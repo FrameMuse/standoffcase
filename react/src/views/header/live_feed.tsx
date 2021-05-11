@@ -36,7 +36,7 @@ function LiveFeed() {
    */
   function filterPredicate(element: LiveFeedElementProps) {
     if (!filter) return true
-    if (!element.payback) return false
+    if (element.payback) return true
     if (!["Legendary", "Arcane"].includes(element.item.class_name)) {
       return false
     }
@@ -97,7 +97,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <TimeAgo
             className="live-feed-element__timeago"
-            datetime={new Date(props.created_at).getTime()}
+            datetime={new Date(props.created_at).getTime() - 3500}
             locale={translation.langCode}
           />
           <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />

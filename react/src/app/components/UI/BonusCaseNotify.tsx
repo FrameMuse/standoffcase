@@ -19,7 +19,7 @@ const TIMER_TIMEOUT = 200
 export default function BonusCaseNotify() {
   const user = useSelector(state => state.user)
   const bonus = useTranslation(trans => trans.popup.bonus)
-  const [display, setDisplay] = useState(user.bonusCase)
+  const [display, setDisplay] = useState(Boolean(user.bonusCase))
 
   const [value, setValue] = useState(getTime())
   function getTime() {
@@ -49,7 +49,7 @@ export default function BonusCaseNotify() {
   return (
     <div className="bonus-case-notify">
       <div>
-        <img src={getCaseImage(user.bonusCase?.case_id)} alt="case" className="bonus-case-notify__case" />
+        <img src={getCaseImage(user.bonusCase?.case_id || 0)} alt="case" className="bonus-case-notify__case" />
         {/* <Link className="ghost" to={"/bonus!" + BonusAccessPoint} /> */}
       </div>
       <div className="bonus-case-notify__article">
