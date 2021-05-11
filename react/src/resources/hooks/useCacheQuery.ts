@@ -13,9 +13,8 @@ let lastEndpoint: Action["endpoint"] | null = null
 
 export type QueryPayload<T, R extends keyof DefaultReducers = never> = (DefaultReducers[R] | T) & { error: ErrorObject }
 function useMutableQuery<T = any, C = any, R extends keyof DefaultReducers = never>(action: Action<T, C>, reducer?: R | undefined): UseQueryResponse<QueryPayload<T, R>> {
-
   const response = useQuery<QueryPayload<T, R>, C>(action, action.method === "POST")
-  const payload = useSelector(state => reducer ? state[reducer] : response.payload) as QueryPayload<T, R>
+  const store = useSelector(state => reducer && state[reducer]) as QueryPayload<T, R>
 
   useEffect(() => {
     if (action.method === "POST") return
@@ -32,8 +31,11 @@ function useMutableQuery<T = any, C = any, R extends keyof DefaultReducers = nev
 
   return useMemo(() => ({
     ...response,
-    payload,
-  }), [payload, response.loading])
+    payload: store ? {
+      ...response.payload,
+      ...store
+    } : response.payload,
+  }), [store, response.loading])
 }
 
 export default useMutableQuery

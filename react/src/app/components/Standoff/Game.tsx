@@ -19,6 +19,7 @@ import useTranslation from "resources/hooks/useTranslation";
 import Standoff from "app/controllers/Standoff";
 import { trianglesCount } from "./Weapon";
 import SoundController, { SoundName } from "app/controllers/SoundController";
+import WebStore from "resources/stores/store";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -51,6 +52,11 @@ namespace Game {
         .sell(props.drops.map(drop => drop.id))
         .then(() => props.onExit())
     }
+    useEffect(() => {
+      WebStore.store.dispatch({
+        type: "LOCAL_INVENTORY_UPDATE"
+      })
+    }, [])
     return (
       <div className={classAssign(["game-final", props.className])}>
         {/* <Article title={final.article?.title} type="center">
@@ -160,7 +166,7 @@ namespace Game {
                 <TriangleSVG key={"TriangleSVG_" + index} />
               ))}
             </div>
-            <div className="game-final-drop__name">{activeDrop.item.name} {activeDrop.item.subname}</div>
+            <div className="game-final-drop__name">{Boolean(activeDrop.item.StatTrack) && "StatTrack"} {activeDrop.item.name} {activeDrop.item.subname}</div>
             <div className="game-final-drop__skin">
               <TriangleSVG />
               <div className="game-final-drop__images" style={{ "--active-index": activeDropIndex }}>

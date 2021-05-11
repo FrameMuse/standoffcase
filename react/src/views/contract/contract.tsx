@@ -49,7 +49,7 @@ function useContractSlots() {
   function remove(drop: WeaponDropProps) {
     dispatch({
       type: "CONTRACT/REMOVE",
-      payload: [drop]
+      payload: [drop.id]
     })
   }
 
@@ -116,7 +116,7 @@ function ContractSidebar() {
       </div>
       <BranchContainer>
         {payload && (
-          <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
+          <InventoryContainer update={query} maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
         )}
         {loading && <Loader overlap />}
       </BranchContainer>
@@ -314,20 +314,12 @@ function ContractFinal({ wait }: { wait: () => void }) {
     return <Loader />
   }
 
-  function sellDrop() {
-    if (!payload) return
-
-    Standoff
-      .sell(payload.id)
-      .then(wait)
-  }
-
   return (
     <Game.Final
       className="contract-final"
       playSound="getItem"
       drops={[payload]}
-      onSellDrop={sellDrop}
+      onSellDrop={wait}
       onExit={wait}
     />
   )

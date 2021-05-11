@@ -67,7 +67,7 @@ function StandoffCase() {
     <Suspense fallback={<Loader />}>
       <Header />
       <main>
-        <Router lazy loginByPassword="Пенисы на дороге не валяются" />
+        <Router lazy />
       </main>
       <Footer />
       <MiniWheel />

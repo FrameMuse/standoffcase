@@ -24,7 +24,7 @@ import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
 export default () => {
-  const [drop, setDrop] = useState<WeaponDropProps | null>(null)
+  const upgrade = useSelector(state => state.upgrade)
   return (
     <Branch>
       <BranchSidebar style={{ width: "40em" }}>
@@ -32,7 +32,7 @@ export default () => {
           <Inventory />
         </AuthRequired>
       </BranchSidebar>
-      <Upgrades drop={drop} />
+      <Upgrades drop={upgrade.drop || null} />
     </Branch>
   )
 }
@@ -57,7 +57,7 @@ function Inventory() {
 
   if (error) {
     return (
-      <Error {...payload?.error} onClick={() => query()} />
+      <Error {...payload?.error} onClick={query} />
     )
   }
   return (
@@ -69,7 +69,7 @@ function Inventory() {
         {(loading || !payload) ? (
           <Loader />
         ) : (
-          <InventoryContainer exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
+          <InventoryContainer update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
         )}
       </BranchContainer>
     </>

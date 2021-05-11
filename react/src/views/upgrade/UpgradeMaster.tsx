@@ -26,6 +26,7 @@ import Hint from "app/components/UI/Hint"
 import { Translate } from "app/controllers/Translation"
 import Game from "app/components/Standoff/Game"
 import Icon from "app/components/UI/Icon"
+import WebStore from "resources/stores/store"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -56,7 +57,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   state: UpgradeMasterState = {
     status: "waiting",
     price: 0,
-    chance: 40,
+    chance: 0,
     upgradeBy: "amount",
     item: null
   }
@@ -114,6 +115,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   reset() {
     this.setState(this.initialState)
+    WebStore.store.dispatch({
+      type: "UPDATE/CLEAR"
+    })
   }
 
   get weaponError() {
@@ -176,7 +180,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         <div className="upgrade__actions">
           <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>
-            <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.setStatus("waiting") : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
+            <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.reset() : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
           </AuthRequired>
         </div>
       </div>
@@ -251,7 +255,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       return null
     }
 
-    const wait = () => this.setState({ status: "waiting" })
+    const wait = () => this.reset()
 
     return (
       <Game.Final
