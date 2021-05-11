@@ -24,7 +24,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers, getWeaponImage, inter } from "../../resources/utils"
 import { CreateContractRequest } from "../../app/api/requests"
 import Standoff from "../../app/controllers/Standoff"
-import useCacheQuery from "resources/hooks/useCacheQuery"
+import useMutableQuery from "resources/hooks/useCacheQuery"
 import Loader from "app/components/other/Loader"
 import Error from "app/components/other/Error"
 import Game from "app/components/Standoff/Game"
@@ -91,11 +91,11 @@ function ContractSidebar() {
   const { slots, add } = useContractSlots()
 
   const [rarity, setRarity] = useState<WeaponRarity>()
-  const { loading, error, payload, reload } = useCacheQuery(getUserInventory(user.id, "active", { rarity }))
+  const { loading, error, payload, query } = useMutableQuery(getUserInventory(user.id, "active", { rarity }))
 
   if (error) {
     return (
-      <Error {...payload?.error} onClick={() => reload()} />
+      <Error {...payload?.error} onClick={() => query()} />
     )
   }
 
@@ -148,7 +148,7 @@ function ContractToSign() {
   const user = useSelector(state => state.user)
   const contractSign = useTranslation(trans => trans.views.contract.sign)
   const { slots, mockSlots } = useContractSlots()
-  const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
+  const { loading, error, payload: weapon } = useMutableQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
     return <Error {...weapon?.error} />
@@ -237,7 +237,7 @@ function ContractToSign() {
 
 function MaxPossibleDrop() {
   const { slots } = useContractSlots()
-  const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
+  const { loading, error, payload: weapon } = useMutableQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
     return <Error {...weapon?.error} />
@@ -303,7 +303,7 @@ function ContractCreatePanel({ goNext }: { goNext: () => void }) {
 function ContractFinal({ wait }: { wait: () => void }) {
   const { slots, clear } = useContractSlots()
   const [action] = useState(postCreateContract(slots.map(slot => slot.id)))
-  const { loading, error, payload } = useCacheQuery(action)
+  const { loading, error, payload } = useMutableQuery(action)
   useEffect(() => clear(), [])
 
   if (error) {

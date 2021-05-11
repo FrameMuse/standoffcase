@@ -59,6 +59,11 @@ export function getRandomChars(length: number) {
 * URL.createObjectURL()
 */
 
+const options = {
+    htmlparser2: {
+        lowerCaseTags: false,
+    }
+}
 export function inter(text?: string, Vars?: Record<string, string | number | undefined>) {
     if (!text) {
         return ""
@@ -74,7 +79,7 @@ export function inter(text?: string, Vars?: Record<string, string | number | und
 
     // Search for HTML symbols
     if (text.search(/<.*>/)) {
-        return HTMLParse(text)
+        return HTMLParse(text, options)
     }
 
     return text

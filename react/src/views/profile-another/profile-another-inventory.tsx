@@ -5,7 +5,7 @@
 
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery from "../../app/components/other/MutuableQuery";
 import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from "../../app/api/actions";
 import WeaponList from "../../app/components/Standoff/WeaponList";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
@@ -15,14 +15,14 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
   return (
     <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
       <SwitchContentRoute path="Предметы">
-        <QueryWithCover requireAuth action={getUserInventory(userId, "history")}>
+        <MutuableQuery requireAuth action={getUserInventory(userId, "history")}>
           {({ payload }) => (
             <WeaponList items={payload.items.data.map(item => item.item)} />
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Контракты">
-        <QueryWithCover requireAuth action={getUserContracts(userId)}>
+        <MutuableQuery requireAuth action={getUserContracts(userId)}>
           {({ payload }) => (
             <div className="contract-container">
               {payload.data.map((contract, index) => (
@@ -30,10 +30,10 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
               ))}
             </div>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Сражения">
-        <QueryWithCover requireAuth action={fetchBattles(userId)}>
+        <MutuableQuery requireAuth action={fetchBattles(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((battle, index) => (
@@ -41,10 +41,10 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
               ))}
             </div>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Апгрейды">
-        <QueryWithCover requireAuth action={fetchUpgrades(userId)}>
+        <MutuableQuery requireAuth action={fetchUpgrades(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((upgrade, index) => (
@@ -52,7 +52,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
               ))}
             </div>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
     </SwitchContent>
   )

@@ -15,7 +15,7 @@ import { useState } from "react"
 import TopBoard from "./TopBoard"
 import { TotalTop } from "./TotalTop"
 import DailyPrize from "./DailyPrize"
-import QueryWithCover from "app/components/other/QueryWithCover"
+import MutuableQuery from "app/components/other/MutuableQuery"
 import { fetchDailyTop, fetchTotalTop } from "app/api/actions"
 // import CSSTransition from "react-transition-group"
 
@@ -37,7 +37,7 @@ export default (props: ViewProps) => {
               <div className="switch-content-menu__text">{top.tops?.daily}</div>
             </div>
           </div>
-          <QueryWithCover animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
+          <MutuableQuery animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
             {({ payload }) => {
               if (page === "daily") {
                 return <DailyPrize />
@@ -45,15 +45,15 @@ export default (props: ViewProps) => {
 
               return <TotalTop users={payload.users} />
             }}
-          </QueryWithCover>
+          </MutuableQuery>
         </div>
       </section>
       <section className="section">
-        <QueryWithCover animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
+        <MutuableQuery animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
           {({ payload }) => (
             <TopBoard {...payload} />
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </section>
       <section className="section">
         <FrequentQuestions defaultQuestion="top" />

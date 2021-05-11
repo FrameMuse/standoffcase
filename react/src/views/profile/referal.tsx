@@ -18,7 +18,7 @@ import useAddNotify from "../../resources/hooks/useAddNotify"
 import { stopBubbling } from "../../resources/utils"
 import { FormCollection } from "../../resources/interfaces/Object"
 import Table, { TableUser } from "../../app/components/formatting/table"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import { debounce } from "../../resources/utils/snippets"
 import { QueryResponse } from "react-fetching-library"
 import { useState } from "react"
@@ -29,7 +29,7 @@ function getRankImage(id: number) {
 
 export default function Referal() {
   return (
-    <QueryWithCover action={fetchReferalInfo}>
+    <MutuableQuery action={fetchReferalInfo}>
       {({ payload }) => {
         return (
           <BranchSection>
@@ -68,7 +68,7 @@ export default function Referal() {
           </BranchSection>
         )
       }}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }
 

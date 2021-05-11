@@ -118,11 +118,11 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   get weaponError() {
     if (!this.props.drop) {
-      return "Выберите предмет, который хотите проебать"
+      return this.trans.chooseSkin1 || null
     }
 
     if (!this.props.weapon) {
-      return "Выберите предмет, который не хотите получить"
+      return this.trans.chooseSkin2 || null
     }
 
     return null

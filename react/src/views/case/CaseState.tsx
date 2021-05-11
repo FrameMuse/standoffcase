@@ -7,11 +7,12 @@
 import "../../assets/scss/components/case-state.scss"
 // STAFF
 import { Fragment, memo, useEffect, useState } from "react"
-import { classAssign, classWithModifiers } from "../../resources/utils"
+import { classAssign, classWithModifiers, inter } from "../../resources/utils"
 import Button from "../../app/components/UI/Button"
 import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { useSelector } from "react-redux"
+import { useHistory } from "react-router"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
   const user = useSelector(state => state.user)
@@ -31,10 +32,11 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-export function CaseProgressBar({ values }: { values: [any, any] }) {
+export function CaseProgressBar({ forceProgress, values }: { forceProgress?: number; values: [any, any] }) {
+  const progress = forceProgress ?? (values[0] / values[1])
   return (
     <div className="case-progress-bar">
-      <div className="case-progress-bar__line" style={{ "--progress": values[0] / values[1] }} />
+      <div className="case-progress-bar__line" style={{ "--progress": progress }} />
       <div className="case-progress-bar__counter">{values[0]} из {values[1]}</div>
     </div>
   )
@@ -60,18 +62,25 @@ export function CaseStateLimitation(props: Exclude<CaseOpenState["limit"], null>
     </CaseStateTemplate>
   )
 }
-
+function Follow(props: { to?: string; children: any }) {
+  const history = useHistory()
+  return (
+    <Button className="case-state__button" onClick={() => history.push(props.to || "/")}>{props.children}</Button>
+  )
+}
 export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
+  const user = useSelector(state => state.user)
   const caseStates = useTranslation(trans => trans.caseStates)
 
   function ConditionFragment() {
+
     switch (type) {
       case 1: {
         const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Button>{caseCondition?.button}</Button>
+            <Follow>{caseCondition?.button}</Follow>
           </Fragment>
         )
       }
@@ -81,12 +90,33 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Button>{caseCondition?.button}</Button>
+            <Follow>{caseCondition?.button}</Follow>
           </Fragment>
         )
       }
 
       case 3: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <CaseProgressBar forceProgress={0} values={[user.lvl, user.lvl + 1]} />
+          </Fragment>
+        )
+      }
+
+      case 4: {
+        const caseCondition = caseStates.conditions?.[type]
+        return (
+          <Fragment>
+            <p className="case-state__text">{caseCondition?.text}</p>
+            <Follow to="/profile/referal">{caseCondition?.button}</Follow>
+            <CaseProgressBar values={[value, threshold]} />
+          </Fragment>
+        )
+      }
+
+      case 5: {
         const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
@@ -104,6 +134,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
   return (
     <CaseStateTemplate title="Условия открытия" icon="warning">
       <ConditionFragment />
+      type: {type}
     </CaseStateTemplate>
   )
 }

@@ -8,7 +8,7 @@ import { ClientAPI } from "app/api/client"
 import { useSelector } from "react-redux"
 import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import Button from "../../app/components/UI/Button"
 import DetailBonusBox from "../wheel/DetailBonusBox"
 
@@ -32,7 +32,7 @@ export function BonusesContainer() {
       .query(fetchBonusActivation(id))
   }
   return (
-    <QueryWithCover requireAuth action={fetchUserBonuses(user.id)}>
+    <MutuableQuery requireAuth action={fetchUserBonuses(user.id)}>
       {({ payload }) => {
         const bonusesCount: Record<number, number> = {}
 
@@ -55,6 +55,6 @@ export function BonusesContainer() {
           </div>
         )
       }}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }

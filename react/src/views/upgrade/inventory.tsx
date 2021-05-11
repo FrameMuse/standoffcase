@@ -19,7 +19,7 @@ import { InventoryContainer } from "../../app/components/Standoff/LocalInventory
 import { WeaponProps } from "../../app/components/Standoff/Weapon"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import Skeleton from "../../app/skeletons/skeleton"
-import useCacheQuery from "../../resources/hooks/useCacheQuery"
+import useMutableQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
@@ -42,7 +42,7 @@ function Inventory() {
   const user = useSelector(state => state.user)
   const [drop, setDrop] = useState<WeaponDropProps | null>(null)
   const [rarity, setRarity] = useState<WeaponRarity>()
-  const { loading, error, payload, reload } = useCacheQuery(getUserInventory(user.id, "active", { rarity }))
+  const { loading, error, payload, query } = useMutableQuery(getUserInventory(user.id, "active", { rarity }))
   const upgrade = useTranslation(trans => trans.views.upgrade)
 
   function setInventoryDrop(drop: WeaponDropProps) {
@@ -57,7 +57,7 @@ function Inventory() {
 
   if (error) {
     return (
-      <Error {...payload?.error} onClick={() => reload()} />
+      <Error {...payload?.error} onClick={() => query()} />
     )
   }
   return (
@@ -83,7 +83,7 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
-  const { error, loading, payload } = useCacheQuery(fetchUpgradesList(filters))
+  const { error, loading, payload } = useMutableQuery(fetchUpgradesList(filters))
 
   const upgrade = useTranslation(trans => trans.views.upgrade)
 

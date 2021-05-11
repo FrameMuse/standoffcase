@@ -52,7 +52,7 @@ export const CachedUserInfo = {
   ...JSON.parse(localStorage.getItem("UserInfoCache") || "null")
 }
 
-export default (state = CachedUserInfo, { type, payload }: Action) => {
+export default (state: User & UserEnhancments & { loaded: boolean } = CachedUserInfo, { type, payload }: Action) => {
   switch (type) {
 
     case "USER_INFO_UPDATE": {

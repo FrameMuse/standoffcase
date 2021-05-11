@@ -8,7 +8,7 @@ import "../../assets/scss/components/newsboard.scss"
 
 import { Link, useHistory } from "react-router-dom"
 import Button from "../../app/components/UI/Button"
-import QueryWithCover from "app/components/other/QueryWithCover"
+import MutuableQuery from "app/components/other/MutuableQuery"
 import useTranslation from "resources/hooks/useTranslation"
 import { fetchNewsList } from "app/api/actions"
 import { getlast } from "resources/utils"
@@ -23,13 +23,13 @@ export default function Newsboard() {
   return (
     <div className="news-board">
       <div className="news-board__inner">
-        <QueryWithCover action={fetchNewsList(translation?.langCode || "")}>
+        <MutuableQuery action={fetchNewsList(translation?.langCode || "")}>
           {({ payload }) => (
             payload.map((element, index) => (
               <NewsboardElement key={"mewsboardElement_" + index} {...element} />
             ))
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </div>
     </div>
   )

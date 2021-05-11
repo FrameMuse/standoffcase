@@ -127,6 +127,8 @@ export const fetchBattleJoin = (case_id: number) => ({
   userItem: WeaponDropProps
 }>
 
+export type getActionT<A extends Action, T = any> = A extends Action<infer T> ? T : never
+
 // Wheel
 
 export const fetchWheelItems: Action<WheelRequest> = {

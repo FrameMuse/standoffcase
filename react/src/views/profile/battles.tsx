@@ -8,7 +8,7 @@ import { useHistory } from "react-router-dom";
 import { ProfileContext } from ".";
 import { fetchBattles } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery from "../../app/components/other/MutuableQuery";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
@@ -36,7 +36,7 @@ export default function Battles() {
           </BranchHeader>
         )}
       </ProfileContext.Consumer>
-      <QueryWithCover action={fetchBattles(user.id)}>
+      <MutuableQuery action={fetchBattles(user.id)}>
         {({ payload }) => (
           <BranchContainer>
             <div className="battles-container">
@@ -46,7 +46,7 @@ export default function Battles() {
             </div>
           </BranchContainer>
         )}
-      </QueryWithCover>
+      </MutuableQuery>
     </BranchSection>
   )
 }

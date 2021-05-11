@@ -237,7 +237,7 @@ class WheelPage extends WheelTemplate {
 
   reset() {
     this.setState(this.initialState)
-    this.context?.reload()
+    this.context?.query()
   }
 
   run() {

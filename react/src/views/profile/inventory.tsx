@@ -20,7 +20,7 @@ import { useSelector } from "react-redux";
 import { getUserInventory } from "../../app/api/actions";
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
-import useCacheQuery from "../../resources/hooks/useCacheQuery";
+import useMutableQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
 import Loader from "../../app/components/other/Loader";
 import ProfileDrop from "./drop";
@@ -54,7 +54,7 @@ export default function Inventory() {
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
-  const { error, loading: inventoryLoading, payload: inventory, reload } = useCacheQuery(getUserInventory(user.id, "active", filters))
+  const { error, loading: inventoryLoading, payload: inventory, query } = useMutableQuery(getUserInventory(user.id, "active", filters))
 
   function removeDrop({ id, item }: WeaponDropProps) {
     setExcept([...except, id])
@@ -72,7 +72,7 @@ export default function Inventory() {
       onSubmit() {
         Standoff
           .sellAll()
-          .then(() => reload())
+          .then(() => query())
       }
     })
   }

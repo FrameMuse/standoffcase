@@ -62,8 +62,8 @@ function SetupAvatar() {
         как в вашем Standoff 2 аккаунте.
       </p>
       <div className="setup-avatar__bottom">
-        <img src={user.getStandoffPhoto()} alt="user's standoff avatar" className="setup-avatar__image"/>
-        <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={uploadImage}/>
+        <img src={user.getStandoffPhoto()} alt="user's standoff avatar" className="setup-avatar__image" />
+        <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={uploadImage} />
         <Button className="setup-avatar__button" onClick={() => inputRef.current?.click()}>Загрузить изображение</Button>
       </div>
     </div>

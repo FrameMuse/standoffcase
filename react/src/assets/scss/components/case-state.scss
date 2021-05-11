@@ -28,22 +28,35 @@
 
 .case-state__title {
   @include font(1.5em, 600);
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
 }
 
 .case-state__text {
   @include Paragraph {
     text-align: center;
   }
+
+  margin-top: 0.5em;
+}
+
+.case-state__button {
+  padding: 0.75em 1em;
   margin-top: 1em;
+
+  .button__text {
+    @include font(1.1rem) {
+      color: color(Blue-2);
+    }
+  }
 }
 
 /* Progress */
 
 .case-progress-bar {
-  @include grid(2em) {
+  @include grid(1em) {
     justify-items: center;
   }
+
   margin-top: 2em;
 }
 

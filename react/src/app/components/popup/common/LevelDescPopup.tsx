@@ -14,7 +14,7 @@ import OpenCaseBluePNG from "assets/images/icons/open-case-blue.png";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { useSelector } from "react-redux";
 import LevelImage from "app/components/UI/LevelImage";
-import QueryWithCover from "app/components/other/QueryWithCover";
+import MutuableQuery from "app/components/other/MutuableQuery";
 import { fetchWheelItems } from "app/api/actions";
 import DetailBonusBox from "views/wheel/DetailBonusBox";
 
@@ -40,7 +40,7 @@ export default function LevelDescPopup() {
           Повышая уровень ты можешь получить один <br />
           из этих призов.
         </PopupArticle>
-        <QueryWithCover action={fetchWheelItems}>
+        <MutuableQuery action={fetchWheelItems}>
           {({ payload }) => (
             <div className="level-bonuses wheel-inventory bonuses-container">
               {payload.list.map((bonusId, index) => (
@@ -48,7 +48,7 @@ export default function LevelDescPopup() {
               ))}
             </div>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </PopupDefaultLayout>
     </div>
   )

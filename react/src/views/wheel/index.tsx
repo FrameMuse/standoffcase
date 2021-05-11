@@ -9,7 +9,7 @@ import "../../assets/scss/views/wheel.scss"
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
 import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery from "../../app/components/other/MutuableQuery";
 import WheelInventory from "./WheelInventory";
 import WheelPage, { WheelPageStatus } from "./WheelPage";
 import useTranslation from "../../resources/hooks/useTranslation";
@@ -38,7 +38,7 @@ export default () => {
   return (
     <div className="wheel-page">
       <Header />
-      <QueryWithCover requireAuth action={fetchWheelItems}>
+      <MutuableQuery requireAuth action={fetchWheelItems}>
         {payload => (
           <WheelContext.Provider value={{ ...payload, state: { status, setStatus } }}>
             <WheelPage />
@@ -46,7 +46,7 @@ export default () => {
             <WheelInventory />
           </WheelContext.Provider>
         )}
-      </QueryWithCover>
+      </MutuableQuery>
     </div>
   )
 }

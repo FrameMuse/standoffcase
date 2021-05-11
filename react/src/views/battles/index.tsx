@@ -13,7 +13,7 @@ import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList } from "../../app/
 import { ClientAPI } from "../../app/api/client"
 import { Article } from "../../app/components/formatting/article"
 import Table from "../../app/components/formatting/table"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import UserStats from "../../app/components/other/UserStats"
 import Button from "../../app/components/UI/Button"
 import useTranslation from "../../resources/hooks/useTranslation"
@@ -70,7 +70,7 @@ export default () => {
       <Article title={battles.article?.title}>
         {battles.article?.desc}
       </Article>
-      <QueryWithCover requireAuth action={fetchBattlesList}>
+      <MutuableQuery requireAuth action={fetchBattlesList}>
         {({ payload }) => (
           <div className="battles">
             <div className="battles__filters">
@@ -121,7 +121,7 @@ export default () => {
             </div>
           </div>
         )}
-      </QueryWithCover>
+      </MutuableQuery>
       <FrequentQuestions defaultQuestion="battles" />
     </>
   )

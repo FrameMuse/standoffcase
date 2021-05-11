@@ -12,7 +12,7 @@ import CasePage from "./CasePage"
 import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import { createElement, useState } from "react"
 import CaseContext from "./CaseContext"
 import { classWithModifiers } from "../../resources/utils"
@@ -37,7 +37,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   }
 
   return (
-    <QueryWithCover action={getCasePage(caseId)}>
+    <MutuableQuery action={getCasePage(caseId)}>
       {({ payload }) => (
         <>
           <CaseContext.Provider value={{ setPageArticle }}>
@@ -71,7 +71,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
           <FrequentQuestions defaultQuestion="cases" />
         </>
       )}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }
 

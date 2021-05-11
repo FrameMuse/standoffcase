@@ -11,7 +11,7 @@ import { Component, Fragment, useState } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import { fetchPaymentBonuses, fetchPaymentPromocode } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
@@ -238,7 +238,7 @@ class Payment extends Component<{}, PaymentState> {
     const Bottom = (props: any) => this.renderBottom(props)
     return (
       <>
-        <QueryWithCover action={fetchPaymentBonuses}>
+        <MutuableQuery action={fetchPaymentBonuses}>
           {({ payload }) => {
             const bonusesCount: Record<number, number> = {}
             const bonuses = payload.filter(bonus => {
@@ -264,7 +264,7 @@ class Payment extends Component<{}, PaymentState> {
               </div>
             )
           }}
-        </QueryWithCover>
+        </MutuableQuery>
         <Bottom>
           {!Boolean(this.state.bonusId) && (
             <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>

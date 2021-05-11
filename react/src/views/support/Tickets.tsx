@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
 import useTranslation from 'resources/hooks/useTranslation'
 import { getTicketsList } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
-import QueryWithCover from '../../app/components/other/QueryWithCover'
+import MutuableQuery from '../../app/components/other/MutuableQuery'
 import { TicketFactory } from './TicketFactory'
 
 export interface TicketChatMessage {
@@ -45,7 +45,7 @@ export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] 
   }, [])
 
   return (
-    <QueryWithCover requireAuth action={getTicketsList}>
+    <MutuableQuery requireAuth action={getTicketsList}>
       {({ payload }) => (
         <div className="support-tickets">
           <Article className="support-article" title={ticketsTrans.title} />
@@ -61,6 +61,6 @@ export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] 
           </div>
         </div>
       )}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }

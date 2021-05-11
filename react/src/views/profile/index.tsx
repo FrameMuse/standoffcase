@@ -13,7 +13,7 @@ import ProfileBranch from "./branch"
 import Rewards from "./rewards"
 import { createContext } from "react"
 import { getUserStats } from "../../app/api/actions"
-import useCacheQuery from "../../resources/hooks/useCacheQuery"
+import useMutableQuery from "../../resources/hooks/useCacheQuery"
 import { UserRewardsRequest } from "../../app/api/requests"
 import { QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
@@ -31,7 +31,7 @@ export default () => {
 
 function Profile() {
   const user = useSelector(state => state.user)
-  const response = useCacheQuery(getUserStats(user.id))
+  const response = useMutableQuery(getUserStats(user.id))
   return (
     <ProfileContext.Provider value={response}>
       <section className="section section--emphasize">

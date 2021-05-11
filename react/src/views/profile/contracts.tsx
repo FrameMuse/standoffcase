@@ -9,12 +9,12 @@ import Loader from "../../app/components/other/Loader";
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
-import useCacheQuery from "../../resources/hooks/useCacheQuery";
+import useMutableQuery from "../../resources/hooks/useCacheQuery";
 import { User } from "../../resources/interfaces/user";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Contracts({ user }: { user: User }) {
-  const { loading, payload } = useCacheQuery(getUserContracts(user.id))
+  const { loading, payload } = useMutableQuery(getUserContracts(user.id))
   return (
     <BranchSection>
       <BranchHeader title="Контракты" desc={payload?.total ? payload.total + " созданных контракта" : <Skeleton width="15em" />}>

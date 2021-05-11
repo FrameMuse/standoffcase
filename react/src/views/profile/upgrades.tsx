@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import { fetchUpgrades } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery from "../../app/components/other/MutuableQuery";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
@@ -17,7 +17,7 @@ export default function Upgrades() {
   const user = useSelector(state => state.user)
   const history = useHistory()
   return (
-    <QueryWithCover requireAuth action={fetchUpgrades(user.id)}>
+    <MutuableQuery requireAuth action={fetchUpgrades(user.id)}>
       {({ loading, payload }) => (
         <BranchSection>
           <BranchHeader title="Апгрейды" desc={loading ? <Skeleton width="10em" /> : "Вы совершили " + payload.total + " апгрейдов"}>
@@ -32,6 +32,6 @@ export default function Upgrades() {
           </BranchContainer>
         </BranchSection>
       )}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }

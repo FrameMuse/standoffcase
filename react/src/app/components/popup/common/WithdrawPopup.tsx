@@ -15,7 +15,7 @@ import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import SelectorList from "../../UI/SelectorList";
 import Standoff from "../../../controllers/Standoff";
-import QueryWithCover from "app/components/other/QueryWithCover";
+import MutuableQuery from "app/components/other/MutuableQuery";
 import { PopupDefaultLayout } from "../PopupProvider";
 
 export class Skin {
@@ -80,14 +80,14 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
           <div className="withdraw__section">
             <div className="withdraw-selector">
               <div className="withdraw-selector__title">Выбрать любой скин</div>
-              <QueryWithCover action={fetchWithdrawItems}>
+              <MutuableQuery action={fetchWithdrawItems}>
                 {({ payload: skins }) => (
                   <div className="withdraw-selector__selector">
                     {/* <Skeleton width="25em" height="2em" /> */}
                     <SelectorList options={skins.map(skin => new Skin(skin))} onSelect={setSkin} />
                   </div>
                 )}
-              </QueryWithCover>
+              </MutuableQuery>
             </div>
           </div>
           <div className="withdraw__section">
