@@ -44,6 +44,10 @@ export default function BonusCaseNotify() {
     return null
   }
 
+  if (user.bonusCase?.open) {
+    return null
+  }
+
   // alert(value)
 
   return (

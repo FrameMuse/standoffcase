@@ -51,6 +51,7 @@ export interface OtherGeneralInfo {
     case_id: number
     cooldown: number
     enabled: number // Boolean
+    open: number // Boolean
     id: number
     limit: number
     started_at: string | null

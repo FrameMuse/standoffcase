@@ -19,6 +19,7 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   // dist_id: 0,
   bonusCase: {
     case_id: 0,
+    open: 0,
     cooldown: 0,
     enabled: 0,
     id: 0,

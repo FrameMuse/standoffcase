@@ -239,7 +239,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           <div className="case-page-preview__buttons">
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
             {Case.price > 0 && (
-              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }} padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
+              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }} padding="1.25em" color="green">{Case.payForBonus ? (Case.price * multiplier) + " B" : (Case.price * multiplier).toPrice()}</Button>
             )}
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
           </div>
