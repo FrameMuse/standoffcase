@@ -8,7 +8,7 @@ import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import If from "../../app/components/UI/If";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
 import { ProfileContext } from ".";
@@ -45,6 +45,8 @@ export function CompactFilters({ onChange, display }: { onChange: (filters: Part
 }
 
 export default function Inventory() {
+  const { loading: profileLoading, payload: profile } = useContext(ProfileContext)
+
   useTranslation()
   const addNotify = useAddNotify()
 
@@ -77,38 +79,36 @@ export default function Inventory() {
     })
   }
 
+  const totalPrice = (inventory?.sum || 0) - exeptPrice
+
   return (
-    <ProfileContext.Consumer>
-      {({ loading: profileLoading, payload: profile }) => (
-        <BranchSection>
-          <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
-            <Row>
-              <Button onClick={sellAllWeapons}>
-                <span>Продать все предметы </span>
-                <span className="green-color">{((inventory?.sum || 0) - exeptPrice)?.toPrice()}</span>
-              </Button>
-              <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
-            </Row>
-          </BranchHeader>
-          <CompactFilters onChange={setFilters} display={displayFilters} />
-          <BranchContainer>
-            {error && <Error {...inventory?.error} />}
-            {inventoryLoading && <Loader />}
-            {!inventoryLoading && inventory?.items?.data && (
-              <div className="weapons-container">
-                {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
-                  <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
-                ))}
-              </div>
-            )}
-            {!error && !inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
-              <Empty>
-                Как видино - ничего нету
-              </Empty>
-            )}
-          </BranchContainer>
-        </BranchSection>
-      )}
-    </ProfileContext.Consumer>
+    <BranchSection>
+      <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
+        <Row>
+          <Button onClick={sellAllWeapons}>
+            <span>Продать все предметы </span>
+            <span className="green-color">{(totalPrice < 0 ? 0 : totalPrice)?.toPrice()}</span>
+          </Button>
+          <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
+        </Row>
+      </BranchHeader>
+      <CompactFilters onChange={setFilters} display={displayFilters} />
+      <BranchContainer>
+        {error && <Error {...inventory?.error} />}
+        {inventoryLoading && <Loader />}
+        {!inventoryLoading && inventory?.items?.data && (
+          <div className="weapons-container">
+            {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
+              <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
+            ))}
+          </div>
+        )}
+        {!error && !inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
+          <Empty>
+            Как видино - ничего нету
+          </Empty>
+        )}
+      </BranchContainer>
+    </BranchSection>
   )
 }
