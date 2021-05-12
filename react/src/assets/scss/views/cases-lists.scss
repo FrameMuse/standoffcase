@@ -181,3 +181,11 @@ $case-width: 25em;
 .case-preview-benefits__symbol {
   @include font($weight: 500);
 }
+
+.case-preview__timer {
+  margin-top: 1rem;
+  font-size: 75%;
+  // @include font(1.5em, 600) {
+  //   // color: color(Blue-2);
+  // }
+}

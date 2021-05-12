@@ -17,6 +17,8 @@ const requestHostInterceptor = (host: string) => (_client: Client) => async (act
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      // 'X-XSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", ""),
+      'X-CSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", "")
     },
     referrer: window.location.hostname,
     credentials: "include",

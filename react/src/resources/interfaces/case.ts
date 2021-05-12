@@ -7,6 +7,7 @@ export interface CasePreviewProps extends CaseOpenState {
   id: number
   title: string
   image: string
+  time: number
   price: number
   oldPrice: number
   payForBonus: number

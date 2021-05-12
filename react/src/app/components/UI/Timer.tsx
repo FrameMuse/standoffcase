@@ -53,8 +53,18 @@ export default function Timer(props: TimerProps) {
   )
 }
 
-export function TimerCountDown({ distance: initDistance, children }: { distance: number; children?: any }) {
+export function TimerCountDown({ distance: initDistance, children, simple }: { distance: number; children?: any; simple?: boolean }) {
   const [distance, setDistance] = useState(initDistance * 1000)
+
+  function fixZeros(integer: number, min: number = 2) {
+    let string = String(integer)
+
+    if (string.length < min) {
+      string = "0" + string
+    }
+
+    return string
+  }
 
   const seconds = Math.floor((distance % (1000 * 60)) / 1000)
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))
@@ -72,24 +82,28 @@ export function TimerCountDown({ distance: initDistance, children }: { distance:
     return children
   }
 
+  if (simple) {
+    return `${fixZeros(hours)}:${fixZeros(minutes)}:${fixZeros(seconds)}`
+  }
+
   return (
     <div className="timer">
       {Boolean(days) && (
         <Fragment>
-          <div className="timer__entry">{days}</div>
+          <div className="timer__entry">{fixZeros(days)}</div>
           <div className="timer__spliiter">:</div>
         </Fragment>
       )}
       <Fragment>
-        <div className="timer__entry">{hours}</div>
+        <div className="timer__entry">{fixZeros(hours)}</div>
         <div className="timer__spliiter">:</div>
       </Fragment>
       <Fragment>
-        <div className="timer__entry">{minutes}</div>
+        <div className="timer__entry">{fixZeros(minutes)}</div>
         <div className="timer__spliiter">:</div>
       </Fragment>
       <Fragment>
-        <div className="timer__entry">{seconds}</div>
+        <div className="timer__entry">{fixZeros(seconds)}</div>
         <div className="timer__spliiter">:</div>
       </Fragment>
     </div>

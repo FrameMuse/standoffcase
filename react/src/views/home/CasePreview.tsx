@@ -4,6 +4,7 @@
 */
 
 import Icon from "app/components/UI/Icon"
+import { TimerCountDown } from "app/components/UI/Timer"
 import ClientSocket, { SocketActions } from "app/socket/ClientSocket"
 import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
@@ -39,6 +40,11 @@ export default function CasePreview(props: CasePreviewProps & { hidden?: boolean
         )}
       </div>
       <div className="case-preview__title">{props.title || "unnamed > " + props.id}</div>
+      {Boolean(props.time) && (
+        <div className="case-preview__timer">
+          <TimerCountDown distance={props.time} />
+        </div>
+      )}
       <div className="case-preview__bottom">
         {!Boolean(props.payForBonus) && Boolean(props.price) && (
           <div className={classWithModifiers("case-preview__price", [modes.demo && "orange"])}>

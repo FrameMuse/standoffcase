@@ -89,6 +89,7 @@ namespace Game {
   }
 
   export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound }: FinalProps) {
+    const modes = useSelector(state => state.modes)
     const final = useTranslation(trans => trans.game.final)
 
     const dispatch = useDispatch()
@@ -139,7 +140,9 @@ namespace Game {
     }
 
     async function sellDrop() {
-      await Standoff.sell(activeDrop.id)
+      if (!modes.demo) {
+        await Standoff.sell(activeDrop.id)
+      }
       onSellDrop(activeDrop.id)
     }
 
@@ -194,9 +197,11 @@ namespace Game {
         {!disableButtons && (
           <div className="game-final-drop__buttons">
             <Button className="game-final-drop__button" lazyClick={sellDrop}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
-            <Button className={classWithModifiers("game-final-drop__button", [contracts.includes(activeDrop) && "yellow"])} onClick={goToContract}>
-              {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
-            </Button>
+            {!modes.demo && (
+              <Button className={classWithModifiers("game-final-drop__button", [contracts.includes(activeDrop) && "yellow"])} onClick={goToContract}>
+                {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
+              </Button>
+            )}
           </div>
         )}
       </div>

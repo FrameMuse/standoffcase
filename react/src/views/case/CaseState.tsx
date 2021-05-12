@@ -83,6 +83,13 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
   const user = useSelector(state => state.user)
   const caseStates = useTranslation(trans => trans.caseStates)
 
+  useEffect(() => {
+    // @ts-ignore
+    // VK.Widgets.Subscribe("vk_subscribe", { soft: 1 }, -180108972);
+    // @ts-ignore
+    // VK.Widgets.AllowMessagesFromCommunity("vk_allow_messages_from_community", {}, 180108972)
+  }, [])
+
   function ConditionFragment() {
     switch (type) {
       case 1: {
@@ -90,7 +97,9 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow>{caseCondition?.button}</Follow>
+            <a href="//vk.com/standoffcase" target="_blank" className="case-state__button button" rel="noopener noreferrer">
+              <span className="button__text">{caseCondition?.button}</span>
+            </a>
           </Fragment>
         )
       }
@@ -100,8 +109,10 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow>{caseCondition?.button}</Follow>
-          </Fragment>
+            <a href="//vk.com/standoffcase" target="_blank" className="case-state__button button" rel="noopener noreferrer">
+              <span className="button__text">{caseCondition?.button}</span>
+            </a>
+          </Fragment >
         )
       }
 

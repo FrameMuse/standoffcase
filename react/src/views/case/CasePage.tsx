@@ -66,15 +66,15 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   static contextType = CaseContext
   context!: React.ContextType<typeof CaseContext>
 
-  shouldComponentUpdate(_props: any, state: CasePageState) {
-    return (
-      this.state.status !== state.status ||
-      this.state.error !== state.error ||
-      this.state.loading !== state.loading ||
-      this.state.drops !== state.drops ||
-      this.state.multiplier !== state.multiplier
-    )
-  }
+  // shouldComponentUpdate(_props: any, state: CasePageState) {
+  //   return (
+  //     this.state.status !== state.status ||
+  //     this.state.error !== state.error ||
+  //     this.state.loading !== state.loading ||
+  //     this.state.drops !== state.drops ||
+  //     this.state.multiplier !== state.multiplier
+  //   )
+  // }
 
   wait(callback?: () => void) {
     this.setState({
