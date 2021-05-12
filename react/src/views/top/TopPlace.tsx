@@ -34,6 +34,7 @@ function TopPlace({ user, place }: TopPlaceProps) {
       <div className="top-place__user">
         <div className="top-place__name">{user.firstname} {user.lastname}</div>
         <div className="top-place__price">{user.profit.toPrice()}</div>
+        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
       </div>
       <div className="top-place-entries">
         <div className="top-place-entries__entry">
