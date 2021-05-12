@@ -6,17 +6,53 @@
 @import "../shared";
 
 .bonus-level {
-  $indent: 3.5em;
-
   display: grid;
-  @include indent($indent, $indent, $indent);
 
-  // border-top: 1px solid color(hr);
+  @include indent {
+    padding-top: 2.5em;
+    margin-top: 2.5em;
+  }
+
+  border-top: 1px solid color(hr);
 }
 
 .bonus-level-article {
   @include Article {
     justify-items: center;
+
+    &>:first-child {
+      transform: translate(0%);
+      transition: 800ms transform;
+    }
+
+    p {
+      transition: 800ms opacity;
+    }
+  }
+
+
+  &--closed {
+    &>:first-child {
+      transform: translate(calc(-50vw + 50% + 3.5vw + 2em), 0.25em);
+    }
+
+    p {
+      opacity: 0;
+    }
+  }
+}
+
+.bonus-level__container {
+  display: grid;
+}
+
+.bonus-level__content {
+  height: 100%;
+  overflow: hidden;
+  transition: 800ms height;
+
+  &--closed {
+    height: 0px;
   }
 }
 

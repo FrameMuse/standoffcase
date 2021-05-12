@@ -24,10 +24,10 @@ export default function BonusLevel() {
   return (
     <div className="bonus-level">
       <div className="bonus-level__container">
-        <If state={display}>
-          <Article className="bonus-level-article" title="Уровень">
-            Открыв этот кейс ты получешь + <em>300</em> XP
+        <Article className="bonus-level-article" modifiers={[!display && "closed"]} title="Уровень">
+          Открыв этот кейс ты получешь + <em>300</em> XP
           </Article>
+        <div className={classWithModifiers("bonus-level__content", [!display && "closed"])}>
           <div className="bonus-level__idk">
             <div className="bonus-level__inner">
               <div className="bonus-level-bar">
@@ -47,7 +47,7 @@ export default function BonusLevel() {
               <LevelImage level={5} />
             </div>
           </div>
-        </If>
+        </div>
         <div className="bonus-level__hide-button" onClick={() => setDisplay(!display)}>
           <div className={classWithModifiers("bonus-level__chevron", modifiers)}>
             <SVGChevron />

@@ -110,7 +110,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <CaseProgressBar forceProgress={0} to values={[user.lvl, user.lvl + 1]} />
+            <CaseProgressBar forceProgress={0} to values={[value, threshold]} />
             <Follow onClick={() => Popup.open(LevelDescPopup)}>{caseCondition?.button}</Follow>
           </Fragment>
         )
