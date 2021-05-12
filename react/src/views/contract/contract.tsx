@@ -126,7 +126,8 @@ function ContractSidebar() {
 
 function ContractSlots() {
   const contract = useTranslation(trans => trans.views.contract)
-  const { slots, mockSlots, remove } = useContractSlots()
+  const { slots, mockSlots, clear, remove } = useContractSlots()
+  useEffect(() => clear(), [])
   return (
     <BranchContainer>
       <div className="contract-slots">
@@ -301,10 +302,9 @@ function ContractCreatePanel({ goNext }: { goNext: () => void }) {
 }
 
 function ContractFinal({ wait }: { wait: () => void }) {
-  const { slots, clear } = useContractSlots()
+  const { slots } = useContractSlots()
   const [action] = useState(postCreateContract(slots.map(slot => slot.id)))
   const { loading, error, payload } = useMutableQuery(action)
-  useEffect(() => clear(), [])
 
   if (error) {
     return <Error {...payload?.error} />

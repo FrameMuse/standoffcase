@@ -35,7 +35,7 @@ function AuthButton<K = "vk" | "fb" | "tw" | "yt">({ type, children }: { type: K
     if (!process.env.REACT_APP_SITE_AUTH_URL) {
       throw "Auth analed"
     }
-    const link = process.env.REACT_APP_SITE_AUTH_URL + key
+    const link = `${process.env.REACT_APP_SITE_AUTH_URL}/${key}`
     // @ts-expect-error
     window.location = link
   }

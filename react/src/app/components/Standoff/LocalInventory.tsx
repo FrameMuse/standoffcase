@@ -6,7 +6,7 @@
 import { WeaponDropProps } from "../../../resources/interfaces/weapon"
 import { WeaponProps } from "./Weapon"
 import Weapon from "./Weapon"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import WebStore from "resources/stores/store"
 import { useSelector } from "react-redux"
 
@@ -20,8 +20,14 @@ interface InventoryContainerProps {
 
 // const DEFAULT_MAX_HEIGHT = "42.5em"
 export function InventoryContainer({ drops, exept, maxHeight, action, update }: InventoryContainerProps) {
-  const localInventory = useSelector(state => state.localInventory)
-  useEffect(() => update?.(), [localInventory, update])
+  // const [drops, setDrops] = useState(initialDrops)
+  useEffect(() => {
+    return WebStore.subscribe(action => {
+      if (action.type === "LOCAL_INVENTORY_UPDATE") {
+        update?.()
+      }
+    })
+  }, [update])
   return (
     <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
       {drops.map(drop => !exept?.includes(drop.id) && (
