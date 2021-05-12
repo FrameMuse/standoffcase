@@ -105,7 +105,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         )
       }
 
-      case 30: {
+      case 3: {
         const caseCondition = caseStates.conditions?.[type]
         return (
           <Fragment>
@@ -244,7 +244,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
   return (
     <CaseStateTemplate title="Условия открытия" icon="warning">
       <ConditionFragment />
-      type: {type}
+      {/* type: {type} */}
     </CaseStateTemplate>
   )
 }

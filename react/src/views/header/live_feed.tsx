@@ -88,7 +88,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
       <div className="live-feed-element__inner">
         <div className="live-feed-element__info">
           <p className="live-feed-element__title live-feed-hover__hide">
-            {props.item.name}
+            {Boolean(props.item.StatTrack) && "StatTrack"} {props.item.name}
             <br />
             {props.item.subname}
           </p>
