@@ -306,6 +306,24 @@ export const getUserInventory = (id: number, type: "active" | "history", filters
 //   endpoint: "/user/" + userId + "/stats",
 // } as Action<UserRewardsRequest>)
 
+export const fetchDailyBonus: Action<{
+  bonus: {
+    progress: number
+    value: number
+    timer: number
+  }
+}> = {
+  method: "GET",
+  endpoint: "/bonus/everyday/info"
+}
+
+export const fetchDailyBonusRecieve: Action<{
+  success: boolean
+}> = {
+  method: "POST",
+  endpoint: "/bonus/everyday/get"
+}
+
 export const fetchUserLvls: Action<{
   exp: Array<{
     id: number

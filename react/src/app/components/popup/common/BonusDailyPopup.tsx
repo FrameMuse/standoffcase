@@ -3,19 +3,30 @@
 ** Full License is in the root directory
 */
 
+import { fetchDailyBonus, fetchDailyBonusRecieve } from "app/api/actions";
+import { ClientAPI } from "app/api/client";
+import Error from "app/components/other/Error";
+import MutuableQuery from "app/components/other/MutuableQuery";
 import Button from "app/components/UI/Button";
+import { TimerCountDown } from "app/components/UI/Timer";
+import Skeleton from "app/skeletons/skeleton";
 import "assets/scss/popups/bonus-daily.scss"
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import useMutableQuery from "resources/hooks/useCacheQuery";
 import useTranslation from "resources/hooks/useTranslation";
 import { classWithModifiers } from "resources/utils";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import AuthPopup from "./AuthPopup";
 
 export default function BonusDailyPopup() {
+  const { error, payload, query } = useMutableQuery(fetchDailyBonus)
   const user = useSelector(state => state.user)
   if (!user.authed) {
     return <AuthPopup />
+  }
+  if (error) {
+    return <Error {...payload?.error} />
   }
   return (
     <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em">
@@ -24,15 +35,15 @@ export default function BonusDailyPopup() {
           <PopupArticle heading="h3" title="Уровень бонуса">
             Открывайте кейсы или апгрейдите
             для получения очков
-        </PopupArticle>
+          </PopupArticle>
           <BonusLevel level={2} />
         </div>
         <div className="bonus-daily__container">
           <PopupArticle heading="h3" title="Ваш бонус">
             Увеличьте уровень для увелечения
             бонуса
-        </PopupArticle>
-          <BonusOfYours amount={1} next_at={new Date()} />
+          </PopupArticle>
+          <BonusOfYours {...payload?.bonus} update={query} />
         </div>
       </section>
       <section>
@@ -40,7 +51,7 @@ export default function BonusDailyPopup() {
           Получай ежедневно бонусы в течении 10 дней и на 11 <br />
           получи бонус в пятикратном размере
         </PopupArticle>
-        <BonusProgress progress={2} />
+        <BonusProgress progress={payload?.bonus.progress || 0} />
       </section>
     </PopupDefaultLayout>
   )
@@ -73,25 +84,28 @@ function getSvgTextAsBackground(text: string, color = "#1c2229") {
   return bg
 }
 
-function BonusOfYours(props: { amount: number; next_at: string | Date }) {
+function BonusOfYours(props: { value?: number; timer?: number, update: Function }) {
   const { langCode } = useTranslation()
   const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
-
-  const [nextAt, setNextAt] = useState(new Date(props.next_at))
-  const time = nextAt.toLocaleDateTime().split(",")[1]
-  useEffect(() => {
-    const interval = setInterval(() => setNextAt(new Date(new Date(props.next_at).getTime() - Date.now())), 250)
-    return () => {
-      clearInterval(interval)
-    }
-  }, [props.next_at])
+  function recieveBonus() {
+    ClientAPI
+      .query(fetchDailyBonusRecieve)
+      .then(() => props.update())
+  }
   return (
     <div className="bonus-of-yours">
       <div className="bonus-of-yours-canvas" style={{ backgroundImage: `url("${background}")` }}>
-        <span className="bonus-of-yours-canvas__price">{props.amount.toPrice()}</span>
+        <span className="bonus-of-yours-canvas__price">
+          {Boolean(props.value) ? props.value?.toPrice() : <Skeleton />}
+        </span>
       </div>
-      <Button style={{ justifyContent: "center" }}>
-        <em>Следующий бонус через <span style={{ width: "8ch" }}>{time}</span></em>
+      <Button style={{ justifyContent: "center" }} disabled={Boolean(props.timer)} onClick={recieveBonus}>
+        {props.timer ? (
+          <em>
+            Следующий бонус через
+            <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={props.timer!} /></span>
+          </em>
+        ) : <Skeleton />}
       </Button>
     </div>
   )
