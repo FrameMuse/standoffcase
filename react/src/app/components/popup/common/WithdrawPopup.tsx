@@ -91,7 +91,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
             </div>
           </div>
           <div className="withdraw__section">
-            <Button className="withdraw__button" onClick={submit}>Я конечно всё понял</Button>
+            <Button className="withdraw__button" onClick={submit}>Я выставил предмет и жду вывод</Button>
           </div>
         </div>
       </div>
