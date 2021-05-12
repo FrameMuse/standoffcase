@@ -306,7 +306,22 @@ export const getUserInventory = (id: number, type: "active" | "history", filters
 //   endpoint: "/user/" + userId + "/stats",
 // } as Action<UserRewardsRequest>)
 
+export const fetchUserLvls: Action<{
+  exp: Array<{
+    id: number
+    type: "case" | "contract" | "battle" | "upgrade"
+    exp: number
+  }>
 
+  tickets: Array<{
+    id: number
+    value: number
+    condition: number
+  }>
+}> = {
+  method: "GET",
+  endpoint: "/user/lvls"
+}
 
 export const createTicket = (title: string, msg: string) => ({
   method: "POST",

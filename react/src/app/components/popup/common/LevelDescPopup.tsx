@@ -15,7 +15,7 @@ import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { useSelector } from "react-redux";
 import LevelImage from "app/components/UI/LevelImage";
 import MutuableQuery from "app/components/other/MutuableQuery";
-import { fetchWheelItems } from "app/api/actions";
+import { fetchUserLvls, fetchWheelItems } from "app/api/actions";
 import DetailBonusBox from "views/wheel/DetailBonusBox";
 
 export default function LevelDescPopup() {
@@ -40,11 +40,11 @@ export default function LevelDescPopup() {
           Повышая уровень ты можешь получить один <br />
           из этих призов.
         </PopupArticle>
-        <MutuableQuery action={fetchWheelItems}>
+        <MutuableQuery action={fetchUserLvls}>
           {({ payload }) => (
             <div className="level-bonuses wheel-inventory bonuses-container">
-              {payload.list.map((bonusId, index) => (
-                <DetailBonusBox termsInHeader id={bonusId} key={"prize_" + index} />
+              {payload.tickets.map((ticket, index) => (
+                <DetailBonusBox termsInHeader {...ticket} key={"prize_" + index} />
               ))}
             </div>
           )}
