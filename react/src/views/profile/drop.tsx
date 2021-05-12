@@ -23,13 +23,13 @@ import Button from "../../app/components/UI/Button";
 import { Fragment } from "react";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
 
-export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { shouldRemoveDrop: (weaponDrop: WeaponDropProps) => void }> {
+export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { shouldRemoveDrop?: (weaponDrop: WeaponDropProps) => void }> {
   sellDrop() {
     Popup.open(ConfirmPopup, {
       onSubmit: () => {
         Standoff
           .sell(this.props.id)
-          .then(() => this.props.shouldRemoveDrop(this.props))
+          .then(() => this.props.shouldRemoveDrop?.(this.props))
       }
     })
   }
@@ -38,7 +38,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     Popup.open(WithdrawPopup, {
       weaponDrop: this.props,
       onWithdraw: () => {
-        this.props.shouldRemoveDrop(this.props)
+        this.props.shouldRemoveDrop?.(this.props)
       }
     })
   }
@@ -49,33 +49,31 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     const firstIconModifiers: string[] = []
     const secondIconModifiers: string[] = []
 
-    if (this.props.status !== 1) {
-      firstIconModifiers.push("locked")
-    }
+    firstIconModifiers.push("locked")
 
     return (
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <button className="weapon-price weapon-price--green" onClick={() => this.sellDrop()}>
+            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.shouldRemoveDrop} onClick={() => this.sellDrop()}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
-            <Hint y="4.75em" bottom>
-              <p>Продать предмет</p>
-            </Hint>
-          </div>
-          <div className="weapon-top__corner">
-            <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
-              <SVGCornerRightUp />
-            </button>
-            {firstIconModifiers.includes("locked") ? (
-              <Hint y="4.75em" bottom>
-                <p>{this.strings.status?.[this.props.status]}</p>
-              </Hint>
-            ) : (
+            {(this.props.shouldRemoveDrop) && (
               <Hint y="4.75em" bottom>
                 <p>Продать предмет</p>
               </Hint>
+            )}
+          </div>
+          <div className="weapon-top__corner">
+            {this.props.status === 6 && (
+              <>
+                <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
+                  <SVGCornerRightUp />
+                </button>
+                <Hint y="4.75em" bottom>
+                  <p>{this.strings.status?.[this.props.status]}</p>
+                </Hint>
+              </>
             )}
             <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])}>
               {this.props.type === 1 && (
@@ -99,12 +97,14 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
 
   renderBottom() {
     return (
-      <Fragment>
+      <>
         {super.renderBottom()}
-        <div className="weapon-overlap">
-          <Button className="weapon-overlap__withdraw" onClick={() => this.WithdrawDrop()}>Получить скин</Button>
-        </div>
-      </Fragment>
+        {this.props.shouldRemoveDrop && (
+          <div className="weapon-overlap">
+            <Button className="weapon-overlap__withdraw" onClick={() => this.WithdrawDrop()}>Получить скин</Button>
+          </div>
+        )}
+      </>
     )
   }
 }

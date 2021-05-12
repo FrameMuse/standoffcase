@@ -109,12 +109,16 @@ $transition: 600ms ease opacity;
   background: var(--live-feed-element-rarity) url("../../images/pieces-2.png") no-repeat center 30%/130%;
   border-radius: 0.75em;
 
+
   &__pieces {
     background: url("../../images/pieces-2.png");
   }
 
   &__glow {
     position: absolute;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transform: translate3d(0, 0, 0);
 
     @include Image(6em) {
       filter: blur(2em) brightness(2.5);
@@ -210,4 +214,5 @@ $transition: 600ms ease opacity;
 
 .live-feed-element__user {
   font-size: 60%;
+  display: flex;
 }

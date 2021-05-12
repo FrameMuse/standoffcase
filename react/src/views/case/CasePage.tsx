@@ -27,7 +27,7 @@ import Game from "app/components/Standoff/Game";
 import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
 import WebStore from "resources/stores/store"
-import Timer from "app/components/UI/Timer"
+import Timer, { TimerCountDown } from "app/components/UI/Timer"
 import SoundController from "app/controllers/SoundController"
 import BrowserHistory from "resources/stores/BrowserHistory"
 
@@ -83,6 +83,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       loading: false,
       error: undefined,
     }, callback)
+
+    this.context.query()
 
     // this.context.setPageArticle(true)
   }
@@ -169,17 +171,12 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       <div className="case-page">
         {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.conditions?.map(condition => {
-              if (Boolean(condition.data.done)) {
-                return (
-                  <CaseStateFulfilled />
-                )
-              }
-
-              return (
-                <CaseStateCondition {...condition.data} key={condition.id} />
-              )
-            })}
+            {Case.conditions?.every(condition => condition.data.done) && (
+              <CaseStateFulfilled />
+            )}
+            {Case.conditions?.map(condition => !condition.data.done && (
+              <CaseStateCondition {...condition.data} key={condition.id} />
+            ))}
           </div>
         )}
         <div className="case-page__content">
@@ -218,9 +215,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       if (user.balance < totalCost) modifiers.push("locked")
       if (outOfLimit) modifiers.push("locked")
 
+      if (Case.time > 0) modifiers.push("locked")
       if (Case.conditions?.some(condition => !condition.data.done)) {
         modifiers.push("locked")
       }
+
     }
 
     const caseTrans = Translate(trans => trans.views.case)
@@ -281,11 +280,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
         {/* When out of limit */}
         {
-          outOfLimit && (
+          Boolean(this.props.case.time) && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
-                  <Timer date={new Date(this.props.user?.bonusCase?.started_at || "")} />
+                  <TimerCountDown distance={this.props.case.time} />
                 </em>
               </Article>
             </div>

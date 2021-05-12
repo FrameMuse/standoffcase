@@ -52,3 +52,46 @@ export default function Timer(props: TimerProps) {
     </div>
   )
 }
+
+export function TimerCountDown({ distance: initDistance, children }: { distance: number; children?: any }) {
+  const [distance, setDistance] = useState(initDistance * 1000)
+
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000)
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24))
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setDistance(distance => distance - 250)
+    }, 250)
+    return () => clearInterval(interval)
+  }, [distance])
+
+  if (children && distance < 0) {
+    return children
+  }
+
+  return (
+    <div className="timer">
+      {Boolean(days) && (
+        <Fragment>
+          <div className="timer__entry">{days}</div>
+          <div className="timer__spliiter">:</div>
+        </Fragment>
+      )}
+      <Fragment>
+        <div className="timer__entry">{hours}</div>
+        <div className="timer__spliiter">:</div>
+      </Fragment>
+      <Fragment>
+        <div className="timer__entry">{minutes}</div>
+        <div className="timer__spliiter">:</div>
+      </Fragment>
+      <Fragment>
+        <div className="timer__entry">{seconds}</div>
+        <div className="timer__spliiter">:</div>
+      </Fragment>
+    </div>
+  )
+}

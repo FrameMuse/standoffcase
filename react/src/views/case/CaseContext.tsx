@@ -5,4 +5,4 @@
 
 import { createContext } from "react";
 
-export default createContext<{ setPageArticle: React.Dispatch<React.SetStateAction<boolean>>; }>({ setPageArticle: (state: boolean | ((prevState: boolean) => boolean)) => state });
+export default createContext<{ setPageArticle: React.Dispatch<React.SetStateAction<boolean>>; query: Function }>({ query: () => { }, setPageArticle: (state: boolean | ((prevState: boolean) => boolean)) => state });

@@ -10,6 +10,7 @@ import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from 
 import WeaponList from "../../app/components/Standoff/WeaponList";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import BattleBox from "../../app/components/Standoff/BattleBox";
+import ProfileDrop from "views/profile/drop";
 
 export default function ProfileAnotherInventory({ userId }: { userId: number }) {
   return (
@@ -17,7 +18,11 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
       <SwitchContentRoute path="Предметы">
         <MutuableQuery requireAuth action={getUserInventory(userId, "history")}>
           {({ payload }) => (
-            <WeaponList items={payload.items.data.map(item => item.item)} />
+            <div className="weapons-container">
+              {payload.items.data.map((drop, index) => (
+                <ProfileDrop {...drop} key={"weapon_" + index} />
+              ))}
+            </div>
           )}
         </MutuableQuery>
       </SwitchContentRoute>

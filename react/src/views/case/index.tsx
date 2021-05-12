@@ -37,10 +37,10 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   }
 
   return (
-    <MutuableQuery action={getCasePage(caseId)}>
-      {({ payload }) => (
+    <MutuableQuery animated action={getCasePage(caseId)}>
+      {({ payload, query }) => (
         <>
-          <CaseContext.Provider value={{ setPageArticle }}>
+          <CaseContext.Provider value={{ setPageArticle, query }}>
             <div className="case">
               {pageArticle && (
                 <Article title={caseTranslation.title} type="center" className="case-page-article">

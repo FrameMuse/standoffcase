@@ -40,6 +40,7 @@ export function Query__UnSafe<T = any, C = any, R extends keyof DefaultReducers 
       <ContentTransition disabled={!animated} in={[response.payload]}>
         {content}
       </ContentTransition>
+      {/* <Loader overlap={PAYLOAD_VALID} /> */}
       {response.loading && <Loader overlap={PAYLOAD_VALID} />}
       {response.error && (
         <Error overlap={PAYLOAD_VALID} {...response.payload?.error} onClick={response.query} />

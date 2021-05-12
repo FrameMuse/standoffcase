@@ -36,8 +36,9 @@
 }
 
 .mini-user__photo {
-  width: inherit;
-  height: inherit;
+  display: block;
+  width: 6em;
+  height: 6em;
   border-radius: 100%;
   object-fit: cover;
 }
