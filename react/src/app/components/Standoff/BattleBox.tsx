@@ -14,6 +14,7 @@ import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resou
 import { BattleItem } from "../../../views/profile/battles";
 import { WeaponItemProps } from "resources/interfaces/weapon";
 import Icon from "../UI/Icon";
+import { Link } from "react-router-dom";
 
 function BattleWeapon(props: WeaponItemProps) {
   const modifiers: string[] = []
@@ -100,6 +101,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
                 <Icon name="trophy" />
               </div>
             )}
+            <Link className="ghost" to={String(creator.id)} />
           </div>
         )}
         {/* Opponent */}
@@ -112,6 +114,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
                 <Icon name="trophy" />
               </div>
             )}
+            <Link className="ghost" to={String(opponent.id)} />
           </div>
         )}
       </div>
