@@ -21,18 +21,22 @@ export default (props: ViewProps<{ userId: number }>) => {
   const response = useMutableQuery(getUserStats(userId))
   return (
     <ProfileContext.Provider value={response}>
-      <div className="profile profile--another">
-        <MutuableQuery requireAuth action={fetchUserProfile(userId)}>
-          {({ payload }) => (
-            <div className="profile__user-and-level">
-              <MiniUser user={payload} />
-              <Level user={payload} />
-            </div>
-          )}
-        </MutuableQuery>
-        <Rewards />
-      </div>
-      <AnotherProfileInventory userId={userId} />
+      <section className="section">
+        <div className="profile profile--another">
+          <MutuableQuery requireAuth action={fetchUserProfile(userId)}>
+            {({ payload }) => (
+              <div className="profile__user-and-level">
+                <MiniUser user={payload} />
+                <Level user={payload} />
+              </div>
+            )}
+          </MutuableQuery>
+          <Rewards />
+        </div>
+      </section>
+      <section className="section">
+        <AnotherProfileInventory userId={userId} />
+      </section>
     </ProfileContext.Provider>
   )
 }
