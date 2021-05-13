@@ -8,6 +8,7 @@ import { User } from "../../../resources/interfaces/user"
 import "../../../assets/scss/components/table.scss"
 import { Link } from "react-router-dom"
 import { useSelector } from "react-redux"
+import BrowserHistory from "resources/stores/BrowserHistory"
 
 interface TableProps {
   thead: string | string[]
@@ -46,7 +47,7 @@ export function TableUser(user: Pick<User, "id" | "photo" | "firstname" | "lastn
       <div className="usual-table__user">
         <img src={user.photo} alt="avatar" className="usual-table__avatar" />
         <span>{user.firstname} {user.lastname}</span>
-        <Link className="ghost" to={"/profile/" + (user.id === currentUser.id ? "" : user.id)} />
+        <a className="ghost" onClick={() => BrowserHistory.push("/profile/" + (user.id === currentUser.id ? "" : user.id))} />
       </div>
     </td>
   )
