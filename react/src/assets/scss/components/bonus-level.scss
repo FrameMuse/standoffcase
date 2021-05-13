@@ -33,7 +33,7 @@
 
   &--closed {
     &>:first-child {
-      transform: translate(calc(-50vw + 50% + 3.5vw + 2em), 0.25em);
+      transform: translate(calc(-50vw + 50% + 3.5vw + 2em), -1.25em);
     }
 
     p {
@@ -57,9 +57,7 @@
 }
 
 .bonus-level__hide-button {
-  position: absolute;
-  top: 0;
-
+  justify-self: baseline;
   padding: 0.5em;
   background: color(Blue-3);
   border-radius: 0.5em;
