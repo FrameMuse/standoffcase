@@ -32,7 +32,7 @@ export default abstract class SelectorComponent<T>
   }
 
   componentDidMount() {
-    this.props?.onSelect?.(this.choice || null, this.state.choice)
+    this.props?.onSelect?.(this.choice, this.state.choice)
   }
 
   setChoice(value: number) {
@@ -55,7 +55,20 @@ export default abstract class SelectorComponent<T>
 
   get choice() {
     const { state, props } = this
-    return (props.options?.[state.choice || 0]) || (props.children?.[state.choice || 0])
+
+    if (props.nulish && !state.choice) {
+      return null
+    }
+
+    if (props.options) {
+      return props.options[state.choice || 0]
+    }
+
+    if (props.children) {
+      return props.children[state.choice || 0]
+    }
+
+    return null
   }
 
   abstract render(): JSX.Element
