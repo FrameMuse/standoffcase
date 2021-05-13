@@ -55,13 +55,13 @@ export function PopupDefaultLayout({ children, className, title, desc, rowGap, w
         <Article className="popup-article" title={Params?.title || title} children={Params?.desc || desc} />
       )}
       <div className={classAssign(["popup-content__body", className])} style={{ rowGap }}>{children}</div>
-      {!nofooter && (
+      {/* {!nofooter && (
         <div className="popup-content__footer">
           <PopupText>
             Есть вопросы? Пишите в группу поддержки ВКонтакте
           </PopupText>
         </div>
-      )}
+      )} */}
     </div>
   )
 }
