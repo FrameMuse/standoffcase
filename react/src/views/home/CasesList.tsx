@@ -17,12 +17,13 @@ export default function CasesList(props: CasesListProps & { hidden?: boolean }) 
   const cases = useTranslation(trans => trans.cases)
   const themeTranslation = useTranslation(trans => trans.themes[props.theme])
 
-  function dropZeroPrice(caseProps: CasePreviewProps) {
-    if (!modes.demo) {
-      return true
+  function dropFreeAndBonusCases(caseProps: CasePreviewProps) {
+    if (modes.demo) {
+      if (caseProps.price <= 0) return false
+      if (caseProps.payForBonus) return false
     }
 
-    return caseProps.price > 0
+    return true
   }
 
   /**
@@ -59,7 +60,7 @@ export default function CasesList(props: CasesListProps & { hidden?: boolean }) 
   }
 
   // const filteredCases = props.cases.filter(dropZeroPrice).filter(casePriceRange).filter(caseNameSearch)
-  const filteredCases = props.cases.filter(Case => caseNameSearch(Case) && casePriceRange(Case) && dropZeroPrice(Case))
+  const filteredCases = props.cases.filter(Case => caseNameSearch(Case) && casePriceRange(Case) && dropFreeAndBonusCases(Case))
   return (
     <div className={classWithModifiers("cases-list", [props.theme])} hidden={props.hidden || filteredCases.length <= 0}>
       <div className="cases-list__header">
@@ -69,7 +70,7 @@ export default function CasesList(props: CasesListProps & { hidden?: boolean }) 
       <div className="cases-list__container">
         {props.cases.map(caseProps => {
           const caseTranslation = cases[caseProps.id]
-          const shoudBeHidden = !(caseNameSearch(caseProps) && casePriceRange(caseProps) && dropZeroPrice(caseProps))
+          const shoudBeHidden = !(caseNameSearch(caseProps) && casePriceRange(caseProps) && dropFreeAndBonusCases(caseProps))
           return (
             <CasePreview hidden={shoudBeHidden} key={"case_preview_" + caseProps.id} {...caseTranslation} {...caseProps} />
           )
