@@ -64,7 +64,9 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
                 </div>
               )}
               <CasePage {...payload} />
-              <BonusLevel type="case" />
+              {payload.case.price > 0 && !payload.case.payForBonus && (
+                <BonusLevel type="case" />
+              )}
             </div>
           </CaseContext.Provider>
           <Inventory items={payload.items} />
