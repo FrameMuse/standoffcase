@@ -70,9 +70,9 @@ export default function CasesList(props: CasesListProps & { hidden?: boolean }) 
       <div className="cases-list__container">
         {props.cases.map(caseProps => {
           const caseTranslation = cases[caseProps.id]
-          const shoudBeHidden = !(caseNameSearch(caseProps) && casePriceRange(caseProps) && dropFreeAndBonusCases(caseProps))
+          const shoudBeDisplayed = caseNameSearch(caseProps) && casePriceRange(caseProps) && dropFreeAndBonusCases(caseProps)
           return (
-            <CasePreview hidden={shoudBeHidden} key={"case_preview_" + caseProps.id} {...caseTranslation} {...caseProps} />
+            <CasePreview hidden={!shoudBeDisplayed} key={"case_preview_" + caseProps.id} {...caseTranslation} {...caseProps} />
           )
         })}
       </div>
