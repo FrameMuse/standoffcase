@@ -18,6 +18,7 @@ import { UserRewardsRequest } from "../../app/api/requests"
 import { QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
 import AuthRequired from "app/components/other/AuthRequired"
+import FrequentQuestions from "views/support/FrequentQuestions"
 
 export const ProfileContext = createContext<QueryResponse<UserRewardsRequest> & { loading: boolean }>({ error: false, loading: true })
 
@@ -25,6 +26,7 @@ export default () => {
   return (
     <AuthRequired>
       <Profile />
+      <FrequentQuestions defaultQuestion="cases" />
     </AuthRequired>
   )
 }
