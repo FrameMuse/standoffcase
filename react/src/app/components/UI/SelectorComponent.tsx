@@ -31,6 +31,10 @@ export default abstract class SelectorComponent<T>
     displayMenu: this.props.defaultToggleMenu || false
   }
 
+  componentDidMount() {
+    this.props?.onSelect?.(this.choice || null, this.state.choice)
+  }
+
   setChoice(value: number) {
     const choice = (value === this.state.choice && this.props.nulish) ? null : value
 
