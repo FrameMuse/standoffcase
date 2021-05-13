@@ -24,10 +24,9 @@ import If from "../../app/components/UI/If";
 import SelectorPoints from "../../app/components/UI/SelectorPoints";
 import Loader from "../../app/components/other/Loader";
 import Game from "app/components/Standoff/Game";
-import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
 import WebStore from "resources/stores/store"
-import Timer, { TimerCountDown } from "app/components/UI/Timer"
+import { TimerCountDown } from "app/components/UI/Timer"
 import SoundController from "app/controllers/SoundController"
 import BrowserHistory from "resources/stores/BrowserHistory"
 
@@ -76,6 +75,21 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   //   )
   // }
 
+  componentWillUnmount() {
+    this.differDemoBalance(
+      -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+    )
+  }
+
+  differDemoBalance(price: number) {
+    WebStore.store.dispatch({
+      type: "USER_INFO_UPDATE",
+      payload: {
+        demo_balance: this.props.user.demo_balance + price
+      }
+    })
+  }
+
   wait(callback?: () => void) {
     this.setState({
       status: "waiting",
@@ -85,6 +99,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     }, callback)
 
     this.context.query()
+
+    this.differDemoBalance(
+      -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+    )
 
     // this.context.setPageArticle(true)
   }
@@ -335,6 +353,14 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       this.setState(state => ({
         drops: state.drops.filter(drop => drop.id !== id),
       }))
+    }
+
+    if (this.props.demo) {
+      const drop = this.state.drops.find(drop => drop.id === id)
+
+      if (drop) {
+        this.differDemoBalance(+drop.item.price)
+      }
     }
   }
 
