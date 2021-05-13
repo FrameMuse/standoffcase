@@ -187,9 +187,9 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     return (
       <div className="case-page">
-        {this.state.status === "waiting" && !this.props.demo && (
+        {this.state.status === "waiting" && !this.props.demo && Case.conditions!.length > 0 && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.conditions!.length > 0 && Case.conditions!.every(condition => condition.data.done) && (
+            {Case.conditions!.every(condition => condition.data.done) && (
               <CaseStateFulfilled />
             )}
             {Case.conditions?.map(condition => !condition.data.done && (
