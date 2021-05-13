@@ -28,9 +28,13 @@ export default function ProfileBranch() {
     <Branch id="branch" className="profile-branch">
       <BrowserRouter basename="/profile">
         <BranchSidebar>
-          <BranchHeader reverse title={user.loaded ? user.balance.toPrice() : <Skeleton />} desc="Ваш баланс">
+          <div className="branch__header">
+            <div className="branch-article">
+              <p className="branch-article__text">Ваш баланс</p>
+              <h2 className="branch-article__title">{user.loaded ? user.balance.toPrice() : <Skeleton />}</h2>
+            </div>
             <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
-          </BranchHeader>
+          </div>
           <ProfileContext.Consumer>
             {({ payload }) => (
               <BranchContainer>
