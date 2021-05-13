@@ -22,7 +22,7 @@ export default (props: ViewProps) => {
         <Article title={upgrade.title}>
           {upgrade.desc}
         </Article>
-        <UpgradeMaster chance={chance} />
+        <UpgradeMaster chance={chance} setChance={setChance} />
       </section>
       <section className="section">
         <Inventory setChance={setChance} />

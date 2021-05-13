@@ -187,12 +187,12 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     return (
       <div className="case-page">
-        {this.state.status === "waiting" && !this.props.demo && Case.conditions!.length > 0 && (
+        {this.state.status === "waiting" && !this.props.demo && Case.Conditions!.length > 0 && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.conditions!.every(condition => condition.data.done) && (
+            {Case.Conditions!.every(condition => condition.data.done) && (
               <CaseStateFulfilled />
             )}
-            {Case.conditions?.map(condition => !condition.data.done && (
+            {Case.Conditions?.map(condition => !condition.data.done && (
               <CaseStateCondition {...condition.data} key={condition.id} />
             ))}
           </div>
@@ -234,7 +234,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       if (outOfLimit) modifiers.push("locked")
 
       if (Case.time > 0) modifiers.push("locked")
-      if (Case.conditions?.some(condition => !condition.data.done)) {
+      if (Case.Conditions?.some(condition => !condition.data.done)) {
         modifiers.push("locked")
       }
 

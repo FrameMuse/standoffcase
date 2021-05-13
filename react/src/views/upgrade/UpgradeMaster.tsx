@@ -35,6 +35,7 @@ interface UpgradeMasterProps {
   drop: WeaponDropProps
   weapon: WeaponItemProps
   chance: number
+  setChance: React.Dispatch<React.SetStateAction<number>>
 }
 
 interface UpgradeMasterState {
@@ -106,6 +107,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
             status: "running",
             ...payload
           })
+        })
+        .then(() => {
+          this.props.setChance(0)
         })
     }
   }

@@ -22,6 +22,7 @@ import WithdrawPopup from "../../app/components/popup/common/WithdrawPopup";
 import Button from "../../app/components/UI/Button";
 import { Fragment } from "react";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
+import BrowserHistory from "resources/stores/BrowserHistory";
 
 export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { shouldRemoveDrop?: (weaponDrop: WeaponDropProps) => void }> {
   sellDrop() {
@@ -51,6 +52,18 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
 
     firstIconModifiers.push("locked")
 
+    const goToReferPage = () => {
+      switch (this.props.type) {
+        case 1: BrowserHistory.push("/"); break;
+        case 2: BrowserHistory.push("/contract"); break;
+        case 3: BrowserHistory.push("/upgrade"); break;
+        case 4: BrowserHistory.push("/battles"); break;
+        case 5: BrowserHistory.push("/wheel"); break;
+        case 6: BrowserHistory.push("/"); break;
+        case 7: BrowserHistory.push("/bonuses"); break;
+      }
+    }
+
     return (
       <div className="weapon-top">
         <div className="weapon-top__info">
@@ -75,7 +88,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
                 </Hint>
               </>
             )}
-            <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])}>
+            <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])} onClick={goToReferPage}>
               {this.props.type === 1 && (
                 <img src={PNGOpenCaseBlue} className="icon" />
               )}

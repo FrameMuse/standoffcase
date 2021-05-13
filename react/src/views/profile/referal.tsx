@@ -93,17 +93,23 @@ function ReferalMain(props: ReferalMainProps) {
   const [code, setCode] = useState(props.user.code)
 
   function Copy(clip: string) {
-    navigator.permissions.query({ name: "clipboard-write" as any }).then(result => {
-      if (["granted", "prompt"].includes(result.state)) {
-        navigator.clipboard.writeText(clip).then(() => {
-          addNotify("Скопировано")
-        }, function () {
-          addNotify("Некопируется", "error")
-        });
-      } else {
-        addNotify("Нету разрешения на копирование", "error")
-      }
-    });
+    if (window.navigator.permissions) {
+      window.navigator.permissions.query({ name: "clipboard-write" as any }).then(result => {
+        if (["granted", "prompt"].includes(result.state)) {
+          navigator.clipboard.writeText(clip).then(() => {
+            addNotify("coppied")
+          }, function () {
+            addNotify("cantCopy", "error")
+          });
+        } else {
+          addNotify("copyNotAllowed", "error")
+        }
+      });
+
+      return
+    }
+
+    document.execCommand("copy")
   }
 
   function UpdateCode(code: string) {
@@ -184,6 +190,7 @@ function ReferalMain(props: ReferalMainProps) {
                   width="100%"
                   className="referal-invite__input"
                   icon={<img className="referal-invite__copy icon" src={CopyImage} alt="copy icon" />}
+                  onClick={event => event.currentTarget.select()}
                 />
               </div>
             </div>

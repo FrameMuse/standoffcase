@@ -166,15 +166,15 @@
 
   &--status {
     color: color(Blue-1);
-    cursor: help;
+    // cursor: help;
   }
 }
 
-button.weapon-icon {
-  &:not(&--locked):disabled {
-    cursor: initial;
-  }
-}
+// button.weapon-icon {
+//   &:not(&--locked):disabled {
+//     cursor: initial;
+//   }
+// }
 
 // Image
 
