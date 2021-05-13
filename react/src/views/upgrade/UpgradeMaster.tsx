@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent } from "react"
+import { ContextType, createContext, PureComponent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import { classWithModifiers } from "../../resources/utils"
+import { classWithModifiers, inter } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
@@ -34,6 +34,7 @@ interface UpgradeMasterProps {
   user: User
   drop: WeaponDropProps
   weapon: WeaponItemProps
+  chance: number
 }
 
 interface UpgradeMasterState {
@@ -70,13 +71,17 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
+  getChance(a: number, b: number) {
+    return UpgradeChanceFormula(a, b) + this.props.chance
+  }
+
   componentDidUpdate(prevProps: UpgradeMasterProps) {
     const { drop, weapon } = this.props
 
     if (drop && weapon) {
       if ((drop !== prevProps.drop) || (weapon !== prevProps.weapon)) {
         this.setState({
-          chance: drop.item.price > weapon.price ? 200 : UpgradeChanceFormula(drop.item.price, weapon.price)
+          chance: drop.item.price > weapon.price ? 200 : this.getChance(drop.item.price, weapon.price)
         })
       }
     }
@@ -140,10 +145,13 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   rangeInput(event: any) {
     const price = +event.target.value
+    const chance = this.getChance(price, (this.props.weapon?.price || 0))
+
+    if (chance > 75) return
 
     this.setState(() => ({
       price,
-      chance: price / (this.props.weapon?.price || 0) * 100
+      chance
     }))
   }
 
@@ -177,7 +185,10 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
             weapon={this.props.weapon}
           />
         </div>
-        <div className="upgrade__actions">
+        <div className="upgrade__bottom">
+          <div className="upgrade__bonus-chance" hidden={!Boolean(this.props.chance)}>
+            {inter(this.trans.bonusChance, { chance: this.props.chance })}
+          </div>
           <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>
             <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.reset() : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
@@ -192,6 +203,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       const { user, weapon } = this.props
       const { price } = this.state
       const wprice = (weapon?.price || 0) * 0.75
+
       return (
         <div>
           <UpgradeWeapon
@@ -201,7 +213,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           />
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
-            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onInput={e => this.rangeInput(e)} />
+            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" value={this.state.price} onInput={e => this.rangeInput(e)} />
             {!Boolean(wprice) && (
               <Hint y="1.5em">
                 <p>{this.trans.chooseSkin1}</p>

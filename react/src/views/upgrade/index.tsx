@@ -11,8 +11,10 @@ import UpgradeMaster from "./UpgradeMaster"
 // SVG
 import FrequentQuestions from "views/support/FrequentQuestions"
 import useTranslation from "resources/hooks/useTranslation"
+import { useState } from "react"
 
 export default (props: ViewProps) => {
+  const [chance, setChance] = useState(0)
   const upgrade = useTranslation(trans => trans.views.upgrade)
   return (
     <>
@@ -20,10 +22,10 @@ export default (props: ViewProps) => {
         <Article title={upgrade.title}>
           {upgrade.desc}
         </Article>
-        <UpgradeMaster />
+        <UpgradeMaster chance={chance} />
       </section>
       <section className="section">
-        <Inventory />
+        <Inventory setChance={setChance} />
       </section>
       {/* <Features>
         <Features.Feature title="Открывайте кейсы" icon={<SVGIcon />} />

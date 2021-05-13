@@ -62,7 +62,7 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   method: "GET",
   endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
 }) as Action<{
-  bonus: number
+  bonus_chance: number
   count: number
   items: PaginationType<WeaponItemProps[]>
 }>

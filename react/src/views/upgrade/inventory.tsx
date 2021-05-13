@@ -23,7 +23,7 @@ import useMutableQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
-export default () => {
+export default (props: { setChance: React.Dispatch<React.SetStateAction<number>> }) => {
   const upgrade = useSelector(state => state.upgrade)
   return (
     <Branch>
@@ -32,7 +32,7 @@ export default () => {
           <Inventory />
         </AuthRequired>
       </BranchSidebar>
-      <Upgrades drop={upgrade.drop || null} />
+      <Upgrades drop={upgrade.drop || null} {...props} />
     </Branch>
   )
 }
@@ -76,7 +76,7 @@ function Inventory() {
   )
 }
 
-function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
+function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance: React.Dispatch<React.SetStateAction<number>> }) {
   const dispatch = useDispatch()
 
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
@@ -84,6 +84,8 @@ function Upgrades({ drop }: { drop: WeaponDropProps | null }) {
   const [displayFilters, setDisplayFilters] = useState(false)
 
   const { error, loading, payload } = useMutableQuery(fetchUpgradesList(filters))
+
+  useEffect(() => payload && setChance(payload.bonus_chance), [payload])
 
   const upgrade = useTranslation(trans => trans.views.upgrade)
 

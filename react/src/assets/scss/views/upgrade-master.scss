@@ -203,11 +203,21 @@
   text-align: center;
 }
 
-.upgrade__actions {
+.upgrade__bottom {
   display: grid;
   row-gap: 2.5em;
   justify-items: center;
   margin-top: 2.5em;
+}
+
+.upgrade__bonus-chance {
+  @include font(1.25em, 600) {
+    color: color(Blue-2);
+  }
+
+  em {
+    color: color(Green-2);
+  }
 }
 
 .upgrade-circle {
