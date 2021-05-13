@@ -32,12 +32,12 @@ export function Query__UnSafe<T = any, C = any, R extends keyof DefaultReducers 
 
   const content = useMemo(() => (
     response.payload && children(response as any)
-  ), [response.payload])
+  ), [action, response.payload])
 
   const PAYLOAD_VALID = Boolean(response.payload)
   return (
     <>
-      <ContentTransition disabled={!animated} in={[response.payload]}>
+      <ContentTransition disabled={!animated} in={[action, response.payload]}>
         {content}
       </ContentTransition>
       {/* <Loader overlap={PAYLOAD_VALID} /> */}

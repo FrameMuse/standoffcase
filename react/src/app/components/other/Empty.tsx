@@ -13,8 +13,9 @@ export default function Empty({ children, onClick }: { children?: string; onClic
   return (
     <div className="error">
       <div className="error__title">Упс, ничего :\</div>
-      {children && <p className="error__desc">{children}</p>}
-      <Button color="green" padding="1.25em 2em" onClick={onClick}>Отправиться в Сибирь</Button>
+      <div className="error__desc">Как видно - ничего нету</div>
+      {/* {children && <p className="error__desc">{children}</p>} */}
+      {/* <Button color="green" padding="1.25em 2em" onClick={onClick}>Отправиться в Сибирь</Button> */}
     </div>
   );
 }

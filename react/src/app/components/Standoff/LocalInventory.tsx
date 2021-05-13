@@ -9,6 +9,7 @@ import Weapon from "./Weapon"
 import { useEffect, useState } from "react"
 import WebStore from "resources/stores/store"
 import { useSelector } from "react-redux"
+import Empty from "../other/Empty"
 
 interface InventoryContainerProps {
   drops: WeaponDropProps[]
@@ -28,6 +29,11 @@ export function InventoryContainer({ drops, exept, maxHeight, action, update }: 
       }
     })
   }, [update])
+
+  if (drops.length <= 0) {
+    return <Empty />
+  }
+
   return (
     <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
       {drops.map(drop => !exept?.includes(drop.id) && (
