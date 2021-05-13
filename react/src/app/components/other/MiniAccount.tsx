@@ -29,7 +29,7 @@ function MiniAccount(user: User) {
       .query(fetchGetDemo)
       .then(({ error }) => {
         if (error) return
-        addNotify(" успешным получением 1000 демо баланса", "success")
+        addNotify("recievedDemo", "success")
       })
   }
 

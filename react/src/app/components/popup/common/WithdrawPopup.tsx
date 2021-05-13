@@ -9,7 +9,7 @@ import Snayper from "../../../../assets/images/snayper.png"
 import { useState } from "react";
 import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
-import { fetchWithdrawItems } from "../../../api/actions";
+import { fetchWithdrawCreate, fetchWithdrawItems } from "../../../api/actions";
 import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon";
 import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
 import usePopupContext from "../../../../resources/hooks/usePopupContext";
@@ -17,6 +17,7 @@ import SelectorList from "../../UI/SelectorList";
 import Standoff from "../../../controllers/Standoff";
 import MutuableQuery from "app/components/other/MutuableQuery";
 import { PopupDefaultLayout } from "../PopupProvider";
+import { ClientAPI } from "app/api/client";
 
 export class Skin {
   item: WeaponItemProps
@@ -38,8 +39,10 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   const [skin, setSkin] = useState<Skin>()
 
   function submit() {
-    Standoff
-      .sell(props.weaponDrop.id)
+    if (!props.weaponDrop || !skin) return
+
+    ClientAPI
+      .query(fetchWithdrawCreate(props.weaponDrop.id, skin.item.id, randomPrice))
       .then(() => {
         props.onWithdraw()
         Resolve()

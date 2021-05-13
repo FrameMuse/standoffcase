@@ -11,6 +11,7 @@ import { LevelInfo, Person } from "../../resources/interfaces/user"
 import LevelImage from "app/components/UI/LevelImage"
 import Popup from "app/controllers/Popup"
 import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
+import { LevelProgress } from "app/components/other/BonusLevel"
 
 export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
   const user = useSelector(state => ({ ...state.user, ...EUser }))
@@ -18,21 +19,21 @@ export default function Level({ user: EUser }: { user?: Person & LevelInfo }) {
   if (modes.demo) {
     return null
   }
-  const nextExp = (user.lvl + 1) * 10
+  const { progress, nextExp } = new LevelProgress(user.lvl, user.exp)
   return (
     <div className="profile-level">
       <div className="profile-level-line">
-        <div className="profile-level-line__progress" style={{ "--profile-level-progress": (10 + (user.exp - nextExp)) / 10 }} />
+        <div className="profile-level-line__progress" style={{ "--profile-level-progress": progress }} />
 
         <div className="profile-level__info">
           <div className="profile-level__current">Уровень {user.lvl}</div>
           <button className="profile-level__link" onClick={() => Popup.open(LevelDescPopup)}>Подробнее</button>
-          <div className="profile-level__exp"><em>{user.exp} XP</em> из <em>{nextExp.toLocaleString()} XP</em> до</div>
-          <div className="profile-level__next">Уровеня {user.lvl + 1}</div>
+          <div className="profile-level__exp"><em>{user.exp} XP</em> из <em>{nextExp.toLocaleString()} XP</em></div>
+          {/* <div className="profile-level__next">Уровеня {user.lvl + 1}</div> */}
         </div>
       </div>
       <div className="profile-level__level">
-        <LevelImage level={user.lvl} />
+        <LevelImage level={user.lvl + 1} />
       </div>
     </div>
   )

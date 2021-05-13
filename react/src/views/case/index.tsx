@@ -37,7 +37,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   }
 
   return (
-    <MutuableQuery animated action={getCasePage(caseId)}>
+    <MutuableQuery action={getCasePage(caseId)}>
       {({ payload, query }) => (
         <>
           <CaseContext.Provider value={{ setPageArticle, query }}>
@@ -64,7 +64,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
                 </div>
               )}
               <CasePage {...payload} />
-              <BonusLevel />
+              <BonusLevel type="case" />
             </div>
           </CaseContext.Provider>
           <Inventory items={payload.items} />

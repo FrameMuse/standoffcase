@@ -57,7 +57,7 @@ export default (state: User & UserEnhancments & { loaded: boolean } = CachedUser
   switch (type) {
 
     case "USER_INFO_UPDATE": {
-      const newState = { ...state, ...payload, loaded: true }
+      const newState = { ...state, ...payload }
       // Cache
       localStorage.setItem("UserInfoCache", JSON.stringify(newState))
       return newState

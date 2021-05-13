@@ -147,13 +147,18 @@ function Rewards() {
 interface RewardProps {
   link?: string
   image: string
-  value: (string | number | undefined)[]
+  value?: (string | number | undefined)[]
   desc?: string
   byWidth?: boolean
 }
 
 function Reward({ image, value: rawValue, desc, byWidth, link }: RewardProps) {
   const { loading } = useContext(ProfileContext)
+
+  if (!rawValue) {
+    return null
+  }
+
   const value = rawValue.map(formatValue)
 
   function formatValue(value?: string | number) {

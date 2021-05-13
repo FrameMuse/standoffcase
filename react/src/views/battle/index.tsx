@@ -39,7 +39,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
                 {caseTranslation?.title || "Not translated"}
               </Article>
               <Battle {...payload} />
-              <BonusLevel />
+              <BonusLevel type="battle" />
               <div className="battle-inventory">
                 <Article type="center" title={battle.article?.inventoryTitle} />
                 <div className="case-inventory__container">

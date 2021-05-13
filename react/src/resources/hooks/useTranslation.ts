@@ -15,13 +15,19 @@ function useTranslation<Selected extends object = TranslationJSON>(selector?: (t
   Price.currency = translation.currency
   Price.currencyDemo = modes.demo
 
+  if (selector) {
+    return selector(translation) || {}
+  }
   // @ts-expect-error
-  return useMemo(() => {
-    if (selector) {
-      return selector(translation) || {}
-    }
-    return translation
-  }, [translation])
+  return translation
+
+  // // @ts-expect-error
+  // return useMemo(() => {
+  //   if (selector) {
+  //     return selector(translation) || {}
+  //   }
+  //   return translation
+  // }, [translation])
 }
 
 export default useTranslation

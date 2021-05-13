@@ -325,12 +325,6 @@ export const fetchDailyBonusRecieve: Action<{
 }
 
 export const fetchUserLvls: Action<{
-  exp: Array<{
-    id: number
-    type: "case" | "contract" | "battle" | "upgrade"
-    exp: number
-  }>
-
   tickets: Array<{
     id: number
     value: number

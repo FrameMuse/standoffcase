@@ -31,10 +31,10 @@ export default function LevelDescPopup() {
           уровень тебя ждёт подарок!
         </PopupArticle>
         <div className="level-desc__ways">
-          <LevelDescWay icon={<img src={OpenCaseBluePNG} className="icon" />} title="Открытие кейса" xp="300" />
-          <LevelDescWay icon={<FillTextSVG />} title="Создание контракта" xp="300" />
-          <LevelDescWay icon={<ChevronsUpSVG />} title="Апгрейд скина" xp="300" />
-          <LevelDescWay icon={<ShieldSVG />} title="Участие в сражение" xp="300" />
+          <LevelDescWay icon={<img src={OpenCaseBluePNG} className="icon" />} title="Открытие кейса" xp={user.exps.case} />
+          <LevelDescWay icon={<FillTextSVG />} title="Создание контракта" xp={user.exps.contract} />
+          <LevelDescWay icon={<ChevronsUpSVG />} title="Апгрейд скина" xp={user.exps.upgrade} />
+          <LevelDescWay icon={<ShieldSVG />} title="Участие в сражение" xp={user.exps.battle} />
         </div>
         <PopupArticle type="center" title="Какие подарки?">
           Повышая уровень ты можешь получить один <br />

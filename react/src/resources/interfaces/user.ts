@@ -61,6 +61,12 @@ export interface OtherGeneralInfo {
     end: string
     value: number
   } | null
+  exps: {
+    case: number
+    battle: number
+    upgrade: number
+    contract: number
+  }
 }
 
 export interface Client {
