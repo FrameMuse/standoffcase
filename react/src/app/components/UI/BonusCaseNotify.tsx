@@ -19,7 +19,7 @@ const TIMER_TIMEOUT = 200
 export default function BonusCaseNotify() {
   const user = useSelector(state => state.user)
   const bonus = useTranslation(trans => trans.popup.bonus)
-  const [display, setDisplay] = useState(Boolean(user.bonusCase))
+  const [display, setDisplay] = useState(false)
 
   const [value, setValue] = useState(getTime())
   function getTime() {
@@ -36,9 +36,11 @@ export default function BonusCaseNotify() {
   }, [getTime])
 
   useEffect(() => {
-    if (value.getTime() < 1800 && value.getTime() > 1500) setDisplay(true)
+    if (value.getTime() > 1500 && value.getTime() < 1800) setDisplay(true)
     if (value.getTime() < 900) setDisplay(true)
-  }, [value])
+
+    if (Boolean(user.bonusCase)) setDisplay(true)
+  }, [user.bonusCase, value])
 
   if (!display || isNaN(value.getTime()) || !user.authed) {
     return null
