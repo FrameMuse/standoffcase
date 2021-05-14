@@ -14,16 +14,20 @@ interface TumblerProps {
   value?: number
   default?: number
   type?: string
-  onChange?: (key: number, value?: string) => void
+  onChange?: (key: number, value?: string) => void | number
 }
 
 export default function Tumbler(props: TumblerProps) {
   const [state, _setState] = useState(props.value || props.default || 0)
   function setState(value: number) {
-    _setState(value)
     if (props.onChange) {
-      props.onChange(value, [props?.first, props?.last][value])
+      const onChangeReturn = props.onChange(value, [props?.first, props?.last][value])
+      if (onChangeReturn != null) {
+        return _setState(onChangeReturn)
+      }
     }
+
+    _setState(value)
   }
   useEffect(() => {
     if (props.value) {
