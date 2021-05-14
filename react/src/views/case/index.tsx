@@ -13,7 +13,7 @@ import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
 import MutuableQuery from "../../app/components/other/MutuableQuery"
-import { createElement, useState } from "react"
+import { createElement, useContext, useState } from "react"
 import CaseContext from "./CaseContext"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
@@ -38,42 +38,46 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
 
   return (
     <MutuableQuery action={getCasePage(caseId)}>
-      {({ payload, query }) => (
-        <>
-          <CaseContext.Provider value={{ setPageArticle, query }}>
-            <div className="case">
-              {pageArticle && (
-                <Article title={caseTranslation.title} type="center" className="case-page-article">
-                  {caseTranslation.desc}
-                </Article>
-              )}
-              {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
-                <div className="case-benefits">
-                  <div className="case-benefits__container">
-                    {Boolean(payload.case.is_cashback) && (
-                      <CaseBenefit symbol="%" color="green">
-                        + <TemperateCashback extraValue={payload.case.cashback} /> {casePageTrans.benefitText}
-                      </CaseBenefit>
-                    )}
-                    {Boolean(payload.case.is_bonus) && (
-                      <CaseBenefit symbol="B" color="orange">
-                        +{(payload.case.price * 0.1).toFixed(2)} B {casePageTrans.benefitText}
-                      </CaseBenefit>
-                    )}
+      {({ payload, query }) => {
+        const [multiplier, setMultiplier] = useState(1)
+        return (
+          <>
+            <CaseContext.Provider value={{ setPageArticle, query, multiplier, setMultiplier }}>
+              <div className="case">
+                {pageArticle && (
+                  <Article title={caseTranslation.title} type="center" className="case-page-article">
+                    {caseTranslation.desc}
+                  </Article>
+                )}
+                {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
+                  <div className="case-benefits">
+                    <div className="case-benefits__container">
+                      {Boolean(payload.case.is_cashback) && (
+                        <CaseBenefit symbol="%" color="green">
+                          +<TemperateCashback extraValue={payload.case.cashback * multiplier} /> {casePageTrans.benefitText}
+                        </CaseBenefit>
+                      )}
+                      {Boolean(payload.case.is_bonus) && (
+                        <CaseBenefit symbol="B" color="orange">
+                          {multiplier}
+                            +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText}
+                        </CaseBenefit>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
-              <CasePage {...payload} />
-              {payload.case.price > 0 && !payload.case.payForBonus && (
-                <BonusLevel type="case" />
-              )}
-            </div>
-          </CaseContext.Provider>
-          <Inventory items={payload.items} />
-          <FrequentQuestions defaultQuestion="cases" />
-        </>
-      )}
-    </MutuableQuery>
+                )}
+                <CasePage {...payload} />
+                {payload.case.price > 0 && !payload.case.payForBonus && (
+                  <BonusLevel type="case" />
+                )}
+              </div>
+            </CaseContext.Provider>
+            <Inventory items={payload.items} />
+            <FrequentQuestions defaultQuestion="cases" />
+          </>
+        )
+      }}
+    </MutuableQuery >
   )
 }
 

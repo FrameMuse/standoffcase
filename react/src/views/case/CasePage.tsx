@@ -75,6 +75,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   //   )
   // }
 
+  componentDidUpdate() {
+    this.context.setMultiplier(this.state.multiplier)
+  }
+
   componentWillUnmount() {
     this.differDemoBalance(
       -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
@@ -120,7 +124,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       status: "finished",
       loading: false,
       error: undefined,
-      openCount: this.state.openCount + this.state.multiplier
+      // openCount: this.state.openCount + this.state.multiplier
     }, callback)
 
     // this.context.setPageArticle(false)

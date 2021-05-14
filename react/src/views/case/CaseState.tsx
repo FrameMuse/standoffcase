@@ -265,6 +265,10 @@ export function TemperateCashback({ extraValue = 0 }: { extraValue?: number }) {
   const [value, setValue] = useState(extraValue + (cashback?.value || 0))
 
   useEffect(() => {
+    setValue(extraValue + (cashback?.value || 0))
+  }, [extraValue, cashback?.value])
+
+  useEffect(() => {
     if (!cashback) return
 
     const timeout = setTimeout(() => {
