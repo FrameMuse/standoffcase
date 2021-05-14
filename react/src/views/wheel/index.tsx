@@ -29,6 +29,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 export interface WheelRequest {
   list: number[]
   wheel: number[]
+  time: number
 }
 
 export default () => {

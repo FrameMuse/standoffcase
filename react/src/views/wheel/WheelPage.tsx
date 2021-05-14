@@ -17,7 +17,7 @@ import { fetchWheelSpin } from "../../app/api/actions"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
 import SoundController from "app/controllers/SoundController"
-import Timer from "app/components/UI/Timer"
+import Timer, { TimerCountDown } from "app/components/UI/Timer"
 import useTranslation from "resources/hooks/useTranslation"
 import Standoff from "app/controllers/Standoff"
 
@@ -74,13 +74,16 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderBonuses()}
         </div>
         <div className="wheel-container__bottom">
-          <Timer date={new Date()} />
-          <Button
-            className="wheel-container__button"
-            disabled={status === "running"}
-            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-            onClick={() => status === "waiting" ? this.run() : this.reset()}
-          />
+          {Boolean(this.context?.payload?.time) ? (
+            <TimerCountDown distance={this.context!.payload!.time} />
+          ) : (
+            <Button
+              className="wheel-container__button"
+              disabled={status === "running"}
+              children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+              onClick={() => status === "waiting" ? this.run() : this.reset()}
+            />
+          )}
         </div>
       </div>
     )
