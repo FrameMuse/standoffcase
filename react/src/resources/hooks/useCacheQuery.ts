@@ -46,7 +46,7 @@ function useMutableQuery<T = any, C = any, R extends keyof DefaultReducers = nev
     response.payload = store
   }
 
-  return useMemo(() => response, [response.loading])
+  return useMemo(() => response, [response.error, response.loading])
 }
 
 export default useMutableQuery

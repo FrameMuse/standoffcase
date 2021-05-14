@@ -5,13 +5,13 @@
 
 import { createCache, QueryResponse } from 'react-fetching-library';
 
-const cacheTime = (process.env.NODE_ENV === "production" ? 20 : 0) * 1000
+const cacheTime = (process.env.NODE_ENV === "production" ? 20 : 10) * 1000
 
 export const СacheProvider = createCache<QueryResponse<any>>(
   (action) => {
     return action.method === 'GET';
   },
   (response) => {
-    return new Date().getTime() - response.timestamp < cacheTime;
+    return Date.now() - response.timestamp < cacheTime;
   }
 )
