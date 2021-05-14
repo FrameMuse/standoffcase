@@ -27,11 +27,6 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   const bonusId = useSelector(state => state.user.bonusCase?.case_id)
   const modes = useSelector(state => state.modes)
 
-  const casePageTrans = useTranslation(trans => trans.views.case)
-  const caseTranslation = useTranslation(trans => trans.cases[caseId])
-
-  const [pageArticle, setPageArticle] = useState(true)
-
   if (Number(caseId) === bonusId && !isBonus) {
     return createElement(view("errors/404"))
   }
@@ -39,6 +34,10 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   return (
     <MutuableQuery action={getCasePage(caseId)}>
       {({ payload, query }) => {
+        const casePageTrans = useTranslation(trans => trans.views.case)
+        const caseTranslation = useTranslation(trans => trans.cases[caseId])
+
+        const [pageArticle, setPageArticle] = useState(true)
         const [multiplier, setMultiplier] = useState(1)
         return (
           <>
@@ -59,8 +58,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
                       )}
                       {Boolean(payload.case.is_bonus) && (
                         <CaseBenefit symbol="B" color="orange">
-                          {multiplier}
-                            +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText}
+                          +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText}
                         </CaseBenefit>
                       )}
                     </div>
