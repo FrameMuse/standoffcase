@@ -257,7 +257,7 @@ class Payment extends Component<{}, PaymentState> {
             return (
               <div className="payment-bonuses">
                 {bonuses.map((bonus, index) => (
-                  <div className={classWithModifiers("payment-bonuses__bonus", [bonus.id === this.state.bonusId && "active"])} onClick={this.setBonusId(bonus.id)} key={"bonus_" + index}>
+                  <div className={classWithModifiers("payment-bonuses__bonus", [bonus.item.id === this.state.bonusId && "active"])} onClick={() => this.setBonusId(bonus.item.id)} key={"bonus_" + index}>
                     <img src={getBonusImage(bonus.item.id)} alt="bonus" className="payment-bonuses__image" />
                     <div className="payment-bonuses__title">{this.bonuses.list?.[bonus.item.id]?.title}</div>
                     <div className="payment-bonuses__count">{bonusesCount[bonus.item.id]}{bonus.id === this.state.bonusId && "-1"}</div>
@@ -313,9 +313,12 @@ class Payment extends Component<{}, PaymentState> {
   }
 
   setBonusId(bonusId: PaymentState["bonusId"]) {
-    return () => {
-      this.setState({ bonusId: this.state.bonusId === bonusId ? null : bonusId })
-    }
+    console.log('====================================');
+    console.log(bonusId, this.state.bonusId);
+    console.log('====================================');
+    // return () => {
+    this.setState({ bonusId: this.state.bonusId === bonusId ? null : bonusId })
+    // }
   }
 
   submit() {
