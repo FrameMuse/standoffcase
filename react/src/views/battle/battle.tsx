@@ -10,7 +10,7 @@ import VSLogo from "../../assets/images/vs1.png"
 // STAFF
 import { PureComponent } from 'react'
 import { User } from '../../resources/interfaces/user'
-import { getCaseImage } from '../../resources/utils'
+import { getCaseImage, inter } from '../../resources/utils'
 import BattleUser from "./BattleUser"
 import { Translate } from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
@@ -212,6 +212,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         .query(fetchBattleCancel(this.props.battle.id))
         .then(() => window.location.href = "/battles")
     }
+    const casePrice = this.props.battle.case.price
     return (
       <div className="battle-bottom">
         {/* <div className="battle-bottom-info">
@@ -220,7 +221,10 @@ class Battle extends PureComponent<BattleProps, BattleState> {
             {battle.bottom?.text} {caseTranslation?.title}
           </p>
         </div> */}
-        <Game.FinalInfo />
+        <div>
+          <Game.FinalInfo />
+          <div className="battle-bottom__info">{inter(battle.bottom?.grantedPrize, { price1: (casePrice * 0.025).toPrice(), price2: (casePrice * 0.05).toPrice() })}</div>
+        </div>
         <div className="battle-bottom__buttons">
           {status === "searching" && (
             <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>

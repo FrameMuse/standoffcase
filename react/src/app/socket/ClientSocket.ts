@@ -15,10 +15,16 @@ export default new SocketIO({
 })
 
 export interface SocketActions {
-  LIVE: LiveFeedElementProps[],
+  LIVE: {
+    TopliveList: LiveFeedElementProps[]
+    liveList: LiveFeedElementProps[]
+  },
   USER_INFO_UPDATE: User,
   STATISTIC_UPDATE: Record<stat, number>,
   BATTLES_JOIN: BattleJoin,
+  BATTLES_CREATE: {
+    case_id: number
+  },
   TICKET_CLOSE: { id: number }
   TICKET_MSG: TicketChatMessage
   CASE_LIMIT: {

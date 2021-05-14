@@ -3,16 +3,14 @@
 ** Full License is in the root directory
 */
 
+import { SocketActions } from "app/socket/ClientSocket"
 import { LiveFeedElementProps } from "../../views/header/live_feed"
 
-type Action = { type: "LIVE", payload: LiveFeedElementProps[] } | { type: "LIVE/MARK_AS_FAST", payload: number[] }
+type Action = { type: "LIVE", payload: typeof initState }
 
-const initState: {
-  origin: LiveFeedElementProps[]
-  filtered: LiveFeedElementProps[]
-} = {
-  origin: [],
-  filtered: []
+const initState: SocketActions["LIVE"] = {
+  TopliveList: [],
+  liveList: []
 }
 
 export default (state = initState, action: Action) => {
@@ -21,21 +19,8 @@ export default (state = initState, action: Action) => {
     case "LIVE":
       return {
         ...state,
-        origin: [...action.payload, ...state.origin].slice(0, 20),
-        filtered: [
-          ...action.payload.filter(element => {
-            if (["Legendary", "Aracane"].includes(element.item.class_name)) {
-              return true
-            }
-
-            if (element.payback) {
-              return true
-            }
-
-            return false
-          }),
-          ...state.filtered
-        ].slice(0, 20),
+        TopliveList: [...action.payload.TopliveList, ...state.TopliveList].slice(0, 20),
+        liveList: [...action.payload.liveList, ...state.liveList].slice(0, 20),
       }
 
     default:

@@ -90,6 +90,7 @@
       },
       "bottom": {
         "text": "Вы открывайте кейс",
+        "grantedPrize": "Гарантированный приз стоимостью от $price1 до $price2",
         "buttons": {
           "cancel": "Отменить",
           "sellAll": "Продать всё",

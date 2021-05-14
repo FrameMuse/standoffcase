@@ -393,7 +393,7 @@ $case-open-gap: 1.5em;
   justify-items: center;
 
   width: 100%;
-  overflow: hidden;
+  // overflow: hidden;
   transition: 200ms transform;
 
   @include Rarity("--drop-rarity-color");
@@ -506,7 +506,7 @@ $dropWidth: 20em;
   cursor: pointer;
 
   &--active {
-    transform: scale(1);
+    transform: scale(1.5);
   }
 }
 

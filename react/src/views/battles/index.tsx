@@ -20,11 +20,12 @@ import useTranslation from "../../resources/hooks/useTranslation"
 import { getCaseImage } from "../../resources/utils"
 import SelectorPoints from "app/components/UI/SelectorPoints"
 import { PriceRange } from "app/helpers/PriceRange"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Input from "app/components/UI/Input"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import Search from "app/components/UI/Search"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
+import ClientSocket from "app/socket/ClientSocket"
 
 export default () => {
   const [search, setSearch] = useState("")
@@ -71,56 +72,75 @@ export default () => {
         {battles.article?.desc}
       </Article>
       <MutuableQuery requireAuth action={fetchBattlesList}>
-        {({ payload }) => (
-          <div className="battles">
-            <div className="battles__filters">
-              <Search onChange={event => setSearch(event.target.value)} />
-              <SelectorPoints
-                nulish
-                className="filters__filter"
-                onSelect={setPriceRange}
-                options={[
-                  new PriceRange(1, 19),
-                  new PriceRange(20, 49),
-                  new PriceRange(50, 99),
-                  new PriceRange(100)
-                ]}
-              />
-            </div>
-            <br />
-            <div className="battle__header">
-              <div className="battles__user-stats">
-                <UserStats {...payload.userStats} />
+        {({ payload }) => {
+          const [cases, setCases] = useState(payload.cases)
+          useEffect(() => {
+            ClientSocket.add("BATTLES_CREATE", payload => {
+              setCases(cases => {
+                const Case = cases.find(Case => Case.id === payload.case_id)
+                if (Case) {
+                  Case.my_battles = {
+                    id: payload.case_id
+                  }
+                }
+                return [...cases]
+              })
+            })
+            return () => {
+              ClientSocket.delete("BATTLES_CREATE")
+            }
+          }, [])
+          return (
+            <div className="battles">
+              <div className="battles__filters">
+                <Search onChange={event => setSearch(event.target.value)} />
+                <SelectorPoints
+                  nulish
+                  className="filters__filter"
+                  onSelect={setPriceRange}
+                  options={[
+                    new PriceRange(1, 19),
+                    new PriceRange(20, 49),
+                    new PriceRange(50, 99),
+                    new PriceRange(100)
+                  ]}
+                />
               </div>
-              <div className="battles__stats">
-
-                <div className="battles-box">
-                  <div className="battles-box__circle">
-                    <img src={Fist} alt="fist" className="icon" />
-                  </div>
-                  <div className="battles-box__entry">
-                    <div className="battles-box__value">{payload.active}</div>
-                    <div className="battles-box__key">{battles.stats?.active}</div>
-                  </div>
+              <br />
+              <div className="battle__header">
+                <div className="battles__user-stats">
+                  <UserStats {...payload.userStats} />
                 </div>
+                <div className="battles__stats">
 
-                <div className="battles-box">
-                  <div className="battles-box__circle">
-                    <img src={HistoryLane} alt="fist" className="icon" />
+                  <div className="battles-box">
+                    <div className="battles-box__circle">
+                      <img src={Fist} alt="fist" className="icon" />
+                    </div>
+                    <div className="battles-box__entry">
+                      <div className="battles-box__value">{payload.active}</div>
+                      <div className="battles-box__key">{battles.stats?.active}</div>
+                    </div>
                   </div>
-                  <div className="battles-box__entry">
-                    <div className="battles-box__value">{payload.total}</div>
-                    <div className="battles-box__key">{battles.stats?.total}</div>
+
+                  <div className="battles-box">
+                    <div className="battles-box__circle">
+                      <img src={HistoryLane} alt="fist" className="icon" />
+                    </div>
+                    <div className="battles-box__entry">
+                      <div className="battles-box__value">{payload.total}</div>
+                      <div className="battles-box__key">{battles.stats?.total}</div>
+                    </div>
                   </div>
+
                 </div>
-
+              </div>
+              <div className="battles__table">
+                <BattlesTable battleCases={cases.filter(casePriceRange).filter(caseNameSearch)} />
               </div>
             </div>
-            <div className="battles__table">
-              <BattlesTable battleCases={payload.cases.filter(casePriceRange).filter(caseNameSearch)} />
-            </div>
-          </div>
-        )}
+          )
+        }}
       </MutuableQuery>
       <section className="section section--1">
         <FrequentQuestions defaultQuestion="battles" />

@@ -173,6 +173,15 @@
   justify-content: center;
 }
 
+.battle-bottom__info {
+  margin-top: 1em;
+  margin-left: 1em;
+
+  @include font(1.25em) {
+    color: color(Blue-2);
+  }
+}
+
 /* User */
 
 .battle-user {

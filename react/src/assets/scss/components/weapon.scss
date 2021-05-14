@@ -183,6 +183,7 @@
   place-items: center;
   color: #3b4b5c;
   @include Rarity;
+  @include Perfomance("transform");
 }
 
 .weapon-image__triangle {
@@ -191,6 +192,7 @@
   color: inherit;
   // filter: drop-shadow(0 4px 8px);
   // @include Perfomance;
+  @include Perfomance("transform");
 }
 
 .weapon-image__image {

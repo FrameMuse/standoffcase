@@ -23,13 +23,13 @@ import { Link } from 'react-router-dom'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
 import { register } from 'timeago.js';
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 register("ru", Ru)
 
 function LiveFeed() {
   const [filter, setFilter] = useState(true)
   const liveFeedTrans = useTranslation(trans => trans.header.liveFeed)
-  const liveFeed = useSelector(state => filter ? state.liveFeed.filtered : state.liveFeed.origin)
+  const liveFeed = useSelector(state => filter ? state.liveFeed.TopliveList : state.liveFeed.liveList)
   return (
     <div className="live-feed">
       <div className="live-feed__header">
@@ -69,7 +69,19 @@ export interface LiveFeedElementProps {
 
 function LiveFeedElement(props: LiveFeedElementProps) {
   const user = useSelector(state => state.user)
+  const datetime = new Date(props.created_at).getTime()
   const translation = useTranslation()
+  // const [display, setDisplay] = useState(getIfDisplay())
+  // function getIfDisplay() {
+  //   return Date.now() > datetime
+  // }
+  // useEffect(() => {
+  //   const interval = setInterval(() => setDisplay(getIfDisplay()), 2500)
+  //   return () => {
+  //     clearInterval(interval)
+  //   }
+  // }, [props.created_at])
+  // if (!display) return null
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
@@ -84,7 +96,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <TimeAgo
             className="live-feed-element__timeago"
-            datetime={new Date(props.created_at).getTime() - 3500}
+            datetime={datetime}
             locale={translation.langCode}
           />
           <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />
