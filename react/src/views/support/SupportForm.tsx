@@ -44,7 +44,7 @@ export default function SupportForm({ setTickets }: { setTickets: React.Dispatch
         {support.help?.desc}
       </Article>
       <form className="support-form__container" onSubmit={event => event.preventDefault()}>
-        <Input name="title" width="100%" placeholder={support.help?.subject} />
+        <Input autoComplete="false" autoCorrect="false" name="title" width="100%" placeholder={support.help?.subject} />
         <Textarea name="msg" maxLength={512} placeholder={support.help?.message} />
         <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">{support.help?.submit}</ButtonTool>
       </form>

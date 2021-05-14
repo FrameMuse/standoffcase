@@ -39,7 +39,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
   }
 
   if (response.payload?.error) {
-    WebStore.store.dispatch(addNotify(response.payload.error.code, "error"))
+    WebStore.store.dispatch(addNotify(response.payload.error.code, "error", response.payload.error.data))
 
     return {
       ...response,
