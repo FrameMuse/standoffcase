@@ -177,7 +177,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         </div>
       )
     }
-
+    const price = this.props.drop?.item?.price || 0
     return (
       <div className="upgrade">
         <div className="upgrade__container">
@@ -192,6 +192,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         <div className="upgrade__bottom">
           <div className="upgrade__bonus-chance" hidden={!Boolean(this.props.chance)}>
             {inter(this.trans.bonusChance, { chance: this.props.chance })}
+          </div>
+          <div className="upgrade__info">
+            {inter(this.trans.grantedPrize, { price1: (price * 0.05).toPrice(), price2: (price * 0.12).toPrice() })}
           </div>
           <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>

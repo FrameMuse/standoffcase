@@ -210,7 +210,8 @@
   margin-top: 2.5em;
 }
 
-.upgrade__bonus-chance {
+.upgrade__bonus-chance,
+.upgrade__info {
   @include font(1.25em, 600) {
     color: color(Blue-2);
   }
