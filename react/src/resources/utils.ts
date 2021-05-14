@@ -22,7 +22,7 @@ export function getWeaponImage(id?: number) {
 
 export function getBonusImage(id?: number) {
     if (id && id > 0) {
-        return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+        return "/assets/images/wheel/items/" + "ru" + "/" + id + ".png"
     }
 
     return ZeroCasesPNG
@@ -38,7 +38,7 @@ export function getBonusInfo(id: number) {
 }
 
 export function getCaseImage(id: number) {
-    return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
+    return "/assets/images/case/" + "ru" + "/id_" + id + ".png"
 }
 
 export function getRankImage(rank: number) {
