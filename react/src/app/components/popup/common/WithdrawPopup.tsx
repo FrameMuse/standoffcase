@@ -18,6 +18,8 @@ import Standoff from "../../../controllers/Standoff";
 import MutuableQuery from "app/components/other/MutuableQuery";
 import { PopupDefaultLayout } from "../PopupProvider";
 import { ClientAPI } from "app/api/client";
+import useAddNotify from "resources/hooks/useAddNotify";
+import { useSelector } from "react-redux";
 
 export class Skin {
   item: WeaponItemProps
@@ -34,6 +36,8 @@ const getRandomFloat = () => Math.random()
 const getMockRandom = (number: number) => Number(String(number ** 1.123).slice(-2)) / 100
 
 export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWithdraw: () => void }) {
+  const user = useSelector(state => state.user)
+  const addNotify = useAddNotify()
   const { Resolve } = usePopupContext()
   const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
   const [skin, setSkin] = useState<Skin>()
@@ -43,9 +47,11 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
 
     ClientAPI
       .query(fetchWithdrawCreate(props.weaponDrop.id, skin.item.id, randomPrice))
-      .then(() => {
+      .then(({ error }) => {
+        if (error) return
         props.onWithdraw()
         Resolve()
+        addNotify("awaitWithdrawAdmission")
       })
   }
 
@@ -69,7 +75,12 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
           <div className="withdraw__section">
             <BulletPointsContainer>
               <p title="Установить одинаковые аватарки">
-                В профиле на сайте и  в игре Standoff 2.
+                В профиле на сайте и в игре Standoff 2.
+                <br />
+                <div className="withdraw-avatar">
+                  <span>Ваша аватарка на сайте</span>
+                  <img src={user.getStandoffPhoto()} className="withdraw-avatar__image" />
+                </div>
               </p>
               <p title="Выбрать любой скин">
                 Из списка ниже и выставить его на продажу
