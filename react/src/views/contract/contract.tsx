@@ -33,9 +33,12 @@ import LevelImage from "app/components/UI/LevelImage"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import CanvasDrawing from "./CanvasDrawing"
 import AuthRequired from "app/components/other/AuthRequired"
+import useAddNotify from "resources/hooks/useAddNotify"
 
 function useContractSlots() {
   const dispatch = useDispatch()
+  const addNotify = useAddNotify()
+
   const slots = useSelector(state => state.contracts)
   const mockSlots: (WeaponDropProps | null)[] = [...slots, ...Array(8 - slots.length)]
 
@@ -55,6 +58,11 @@ function useContractSlots() {
 
   function clear() {
     dispatch({ type: "CONTRACT/CLEAR" })
+    if (slots.length > 0) {
+      addNotify("itemsCleared", "success")
+    } else {
+      addNotify("nothingToClear")
+    }
   }
 
   return { slots, mockSlots, add, remove, clear }
