@@ -102,7 +102,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
-    this.context.query()
+    // this.context.query()
 
     this.differDemoBalance(
       -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
