@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 import Weapon from "../../app/components/Standoff/Weapon"
 import { randomInt } from "../../resources/utils/random"
 import { CasePageState } from "./CasePage"
@@ -38,7 +38,7 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
     }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     function calcEvent() {
       if (innerRef) {
         calcIndent(innerRef)

@@ -322,7 +322,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     let items: WeaponItemProps[] = []
 
     if (this.props.items) {
-      while (items.length < 50) {
+      while (items.length <= 50) {
         if (items.length >= 25) {
           items.push(item)
         }

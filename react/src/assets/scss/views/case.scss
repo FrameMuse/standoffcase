@@ -144,6 +144,8 @@ $case-open-gap: 1.5em;
     display: flex;
   }
 
+  @include Perfomance("transform");
+
   &::before {
     content: "";
     position: absolute;
@@ -209,6 +211,14 @@ $case-open-gap: 1.5em;
   100% {
     transform: translateX(calc(var(--weapon-scroll-x)));
   }
+}
+
+.case-page-scroll__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 /* Inventory */
