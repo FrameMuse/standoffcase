@@ -122,7 +122,9 @@ export default () => {
           </div>
         )}
       </MutuableQuery>
-      <FrequentQuestions defaultQuestion="battles" />
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="battles" />
+      </section>
     </>
   )
 }

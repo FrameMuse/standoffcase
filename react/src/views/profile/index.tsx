@@ -26,7 +26,9 @@ export default () => {
   return (
     <AuthRequired>
       <Profile />
-      <FrequentQuestions defaultQuestion="cases" />
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="cases" />
+      </section>
     </AuthRequired>
   )
 }

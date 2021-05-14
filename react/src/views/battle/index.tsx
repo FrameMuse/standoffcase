@@ -51,7 +51,9 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
           )
         }}
       </MutuableQuery>
-      <FrequentQuestions defaultQuestion="battles" />
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="battles" />
+      </section>
     </>
   )
 }
