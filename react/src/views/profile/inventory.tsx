@@ -59,8 +59,9 @@ export default function Inventory() {
   const { error, loading: inventoryLoading, payload: inventory, query } = useMutableQuery(getUserInventory(user.id, "active", filters))
 
   function removeDrop({ id, item }: WeaponDropProps) {
-    setExcept([...except, id])
-    setExeptPrice(exeptPrice + item.price)
+    query()
+    // setExcept([...except, id])
+    // setExeptPrice(exeptPrice + item.price)
   }
 
   function sellAllWeapons() {
