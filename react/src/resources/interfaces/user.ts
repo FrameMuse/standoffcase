@@ -67,6 +67,7 @@ export interface OtherGeneralInfo {
     upgrade: number
     contract: number
   }
+  link: string | null
 }
 
 export interface Client {
