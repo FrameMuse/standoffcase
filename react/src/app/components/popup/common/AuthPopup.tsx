@@ -10,6 +10,7 @@ import "assets/scss/popups/auth.scss"
 import Button from "app/components/UI/Button";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { classWithModifiers } from "resources/utils";
+import { Link } from "react-router-dom";
 
 export default function AuthPopup() {
 
@@ -25,7 +26,9 @@ export default function AuthPopup() {
         <AuthButton type="tw">Twitch</AuthButton>
         <AuthButton type="yt">YouTube</AuthButton>
       </div>
-      <p className="auth-text">Авторизируясь, вы подтверждаете пользовательское соглашение</p>
+      <p className="auth-text">
+        Авторизируясь, вы подтверждаете <Link to="/terms-contacts">пользовательское соглашение</Link>
+      </p>
     </PopupDefaultLayout>
   )
 }
