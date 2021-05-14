@@ -1283,34 +1283,28 @@
       "tasks": {
         "identifyWithVk": {
           "title": "Идентифицировать профиль через ВКонтакте",
-          "buttonName": "Войти",
-          "reward": "1"
+          "buttonName": "Войти"
         },
         "subscribeVK": {
           "title": "Подписаться на нашу страницу VK",
           "buttonName": "Подписаться",
-          "reward": "1",
           "fallback": "Для выполнения этого задания \n необходимо войти через ВКонтакте."
         },
         "subscribePUSH": {
           "title": "Подписаться на PUSH рассылку",
-          "buttonName": "Подписаться",
-          "reward": "1"
+          "buttonName": "Подписаться"
         },
         "subscribeTG": {
           "title": "Подписаться на Telegram канал",
-          "buttonName": "Подписаться",
-          "reward": "1"
+          "buttonName": "Подписаться"
         },
         "subscribeYT": {
           "title": "Подписаться на YouTube канал",
-          "buttonName": "Подписаться",
-          "reward": "1"
+          "buttonName": "Подписаться"
         },
         "subscribeINST": {
           "title": "Подписаться на Instagram канал",
-          "buttonName": "Подписаться",
-          "reward": "1"
+          "buttonName": "Подписаться"
         }
       }
     },

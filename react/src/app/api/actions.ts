@@ -67,6 +67,24 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   items: PaginationType<WeaponItemProps[]>
 }>
 
+export const fetchOnetimeBonus: Action<{
+  list: Array<{
+    id: number
+    type: number
+    name: "vkSub" | "vkSms" | "instagram" | "telegram" | "youtube" | "market"
+    value: number
+    done: boolean
+  }>
+}> = {
+  method: "GET",
+  endpoint: "/bonus/onetime/info",
+}
+
+export const fetchOnetimeBonusActivation = (id: number) => ({
+  method: "GET",
+  endpoint: "/bonus/onetime/" + id,
+})
+
 // Battle
 
 export const fetchBattlesList: Action<{

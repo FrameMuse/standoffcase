@@ -15,6 +15,8 @@ import Button from "app/components/UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
 import AuthPopup from "./AuthPopup"
 import { useSelector } from "react-redux"
+import MutuableQuery from "app/components/other/MutuableQuery"
+import { fetchOnetimeBonus, getActionT } from "app/api/actions"
 
 export default function BonusSinglePopup() {
   const { article, tasks } = useTranslation(trans => trans.popup.bonusSingle)
@@ -23,16 +25,26 @@ export default function BonusSinglePopup() {
     return <AuthPopup />
   }
   return (
-    <PopupDefaultLayout {...article} rowGap="3.5em">
+    <PopupDefaultLayout {...article} rowGap="3.5em" width="65em">
       <div className="bonus-single">
-        <div className="bonus-single__container">
-          <BonusTask {...tasks?.identifyWithVk} type="available" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeVK} type="disabled" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribePUSH} type="complete" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeTG} type="complete" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeYT} type="available" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeINST} type="available" onClick={() => { }} />
-        </div>
+        <MutuableQuery action={fetchOnetimeBonus}>
+          {({ payload }) => {
+            type asd = "vkSub" | "vkSms" | "instagram" | "telegram" | "youtube" | "market"
+            const list = payload.list.reduce<{
+              [x in asd]: getActionT<typeof fetchOnetimeBonus>["list"][0]
+            }>((result, list) => ({ ...result, [list.name]: list }), {} as any)
+            return (
+              <div className="bonus-single__container">
+                <BonusTask {...tasks?.identifyWithVk} reward={list.vkSms.value} type={list.vkSub.done ? "complete" : "available"} onClick={() => { }} />
+                <BonusTask {...tasks?.subscribeVK} reward={list.vkSub.value} type="disabled" onClick={() => { }} />
+                <BonusTask {...tasks?.subscribePUSH} reward={list.instagram.value} type="complete" onClick={() => { }} />
+                <BonusTask {...tasks?.subscribeTG} reward={list.telegram.value} type="complete" onClick={() => { }} />
+                <BonusTask {...tasks?.subscribeYT} reward={list.youtube.value} type="available" onClick={() => { }} />
+                <BonusTask {...tasks?.subscribeINST} reward={list.instagram.value} type="available" onClick={() => { }} />
+              </div>
+            )
+          }}
+        </MutuableQuery>
       </div>
     </PopupDefaultLayout>
   )
@@ -40,7 +52,7 @@ export default function BonusSinglePopup() {
 
 interface BonusTaskProps {
   title?: string
-  reward?: string // Actually number
+  reward?: number // Actually number
   fallback?: string
   buttonName?: string
   buttonName2?: string
@@ -77,7 +89,7 @@ function BonusTask(props: BonusTaskProps) {
           </Button>
         )}
         {props.type === "available" && (
-          <label className="bonus-task__reward">{Number(props.reward).toPrice()}</label>
+          <label className="bonus-task__reward">{props.reward?.toPrice()}</label>
         )}
       </div>
     </div>

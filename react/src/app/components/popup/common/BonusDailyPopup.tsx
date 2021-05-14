@@ -5,6 +5,7 @@
 
 import { fetchDailyBonus, fetchDailyBonusRecieve } from "app/api/actions";
 import { ClientAPI } from "app/api/client";
+import { LevelProgress } from "app/components/other/BonusLevel";
 import Error from "app/components/other/Error";
 import MutuableQuery from "app/components/other/MutuableQuery";
 import Button from "app/components/UI/Button";
@@ -36,7 +37,7 @@ export default function BonusDailyPopup() {
             Открывайте кейсы или апгрейдите
             для получения очков
           </PopupArticle>
-          <BonusLevel level={2} />
+          <BonusLevel />
         </div>
         <div className="bonus-daily__container">
           <PopupArticle heading="h3" title="Ваш бонус">
@@ -57,21 +58,22 @@ export default function BonusDailyPopup() {
   )
 }
 
-function BonusLevel(props: { level: number }) {
-  // const user = useSelector(state => state.user)
+function BonusLevel() {
+  const user = useSelector(state => state.user)
+  const level = new LevelProgress(user.lvl, user.exp)
   // user.standoff_photo
   return (
     <div className="bonus-daily-level">
       <div className="bonus-daily-level-shape">
-        <span className="bonus-daily-level-shape__number">{props.level}</span>
+        <span className="bonus-daily-level-shape__number">{level.value}</span>
       </div>
 
       <div className="progress-bar">
-        <div className="progress-bar__line" style={{ "--progress": 35 }} />
+        <div className="progress-bar__line" style={{ "--progress": level.progress * 100 }} />
 
         <div className="progress-bar__info">
           <span className="progress-bar__text">Очки</span>
-          <span className="progress-bar__text">50 / 900 XP</span>
+          <span className="progress-bar__text">{level.exp} / {level.nextExp} XP</span>
         </div>
       </div>
     </div>

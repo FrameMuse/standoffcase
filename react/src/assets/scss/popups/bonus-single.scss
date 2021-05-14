@@ -5,7 +5,9 @@
 
 @import "../shared";
 
-.bonus-single {}
+.bonus-single {
+  width: 100%;
+}
 
 .bonus-single__container {
   @include grid(2.5em, null, repeat(2, 1fr));
