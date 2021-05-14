@@ -53,12 +53,12 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
                     <div className="case-benefits__container">
                       {Boolean(payload.case.is_cashback) && (
                         <CaseBenefit symbol="%" color="green">
-                          +<TemperateCashback extraValue={payload.case.cashback * multiplier} /> {casePageTrans.benefitText}
+                          +<TemperateCashback extraValue={payload.case.cashback * multiplier} /> {casePageTrans.benefitText1}
                         </CaseBenefit>
                       )}
                       {Boolean(payload.case.is_bonus) && (
                         <CaseBenefit symbol="B" color="orange">
-                          +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText}
+                          +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText2}
                         </CaseBenefit>
                       )}
                     </div>

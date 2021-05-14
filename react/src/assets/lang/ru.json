@@ -205,7 +205,8 @@
         "title": "",
         "desc": ""
       },
-      "benefitText": "за открытие этого кейса",
+      "benefitText1": "за открытие этого кейса",
+      "benefitText2": "за открытие этого кейса",
       "multipleText": "Сколько открываем?",
       "buttons": {
         "open": "Открыть [Enter]",
