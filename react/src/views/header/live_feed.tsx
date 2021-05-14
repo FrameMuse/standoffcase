@@ -27,22 +27,9 @@ import { useState } from 'react'
 register("ru", Ru)
 
 function LiveFeed() {
-  const liveFeedTrans = useTranslation(trans => trans.header.liveFeed)
-  const liveFeed = useSelector(state => state.liveFeed)
   const [filter, setFilter] = useState(true)
-  /**
-   * + Works only when 'filter' is true
-   * + Drops all items, except with rarity: Legendary, Arcane
-   */
-  function filterPredicate(element: LiveFeedElementProps) {
-    if (!filter) return true
-    if (element.payback) return true
-    if (!["Legendary", "Arcane"].includes(element.item.class_name)) {
-      return false
-    }
-
-    return true
-  }
+  const liveFeedTrans = useTranslation(trans => trans.header.liveFeed)
+  const liveFeed = useSelector(state => filter ? state.liveFeed.filtered : state.liveFeed.origin)
   return (
     <div className="live-feed">
       <div className="live-feed__header">
@@ -56,7 +43,7 @@ function LiveFeed() {
         </div>
       </div>
       <div className="live-feed__container">
-        {liveFeed.filter(filterPredicate).map((element, index) => (
+        {liveFeed.map((element, index) => (
           <LiveFeedElement key={"live_feed_element_" + index} {...element} />
         ))}
       </div>
