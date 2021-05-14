@@ -63,8 +63,19 @@
   @include font(1.25em, 700);
 }
 
-// .battle-top__left {}
-// .battle-top__right {}
+.battle-top__left,
+.battle-top__right {
+  width: 25em;
+}
+
+.battle-top__right {
+  direction: rtl;
+
+  .battle-user__circle {
+    left: unset;
+    right: -2em;
+  }
+}
 
 /* Content */
 
@@ -205,7 +216,7 @@
 
 .battle-user__info {
   @include grid(0.5em);
-  margin-left: 1em;
+  margin: 0 1em;
 }
 
 .battle-user__name {
