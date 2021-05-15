@@ -147,7 +147,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
 
         this.setState({
-          drops: payload.items, // Here drops are items cuz backer is a dude
+          drops: [...payload.items], // Here drops are items cuz backer is a dude
           scrollWeapons: this.getScrollItems(payload.items),
           // currentDropIndex: (scrollWeapons.length / 2) + 1,
         })
@@ -314,20 +314,13 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   // Scrolling
 
   shufflePrizeItems(item: WeaponItemProps) {
-    let items: WeaponItemProps[] = []
+    const items: WeaponItemProps[] = []
 
     if (this.payload.items) {
       while (items.length <= 50) {
-        if (items.length >= 25) {
-          items.push(item)
-        }
-
-        items.push(...shuffleArray(this.payload.items))
+        items.push(...shuffleArray([...this.payload.items]))
       }
-
-      this.setState({
-        currentDropIndex: items.indexOf(item)
-      })
+      items.splice(this.state.currentDropIndex, 0, item)
     }
 
     return items
@@ -339,7 +332,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
   renderScrolling() {
     return (
-      <CaseScrolling onScrollingEnd={() => this.finish()} {...this.state} />
+      <CaseScrolling onScrollingEnd={() => this.finish()} {...this.payload} {...this.state} />
     )
   }
 

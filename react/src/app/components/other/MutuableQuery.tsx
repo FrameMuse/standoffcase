@@ -81,11 +81,11 @@ export function QueryProvider(props: { action: Action; initFetch?: boolean; chil
   const PAYLOAD_VALID = Boolean(response.payload)
   return (
     <>
-      {/* <ContentTransition in={[response.payload]}> */}
+      <ContentTransition in={[response.payload]}>
         <QueryContext.Provider value={response}>
           {PAYLOAD_VALID && !response.error && props.children}
         </QueryContext.Provider>
-      {/* </ContentTransition> */}
+      </ContentTransition>
       {response.loading && <Loader overlap={PAYLOAD_VALID} />}
       {response.error && (
         <Error overlap={PAYLOAD_VALID} {...response.payload?.error} onClick={response.query} />
