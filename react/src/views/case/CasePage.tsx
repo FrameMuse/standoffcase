@@ -8,14 +8,13 @@
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ClientAPI } from "../../app/api/client"
-import { openCase } from "../../app/api/actions"
+import { getActionT, getCasePage, openCase } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import { GetCasePageRequest } from "../../app/api/requests"
 import Error, { ErrorObject } from "../../app/components/other/Error";
-import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
 import { connect } from "react-redux";
 import { User } from "../../resources/interfaces/user";
@@ -29,13 +28,17 @@ import WebStore from "resources/stores/store"
 import { TimerCountDown } from "app/components/UI/Timer"
 import SoundController from "app/controllers/SoundController"
 import BrowserHistory from "resources/stores/BrowserHistory"
+import { QueryContext } from "app/components/other/MutuableQuery"
+import { UseQueryResponse } from "react-fetching-library"
+// import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
-interface CasePageProps extends GetCasePageRequest {
+interface CasePageProps {
   title?: string
   user: User
   demo: boolean
+  setMultiplier: React.Dispatch<React.SetStateAction<number>>
 }
 
 export interface CasePageState {
@@ -51,8 +54,8 @@ export interface CasePageState {
   currentDropIndex: number
 }
 
-class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
+class CasePage extends Game.Component<CasePageProps, CasePageState> {
   state: CasePageState = {
     status: "waiting",
     openCount: 0,
@@ -62,27 +65,22 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     currentDropIndex: 30
   }
 
-  static contextType = CaseContext
-  context!: React.ContextType<typeof CaseContext>
-
-  // shouldComponentUpdate(_props: any, state: CasePageState) {
-  //   return (
-  //     this.state.status !== state.status ||
-  //     this.state.error !== state.error ||
-  //     this.state.loading !== state.loading ||
-  //     this.state.drops !== state.drops ||
-  //     this.state.multiplier !== state.multiplier
-  //   )
-  // }
+  static contextType = QueryContext
+  context!: UseQueryResponse<getActionT<ReturnType<typeof getCasePage>>>
+  get payload() {
+    return this.context.payload as GetCasePageRequest
+  }
 
   componentDidUpdate() {
-    this.context.setMultiplier(this.state.multiplier)
+    this.props.setMultiplier(this.state.multiplier)
   }
 
   componentWillUnmount() {
-    this.differDemoBalance(
-      -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
-    )
+    if (this.props.demo) {
+      this.differDemoBalance(
+        -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+      )
+    }
   }
 
   differDemoBalance(price: number) {
@@ -102,13 +100,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
-    // this.context.query()
-
-    this.differDemoBalance(
-      -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
-    )
-
-    // this.context.setPageArticle(true)
+    if (this.props.demo) {
+      this.differDemoBalance(
+        -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+      )
+    }
   }
 
   run(callback?: () => void) {
@@ -126,8 +122,6 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
       // openCount: this.state.openCount + this.state.multiplier
     }, callback)
-
-    // this.context.setPageArticle(false)
   }
 
   putFastMark(payload: number[]) {
@@ -145,7 +139,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, this.props.case.price <= 0))
+      .query(openCase(this.payload.case.id, this.state.multiplier, fast, this.props.demo, this.payload.case.price <= 0))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error })
@@ -171,7 +165,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   }
 
   render() {
-    const { case: Case } = this.props
+    const { case: Case } = this.payload
 
     if (this.state.error) {
       return (
@@ -222,7 +216,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   renderPreview() {
     const setMultiplier = (multiplier: number) => this.setState({ multiplier })
 
-    const { user, case: Case } = this.props
+    const { user } = this.props
+    const { case: Case } = this.payload
     const { loading, openCount, multiplier } = this.state
 
     const totalCost = Case.price * this.state.multiplier
@@ -249,7 +244,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     return (
       <div className="case-page-preview">
         <div className="case-page-preview__preview">
-          <img src={getCaseImage(this.props.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
+          <img src={getCaseImage(this.payload.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
           {modifiers.includes("locked") && (
             <div className="case-page-lock">
               <span className="case-page-lock__icon icon" />
@@ -302,11 +297,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
         {/* When out of limit */}
         {
-          Boolean(this.props.case.time) && (
+          Boolean(this.payload.case.time) && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
-                  <TimerCountDown distance={this.props.case.time} />
+                  <TimerCountDown distance={this.payload.case.time} />
                 </em>
               </Article>
             </div>
@@ -321,13 +316,13 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   shufflePrizeItems(item: WeaponItemProps) {
     let items: WeaponItemProps[] = []
 
-    if (this.props.items) {
+    if (this.payload.items) {
       while (items.length <= 50) {
         if (items.length >= 25) {
           items.push(item)
         }
 
-        items.push(...shuffleArray(this.props.items))
+        items.push(...shuffleArray(this.payload.items))
       }
 
       this.setState({
@@ -370,7 +365,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
   renderFinal() {
     const exit = () => {
-      if (this.props.user.bonusCase?.enabled && this.props.case.id === this.props.user.bonusCase?.case_id) {
+      if (this.props.user.bonusCase?.enabled && this.payload.case.id === this.props.user.bonusCase?.case_id) {
         BrowserHistory.push("/")
         return
       }
@@ -378,7 +373,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       this.wait()
     }
     const sellDrop = (id: number) => {
-      if (this.props.user.bonusCase?.enabled && this.props.case.id === this.props.user.bonusCase?.case_id) {
+      if (this.props.user.bonusCase?.enabled && this.payload.case.id === this.props.user.bonusCase?.case_id) {
         BrowserHistory.push("/")
         return
       }

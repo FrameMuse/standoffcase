@@ -16,9 +16,9 @@ interface initState {
 export default (state = 0, { type, payload }: Action) => {
   switch (type) {
 
-    case "LOCAL_INVENTORY_UPDATE":
-      // alert(1)
-      return state + 1
+    // case "LOCAL_INVENTORY_UPDATE":
+    //   // alert(1)
+    //   return state + 1
 
     // case "LOCAL_INVENTORY_REMOVE_ITEM":
     //   if (!state || !payload?.id) return state

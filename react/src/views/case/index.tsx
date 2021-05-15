@@ -12,9 +12,8 @@ import CasePage from "./CasePage"
 import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
-import MutuableQuery from "../../app/components/other/MutuableQuery"
-import { createElement, useContext, useState } from "react"
-import CaseContext from "./CaseContext"
+import MutuableQuery, { QueryCunsume, QueryProvider } from "../../app/components/other/MutuableQuery"
+import { createElement, useState } from "react"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { useSelector } from "react-redux"
@@ -27,55 +26,51 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   const bonusId = useSelector(state => state.user.bonusCase?.case_id)
   const modes = useSelector(state => state.modes)
 
+  const casePageTrans = useTranslation(trans => trans.views.case)
+  const caseTranslation = useTranslation(trans => trans.cases[caseId])
+
+  const [multiplier, setMultiplier] = useState(1)
+
   if (Number(caseId) === bonusId && !isBonus) {
     return createElement(view("errors/404"))
   }
 
   return (
-    <MutuableQuery action={getCasePage(caseId)}>
-      {({ payload, query }) => {
-        const casePageTrans = useTranslation(trans => trans.views.case)
-        const caseTranslation = useTranslation(trans => trans.cases[caseId])
+    <QueryProvider action={getCasePage(caseId)}>
+      <div className="case">
+        <Article title={caseTranslation.title} type="center" className="case-page-article">
+          {caseTranslation.desc}
+        </Article>
 
-        const [pageArticle, setPageArticle] = useState(true)
-        const [multiplier, setMultiplier] = useState(1)
-        return (
-          <>
-            <CaseContext.Provider value={{ setPageArticle, query, multiplier, setMultiplier }}>
-              <div className="case">
-                {pageArticle && (
-                  <Article title={caseTranslation.title} type="center" className="case-page-article">
-                    {caseTranslation.desc}
-                  </Article>
+        <QueryCunsume<ReturnType<typeof getCasePage>>>
+          {({ payload }) => (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
+            <div className="case-benefits">
+              <div className="case-benefits__container">
+                {Boolean(payload.case.is_cashback) && (
+                  <CaseBenefit symbol="%" color="green">
+                    +<TemperateCashback extraValue={payload.case.cashback * multiplier} /> {casePageTrans.benefitText1}
+                  </CaseBenefit>
                 )}
-                {pageArticle && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
-                  <div className="case-benefits">
-                    <div className="case-benefits__container">
-                      {Boolean(payload.case.is_cashback) && (
-                        <CaseBenefit symbol="%" color="green">
-                          +<TemperateCashback extraValue={payload.case.cashback * multiplier} /> {casePageTrans.benefitText1}
-                        </CaseBenefit>
-                      )}
-                      {Boolean(payload.case.is_bonus) && (
-                        <CaseBenefit symbol="B" color="orange">
-                          +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText2}
-                        </CaseBenefit>
-                      )}
-                    </div>
-                  </div>
-                )}
-                <CasePage {...payload} />
-                {payload.case.price > 0 && !payload.case.payForBonus && (
-                  <BonusLevel type="case" />
+                {Boolean(payload.case.is_bonus) && (
+                  <CaseBenefit symbol="B" color="orange">
+                    +{(payload.case.price * 0.1 * multiplier).toFixed(2)} B {casePageTrans.benefitText2}
+                  </CaseBenefit>
                 )}
               </div>
-            </CaseContext.Provider>
-            <Inventory items={payload.items} />
-            <FrequentQuestions defaultQuestion="cases" />
-          </>
-        )
-      }}
-    </MutuableQuery >
+            </div>
+          )}
+        </QueryCunsume>
+        <CasePage setMultiplier={setMultiplier} />
+        <QueryCunsume<ReturnType<typeof getCasePage>>>
+          {({ payload }) => payload.case.price > 0 && !payload.case.payForBonus && (
+            <BonusLevel type="case" />
+          )}
+        </QueryCunsume>
+      </div>
+
+      <Inventory />
+      <FrequentQuestions defaultQuestion="cases" />
+    </QueryProvider>
   )
 }
 
