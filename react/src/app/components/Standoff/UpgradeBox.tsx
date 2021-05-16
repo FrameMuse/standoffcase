@@ -111,7 +111,7 @@ export default function UpgradeBox(props: UpgradeProps) {
             <PlusSVG className="upgrade-box-circle__icon upgrade-box-circle__icon--cross" />
           )}
         </div>
-        <span className="upgrade-box-circle__text">{UpgradeChanceFormula((props.for_upgrade?.item?.price || props.price), props.upgrade_to.price).toFixed(2)} %</span>
+        <span className="upgrade-box-circle__text">{UpgradeChanceFormula((props.for_upgrade?.item?.price || props.price), props.upgrade_to?.price || 0).toFixed(2)} %</span>
       </div>
     </div>
   )
