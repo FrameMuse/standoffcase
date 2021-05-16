@@ -233,7 +233,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       if (user.balance < totalCost) modifiers.push("locked")
       if (outOfLimit) modifiers.push("locked")
 
-      if (Case.time > 0) modifiers.push("locked")
+      if (Case.time > 0 && !Case.free_count) modifiers.push("locked")
       if (Case.Conditions?.some(condition => !condition.data.done)) {
         modifiers.push("locked")
       }
@@ -298,11 +298,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
         {/* When out of limit */}
         {
-          Boolean(this.payload.case.time) && (
+          Boolean(Case.time && !Case.free_count) && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
-                  <TimerCountDown distance={this.payload.case.time} />
+                  <TimerCountDown distance={Case.time} />
                 </em>
               </Article>
             </div>

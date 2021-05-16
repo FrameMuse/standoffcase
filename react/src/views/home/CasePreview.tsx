@@ -42,7 +42,7 @@ export default function CasePreview(props: CasePreviewProps & { hidden?: boolean
         )}
       </div>
       <div className="case-preview__title">{props.title || "unnamed > " + props.id}</div>
-      {Boolean(props.time) && (
+      {Boolean(props.time && !props.free) && (
         <div className="case-preview__timer">
           <TimerCountDown distance={props.time} />
         </div>

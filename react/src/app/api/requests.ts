@@ -35,6 +35,7 @@ export interface GetCasePageRequest {
   case: {
     id: number
     price: number
+    free_count: object
     payForBonus: number // Boolean
     time: number
   } & CaseOpenState
