@@ -6,6 +6,7 @@
 import { BonusPlayerType } from "app/components/popup/common/Bonus3kPopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
+import { PaySystemProps } from "views/payment/Payment";
 import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
@@ -85,6 +86,21 @@ export const fetchOnetimeBonusActivation = (id: number) => ({
   method: "GET",
   endpoint: "/bonus/onetime/" + id,
 })
+
+
+export const fetchPaymentCreate = (body: {
+  type: PaySystemProps["send"]["type"]
+  method: PaySystemProps["send"]["method"]
+  amount: number
+  bonus?: number
+  promocode?: string | number
+}) => ({
+  method: "POST",
+  endpoint: "/payment/create",
+  body
+}) as Action<{
+  url: string
+}>
 
 // Battle
 
