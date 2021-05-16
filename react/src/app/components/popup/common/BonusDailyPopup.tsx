@@ -30,7 +30,7 @@ export default function BonusDailyPopup() {
     return <Error {...payload?.error} />
   }
   return (
-    <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em">
+    <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em" width="62em">
       <section className="bonus-daily__split">
         <div className="bonus-daily__container">
           <PopupArticle heading="h3" title="Уровень бонуса">
@@ -114,7 +114,7 @@ function BonusOfYours(props: { value?: number; timer?: number, update: Function 
 }
 
 function BonusProgress(props: { progress: number }) {
-  const entries = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  const entries = [1, 2, 3, 4, 5, 6, 7, 8]
   return (
     <div className="bonus-progress">
       <div className="bonus-progress-lane">

@@ -23,9 +23,9 @@ export default () => {
               <Filters />
               <Menu themes={payload.themes} defaultTopic="summer_pack" />
             </div>
-            <section className="section section--1">
-              <CasesLists {...payload} />
-            </section>
+            {/* <section className="section section--1"> */}
+            <CasesLists {...payload} />
+            {/* </section> */}
           </Fragment>
         )}
       </MutuableQuery>
