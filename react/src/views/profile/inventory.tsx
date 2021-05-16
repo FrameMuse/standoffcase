@@ -8,17 +8,15 @@ import Row from "../../app/components/UI/Row";
 import DisplayButton from "../../app/components/UI/DisplayButton";
 import PriceFromTo from "../../app/components/UI/PriceFromTo";
 import Search from "../../app/components/UI/Search";
-import { useContext, useEffect, useState } from "react";
-import If from "../../app/components/UI/If";
+import { useEffect, useState } from "react";
 import RaritySelector from "../../app/components/Standoff/RaritySelector";
-import { ProfileContext } from ".";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
 import { Filters } from "../../resources/interfaces/game";
 import Button from "../../app/components/UI/Button";
 import { useSelector } from "react-redux";
-import { getUserInventory } from "../../app/api/actions";
-import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
+import { getUserInventory, getUserStats } from "../../app/api/actions";
+import { WeaponDropProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
 import useMutableQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
@@ -28,6 +26,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
+import { useContextQuery } from "app/components/other/MutuableQuery";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const [innerFilters, setInnerFilters] = useState<Partial<Filters>>(filters || { minPrice: 0, maxPrice: 0 })
@@ -49,7 +48,7 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 }
 
 export default function Inventory() {
-  const { loading: profileLoading, payload: profile } = useContext(ProfileContext)
+  const { loading: profileLoading, payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
 
   useTranslation()
   const addNotify = useAddNotify()

@@ -12,7 +12,7 @@ import CasePage from "./CasePage"
 import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
-import MutuableQuery, { QueryCunsume, QueryProvider } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
 import { createElement, useEffect, useState } from "react"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
@@ -49,7 +49,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
           {caseTranslation.desc}
         </Article>
 
-        <QueryCunsume<ReturnType<typeof getCasePage>>>
+        <QueryCunsumer<ReturnType<typeof getCasePage>>>
           {({ payload }) => (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
             <div className="case-benefits">
               <div className="case-benefits__container">
@@ -66,13 +66,13 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
               </div>
             </div>
           )}
-        </QueryCunsume>
+        </QueryCunsumer>
         <CasePage setMultiplier={setMultiplier} />
-        <QueryCunsume<ReturnType<typeof getCasePage>>>
+        <QueryCunsumer<ReturnType<typeof getCasePage>>>
           {({ payload }) => payload.case.price > 0 && !payload.case.payForBonus && (
             <BonusLevel type="case" />
           )}
-        </QueryCunsume>
+        </QueryCunsumer>
       </div>
 
       <Inventory />

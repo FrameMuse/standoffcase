@@ -3,10 +3,9 @@
 ** Full License is in the root directory
 */
 
-import MutuableQuery from "app/components/other/MutuableQuery";
+import MutuableQuery, { useContextQuery } from "app/components/other/MutuableQuery";
 import { useContext } from "react";
-import { ProfileContext } from ".";
-import { getUserContracts } from "../../app/api/actions";
+import { getUserContracts, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import Loader from "../../app/components/other/Loader";
 import ContractBox from "../../app/components/Standoff/ContractBox";
@@ -17,7 +16,7 @@ import { User } from "../../resources/interfaces/user";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Contracts({ user }: { user: User }) {
-  const { payload: profile } = useContext(ProfileContext)
+  const { payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   const contractsCount = profile?.rewards?.contracts
   return (
     <BranchSection>

@@ -5,10 +5,9 @@
 
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
-import { ProfileContext } from ".";
-import { fetchBattles } from "../../app/api/actions";
+import { fetchBattles, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import MutuableQuery from "../../app/components/other/MutuableQuery";
+import MutuableQuery, { QueryCunsumer } from "../../app/components/other/MutuableQuery";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
@@ -26,16 +25,15 @@ export interface BattleItem {
 
 export default function Battles() {
   const user = useSelector(state => state.user)
-  const history = useHistory()
   return (
     <BranchSection>
-      <ProfileContext.Consumer>
+      <QueryCunsumer<ReturnType<typeof getUserStats>, null>>
         {({ loading, payload: stats }) => (
           <BranchHeader title="Сражения" desc={loading ? <Skeleton width="15em" /> : "Вы участвовали в " + ((stats?.rewards?.battles.win || 0) + (stats?.rewards?.battles.lose || 0)) + " сражениях"}>
             <Button onClick={() => BrowserHistory.push("/battles")}>Новое сражение</Button>
           </BranchHeader>
         )}
-      </ProfileContext.Consumer>
+      </QueryCunsumer>
       <MutuableQuery action={fetchBattles(user.id)}>
         {({ payload }) => (
           <BranchContainer>

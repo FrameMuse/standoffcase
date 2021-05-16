@@ -14,11 +14,12 @@ import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
 // STAFF
 import { Component, ForwardedRef, forwardRef, LegacyRef, useContext, useEffect, useRef, useState } from "react";
 import { classWithModifiers, getCaseImage, getWeaponImage } from "resources/utils";
-import { ProfileContext } from ".";
 import Skeleton from "../../app/skeletons/skeleton";
 import useTranslation from "../../resources/hooks/useTranslation";
 import { Link } from "react-router-dom"
 import useResizeEvent from "resources/hooks/useResizeEvent"
+import { useContextQuery } from "app/components/other/MutuableQuery"
+import { getUserStats } from "app/api/actions"
 
 // class Rewards extends Component {
 //   const ref = useRef(initialValue)
@@ -124,7 +125,7 @@ function useSlider(deps: any[] = []) {
 }
 
 function Rewards() {
-  const context = useContext(ProfileContext)
+  const context = useContextQuery<ReturnType<typeof getUserStats>, null>()
   const size = useResizeEvent()
   const { setSliderRef, forward, backward, position } = useSlider([size, context])
   return (
@@ -153,7 +154,7 @@ interface RewardProps {
 }
 
 function Reward({ image, value: rawValue, desc, byWidth, link }: RewardProps) {
-  const { loading } = useContext(ProfileContext)
+  const { loading } = useContextQuery<ReturnType<typeof getUserStats>, null>()
 
   if (!rawValue) {
     return null
@@ -183,7 +184,7 @@ function RewardsContainer({ setRef }: { setRef: React.Dispatch<React.SetStateAct
   const views = useTranslation(trans => trans.views)
   const cases = useTranslation(trans => trans.cases)
 
-  const { payload } = useContext(ProfileContext)
+  const { payload } = useContextQuery<ReturnType<typeof getUserStats>, null>()
 
   const rewards = payload?.rewards
   const caseTrans = cases[rewards?.bestCase?.id || 0]

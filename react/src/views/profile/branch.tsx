@@ -3,9 +3,10 @@
 ** Full License is in the root directory
 */
 
+import { getUserStats } from "app/api/actions"
+import { QueryCunsumer } from "app/components/other/MutuableQuery"
 import { useSelector } from "react-redux"
 import { BrowserRouter, Route, Switch } from "react-router-dom"
-import { ProfileContext } from "."
 import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Skeleton from "../../app/skeletons/skeleton"
@@ -35,7 +36,7 @@ export default function ProfileBranch() {
             </div>
             <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </div>
-          <ProfileContext.Consumer>
+          <QueryCunsumer<ReturnType<typeof getUserStats>, null>>
             {({ payload }) => (
               <BranchContainer>
                 <BranchNav>
@@ -56,7 +57,7 @@ export default function ProfileBranch() {
                 </BranchNav>
               </BranchContainer>
             )}
-          </ProfileContext.Consumer>
+          </QueryCunsumer>
         </BranchSidebar>
 
         <Switch>

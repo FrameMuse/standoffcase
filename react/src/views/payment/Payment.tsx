@@ -11,7 +11,7 @@ import { Component, Fragment, useState } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
-import MutuableQuery, { QueryCunsume, QueryProvider } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
 import { fetchPaymentBonuses, fetchPaymentCreate, fetchPaymentPromocode } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
@@ -239,7 +239,7 @@ class Payment extends Component<{}, PaymentState> {
     return (
       <>
         <QueryProvider action={fetchPaymentBonuses}>
-          <QueryCunsume<typeof fetchPaymentBonuses>>
+          <QueryCunsumer<typeof fetchPaymentBonuses>>
             {({ payload }) => {
               const bonusesCount: Record<number, number> = {}
               const bonuses = payload.filter(bonus => {
@@ -269,7 +269,7 @@ class Payment extends Component<{}, PaymentState> {
                 </div>
               )
             }}
-          </QueryCunsume>
+          </QueryCunsumer>
         </QueryProvider>
         <Bottom>
           {!Boolean(this.state.bonusId) && (

@@ -7,20 +7,14 @@
 import "../../assets/scss/views/profile/profile.scss"
 // STAFF
 import MiniUser from "../../app/components/other/MiniUser"
-import { ViewProps } from "../../resources/interfaces/router"
 import Level from "./level"
 import ProfileBranch from "./branch"
 import Rewards from "./rewards"
-import { createContext } from "react"
 import { getUserStats } from "../../app/api/actions"
-import useMutableQuery from "../../resources/hooks/useCacheQuery"
-import { UserRewardsRequest } from "../../app/api/requests"
-import { QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
 import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "views/support/FrequentQuestions"
-
-export const ProfileContext = createContext<QueryResponse<UserRewardsRequest> & { loading: boolean }>({ error: false, loading: true })
+import { QueryProvider } from "app/components/other/MutuableQuery"
 
 export default () => {
   return (
@@ -35,9 +29,8 @@ export default () => {
 
 function Profile() {
   const user = useSelector(state => state.user)
-  const response = useMutableQuery(getUserStats(user.id))
   return (
-    <ProfileContext.Provider value={response}>
+    <QueryProvider unsuspend action={getUserStats(user.id)}>
       <section className="section section--emphasize">
         <div className="profile">
           <div className="profile__user-and-level">
@@ -50,6 +43,6 @@ function Profile() {
       <section className="section">
         <ProfileBranch />
       </section>
-    </ProfileContext.Provider>
+    </QueryProvider>
   )
 }

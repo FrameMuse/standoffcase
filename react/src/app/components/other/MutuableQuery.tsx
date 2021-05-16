@@ -3,9 +3,10 @@
 ** Full License is in the root directory
 */
 
+import { getActionT } from "app/api/actions"
 import { Action } from "app/api/client"
 import { SocketActions } from "app/socket/ClientSocket"
-import { createContext, lazy, memo, Suspense, useContext, useEffect, useMemo, useRef } from "react"
+import { createContext, lazy, memo, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { useQuery, UseQueryResponse } from "react-fetching-library"
 import { DefaultReducers, useSelector } from "react-redux"
 import useMutableQuery, { QueryPayload } from "../../../resources/hooks/useCacheQuery"
@@ -67,43 +68,57 @@ function MutuableQuery<T = any, C = any, R extends keyof DefaultReducers = never
 }
 
 type RequiredBy<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
-export type QueryContextResponse<A extends Action> = RequiredBy<UseQueryResponse<A extends Action<infer T> ? T : never>, "payload">
-export const QueryContext = createContext<UseQueryResponse<any>>({
+interface ModifyPayload<T = {}> {
+  modifyPayload: React.Dispatch<T>
+}
+export type QueryContextResponse<A extends Action, U = never, T = getActionT<A>> = RequiredBy<UseQueryResponse<T | U>, "payload"> & ModifyPayload<T>
+export const QueryContext = createContext<UseQueryResponse<any> & ModifyPayload>({
   error: false,
   loading: true,
   abort: () => { },
   reset: () => { },
   query: () => new Promise(() => { }),
+  modifyPayload: () => { }
 })
 
-export function QueryProvider(props: { action: Action; initFetch?: boolean; children: any; }) {
+export function QueryProvider(props: { unsuspend?: boolean; action: Action; initFetch?: boolean; children: any; }) {
   const response = useQuery(props.action, props.initFetch)
   const PAYLOAD_VALID = Boolean(response.payload)
-  Object.seal(response)
+
+  const [payload, modifyPayload] = useState(response.payload)
+  const contextValue = {
+    ...response,
+    modifyPayload,
+    payload: Object.freeze({
+      ...response.payload,
+      ...payload
+    })
+  }
+
   Object.freeze(response)
+  Object.freeze(contextValue)
+
   return (
     <>
       <ContentTransition disabled={true} in={[response.payload]}>
-        <QueryContext.Provider value={response}>
-          {PAYLOAD_VALID && !response.error && props.children}
+        <QueryContext.Provider value={contextValue}>
+          {props.unsuspend && props.children}
+          {PAYLOAD_VALID && !response.error && !props.unsuspend && props.children}
         </QueryContext.Provider>
       </ContentTransition>
-      {response.loading && <Loader overlap={PAYLOAD_VALID} />}
+      {response.loading && !props.unsuspend && <Loader overlap={PAYLOAD_VALID} />}
       {response.error && (
         <Error overlap={PAYLOAD_VALID} {...response.payload?.error} onClick={response.query} />
       )}
     </>
   )
 }
-
-export function QueryCunsume<A extends Action = any>(props: { children: (response: QueryContextResponse<A>) => any }) {
+export function QueryCunsumer<A extends Action = any, U = never>(props: { children: (response: QueryContextResponse<A, U>) => any }) {
   const response = useContextQuery<A>()
   return props.children(response)
 }
-
-export function useContextQuery<A extends Action = any>(): QueryContextResponse<A> {
-  const response = useContext(QueryContext)
-  // @ts-expect-error
+export function useContextQuery<A extends Action = any, U = never>() {
+  const response = useContext(QueryContext) as QueryContextResponse<A, U>
   return response
 }
 

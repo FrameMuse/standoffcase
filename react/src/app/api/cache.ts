@@ -5,7 +5,7 @@
 
 import { createCache, QueryResponse } from 'react-fetching-library';
 
-const cacheTime = (process.env.NODE_ENV === "production" ? 20 : 10) * 1000
+const cacheTime = (process.env.NODE_ENV === "production" ? 20 : 0) * 1000
 
 export const СacheProvider = createCache<QueryResponse<any>>(
   (action) => {
