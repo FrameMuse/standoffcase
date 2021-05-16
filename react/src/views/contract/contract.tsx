@@ -57,12 +57,13 @@ function useContractSlots() {
   }
 
   function clear() {
-    dispatch({ type: "CONTRACT/CLEAR" })
     if (slots.length > 0) {
       addNotify("itemsCleared", "success")
     } else {
       addNotify("nothingToClear")
     }
+
+    dispatch({ type: "CONTRACT/CLEAR" })
   }
 
   return { slots, mockSlots, add, remove, clear }
@@ -134,8 +135,7 @@ function ContractSidebar() {
 
 function ContractSlots() {
   const contract = useTranslation(trans => trans.views.contract)
-  const { slots, mockSlots, clear, remove } = useContractSlots()
-  useEffect(() => clear(), [])
+  const { slots, mockSlots, remove } = useContractSlots()
   return (
     <BranchContainer>
       <div className="contract-slots">
@@ -334,6 +334,7 @@ function ContractFinal({ wait }: { wait: () => void }) {
 }
 
 function ContractSwitchContent() {
+  const dispatch = useDispatch()
   const { slots } = useContractSlots()
   const [status, setStatus] = useState<Game.status>("waiting")
 
@@ -361,7 +362,7 @@ function ContractSwitchContent() {
       )
 
     case "finished":
-      return <ContractFinal wait={() => setStatus("waiting")} />
+      return <ContractFinal wait={() => (setStatus("waiting"), dispatch({ type: "CONTRACT/CLEAR" }))} />
 
     default:
       return null

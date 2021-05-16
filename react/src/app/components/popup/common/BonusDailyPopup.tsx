@@ -114,7 +114,7 @@ function BonusOfYours(props: { value?: number; timer?: number, update: Function 
 }
 
 function BonusProgress(props: { progress: number }) {
-  const entries = [1, 2, 3, 4, 5, 6, 7, 8]
+  const entries = [1, 2, 3, 4, 5, 6, 7]
   return (
     <div className="bonus-progress">
       <div className="bonus-progress-lane">
