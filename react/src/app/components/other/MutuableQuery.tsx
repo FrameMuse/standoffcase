@@ -79,6 +79,8 @@ export const QueryContext = createContext<UseQueryResponse<any>>({
 export function QueryProvider(props: { action: Action; initFetch?: boolean; children: any; }) {
   const response = useQuery(props.action, props.initFetch)
   const PAYLOAD_VALID = Boolean(response.payload)
+  Object.seal(response)
+  Object.freeze(response)
   return (
     <>
       <ContentTransition disabled={true} in={[response.payload]}>

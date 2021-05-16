@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { BonusPlayerType } from "app/components/popup/common/Bonus3kPopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { WheelRequest } from "views/wheel";
@@ -341,6 +342,38 @@ export const fetchDailyBonusRecieve: Action<{
   method: "POST",
   endpoint: "/bonus/everyday/get"
 }
+
+export const fetchGiveawayInfo: Action<{
+  time: string // Date ISO
+  me: {
+    id: number
+    user_id: number
+    status: "nothing" | "moderation" | "confirmed"
+  } | null
+  list: BonusPlayerType[]
+  winnerList: BonusPlayerType[]
+}> = {
+  method: "GET",
+  endpoint: "/bonus/giveaway/info"
+}
+
+export const fetchGiveawaySave = (standoff_id: number) => ({
+  method: "POST",
+  endpoint: "/bonus/giveaway/save",
+  body: {
+    standoff_id
+  }
+}) as Action
+
+export const fetchGiveawayLoadMore = (offset: number) => ({
+  method: "GET",
+  endpoint: "/bonus/giveaway/loadMore?offset=" + offset,
+}) as Action
+
+export const fetchGiveawayLoadMoreWinner = (offset: number) => ({
+  method: "GET",
+  endpoint: "/bonus/giveaway/loadMoreWinner?offset=" + offset,
+}) as Action
 
 export const fetchUserLvls: Action<{
   tickets: Array<{

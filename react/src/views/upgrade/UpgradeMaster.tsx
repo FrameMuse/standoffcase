@@ -121,6 +121,12 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       WebStore.store.dispatch(
         addNotify("youGotPrize", undefined, this.state.garant.toPrice())
       )
+      WebStore.store.dispatch({
+        type: "USER_INFO_UPDATE",
+        payload: {
+          balance: this.props.user.balance + this.state.garant
+        }
+      })
     }
   }
 
@@ -278,7 +284,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}
-        hint={this.trans.garant}
+        hint={Boolean(this.state.garant) && this.trans.garant}
       />
     )
   }
