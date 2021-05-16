@@ -20,6 +20,7 @@ import Standoff from "app/controllers/Standoff";
 import { trianglesCount } from "./Weapon";
 import SoundController, { SoundName } from "app/controllers/SoundController";
 import WebStore from "resources/stores/store";
+import ClientSocket from "app/socket/ClientSocket";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -36,6 +37,7 @@ namespace Game {
   }
 
   interface FinalProps {
+    hint?: any
     className?: string
     playSound?: SoundName
     disableButtons?: boolean
@@ -52,11 +54,6 @@ namespace Game {
         .sell(props.drops.map(drop => drop.id))
         .then(() => props.onExit())
     }
-    useEffect(() => {
-      WebStore.store.dispatch({
-        type: "LOCAL_INVENTORY_UPDATE"
-      })
-    }, [])
     return (
       <div className={classAssign(["game-final", props.className])}>
         {/* <Article title={final.article?.title} type="center">
@@ -88,7 +85,7 @@ namespace Game {
     )
   }
 
-  export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound }: FinalProps) {
+  export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound, hint }: FinalProps) {
     const modes = useSelector(state => state.modes)
     const final = useTranslation(trans => trans.game.final)
 
@@ -156,6 +153,14 @@ namespace Game {
       setActiveDrop(getInitDrop())
     }, [drops])
 
+    useEffect(() => {
+      WebStore.store.dispatch({
+        type: "LOCAL_INVENTORY_UPDATE"
+      })
+
+      ClientSocket.emit("LIVE_FEED_RELEASE")
+    }, [])
+
     const SHOW_LEFT_ARROW = activeDropIndex > 0
     const SHOW_RIGHT_ARROW = activeDropIndex < (drops.length - 1)
     return (
@@ -194,6 +199,9 @@ namespace Game {
             </div>
           )}
         </div>
+        {hint && (
+          <div className="game-final-drop__hint">{hint}</div>
+        )}
         {!disableButtons && (
           <div className="game-final-drop__buttons">
             <Button className="game-final-drop__button" lazyClick={sellDrop}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>

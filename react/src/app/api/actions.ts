@@ -389,8 +389,9 @@ export const postUpgradeWeapon = (selectItem: number, bodyOverload: { amount?: n
   }
 } as Action<{
   item: WeaponDropProps
-  // success: boolean
+  success: boolean
   winNum: number
+  garant: number
 }>)
 
 

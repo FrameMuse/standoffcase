@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { io } from "socket.io-client";
+import { io, Socket } from "socket.io-client";
 import { RegularObject, ValueOf } from "../../resources/interfaces/Object";
 import { SocketCallback as SC } from "../../resources/interfaces/socket";
 import WebStore from "../../resources/stores/store";
@@ -19,6 +19,7 @@ export default class SocketIO<
     reconnectionDelay: 10,
     query: ""
   }
+  io?: Socket
 
   public constructor(settings?: Record<string, string | number>) {
     this.settings = settings
@@ -36,9 +37,9 @@ export default class SocketIO<
   public serveSocket() {
     this.serving = true
 
-    const IO = io("https://" + window.location.hostname, this.settings);
+    this.io = io("https://" + window.location.hostname, this.settings);
 
-    IO.on('standoffcase:App\\Events\\LiveEvent', ({ type, payload }: { type: A, payload: P }) => {
+    this.io.on('standoffcase:App\\Events\\LiveEvent', ({ type, payload }: { type: A, payload: P }) => {
       if (process.env.NODE_ENV === "development") {
         console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
       }
@@ -51,7 +52,18 @@ export default class SocketIO<
           WebStore.store.dispatch({ type, payload })
         }
       }
+      // this.io?.open()
     });
+  }
+
+  public emit(type: string, payload?: object) {
+    if (!this.io) return
+
+    this.io.emit(type, payload)
+    // console.log(this.io);
+    if (process.env.NODE_ENV === "development") {
+      console.log("%c" + type, "font-size: 1.5em; color: #8d0096;", payload);
+    }
   }
 
   public set<T extends A = any>(action: T, callback: SC<T>) {

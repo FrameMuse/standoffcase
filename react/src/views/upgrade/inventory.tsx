@@ -69,7 +69,7 @@ function Inventory() {
         {(loading || !payload) ? (
           <Loader />
         ) : (
-          <InventoryContainer update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
+          <InventoryContainer filter={drop => drop.item.price > 0.2} update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
         )}
       </BranchContainer>
     </>
@@ -115,7 +115,7 @@ function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance
       <BranchHeader title={upgrade.inventory?.title} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.title, { itemsCount: payload?.count })}>
         <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
       </BranchHeader>
-      <CompactFilters onChange={setFilters} display={displayFilters} />
+      <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
       <BranchContainer>
         {loading && <Loader />}
         {error && <Error {...payload?.error} />}

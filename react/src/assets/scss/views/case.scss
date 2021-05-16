@@ -8,7 +8,7 @@
 $case-open-gap: 1.5em;
 
 .case {
-  min-height: 56em;
+  // min-height: 56em;
 }
 
 .case-page {
@@ -393,7 +393,7 @@ $case-open-gap: 1.5em;
   justify-items: center;
 
   width: 100%;
-  // overflow: hidden;
+  overflow: hidden;
   transition: 200ms transform;
 
   @include Rarity("--drop-rarity-color");
@@ -446,6 +446,7 @@ $case-open-gap: 1.5em;
 
 $skinWidth: 15em;
 $dropWidth: 20em;
+$animationSpeed: var(--animation-speed, 800ms);
 
 .game-final-drop__skin {
   --icon-size: #{$skinWidth};
@@ -459,7 +460,7 @@ $dropWidth: 20em;
     stroke-width: 0.75px;
     stroke-dasharray: 63;
     filter: drop-shadow(0 0 0.25em var(--drop-rarity-color));
-    animation: 800ms ease skinAnim forwards;
+    animation: $animationSpeed ease skinAnim forwards;
   }
 }
 
@@ -485,7 +486,7 @@ $dropWidth: 20em;
   justify-content: flex-start;
 
   transform: translateX(calc(#{$defaultIndent} - (#{$indent})));
-  transition: 400ms transform;
+  transition: $animationSpeed transform;
 }
 
 @keyframes DropAnim {
@@ -500,13 +501,14 @@ $dropWidth: 20em;
   max-height: 12em;
   object-fit: contain;
 
+  @include Perfomance;
   animation: 800ms DropAnim;
   transform: scale(0.4);
-  transition: 400ms transform;
+  transition: $animationSpeed transform;
   cursor: pointer;
 
   &--active {
-    transform: scale(1.5);
+    transform: scale(1);
   }
 }
 
@@ -523,7 +525,7 @@ $dropWidth: 20em;
   }
 
   transform: translateY(50%);
-  animation: 800ms ease ButtonAnim forwards;
+  animation: $animationSpeed ease ButtonAnim forwards;
 }
 
 .game-final-drop__button {
@@ -537,6 +539,16 @@ $dropWidth: 20em;
     color: color(Dark);
     background: color(Broom);
   }
+}
+
+.game-final-drop__hint {
+  @include font(1.25rem, 500) {
+    color: color(Blue-2);
+  }
+
+  padding: 0.5em 0.75em;
+  background: hsla(210deg, 21%, 19%, 0.75);
+  border-radius: 0.5em;
 }
 
 /* Benefits */

@@ -23,7 +23,9 @@ export interface SocketActions {
   STATISTIC_UPDATE: Record<stat, number>,
   BATTLES_JOIN: BattleJoin,
   BATTLES_CREATE: {
+    user_id: number
     case_id: number
+    battle_id: number
   },
   TICKET_CLOSE: { id: number }
   TICKET_MSG: TicketChatMessage

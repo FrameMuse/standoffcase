@@ -78,3 +78,5 @@ function StandoffCase() {
     </Suspense>
   )
 }
+
+require("../sw")

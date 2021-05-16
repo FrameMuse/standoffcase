@@ -26,6 +26,7 @@ import FrequentQuestions from "views/support/FrequentQuestions"
 import Search from "app/components/UI/Search"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
 import ClientSocket from "app/socket/ClientSocket"
+import { useSelector } from "react-redux"
 
 export default () => {
   const [search, setSearch] = useState("")
@@ -73,15 +74,20 @@ export default () => {
       </Article>
       <MutuableQuery requireAuth action={fetchBattlesList}>
         {({ payload }) => {
+          const user = useSelector(state => state.user)
           const [cases, setCases] = useState(payload.cases)
           useEffect(() => {
             ClientSocket.add("BATTLES_CREATE", payload => {
               setCases(cases => {
                 const Case = cases.find(Case => Case.id === payload.case_id)
                 if (Case) {
-                  Case.my_battles = {
-                    id: payload.case_id
+                  if (user.id === payload.user_id) {
+                    Case.my_battles = {
+                      id: payload.battle_id
+                    }
                   }
+
+                  Case.battles_count += 1
                 }
                 return [...cases]
               })
@@ -216,7 +222,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
           <td align="center">{battle.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              {Boolean(battle.battles_count) && (
+              {Boolean(battle.battles_count - (battle.my_battles ? 1 : 0)) && (
                 <Button color="green" onClick={() => JoinBattle(battle.id)}>{battles.table?.buttons?.join}</Button>
               )}
               {battle.my_battles ? (

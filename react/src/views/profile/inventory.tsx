@@ -29,16 +29,20 @@ import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
 
-export function CompactFilters({ onChange, display }: { onChange: (filters: Partial<Filters>) => void, display: boolean }) {
-  const [innerFilters, setInnerFilters] = useState<Partial<Filters>>({})
-  useEffect(() => onChange(innerFilters), [innerFilters, onChange])
+export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
+  const [innerFilters, setInnerFilters] = useState<Partial<Filters>>(filters || { minPrice: 0, maxPrice: 0 })
+  useEffect(() => filters && setInnerFilters({ ...filters }), [filters])
+  function setFilters(filters: Partial<Filters>) {
+    onChange(filters)
+    setInnerFilters(filters)
+  }
   return (
     <BranchContainer style={{ display: display ? undefined : "none" }}>
       <Row>
-        <Search width="15em" placeholder="Название скина" onChange={event => setInnerFilters({ ...innerFilters, name: event.target.value })} />
-        <PriceFromTo from="0" to="0" onChange={data => setInnerFilters({ ...innerFilters, ...data })} />
-        <RaritySelector onSelect={rarity => setInnerFilters({ ...innerFilters, rarity })} />
-        <Button onClick={() => setInnerFilters({})}><em className="red-color">Сброс</em></Button>
+        <Search width="15em" placeholder="Название скина" value={innerFilters.name} onChange={event => setFilters({ ...innerFilters, name: event.target.value })} />
+        <PriceFromTo from={innerFilters.minPrice} to={innerFilters.maxPrice} onChange={data => setFilters({ ...innerFilters, ...data })} />
+        <RaritySelector onSelect={rarity => setFilters({ ...innerFilters, rarity })} />
+        <Button onClick={() => setFilters({ name: "", minPrice: 0, maxPrice: 0 })}><em className="red-color">Сброс</em></Button>
       </Row>
     </BranchContainer>
   )
@@ -56,7 +60,7 @@ export default function Inventory() {
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
-  const { error, loading: inventoryLoading, payload: inventory, query } = useMutableQuery(getUserInventory(user.id, "active", filters))
+  const { error, loading: inventoryLoading, payload: inventory, query } = useMutableQuery(getUserInventory(user.id, "history", filters))
 
   function removeDrop({ id, item }: WeaponDropProps) {
     query()

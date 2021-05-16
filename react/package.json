@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "css-loader": "^5.0.1",
+    "firebase": "^8.6.1",
     "html-react-parser": "^1.2.5",
     "html2canvas": "*",
     "i": "^0.3.6",

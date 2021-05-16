@@ -9,6 +9,7 @@ import '../../../assets/scss/components/selector.scss'
 import { Component, Fragment } from 'react'
 
 interface SelectorProps<T, options = T[] | undefined> {
+  choice?: number
   options?: options
   children?: options extends undefined ? never : T[]
   onSelect?(choice: T | null, choiceIndex: number | null): void
@@ -33,6 +34,16 @@ export default abstract class SelectorComponent<T>
 
   componentDidMount() {
     this.props?.onSelect?.(this.choice, this.state.choice)
+  }
+
+  componentDidUpdate(prevProps: this["props"]) {
+    if (this.props.choice !== prevProps.choice) {
+      if (this.props.choice) {
+        this.setState({
+          choice: this.props.choice
+        })
+      }
+    }
   }
 
   setChoice(value: number) {

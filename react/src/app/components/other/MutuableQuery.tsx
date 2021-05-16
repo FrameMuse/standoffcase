@@ -81,7 +81,7 @@ export function QueryProvider(props: { action: Action; initFetch?: boolean; chil
   const PAYLOAD_VALID = Boolean(response.payload)
   return (
     <>
-      <ContentTransition in={[response.payload]}>
+      <ContentTransition disabled={true} in={[response.payload]}>
         <QueryContext.Provider value={response}>
           {PAYLOAD_VALID && !response.error && props.children}
         </QueryContext.Provider>

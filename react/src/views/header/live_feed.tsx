@@ -96,7 +96,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <TimeAgo
             className="live-feed-element__timeago"
-            datetime={datetime}
+            datetime={datetime - 3500}
             locale={translation.langCode}
           />
           <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />

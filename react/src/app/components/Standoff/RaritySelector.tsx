@@ -3,30 +3,31 @@
 ** Full License is in the root directory
 */
 
-import useTranslation from "resources/hooks/useTranslation";
-import { WeaponRarity } from "../../../resources/interfaces/weapon";
-import { classWithModifiers } from "../../../resources/utils";
-import { Option } from "../UI/SelectorComponent";
-import SelectorList from "../UI/SelectorList";
+import useTranslation from "resources/hooks/useTranslation"
+import { WeaponRarity } from "../../../resources/interfaces/weapon"
+import { classWithModifiers } from "../../../resources/utils"
+import { Option } from "../UI/SelectorComponent"
+import SelectorList from "../UI/SelectorList"
 
-const rarity = ["common", "uncommon", "rare", "epic", "legendary", "arcane"]
+const rarities = ["common", "uncommon", "rare", "epic", "legendary", "arcane"]
 
-export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect }: { onSelect: (rarity: T) => void }) {
+export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect, choice }: { onSelect: (rarity: T) => void, choice?: number }) {
   const rarityTranslation = useTranslation(trans => trans.general.rarity)
   return (
     <SelectorList<React.ReactElement<{ rarity: T }>>
       className="rarity-selector"
       minWidth="16em"
+      choice={choice}
       onSelect={choice => choice && onSelect(choice.props.rarity)}
       options={[
         <Option>
           <RarityCircle />
           {rarityTranslation.any}
         </Option>,
-        ...rarity.map(it => (
-          <Option rarity={it}>
-            <RarityCircle color={it} />
-            {rarityTranslation[it]}
+        ...rarities.map(rarity => (
+          <Option rarity={rarity}>
+            <RarityCircle color={rarity} />
+            {rarityTranslation[rarity]}
           </Option>
         ))
       ]}

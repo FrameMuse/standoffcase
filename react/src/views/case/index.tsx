@@ -13,13 +13,14 @@ import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
 import MutuableQuery, { QueryCunsume, QueryProvider } from "../../app/components/other/MutuableQuery"
-import { createElement, useState } from "react"
+import { createElement, useEffect, useState } from "react"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { useSelector } from "react-redux"
 import { TemperateCashback } from "./CaseState"
 import BonusLevel from "app/components/other/BonusLevel"
 import { view } from "app/Router"
+import ClientSocket from "app/socket/ClientSocket"
 
 export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   const { caseId, isBonus } = props.match.params
@@ -34,6 +35,12 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   if (Number(caseId) === bonusId && !isBonus) {
     return createElement(view("errors/404"))
   }
+
+  useEffect(() => {
+    return () => {
+      ClientSocket.emit("LIVE_FEED_RELEASE")
+    }
+  }, [])
 
   return (
     <QueryProvider action={getCasePage(caseId)}>

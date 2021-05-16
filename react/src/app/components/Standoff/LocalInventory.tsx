@@ -17,10 +17,11 @@ interface InventoryContainerProps {
   maxHeight?: string
   action?: WeaponProps["action"]
   update?(): void
+  filter?: (weapon: WeaponDropProps) => boolean
 }
 
 // const DEFAULT_MAX_HEIGHT = "42.5em"
-export function InventoryContainer({ drops, exept, maxHeight, action, update }: InventoryContainerProps) {
+export function InventoryContainer({ drops, exept, filter, maxHeight, action, update }: InventoryContainerProps) {
   // const [drops, setDrops] = useState(initialDrops)
   useEffect(() => {
     return WebStore.subscribe(action => {
@@ -36,7 +37,7 @@ export function InventoryContainer({ drops, exept, maxHeight, action, update }: 
 
   return (
     <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
-      {drops.map(drop => !exept?.includes(drop.id) && (
+      {drops.map(drop => (filter?.(drop) ?? true) && !exept?.includes(drop.id) && (
         <Weapon {...drop} action={action} key={"drop_key_" + drop.id} />
       ))}
     </div>

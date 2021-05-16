@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { ContextType, createContext, PureComponent } from "react"
+import { PureComponent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import { classWithModifiers, inter } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
@@ -16,9 +16,7 @@ import { ClientAPI } from "../../app/api/client"
 import { postUpgradeWeapon } from "../../app/api/actions"
 import { connect } from "react-redux"
 import { User } from "../../resources/interfaces/user"
-import FinalDrop from "../case/FinalDrop"
-import Button from "../../app/components/UI/Button"
-import Error, { ErrorObject } from "../../app/components/other/Error"
+import { ErrorObject } from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/other/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
@@ -27,6 +25,7 @@ import { Translate } from "app/controllers/Translation"
 import Game from "app/components/Standoff/Game"
 import Icon from "app/components/UI/Icon"
 import WebStore from "resources/stores/store"
+import { addNotify } from "resources/reducers/errors-stack"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -48,6 +47,7 @@ interface UpgradeMasterState {
   item: WeaponDropProps | null
   success?: boolean
   amount?: number
+  garant?: number
   winNum?: number
 }
 
@@ -116,6 +116,12 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   finish() {
     this.setStatus("finished")
+
+    if (this.state.garant) {
+      WebStore.store.dispatch(
+        addNotify("youGotPrize", undefined, this.state.garant.toPrice())
+      )
+    }
   }
 
   setStatus(status: CasePageStatus) {
@@ -148,36 +154,26 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   }
 
   rangeInput(event: any) {
-    const price = +event.target.value
-    const chance = this.getChance(price, (this.props.weapon?.price || 0))
+    let price = +event.target.value
+    if (price < 0.2) price = 0.2
 
-    if (chance > 75) return
+    let chance = this.getChance(price, (this.props.weapon?.price || 0))
+    if (chance > 75) chance = 75
 
-    this.setState(() => ({
-      price,
-      chance
-    }))
-  }
-
-  sellItem() {
-    if (this.state.item) {
-      Standoff
-        .sell(this.state.item.id)
-        .then(() => this.reset())
-    }
+    this.setState({ price, chance })
   }
 
   trans = Translate(trans => trans.views.upgrade)
 
   render() {
-    if (this.state.status === "finished" && this.state.success) {
+    if (this.state.status === "finished" && !this.state.garant) {
       return (
         <div className="upgrade-final">
           {this.renderFinal()}
         </div>
       )
     }
-    const price = this.props.drop?.item?.price || 0
+    const price = this.props.drop?.item?.price || this.state.price
     return (
       <div className="upgrade">
         <div className="upgrade__container">
@@ -238,7 +234,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   renderCircle() {
     const { status, chance, winNum } = this.state
-    if (this.state.status === "finished" && !this.state.success) {
+    if (this.state.status === "finished" && this.state.garant) {
       return this.renderLose()
     }
     return (
@@ -282,6 +278,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}
+        hint={this.trans.garant}
       />
     )
   }
