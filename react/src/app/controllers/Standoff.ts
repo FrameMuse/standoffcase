@@ -3,6 +3,7 @@
 ** Full License is in the root directory
 */
 
+import { WeaponDropProps } from "resources/interfaces/weapon"
 import { addNotify } from "resources/reducers/errors-stack"
 import WebStore from "../../resources/stores/store"
 import { fetchBonusActivation, postSellItem } from "../api/actions"
@@ -17,9 +18,10 @@ class Standoff {
    * Post a SellRequest and then dispatch payload to inventory
    * @param arg1 id or ids
    */
-  public static async sell(arg1: number | number[]) {
-    const ids = typeof arg1 === "number" ? [arg1] : arg1
+  public static async sell(...drops: WeaponDropProps[]) {
+    const ids = drops.map(drop => drop.id)
     const response = await ClientAPI.query(postSellItem(ids, "ids"))
+
     if (response.error) return response
 
     WebStore.store.dispatch({
@@ -32,7 +34,11 @@ class Standoff {
       payload: ids
     })
 
-    WebStore.store.dispatch(addNotify("weaponSold", "success"))
+    drops.forEach(drop => {
+      WebStore.store.dispatch(
+        addNotify("weaponSold", "success", drop.item.price.toPrice())
+      )
+    })
 
     return response
   }

@@ -20,7 +20,6 @@ import Standoff from "../../app/controllers/Standoff";
 import Popup from "../../app/controllers/Popup";
 import WithdrawPopup from "../../app/components/popup/common/WithdrawPopup";
 import Button from "../../app/components/UI/Button";
-import { Fragment } from "react";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
 import BrowserHistory from "resources/stores/BrowserHistory";
 
@@ -29,7 +28,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     Popup.open(ConfirmPopup, {
       onSubmit: () => {
         Standoff
-          .sell(this.props.id)
+          .sell(this.props)
           .then(() => this.props.shouldRemoveDrop?.(this.props))
       }
     })

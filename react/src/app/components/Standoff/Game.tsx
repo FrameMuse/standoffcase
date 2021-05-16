@@ -51,7 +51,7 @@ namespace Game {
     const totalPrice = props.drops.reduce((result, drop) => result + drop.item.price, 0)
     function sellAllDrops() {
       Standoff
-        .sell(props.drops.map(drop => drop.id))
+        .sell(...props.drops)
         .then(() => props.onExit())
     }
     return (
@@ -138,7 +138,7 @@ namespace Game {
 
     async function sellDrop() {
       if (!modes.demo) {
-        await Standoff.sell(activeDrop.id)
+        await Standoff.sell(activeDrop)
       }
       onSellDrop(activeDrop.id)
     }

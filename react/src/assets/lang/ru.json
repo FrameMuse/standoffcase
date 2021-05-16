@@ -1448,7 +1448,7 @@
   "notifies": {
     "error": "Произошла ошибка:",
     "success": "Успешно:",
-    "weaponSold": "Продан предмет",
+    "weaponSold": "Продан предмет data",
     "allWeaponsSold": "Проданы все предметы",
     "bonusUsed": "Бонус был применён",
     "audioNotAllowed": "Нету доступа для проигывания аудио",
