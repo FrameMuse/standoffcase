@@ -26,7 +26,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
-import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
+import { QueryCunsumer, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import ClientSocket from "app/socket/ClientSocket";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
@@ -49,41 +49,54 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 }
 
 export default function Inventory() {
-  const { loading: profileLoading, payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
+  const { loading: profileLoading, payload: profile, modifyPayload } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   useTranslation()
-  const addNotify = useAddNotify()
 
   const user = useSelector(state => state.user)
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
+  function updateItemsCount(items?: number) {
+    if (!profile || !items) return
 
+    modifyPayload({
+      ...profile,
+      items: profile.items + items
+    })
+  }
 
   return (
     <BranchSection>
       <QueryProvider unsuspend action={getUserInventory(user.id, "history", filters)}>
-        <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0)) + " предметов"}>
-          {/* <Row>
-          <Button onClick={sellAllWeapons}>
-            <span>Продать все предметы </span>
-            <span className="green-color">{(totalPrice < 0 ? 0 : totalPrice)?.toPrice()}</span>
-          </Button>
-          <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
-        </Row> */}
-        </BranchHeader>
+        <QueryCunsumer<ReturnType<typeof getUserInventory>, null>>
+          {({ payload, query }) => (
+            <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0)) + " предметов"}>
+              <Row>
+                <Button onClick={() => Standoff.sellAll().then(query).then(() => profile?.items && updateItemsCount(-profile.items))}>
+                  <span>Продать все предметы </span>
+                  <span className="green-color">{payload?.sum?.toPrice()}</span>
+                </Button>
+                <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
+              </Row>
+            </BranchHeader>
+          )}
+        </QueryCunsumer>
         <CompactFilters onChange={setFilters} display={displayFilters} />
-        <InventoryContainer />
+        <InventoryContainer updateItemsCount={updateItemsCount} />
       </QueryProvider>
     </BranchSection>
   )
 }
 
-function InventoryContainer() {
+function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: number) => void }) {
   const { loading, payload, modifyPayload } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
 
   useEffect(() => {
     ClientSocket.add("WITHDRAW_UPDATE_STATUS", payload => {
       updateDropStatus(payload.status, payload.drop_id)
+      if (payload.status === 7) {
+        updateItemsCount(-1)
+      }
     })
     return () => {
       ClientSocket.delete("WITHDRAW_UPDATE_STATUS")
@@ -135,8 +148,13 @@ function InventoryContainer() {
 
   function callback(type: "sold" | "withdrew", drop: WeaponDropProps) {
     switch (type) {
-      case "sold": updateDropStatus(2, drop.id); break;
-      case "withdrew": updateDropStatus(6, drop.id); break;
+      case "sold":
+        updateDropStatus(2, drop.id);
+        updateItemsCount(-1)
+        break;
+      case "withdrew":
+        updateDropStatus(6, drop.id);
+        break;
 
       default:
         break;
