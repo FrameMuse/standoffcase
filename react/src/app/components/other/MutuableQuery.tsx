@@ -69,7 +69,7 @@ function MutuableQuery<T = any, C = any, R extends keyof DefaultReducers = never
 
 type RequiredBy<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
 interface ModifyPayload<T = {}> {
-  modifyPayload: React.Dispatch<T>
+  modifyPayload: React.Dispatch<React.SetStateAction<T | undefined>>
 }
 export type QueryContextResponse<A extends Action, U = never, T = getActionT<A>> = RequiredBy<UseQueryResponse<T | U>, "payload"> & ModifyPayload<T>
 export const QueryContext = createContext<UseQueryResponse<any> & ModifyPayload>({
@@ -83,17 +83,16 @@ export const QueryContext = createContext<UseQueryResponse<any> & ModifyPayload>
 
 export function QueryProvider(props: { unsuspend?: boolean; action: Action; initFetch?: boolean; children: any; }) {
   const response = useQuery(props.action, props.initFetch)
-  const PAYLOAD_VALID = Boolean(response.payload)
-
   const [payload, modifyPayload] = useState(response.payload)
+
+  const PAYLOAD_VALID = Boolean(response.payload)
   const contextValue = {
     ...response,
     modifyPayload,
-    payload: Object.freeze({
-      ...response.payload,
-      ...payload
-    })
+    payload: Object.freeze(payload || response.payload)
   }
+
+  useEffect(() => modifyPayload(response.payload), [response.payload])
 
   Object.freeze(response)
   Object.freeze(contextValue)

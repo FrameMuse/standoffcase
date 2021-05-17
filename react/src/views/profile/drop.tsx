@@ -23,13 +23,13 @@ import Button from "../../app/components/UI/Button";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
 import BrowserHistory from "resources/stores/BrowserHistory";
 
-export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { shouldRemoveDrop?: (weaponDrop: WeaponDropProps) => void }> {
+export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { callback?: (type: "sold" | "withdrew", weaponDrop: WeaponDropProps) => void }> {
   sellDrop() {
     Popup.open(ConfirmPopup, {
       onSubmit: () => {
         Standoff
           .sell(this.props)
-          .then(() => this.props.shouldRemoveDrop?.(this.props))
+          .then(() => this.props.callback?.("sold", this.props))
       }
     })
   }
@@ -38,7 +38,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     Popup.open(WithdrawPopup, {
       weaponDrop: this.props,
       onWithdraw: () => {
-        this.props.shouldRemoveDrop?.(this.props)
+        this.props.callback?.("withdrew", this.props)
       }
     })
   }
@@ -51,6 +51,15 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
 
     firstIconModifiers.push("locked")
 
+    if (this.props.status === 6) {
+      firstIconModifiers.push("yellow")
+    }
+
+    if (this.props.status === 7) {
+      firstIconModifiers.push("green")
+    }
+
+    const WITHDRAW_TYPE = [6, 7].includes(this.props.status)
     const goToReferPage = () => {
       switch (this.props.type) {
         case 1: BrowserHistory.push("/"); break;
@@ -67,25 +76,23 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.shouldRemoveDrop} onClick={() => this.sellDrop()}>
+            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.callback || this.props.status > 1} onClick={() => this.sellDrop()}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
-            {(this.props.shouldRemoveDrop) && (
+            {(this.props.status === 1) && (
               <Hint y="4.75em" bottom>
                 <p>Продать предмет</p>
               </Hint>
             )}
           </div>
           <div className="weapon-top__corner">
-            {this.props.status === 6 && (
-              <>
-                <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
-                  <SVGCornerRightUp />
-                </button>
-                <Hint y="4.75em" bottom>
-                  <p>{this.strings.status?.[this.props.status]}</p>
-                </Hint>
-              </>
+            <button className={classWithModifiers("weapon-icon", [...firstIconModifiers, !WITHDRAW_TYPE && "hidden"])} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
+              <SVGCornerRightUp />
+            </button>
+            {WITHDRAW_TYPE && (
+              <Hint y="4.75em" bottom>
+                <p>{this.strings.status?.[this.props.status]}</p>
+              </Hint>
             )}
             <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])} onClick={goToReferPage}>
               {this.props.type === 1 && (
@@ -111,7 +118,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     return (
       <>
         {super.renderBottom()}
-        {this.props.shouldRemoveDrop && (
+        {this.props.status === 1 && (
           <div className="weapon-overlap">
             <Button className="weapon-overlap__withdraw" onClick={() => this.WithdrawDrop()}>Получить скин</Button>
           </div>

@@ -18,15 +18,19 @@ export interface SocketActions {
   LIVE: {
     TopliveList: LiveFeedElementProps[]
     liveList: LiveFeedElementProps[]
-  },
-  USER_INFO_UPDATE: User,
-  STATISTIC_UPDATE: Record<stat, number>,
-  BATTLES_JOIN: BattleJoin,
+  }
+  USER_INFO_UPDATE: User
+  STATISTIC_UPDATE: Record<stat, number>
+  WITHDRAW_UPDATE_STATUS: {
+    status: number
+    drop_id: number
+  }
+  BATTLES_JOIN: BattleJoin
   BATTLES_CREATE: {
     user_id: number
     case_id: number
     battle_id: number
-  },
+  }
   TICKET_CLOSE: { id: number }
   TICKET_MSG: TicketChatMessage
   CASE_LIMIT: {

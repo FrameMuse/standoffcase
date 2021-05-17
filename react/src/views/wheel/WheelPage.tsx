@@ -74,16 +74,16 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderBonuses()}
         </div>
         <div className="wheel-container__bottom">
-          {Boolean(this.context?.payload?.time) ? (
+          {/* {Boolean(this.context?.payload?.time) ? (
             <TimerCountDown distance={this.context!.payload!.time} />
-          ) : (
-            <Button
-              className="wheel-container__button"
-              disabled={status === "running"}
-              children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-              onClick={() => status === "waiting" ? this.run() : this.reset()}
-            />
-          )}
+          ) : ( */}
+          <Button
+            className="wheel-container__button"
+            disabled={status === "running"}
+            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+            onClick={() => status === "waiting" ? this.run() : this.reset()}
+          />
+          {/* )} */}
         </div>
       </div>
     )
@@ -205,7 +205,7 @@ class WheelPage extends WheelTemplate {
   }
 
   settings = {
-    iterations: 2,
+    iterations: 5 * 25,
     baseDelay: 50,
     cubicBezier: [0, 0, 0, 2],
     speedSet: {

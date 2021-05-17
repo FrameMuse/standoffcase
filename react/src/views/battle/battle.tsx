@@ -210,7 +210,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     const cancelBattle = () => {
       ClientAPI
         .query(fetchBattleCancel(this.props.battle.id))
-        .then(() => window.location.href = "/battles")
+        .then(() => BrowserHistory.push("/battles"))
     }
     const casePrice = this.props.battle.case.price
     return (

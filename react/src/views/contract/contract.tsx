@@ -325,7 +325,7 @@ function ContractFinal({ wait }: { wait: () => void }) {
   return (
     <Game.Final
       className="contract-final"
-      playSound="getItem"
+      playSound="contract"
       drops={[payload]}
       onSellDrop={wait}
       onExit={wait}

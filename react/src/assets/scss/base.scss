@@ -144,6 +144,11 @@ h4 {
   }
 
   min-width: 34em;
+
+  .skeleton {
+    background: color(Dark) url("../images/shape-bg.png") no-repeat center/300%;
+    border-radius: 0.5em;
+  }
 }
 
 .contract-container {

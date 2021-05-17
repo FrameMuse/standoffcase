@@ -26,7 +26,8 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
-import { useContextQuery } from "app/components/other/MutuableQuery";
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
+import ClientSocket from "app/socket/ClientSocket";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const [innerFilters, setInnerFilters] = useState<Partial<Filters>>(filters || { minPrice: 0, maxPrice: 0 })
@@ -49,70 +50,107 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 
 export default function Inventory() {
   const { loading: profileLoading, payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
-
   useTranslation()
   const addNotify = useAddNotify()
 
   const user = useSelector(state => state.user)
-  const [except, setExcept] = useState<number[]>([])
-  const [exeptPrice, setExeptPrice] = useState<number>(0)
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
-  const { error, loading: inventoryLoading, payload: inventory, query } = useMutableQuery(getUserInventory(user.id, "history", filters))
 
-  function removeDrop({ id, item }: WeaponDropProps) {
-    query()
-    // setExcept([...except, id])
-    // setExeptPrice(exeptPrice + item.price)
-  }
-
-  function sellAllWeapons() {
-    if (!inventory?.items?.total) {
-      addNotify("Невозможно продать все вещи")
-
-      return
-    }
-
-    Popup.open(ConfirmPopup, {
-      onSubmit() {
-        Standoff
-          .sellAll()
-          .then(() => query())
-      }
-    })
-  }
-
-  const totalPrice = (inventory?.sum || 0) - exeptPrice
 
   return (
     <BranchSection>
-      <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0) - except.length) + " предметов"}>
-        <Row>
+      <QueryProvider unsuspend action={getUserInventory(user.id, "history", filters)}>
+        <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0)) + " предметов"}>
+          {/* <Row>
           <Button onClick={sellAllWeapons}>
             <span>Продать все предметы </span>
             <span className="green-color">{(totalPrice < 0 ? 0 : totalPrice)?.toPrice()}</span>
           </Button>
           <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
-        </Row>
-      </BranchHeader>
-      <CompactFilters onChange={setFilters} display={displayFilters} />
-      <BranchContainer>
-        {error && <Error {...inventory?.error} />}
-        {inventoryLoading && <Loader />}
-        {!inventoryLoading && inventory?.items?.data && (
-          <div className="weapons-container">
-            {inventory.items.data.map((drop, index) => !except.includes(drop.id) && (
-              <ProfileDrop {...drop} shouldRemoveDrop={removeDrop} key={"weapon_" + index} />
-            ))}
-          </div>
-        )}
-        {!error && !inventoryLoading && (inventory?.items?.data?.length || 0) <= 0 && (
-          <Empty>
-            Как видино - ничего нету
-          </Empty>
-        )}
-      </BranchContainer>
+        </Row> */}
+        </BranchHeader>
+        <CompactFilters onChange={setFilters} display={displayFilters} />
+        <InventoryContainer />
+      </QueryProvider>
     </BranchSection>
+  )
+}
+
+function InventoryContainer() {
+  const { loading, payload, modifyPayload } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+
+  useEffect(() => {
+    ClientSocket.add("WITHDRAW_UPDATE_STATUS", payload => {
+      updateDropStatus(payload.status, payload.drop_id)
+    })
+    return () => {
+      ClientSocket.delete("WITHDRAW_UPDATE_STATUS")
+    }
+  }, [payload])
+
+  if (loading || !payload) {
+    return (
+      <BranchContainer>
+        <div className="weapons-container">
+          <Skeleton width="100%" height="14.75em" />
+          <Skeleton width="100%" height="14.75em" />
+          <Skeleton width="100%" height="14.75em" />
+          <Skeleton width="100%" height="14.75em" />
+          <Skeleton width="100%" height="14.75em" />
+          <Skeleton width="100%" height="14.75em" />
+        </div>
+      </BranchContainer>
+    )
+  }
+
+  function editDropStatusInArray(status: number, dropId: number, drops: WeaponDropProps[]) {
+    const drop = drops.find(drop => drop.id === dropId)
+    if (drop) {
+      const dropIndex = drops.indexOf(drop)
+
+      // console.log(drops, drops[dropIndex], "pikachu")
+
+      drops.splice(dropIndex, 1, { ...drop, status })
+
+      // console.log(drops[dropIndex], "pikachu")
+    }
+    return drops
+  }
+
+  function updateDropStatus(status: number, dropId: number) {
+    if (!payload) return
+
+    modifyPayload(state => ({
+      ...state,
+      ...payload,
+      items: {
+        ...state?.items,
+        ...payload.items,
+        data: editDropStatusInArray(status, dropId, [...payload.items.data])
+      }
+    }))
+  }
+
+  function callback(type: "sold" | "withdrew", drop: WeaponDropProps) {
+    switch (type) {
+      case "sold": updateDropStatus(2, drop.id); break;
+      case "withdrew": updateDropStatus(6, drop.id); break;
+
+      default:
+        break;
+    }
+  }
+  const drops = payload.items.data
+  return (
+    <BranchContainer>
+      <div className="weapons-container">
+        {drops.map((drop, index) => (
+          <ProfileDrop {...drop} callback={callback} key={"weapon_" + index} />
+        ))}
+      </div>
+      {drops.length <= 0 && <Empty />}
+    </BranchContainer>
   )
 }
