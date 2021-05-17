@@ -42,17 +42,17 @@ function useContractSlots() {
   const slots = useSelector(state => state.contracts)
   const mockSlots: (WeaponDropProps | null)[] = [...slots, ...Array(8 - slots.length)]
 
-  function add(drop: WeaponDropProps) {
+  function add(...drops: WeaponDropProps[]) {
     dispatch({
       type: "CONTRACT/ADD",
-      payload: [drop]
+      payload: drops
     })
   }
 
-  function remove(drop: WeaponDropProps) {
+  function remove(...drops: WeaponDropProps[]) {
     dispatch({
       type: "CONTRACT/REMOVE",
-      payload: [drop.id]
+      payload: drops.map(drop => drop.id)
     })
   }
 
@@ -97,10 +97,22 @@ function Contract() {
 function ContractSidebar() {
   const user = useSelector(state => state.user)
   const contract = useTranslation(trans => trans.views.contract)
-  const { slots, add } = useContractSlots()
+  const { slots, add, remove } = useContractSlots()
 
   const [rarity, setRarity] = useState<WeaponRarity>()
   const { loading, error, payload, query } = useMutableQuery(getUserInventory(user.id, "active", { rarity }))
+
+  useEffect(() => {
+    if (payload?.contractItems) {
+      const slotsIds = slots.map(slot => slot.id)
+      if (payload.contractItems.every(item => slotsIds.includes(item.id))) {
+        return
+      }
+
+      remove(...payload.contractItems)
+      add(...payload.contractItems)
+    }
+  }, [payload?.contractItems])
 
   if (error) {
     return (
@@ -118,7 +130,7 @@ function ContractSidebar() {
               <Skeleton width="7.5em" />
             </>
           ) : (
-            inter(contract.sidebardesc, { itemsCount: payload.items.total - slots.length })
+            inter(contract.sidebardesc, { itemsCount: payload.items.total })
           )}
         </Article>
         <RaritySelector onSelect={setRarity} />

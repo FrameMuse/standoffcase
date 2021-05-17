@@ -49,6 +49,7 @@ export interface GetCasesRequest {
 }
 
 export interface getInventoryRequest {
+  contractItems: WeaponDropProps[]
   items: PaginationType<WeaponDropProps[]>
   sum: number
 }
