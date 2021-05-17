@@ -27,6 +27,7 @@ import BrowserHistory from "resources/stores/BrowserHistory"
 import Game from "app/components/Standoff/Game"
 import WebStore from "resources/stores/store"
 import { addNotify } from "resources/reducers/errors-stack"
+import SoundController from "app/controllers/SoundController"
 
 type BattleStatus = "searching" | "running" | "finish"
 export type BattleWinner = "host" | "opponent" | "draw"
@@ -104,6 +105,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         winner: this.getWinner(payload.status),
         soldHost: payload.ownerDrop.status !== 1,
         soldOpponent: payload.opponentDrop?.status !== 1,
+      }, () => {
+        SoundController.play("rouletteBattle")
       })
     }
   }
@@ -344,6 +347,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       // soldHost: false,
       // soldOpponent: false
     })
+
+    SoundController.play("getItemBattle")
 
     if (this.props.battle.garant) {
       WebStore.store.dispatch({
