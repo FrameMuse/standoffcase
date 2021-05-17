@@ -280,7 +280,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
     return (
       <Game.Final
-        playSound="getItem"
+        playSound="upgrade"
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}

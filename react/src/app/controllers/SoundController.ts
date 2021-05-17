@@ -6,7 +6,7 @@
 import { addNotify } from "resources/reducers/errors-stack"
 import WebStore from "resources/stores/store"
 
-export type SoundName = "cases" | "contract" | "getItem" | "roulette" | "wheelItem" | "notice"
+export type SoundName = "cases" | "contract" | "getItem" | "roulette" | "wheelItem" | "notice" | "upgrade" | "rouletteBattle" | "getItemBattle"
 
 export class AudioTools {
   private static options = {
