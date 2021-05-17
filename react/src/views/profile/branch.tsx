@@ -46,7 +46,7 @@ export default function ProfileBranch() {
                   <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>Апгрейды</BranchLink>
                   <BranchLink to="bonuses">Бонусы</BranchLink>
                   <BranchLink to="deposits">История пополнений</BranchLink>
-                  <BranchLink to="withdraws">История выводов</BranchLink>
+                  {/* <BranchLink to="withdraws">История выводов</BranchLink> */}
                 </BranchNav>
                 <BranchNav>
                   <BranchLink to="settings">Настройки</BranchLink>
