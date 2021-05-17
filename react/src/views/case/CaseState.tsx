@@ -15,6 +15,8 @@ import { useSelector } from "react-redux"
 import { useHistory } from "react-router"
 import Popup from "app/controllers/Popup"
 import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
+import AuthRequired from "app/components/other/AuthRequired"
+import AuthPopup from "app/components/popup/common/AuthPopup"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
   const user = useSelector(state => state.user)
@@ -89,16 +91,23 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
   const user = useSelector(state => state.user)
   const caseStates = useTranslation(trans => trans.caseStates)
 
-  useEffect(() => {
-    // @ts-ignore
-    // VK.Widgets.Subscribe("vk_subscribe", { soft: 1 }, -180108972);
-    // @ts-ignore
-    // VK.Widgets.AllowMessagesFromCommunity("vk_allow_messages_from_community", {}, 180108972)
-  }, [])
+  function VKAuth() {
+    return (
+      <Fragment>
+        <p className="case-state__text">{caseStates?.VKAuth}</p>
+        <br />
+        {/* <Button onClick={() => Popup.open(AuthPopup)}>{caseStates?.VKButton}</Button> */}
+      </Fragment>
+    )
+  }
 
   function ConditionFragment() {
     switch (id) {
       case 1: {
+        if (user.account_type !== 0) {
+          return <VKAuth />
+        }
+
         const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
@@ -111,6 +120,10 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
       }
 
       case 2: {
+        if (user.account_type !== 0) {
+          return <VKAuth />
+        }
+
         const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>

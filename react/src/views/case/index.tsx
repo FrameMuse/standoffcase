@@ -74,7 +74,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
           )}
         </QueryCunsumer>
       </div>
-      {/* <ConditionsUpdater /> */}
+      <ConditionsUpdater />
       <Inventory />
       <FrequentQuestions defaultQuestion="cases" />
     </QueryProvider>
@@ -84,24 +84,40 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
 function ConditionsUpdater() {
   const user = useSelector(state => state.user)
   const { payload, modifyPayload } = useContextQuery<ReturnType<typeof getCasePage>>()
-  useEffect(() => {
+  function deleteCondition(id: number) {
+    if (!payload.case.Conditions) return
+
     const Conditions = payload.case.Conditions
-    if (!Conditions) return
-    if (user.vkgroup) {
-      const condition = Conditions.find(condition => condition.data.id === 1)
-      if (condition) {
-        const conditionIndex = Conditions.indexOf(condition)
-        Conditions.splice(conditionIndex, 1)
+    const condition = Conditions.find(condition => condition.data.id === id)
+    if (condition) {
+      const conditionIndex = Conditions.indexOf(condition)
+
+      // Display that all conditions completed
+      if (Conditions.length <= 1) {
+        Conditions.splice(conditionIndex, 1, {
+          ...condition,
+          data: {
+            ...condition.data,
+            done: 1
+          }
+        })
+        return
       }
-      modifyPayload({
-        ...payload,
-        case: {
-          ...payload.case,
-          Conditions
-        }
-      })
+
+      Conditions.splice(conditionIndex, 1)
     }
-  }, [user.vksms, user.vkgroup])
+    modifyPayload({
+      ...payload,
+      case: {
+        ...payload.case,
+        Conditions
+      }
+    })
+  }
+  useEffect(() => {
+    if (user.vkgroup) deleteCondition(1)
+    if (user.vksms) deleteCondition(2)
+  }, [user.vksms, user.vkgroup, deleteCondition])
   return null
 }
 
