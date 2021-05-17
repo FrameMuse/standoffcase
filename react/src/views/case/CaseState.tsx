@@ -34,13 +34,13 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-export function CaseProgressBar({ forceProgress, to, values }: { forceProgress?: number; to?: boolean; values: [any, any] }) {
+export function CaseProgressBar({ forceProgress, to, values, toPrice }: { toPrice?: boolean; forceProgress?: number; to?: boolean; values: [number, number] }) {
   const progress = forceProgress ?? (values[0] / values[1])
   const formation = useTranslation(trans => trans.general.formation)
   return (
     <div className="case-progress-bar">
       <div className="case-progress-bar__line" style={{ "--progress": progress }} />
-      <div className="case-progress-bar__counter">{values[0]} {to ? formation.to : formation.among} {values[1]}</div>
+      <div className="case-progress-bar__counter">{(toPrice ? values[0].toPrice() : values[0])} {to ? formation.to : formation.among} {(toPrice ? values[1].toPrice() : values[1])}</div>
     </div>
   )
 }
@@ -85,7 +85,7 @@ function Follow(props: { to?: string; children: any; scrollToId?: string; onClic
     <Button className="case-state__button" onClick={click}>{props.children}</Button>
   )
 }
-export function CaseStateCondition({ type, value, threshold }: CaseStateConditionProps["data"]) {
+export function CaseStateCondition({ id, value, threshold }: CaseStateConditionProps["data"]) {
   const user = useSelector(state => state.user)
   const caseStates = useTranslation(trans => trans.caseStates)
 
@@ -97,9 +97,9 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
   }, [])
 
   function ConditionFragment() {
-    switch (type) {
+    switch (id) {
       case 1: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -111,7 +111,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 2: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -123,18 +123,18 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 3: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <CaseProgressBar to values={[value.toPrice(), threshold.toPrice()]} />
+            <CaseProgressBar to toPrice values={[value, threshold]} />
             <Follow to="/payment">{caseCondition?.button}</Follow>
           </Fragment>
         )
       }
 
       case 4: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -145,7 +145,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 5: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -156,7 +156,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 6: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -167,7 +167,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 7: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -178,7 +178,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 8: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -189,7 +189,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 9: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -200,7 +200,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 10: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -211,7 +211,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 11: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -221,7 +221,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
         )
       }
       case 12: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -232,7 +232,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 13: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
@@ -243,7 +243,7 @@ export function CaseStateCondition({ type, value, threshold }: CaseStateConditio
       }
 
       case 14: {
-        const caseCondition = caseStates.conditions?.[type]
+        const caseCondition = caseStates.conditions?.[id]
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
