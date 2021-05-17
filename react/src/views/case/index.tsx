@@ -12,7 +12,7 @@ import CasePage from "./CasePage"
 import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
-import MutuableQuery, { QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
 import { createElement, useEffect, useState } from "react"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
@@ -74,11 +74,35 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
           )}
         </QueryCunsumer>
       </div>
-
+      {/* <ConditionsUpdater /> */}
       <Inventory />
       <FrequentQuestions defaultQuestion="cases" />
     </QueryProvider>
   )
+}
+
+function ConditionsUpdater() {
+  const user = useSelector(state => state.user)
+  const { payload, modifyPayload } = useContextQuery<ReturnType<typeof getCasePage>>()
+  useEffect(() => {
+    const Conditions = payload.case.Conditions
+    if (!Conditions) return
+    if (user.vkgroup) {
+      const condition = Conditions.find(condition => condition.data.id === 1)
+      if (condition) {
+        const conditionIndex = Conditions.indexOf(condition)
+        Conditions.splice(conditionIndex, 1)
+      }
+      modifyPayload({
+        ...payload,
+        case: {
+          ...payload.case,
+          Conditions
+        }
+      })
+    }
+  }, [user.vksms, user.vkgroup])
+  return null
 }
 
 interface CaseBenefitProps {
