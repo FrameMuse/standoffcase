@@ -9,7 +9,7 @@ import "../../assets/scss/views/wheel.scss"
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
 import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
-import MutuableQuery from "../../app/components/other/MutuableQuery";
+import MutuableQuery, { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery";
 import WheelInventory from "./WheelInventory";
 import WheelPage, { WheelPageStatus } from "./WheelPage";
 import useTranslation from "../../resources/hooks/useTranslation";
@@ -19,9 +19,8 @@ import { useSelector } from "react-redux";
 import Input from "../../app/components/UI/Input";
 import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
-import useRestrictedArea from "resources/hooks/useRestrictedArea";
 import BrowserHistory from "resources/stores/BrowserHistory";
 import { ClientAPI } from "app/api/client";
 import useAddNotify from "resources/hooks/useAddNotify";
@@ -30,24 +29,19 @@ export interface WheelRequest {
   list: number[]
   wheel: number[]
   time: number
+  countBonuses: number
 }
 
 export default () => {
   useTranslation()
-
-  const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">
       <Header />
-      <MutuableQuery requireAuth action={fetchWheelItems}>
-        {payload => (
-          <WheelContext.Provider value={{ ...payload, state: { status, setStatus } }}>
-            <WheelPage />
-            <ExtraSection />
-            <WheelInventory />
-          </WheelContext.Provider>
-        )}
-      </MutuableQuery>
+      <QueryProvider action={fetchWheelItems}>
+        <WheelPage />
+        <ExtraSection />
+        <WheelInventory />
+      </QueryProvider>
     </div>
   )
 }
@@ -61,7 +55,7 @@ function Header() {
           Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
           <br />
           секретный код для открытия, каждое новое открытие
-генерирует 6 случайных бонусов!
+          генерирует 6 случайных бонусов!
         </em>
       </Article>
       <div className="wheel-open-counter">
@@ -104,12 +98,13 @@ function WheelPromocode() {
 }
 
 function ExtraSection() {
+  const { payload } = useContextQuery<typeof fetchWheelItems>()
   return (
     <div className="wheel-bonuses-section">
       <div className="wheel-your-bonuses">
         <div className="wheel-your-bonuses__counter">
           <img src={WheelBonusesBg} alt="bonus bg" className="wheel-your-bonuses__image" />
-          <div className="wheel-your-bonuses__bonuses">222</div>
+          <div className="wheel-your-bonuses__bonuses">{payload.countBonuses}</div>
         </div>
         <div className="wheel-your-bonuses__content">
           <div className="wheel-your-bonuses__title">Ваши бонусы</div>

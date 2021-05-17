@@ -3,21 +3,20 @@
 ** Full License is in the root directory
 */
 
-import { useContext } from "react"
+import { fetchWheelItems } from "app/api/actions"
+import { useContextQuery } from "app/components/other/MutuableQuery"
 import { Article } from "../../app/components/formatting/article"
 import DetailBonusBox from "./DetailBonusBox"
-import { WheelContext } from "./WheelContext"
 
 export default function WheelInventory() {
-  const context = useContext(WheelContext)
-  const bonuses = context?.payload?.list || []
+  const { payload } = useContextQuery<typeof fetchWheelItems>()
   return (
     <>
       <Article title="Инвентарь" type="center">
         Может выпасить
       </Article>
       <div className="wheel-inventory bonuses-container">
-        {bonuses.map((bonusId, index) => (
+        {payload.list.map((bonusId, index) => (
           <DetailBonusBox id={bonusId} key={"bonus_box_" + index} />
         ))}
       </div>

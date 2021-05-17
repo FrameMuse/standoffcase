@@ -13,7 +13,7 @@ import { PureComponent } from "react"
 import { classWithModifiers, delay, getBonusImage } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
-import { fetchWheelSpin } from "../../app/api/actions"
+import { fetchWheelItems, fetchWheelSpin } from "../../app/api/actions"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
 import SoundController from "app/controllers/SoundController"
@@ -22,6 +22,8 @@ import useTranslation from "resources/hooks/useTranslation"
 import Standoff from "app/controllers/Standoff"
 import { Translate } from "app/controllers/Translation"
 import BrowserHistory from "resources/stores/BrowserHistory"
+import { QueryContext, QueryContextResponse } from "app/components/other/MutuableQuery"
+import { QueryResponse } from "react-fetching-library"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -39,8 +41,8 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   abstract run(): void
   abstract reset(): void
 
-  static contextType = WheelContext
-  context!: React.ContextType<typeof WheelContext>
+  static contextType = QueryContext
+  context!: QueryContextResponse<typeof fetchWheelItems>
 
   get items() {
     return this.context?.payload?.wheel || []
@@ -232,10 +234,6 @@ class WheelPage extends WheelTemplate {
     }
   }
 
-  componentDidUpdate() {
-    this.context?.state.setStatus(this.state.status)
-  }
-
   setStatus(status: WheelPageStatus) {
     Ttrace("Popup", () => {
 
@@ -265,6 +263,10 @@ class WheelPage extends WheelTemplate {
         }).then(async () => {
           await delay(1000)
           this.setStatus("finished")
+          this.context.modifyPayload({
+            ...this.context.payload,
+            countBonuses: this.context.payload.countBonuses + 1
+          })
           SoundController.play("wheelItem")
         })
       })
@@ -281,14 +283,6 @@ class WheelPage extends WheelTemplate {
 
     this.setState({ currentInterTriangle })
   }
-
-  // findSpeed(value: number) {
-  //   for (const progress in this.settings.speedSet) {
-  //     const speed = this.settings.speedSet[progress]
-
-
-  //   }
-  // }
 
   buildSpeedSet() {
     // function reduce(value: number) {
