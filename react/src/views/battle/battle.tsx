@@ -345,14 +345,17 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       // soldOpponent: false
     })
 
-    WebStore.store.dispatch({
-      type: "USER_INFO_UPDATE",
-      payload: {
-        balance: this.props.user.balance + this.props.battle.garant
-      }
-    })
+    if (this.props.battle.garant) {
+      WebStore.store.dispatch({
+        type: "USER_INFO_UPDATE",
+        payload: {
+          balance: this.props.user.balance + this.props.battle.garant
+        }
+      })
 
-    WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
+      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
+    }
+
 
     if (process.env.NODE_ENV === "development") {
       console.log('==================================== penis');
