@@ -93,7 +93,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
       <div className="battle-box__users">
         {/* Creator */}
         {creator && (
-          <div className="battle-box-user battle-box-user--creator">
+          <div className="battle-box-user battle-box-user--creator" onClick={() => BrowserHistory.push("/profile/" + creator.id)}>
             <img src={creator.photo} alt="creator avatar" className="battle-box-user__avatar" />
             <div className="battle-box-user__prize">{creatorWeapon?.item?.price?.toPrice()}</div>
             {winner !== "opponent-win" && (
@@ -101,12 +101,12 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
                 <Icon name="trophy" />
               </div>
             )}
-            <Link className="ghost" to={String(creator.id)} />
+            {/* <Link className="ghost" to={"/" + creator.id} /> */}
           </div>
         )}
         {/* Opponent */}
         {opponent && (
-          <div className="battle-box-user battle-box-user--opponent battle-box-user--align-right">
+          <div className="battle-box-user battle-box-user--opponent battle-box-user--align-right" onClick={() => BrowserHistory.push("/profile/" + opponent.id)}>
             <img src={opponent.photo} alt="creator avatar" className="battle-box-user__avatar" />
             <div className="battle-box-user__prize">{opponentWeapon.item.price.toPrice()}</div>
             {winner !== "creator-win" && (
@@ -114,7 +114,7 @@ export default function BattleBox({ id, case_id, status, creator, opponent, item
                 <Icon name="trophy" />
               </div>
             )}
-            <Link className="ghost" to={String(opponent.id)} />
+            {/* <Link className="ghost" to={String(opponent.id)} /> */}
           </div>
         )}
       </div>
