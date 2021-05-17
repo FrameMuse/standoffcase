@@ -32,7 +32,7 @@ export default function ProfileBranch() {
           <div className="branch__header">
             <div className="branch-article">
               <p className="branch-article__text">Ваш баланс</p>
-              <h2 className="branch-article__title">{user.loaded ? user.balance.toPrice() : <Skeleton />}</h2>
+              <h2 className="branch-article__title">{user.balance ? user.balance.toPrice() : <Skeleton />}</h2>
             </div>
             <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
           </div>

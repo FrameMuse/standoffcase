@@ -72,7 +72,7 @@ export default () => {
       <Article title={battles.article?.title}>
         {battles.article?.desc}
       </Article>
-      <MutuableQuery requireAuth action={fetchBattlesList}>
+      <MutuableQuery action={fetchBattlesList}>
         {({ payload }) => {
           const user = useSelector(state => state.user)
           const [cases, setCases] = useState(payload.cases)

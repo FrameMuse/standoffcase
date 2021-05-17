@@ -16,7 +16,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
   return (
     <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
       <SwitchContentRoute path="Предметы">
-        <MutuableQuery animated requireAuth action={getUserInventory(userId, "history")}>
+        <MutuableQuery animated action={getUserInventory(userId, "history")}>
           {({ payload }) => (
             <div className="weapons-container">
               {payload.items.data.map((drop, index) => (
@@ -27,7 +27,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
         </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Контракты">
-        <MutuableQuery animated requireAuth action={getUserContracts(userId)}>
+        <MutuableQuery animated action={getUserContracts(userId)}>
           {({ payload }) => (
             <div className="contract-container">
               {payload.data.map((contract, index) => (
@@ -38,7 +38,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
         </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Сражения">
-        <MutuableQuery requireAuth action={fetchBattles(userId)}>
+        <MutuableQuery action={fetchBattles(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((battle, index) => (
@@ -49,7 +49,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
         </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Апгрейды">
-        <MutuableQuery requireAuth action={fetchUpgrades(userId)}>
+        <MutuableQuery action={fetchUpgrades(userId)}>
           {({ payload }) => (
             <div className="upgrades-container">
               {payload.data.map((upgrade, index) => (

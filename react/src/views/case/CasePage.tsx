@@ -30,7 +30,7 @@ import SoundController from "app/controllers/SoundController"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import { QueryContext } from "app/components/other/MutuableQuery"
 import { UseQueryResponse } from "react-fetching-library"
-import ClientSocket from "app/socket/ClientSocket"
+import AuthRequired from "app/components/other/AuthRequired"
 // import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
@@ -279,13 +279,13 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
                   {caseTrans.exceptions?.unauthed?.desc}
                 </em>
               </Article>
-              <Button color="yellow" padding="1.5em 5em">{caseTrans.exceptions?.unauthed?.button}</Button>
+              <AuthRequired onlyButton padding="1.5em 5.5em" />
             </div>
           )
         }
         {/* When insufficient balance */}
         {
-          user.balance < totalCost && (
+          user.authed && user.balance < totalCost && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
                 <em>

@@ -24,6 +24,7 @@ import { Translate } from "app/controllers/Translation"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import { QueryContext, QueryContextResponse } from "app/components/other/MutuableQuery"
 import { QueryResponse } from "react-fetching-library"
+import AuthRequired from "app/components/other/AuthRequired"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -80,16 +81,18 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderBonuses()}
         </div>
         <div className="wheel-container__bottom">
-          {/* {Boolean(this.context?.payload?.time) ? (
-            <TimerCountDown distance={this.context!.payload!.time} />
-          ) : ( */}
-          <Button
-            className="wheel-container__button"
-            disabled={status === "running"}
-            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-            onClick={() => status === "waiting" ? this.run() : this.reset()}
-          />
-          {/* )} */}
+          <AuthRequired onlyButton>
+            {Boolean(this.context?.payload?.time) ? (
+              <TimerCountDown distance={this.context!.payload!.time} />
+            ) : (
+              <Button
+                className="wheel-container__button"
+                disabled={status === "running"}
+                children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
+                onClick={() => status === "waiting" ? this.run() : this.reset()}
+              />
+            )}
+          </AuthRequired>
         </div>
       </div>
     )

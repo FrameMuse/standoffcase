@@ -75,6 +75,7 @@ export interface Client {
   balance: number
   demo_balance: number
   bonus_balance: number
+  account_type: number
   access_level: "default" | "admin" | "moderator"
   standoff_photo: string | null
 }

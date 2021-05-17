@@ -79,7 +79,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
             <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.callback || this.props.status > 1} onClick={() => this.sellDrop()}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
-            {(this.props.status === 1) && (
+            {this.props.callback && (this.props.status === 1) && (
               <Hint y="4.75em" bottom>
                 <p>Продать предмет</p>
               </Hint>
@@ -115,6 +115,10 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
   }
 
   renderBottom() {
+    if (!this.props.callback) {
+      return super.renderBottom()
+    }
+
     return (
       <>
         {super.renderBottom()}

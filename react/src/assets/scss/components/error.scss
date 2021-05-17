@@ -8,6 +8,7 @@
 .error {
   @include grid(1em) {
     place-items: center;
+    place-content: center;
     // align-content: baseline;
     // justify-items: center
   }
@@ -23,6 +24,8 @@
 }
 
 .error__desc {
+  width: 26ch;
+
   @include font(1.25em, 600, 1.25) {
     color: color(Blue-2);
     text-align: center;

@@ -4,7 +4,6 @@
 */
 
 // SCSS
-import { getActionT } from "app/api/actions"
 import { useState } from "react"
 import { useSelector } from "react-redux"
 import { User } from "resources/interfaces/user"
@@ -13,7 +12,6 @@ import "../../../assets/scss/components/bonus-level.scss"
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 import { classWithModifiers } from "../../../resources/utils"
 import { Article } from "../formatting/article"
-import If from "../UI/If"
 import LevelImage from "../UI/LevelImage"
 
 export class LevelProgress {

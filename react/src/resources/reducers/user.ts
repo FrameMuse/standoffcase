@@ -10,8 +10,8 @@ type Action = { type: string, payload: typeof initState }
 // @ts-ignore
 const initState: User & UserEnhancments & { loaded: boolean } = {
   authed: false,
-  balance: 1562,
-  bonus_balance: 120,
+  balance: 0,
+  bonus_balance: 0,
   photo: "/assets/images/avatar.jpg",
   loaded: false,
   // account_type: "VK",
@@ -29,9 +29,9 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   },
   firstname: "FrameMuse",
   id: 0,
-  lastname: "Фреймъюсович",
-  lvl: 5,
-  exp: 1500,
+  lastname: "Фреймъюсович разработчик",
+  lvl: 0,
+  exp: 0,
   access_level: "admin",
   standoff_photo: null,
 
