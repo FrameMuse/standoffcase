@@ -20,6 +20,8 @@ import SoundController from "app/controllers/SoundController"
 import Timer, { TimerCountDown } from "app/components/UI/Timer"
 import useTranslation from "resources/hooks/useTranslation"
 import Standoff from "app/controllers/Standoff"
+import { Translate } from "app/controllers/Translation"
+import BrowserHistory from "resources/stores/BrowserHistory"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -54,9 +56,11 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   useBonus() {
     if (!this.state.winBonusId) return
 
-    Standoff
-      .activateBonus(this.state.winBonusId)
-      .then(() => this.reset())
+    BrowserHistory.push("/profile/bonuses")
+
+    // Standoff
+    //   .activateBonus(this.state.winBonusId)
+    //   .then(() => this.reset())
   }
 
   render() {
@@ -131,6 +135,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   }
   renderFinished() {
     if (!this.state.winBonusId) return null
+    const bonuses = Translate(trans => trans.bonuses)
     return (
       <div className="wheel-container">
         <div className="wheel-finish">
@@ -152,7 +157,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           <div className="wheel-finish__content">
             <div className="wheel-finish-bonus">
               <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
-              <div className="wheel-finish-bonus__title">Рандомный кейс при пополнении от 200 ₽</div>
+              <div className="wheel-finish-bonus__title">{bonuses[this.state.winBonusId]}</div>
             </div>
             <div className="wheel-finish__buttons">
               <Button padding="1.5em 4em" onClick={() => this.reset()}>Крутить ещё</Button>
@@ -209,7 +214,7 @@ class WheelPage extends WheelTemplate {
     baseDelay: 50,
     cubicBezier: [0, 0, 0, 2],
     speedSet: {
-      0: 100,
+      0: 75,
       // 15: 75,
       30: 50,
       60: 25,
@@ -254,9 +259,9 @@ class WheelPage extends WheelTemplate {
           winBonusId: payload.id
         })
 
+        SoundController.play("roulette", true)
         this.animateWheelSite(() => {
           this.nextTriangle()
-          SoundController.play("roulette", true)
         }).then(async () => {
           await delay(1000)
           this.setStatus("finished")

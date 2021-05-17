@@ -7,15 +7,17 @@ import { Article } from '../../app/components/formatting/article';
 import Input from '../../app/components/UI/Input';
 import Textarea from '../../app/components/formatting/textarea';
 import ButtonTool from '../../app/components/UI/ButtonTool';
-import { createTicket } from '../../app/api/actions';
+import { createTicket, getTicketsList } from '../../app/api/actions';
 import { ClientAPI } from '../../app/api/client';
 import { FormCollection } from '../../resources/interfaces/Object';
 import { TicketChatMessage, TicketProps } from './Tickets';
 import WebStore from '../../resources/stores/store';
 import useTranslation from 'resources/hooks/useTranslation';
+import { useContextQuery } from 'app/components/other/MutuableQuery';
 
-export default function SupportForm({ setTickets }: { setTickets: React.Dispatch<React.SetStateAction<TicketProps[]>> }) {
+export default function SupportForm() {
   const support = useTranslation(trans => trans.views.support)
+  const { payload: tickets, modifyPayload } = useContextQuery<typeof getTicketsList>()
   function createTicketEvent(finish: Function, form: FormCollection<{ title: HTMLInputElement; msg: HTMLTextAreaElement }>) {
     ClientAPI
       .query(createTicket(form.elements.title.value, form.elements.msg.value))
@@ -34,9 +36,16 @@ export default function SupportForm({ setTickets }: { setTickets: React.Dispatch
           status: 0,
           messages: [message]
         }
-        setTickets(tickets => [ticket, ...tickets])
+
+        modifyPayload({
+          ...tickets,
+          data: [ticket, ...tickets.data]
+        })
       })
-      .then(() => finish())
+      .then(() => {
+        finish()
+        form.reset()
+      })
   }
   return (
     <div className="support-form">

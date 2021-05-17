@@ -25,6 +25,8 @@ import { connect } from "react-redux"
 import Weapon from "../../app/components/Standoff/Weapon"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import Game from "app/components/Standoff/Game"
+import WebStore from "resources/stores/store"
+import { addNotify } from "resources/reducers/errors-stack"
 
 type BattleStatus = "searching" | "running" | "finish"
 export type BattleWinner = "host" | "opponent" | "draw"
@@ -33,6 +35,7 @@ export type BattleUser = Pick<User, "id" | "photo" | "firstname" | "lastname" | 
 export interface BattleJoin {
   id: number
   status: number
+  garant: number
   owner: BattleUser
   ownerDrop: WeaponDropProps
   opponentDrop?: WeaponDropProps
@@ -334,13 +337,22 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     )
   }
 
-  onScrollingEnd() {
+  finish() {
     // alert("end")
     this.setState({
       status: "finish",
       // soldHost: false,
       // soldOpponent: false
     })
+
+    WebStore.store.dispatch({
+      type: "USER_INFO_UPDATE",
+      payload: {
+        balance: this.props.user.balance + this.props.battle.garant
+      }
+    })
+
+    WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
 
     if (process.env.NODE_ENV === "development") {
       console.log('==================================== penis');
@@ -353,7 +365,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     if (this.state.ownerDrop) {
       const item = this.state.ownerDrop.item
       const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
     }
 
     return <Error message="Неизвестная ошибка: 66" />
@@ -362,7 +374,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     if (this.state.opponentDrop) {
       const item = this.state.opponentDrop.item
       const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
     }
 
     return <Error message="Неизвестная ошибка: 67" />

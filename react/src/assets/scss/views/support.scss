@@ -40,11 +40,14 @@
 .support-sections__main {
   padding: 2.5em 0;
   padding-left: 3.5em;
+  width: 100%;
 }
 
 /* Form */
 
-.support-form {}
+.support-form {
+  // flex: 1;
+}
 
 .support-form__container {
   @include grid(1.5em);

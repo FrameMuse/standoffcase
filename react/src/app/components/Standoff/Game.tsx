@@ -59,7 +59,7 @@ namespace Game {
         {/* <Article title={final.article?.title} type="center">
           {final.article?.desc}
         </Article> */}
-        <FinalDropsContainer {...props} playSound="getItem" />
+        <FinalDropsContainer {...props} />
         <div className="game-final__bottom">
           <FinalInfo />
           <div className="game-final-info__buttons">
@@ -144,8 +144,11 @@ namespace Game {
     }
 
     useEffect(() => {
-      if (playSound) {
-        SoundController.play(playSound)
+      if (!playSound) return
+
+      SoundController.play(playSound)
+      return () => {
+        SoundController.pause(playSound)
       }
     }, [playSound])
 

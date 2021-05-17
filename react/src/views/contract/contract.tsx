@@ -362,7 +362,11 @@ function ContractSwitchContent() {
       )
 
     case "finished":
-      return <ContractFinal wait={() => (setStatus("waiting"), dispatch({ type: "CONTRACT/CLEAR" }))} />
+      return (
+        <ContractFinal
+          wait={() => (setStatus("waiting"), dispatch({ type: "CONTRACT/CLEAR" }))}
+        />
+      )
 
     default:
       return null

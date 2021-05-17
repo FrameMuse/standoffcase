@@ -15,6 +15,8 @@ import { useState } from "react"
 import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "./FrequentQuestions"
 import useTranslation from "resources/hooks/useTranslation"
+import { getTicketsList } from "app/api/actions"
+import { QueryProvider } from "app/components/other/MutuableQuery"
 
 export default (props: ViewProps) => {
   const support = useTranslation(trans => trans.views.support)
@@ -46,11 +48,12 @@ export default (props: ViewProps) => {
 }
 
 function MainSection() {
-  const [tickets, setTickets] = useState<TicketProps[]>([])
   return (
     <div className="support-sections__main">
-      <SupportForm setTickets={setTickets} />
-      <Tickets extraTickets={tickets} />
+      <QueryProvider action={getTicketsList}>
+        <SupportForm />
+        <Tickets />
+      </QueryProvider>
     </div>
   )
 }

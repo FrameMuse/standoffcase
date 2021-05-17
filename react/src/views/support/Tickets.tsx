@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import ClientSocket from 'app/socket/ClientSocket'
+import ClientSocket, { SocketActions } from 'app/socket/ClientSocket'
 import { useEffect, useState } from 'react'
 import useTranslation from 'resources/hooks/useTranslation'
 import { getTicketsList } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
-import MutuableQuery from '../../app/components/other/MutuableQuery'
+import { QueryCunsumer, QueryProvider, useContextQuery } from '../../app/components/other/MutuableQuery'
 import { TicketFactory } from './TicketFactory'
 
 export interface TicketChatMessage {
@@ -29,7 +29,8 @@ export interface TicketProps {
   created_at: string
 }
 
-export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] }) {
+export default function Tickets() {
+  const { payload, modifyPayload } = useContextQuery<typeof getTicketsList>()
   const ticketsTrans = useTranslation(trans => trans.views.support.tickets)
   const [excepts, setExcepts] = useState<number[]>([])
 
@@ -38,29 +39,42 @@ export default function Tickets({ extraTickets }: { extraTickets: TicketProps[] 
       setExcepts(state => [...state, id])
     }
 
+    function NewMessageEvent({ msg }: SocketActions["TICKET_MSG"]) {
+      const data = [...payload.data]
+      const ticket = data.find(ticket => ticket.id === msg.ticket_id)
+      if (!ticket) return
+      const ticketIndex = data.indexOf(ticket)
+      ticket.messages.push(msg)
+
+      data.splice(ticketIndex, 1, { ...ticket })
+
+      console.log(data);
+
+      modifyPayload({
+        ...payload,
+        data
+      })
+    }
+
+    ClientSocket.add("TICKET_MSG", NewMessageEvent)
     ClientSocket.set("TICKET_CLOSE", TicketCloseEvent)
     return () => {
+      ClientSocket.remove("TICKET_MSG", NewMessageEvent)
       ClientSocket.remove("TICKET_CLOSE", TicketCloseEvent)
     }
-  }, [])
+  }, [payload])
+
+  console.log(payload.data);
+
 
   return (
-    <MutuableQuery requireAuth action={getTicketsList}>
-      {({ payload }) => (
-        <div className="support-tickets">
-          <Article className="support-article" title={ticketsTrans.title} />
-          <div className="support-tickets__container">
-            {/* Added by SupportForm */}
-            {extraTickets.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
-              <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
-            ))}
-            {/* Default */}
-            {payload.data.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
-              <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
-            ))}
-          </div>
-        </div>
-      )}
-    </MutuableQuery>
+    <div className="support-tickets">
+      <Article className="support-article" title={ticketsTrans.title} />
+      <div className="support-tickets__container">
+        {payload.data.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
+          <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
+        ))}
+      </div>
+    </div>
   )
 }

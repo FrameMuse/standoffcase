@@ -151,6 +151,7 @@
 @mixin Perfomance($tag: "transform") {
   backface-visibility: hidden;
   perspective: 1000px;
+  transform-style: preserve-3d;
   transform: translate3d(0, 0, 0);
   transform: translateZ(0);
   will-change: #{$tag};

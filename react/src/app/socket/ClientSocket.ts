@@ -32,7 +32,9 @@ export interface SocketActions {
     battle_id: number
   }
   TICKET_CLOSE: { id: number }
-  TICKET_MSG: TicketChatMessage
+  TICKET_MSG: {
+    msg: TicketChatMessage
+  }
   CASE_LIMIT: {
     case_id: number
     value: number

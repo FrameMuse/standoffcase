@@ -222,7 +222,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
           <td align="center">{battle.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              {Boolean(battle.battles_count - (battle.my_battles ? 1 : 0)) && (
+              {Boolean(battle.battles_count) && (
                 <Button color="green" onClick={() => JoinBattle(battle.id)}>{battles.table?.buttons?.join}</Button>
               )}
               {battle.my_battles ? (

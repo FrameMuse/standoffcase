@@ -69,7 +69,7 @@ function Inventory() {
         {(loading || !payload) ? (
           <Loader />
         ) : (
-          <InventoryContainer filter={drop => drop.item.price > 0.2} update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
+          <InventoryContainer filter={drop => drop.item.price >= 0.2} update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
         )}
       </BranchContainer>
     </>
