@@ -20,6 +20,8 @@
 .bonus-3k__contest {
   @include grid(1em);
 
+  &--nothing,
+  &--moderation,
   &--confirmed {
     &>:not(.bonus-3k-overlap) {
       opacity: 0.1;
@@ -65,6 +67,7 @@ $playerSize: 4em;
 .player-list {
   --indent-coef: 1;
   @include grid(1.5em);
+  @include row-gap(5em);
 }
 
 .player-list__container {

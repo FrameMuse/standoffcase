@@ -38,7 +38,7 @@ export default function Bonus3kPopup() {
 
 function Bonus3kPopupContainer() {
   const addNotify = useAddNotify()
-  const { payload } = useContextQuery<typeof fetchGiveawayInfo>()
+  const { payload, modifyPayload } = useContextQuery<typeof fetchGiveawayInfo>()
   const { article, contestArticle, other } = useTranslation(trans => trans.popup.bonus3k)
   function formSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -51,6 +51,14 @@ function Bonus3kPopupContainer() {
           .then(({ error }) => {
             if (error) return
             addNotify("giveAwaySubmited", "success")
+            modifyPayload({
+              ...payload,
+              me: {
+                id: 0,
+                user_id: 0,
+                status: "nothing"
+              }
+            })
           })
       }
     }
@@ -73,7 +81,7 @@ function Bonus3kPopupContainer() {
           <div className="bonus-3k-overlap__circle">
             <SVGStar />
           </div>
-          <h3>{other?.submited}</h3>
+          <h3>{payload.me && other?.[payload.me.status]}</h3>
         </div>
       </form>
       <div className="bonus-3k__participants">
@@ -95,26 +103,17 @@ interface PlayerListProps {
 }
 
 function PlayerList(props: PlayerListProps) {
-  const MAX_DISPLAYED_PLAYERS = 9
+  const DISPLAYED_PLAYERS = 9
   return (
     <div className="player-list">
       <h3>{props.title}</h3>
       <div className="player-list__container">
-        {props.list.slice(0, MAX_DISPLAYED_PLAYERS).map(player => (
-          <img className="player-list__player" src={player.user.photo} />
-
+        {[...props.list, ...Array(DISPLAYED_PLAYERS)].slice(0, DISPLAYED_PLAYERS).map(player => (
+          <img className="player-list__player" src={player?.user?.photo} />
         ))}
-        {/* <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" />
-        <div className="player-list__player" /> */}
+        {/* <div className="player-list__player" /> */}
 
-        {props.list.length >= MAX_DISPLAYED_PLAYERS && (
+        {props.list.length >= DISPLAYED_PLAYERS && (
           <div className="player-list-counter">
             <span className="player-list-counter__number">+{props.list.length}</span>
           </div>

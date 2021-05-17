@@ -1438,7 +1438,9 @@
       },
       "other": {
         "submit": "Участвовать",
-        "submited": "Вы участник!",
+        "nothing": "Вы шашлык!",
+        "moderation": "Вы модерируетесь!",
+        "confirmed": "Вы участник!",
         "lastWinners": "Последние победители",
         "participants": "В розыгрыше участвуют",
         "yourStandoffId": "Ваш Standoff 2 ID"
