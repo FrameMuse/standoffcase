@@ -172,10 +172,24 @@ class Payment extends Component<{}, PaymentState> {
       <Branch className="payment">
         <BranchSidebar>
           <div className="payment-nav">
-            {Object.keys(this.menu || {}).map((pageKey, index) => {
+            {(Object.keys(this.menu || {}) as this["state"]["page"][]).map((pageKey: this["state"]["page"], index) => {
               const page = this.menu?.[pageKey]
+              const active = this.state.page === pageKey
+              let disabled = pageKey !== "method" && !this.state.method
+              if (!active) {
+                if (pageKey === "bonus") {
+                  if (this.state.promocode) {
+                    disabled = true
+                  }
+                }
+                if (pageKey === "promocode") {
+                  if (this.state.bonusId) {
+                    disabled = true
+                  }
+                }
+              }
               return (
-                <div className={classWithModifiers("payment-nav__link", [this.state.page === pageKey && "active", (pageKey !== "method" && !this.state.method) && "disabled"])} onClick={this.setPage(pageKey as any)} key={"payment_link_" + index}>{page}</div>
+                <div className={classWithModifiers("payment-nav__link", [active && "active", disabled && "disabled"])} onClick={this.setPage(pageKey as any)} key={"payment_link_" + index}>{page}</div>
               )
             })}
           </div>
@@ -345,7 +359,7 @@ class Payment extends Component<{}, PaymentState> {
 }
 
 function Promocode({ onChange }: { onChange: (value: number) => void }) {
-  const [percent, setPercent] = useState(30)
+  const [percent, setPercent] = useState(0)
   const payment = useTranslation(trans => trans.views.payment)
   function getPromocodePercent(promocode: string | number) {
     ClientAPI
@@ -359,7 +373,7 @@ function Promocode({ onChange }: { onChange: (value: number) => void }) {
   }
   return (
     <div className="payment-promo">
-      <Input color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} defaultValue="IOBGRNUW543" />
+      <Input color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} placeholder={payment.placeholder} />
       <div className="payment-promo-bar">
         <div className="payment-promo-bar__progress" style={{ width: percent + "%" }} />
         <div className="payment-promo-bar__inner">
