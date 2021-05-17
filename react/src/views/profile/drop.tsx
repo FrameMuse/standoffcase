@@ -62,7 +62,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
     const WITHDRAW_TYPE = [6, 7].includes(this.props.status)
     const goToReferPage = () => {
       switch (this.props.type) {
-        case 1: BrowserHistory.push("/"); break;
+        case 1: BrowserHistory.push("/case/" + this.props.case_id); break;
         case 2: BrowserHistory.push("/contract"); break;
         case 3: BrowserHistory.push("/upgrade"); break;
         case 4: BrowserHistory.push("/battles"); break;
