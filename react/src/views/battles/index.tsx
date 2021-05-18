@@ -9,7 +9,7 @@ import HistoryLane from "../../assets/images/icons/history-line.png"
 import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
 // STAFF
 import { useHistory } from "react-router-dom"
-import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList } from "../../app/api/actions"
+import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList, getActionT } from "../../app/api/actions"
 import { ClientAPI } from "../../app/api/client"
 import { Article } from "../../app/components/formatting/article"
 import Table from "../../app/components/formatting/table"
@@ -142,7 +142,7 @@ export default () => {
                 </div>
               </div>
               <div className="battles__table">
-                <BattlesTable battleCases={cases.filter(casePriceRange).filter(caseNameSearch)} />
+                <BattlesTable free={payload.free} battleCases={cases.filter(casePriceRange).filter(caseNameSearch)} />
               </div>
             </div>
           )
@@ -200,7 +200,7 @@ export function useBattleConnection() {
   }
 }
 
-function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
+function BattlesTable({ battleCases, free }: { battleCases: BattleCase[]; free: getActionT<typeof fetchBattlesList>["free"] }) {
   const { CreateBattle, JoinBattle, Connect } = useBattleConnection()
 
   const cases = useTranslation(trans => trans.cases)
@@ -222,7 +222,7 @@ function BattlesTable({ battleCases }: { battleCases: BattleCase[] }) {
           <td align="center">{battle.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              {Boolean(battle.battles_count) && (
+              {Boolean(battle.battles_count) || ((free.enter || 0) >= battle.price) && (
                 <Button color="green" onClick={() => JoinBattle(battle.id)}>{battles.table?.buttons?.join}</Button>
               )}
               {battle.my_battles ? (

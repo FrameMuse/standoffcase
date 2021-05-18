@@ -107,6 +107,10 @@ export const fetchPaymentCreate = (body: {
 export const fetchBattlesList: Action<{
   active: number
   total: number
+  free: {
+    create: number | null
+    enter: number | null
+  }
   userStats: UserStatsStats
   cases: BattleCase[]
 
