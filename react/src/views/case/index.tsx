@@ -115,9 +115,10 @@ function ConditionsUpdater() {
     })
   }
   useEffect(() => {
+    if (!payload) return
     if (user.vkgroup) deleteCondition(1)
     if (user.vksms) deleteCondition(2)
-  }, [user.vksms, user.vkgroup, deleteCondition])
+  }, [user.vksms, user.vkgroup, payload])
   return null
 }
 
