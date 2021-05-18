@@ -206,18 +206,20 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       </div>
     )
   }
+  cancelBattle = () => {
+    ClientAPI
+      .query(fetchBattleCancel(this.props.battle.id))
+      .then(({ error }) => {
+        if (error) return
+        BrowserHistory.push("/battles")
+      })
+  }
   renderBottom() {
     const { status, soldHost, soldOpponent, soldAll } = this.state
 
     const battle = Translate(trans => trans.views.battle)
     const cases = Translate(trans => trans.cases)
     const caseId = this.props.battle.case.id as unknown as keyof typeof cases
-    const caseTranslation = cases[caseId]
-    const cancelBattle = () => {
-      ClientAPI
-        .query(fetchBattleCancel(this.props.battle.id))
-        .then(() => BrowserHistory.push("/battles"))
-    }
     const casePrice = this.props.battle.case.price
     return (
       <div className="battle-bottom">
@@ -233,7 +235,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
         </div>
         <div className="battle-bottom__buttons">
           {status === "searching" && (
-            <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
+            <Button className="battle-bottom__button" onClick={this.cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
           )}
           {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && (
             <Button className="battle-bottom__button" color="yellow" onClick={() => this.sellAllItems()}>{battle.bottom?.buttons?.sellAll}</Button>
