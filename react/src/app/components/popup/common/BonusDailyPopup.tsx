@@ -87,6 +87,7 @@ function getSvgTextAsBackground(text: string, color = "#1c2229") {
 }
 
 function BonusOfYours(props: { value?: number; timer?: number, update: Function }) {
+  const [timer, setTimer] = useState(props.timer)
   const { langCode } = useTranslation()
   const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
   function recieveBonus() {
@@ -94,6 +95,11 @@ function BonusOfYours(props: { value?: number; timer?: number, update: Function 
       .query(fetchDailyBonusRecieve)
       .then(() => props.update())
   }
+  function endTimer() {
+    setTimer(0)
+  }
+  const TIMER_NULL = (timer ?? true) || false
+  const TIMER_EXISTS = timer! > 0
   return (
     <div className="bonus-of-yours">
       <div className="bonus-of-yours-canvas" style={{ backgroundImage: `url("${background}")` }}>
@@ -101,14 +107,18 @@ function BonusOfYours(props: { value?: number; timer?: number, update: Function 
           {Boolean(props.value) ? props.value?.toPrice() : <Skeleton />}
         </span>
       </div>
-      <Button style={{ justifyContent: "center" }} disabled={Boolean(props.timer)} onClick={recieveBonus}>
-        {props.timer ? (
+      {TIMER_NULL && <Skeleton />}
+      {TIMER_EXISTS && (
+        <Button disabled>
           <em>
             Следующий бонус через
-            <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={props.timer!} /></span>
+            <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={props.timer!} onEnd={endTimer} /></span>
           </em>
-        ) : <Skeleton />}
-      </Button>
+        </Button>
+      )}
+      {!TIMER_EXISTS && (
+        <Button color="yellow" onClick={recieveBonus}>Получить бонус</Button>
+      )}
     </div>
   )
 }

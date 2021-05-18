@@ -53,7 +53,7 @@ export default function Timer(props: TimerProps) {
   )
 }
 
-export function TimerCountDown({ distance: initDistance, children, simple }: { distance: number; children?: any; simple?: boolean }) {
+export function TimerCountDown({ distance: initDistance, children, simple, onEnd }: { distance: number; onEnd?: () => void; children?: any; simple?: boolean }) {
   const [distance, setDistance] = useState(initDistance * 1000)
 
   function fixZeros(integer: number, min: number = 2) {
@@ -73,10 +73,14 @@ export function TimerCountDown({ distance: initDistance, children, simple }: { d
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setDistance(distance => distance - 250)
-    }, 250)
+      const newDistance = distance - 1000
+      if (newDistance <= 0) {
+        onEnd?.()
+      }
+      setDistance(newDistance)
+    }, 1000)
     return () => clearInterval(interval)
-  }, [distance])
+  }, [distance, onEnd])
 
   if (children && distance < 0) {
     return children

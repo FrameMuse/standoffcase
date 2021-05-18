@@ -76,7 +76,10 @@ function WheelPromocode() {
   const [code, setCode] = useState<string | null>(null)
   const addNotify = useAddNotify()
   function getMore() {
-    if (!code) return
+    if (!code) {
+      addNotify("noCodeEntered")
+      return
+    }
 
     ClientAPI
       .query(fetchWheelPromocode(code))
