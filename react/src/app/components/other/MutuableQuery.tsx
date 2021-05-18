@@ -4,11 +4,12 @@
 */
 
 import { getActionT } from "app/api/actions"
-import { Action } from "app/api/client"
+import { Action, ClientAPI } from "app/api/client"
 import { SocketActions } from "app/socket/ClientSocket"
 import { createContext, lazy, memo, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react"
-import { useQuery, UseQueryResponse } from "react-fetching-library"
+import { QueryResponse, useBulkMutation, useMutation, useQuery, UseQueryResponse } from "react-fetching-library"
 import { DefaultReducers, useSelector } from "react-redux"
+import { PaginationType } from "resources/interfaces/Object"
 import useMutableQuery, { QueryPayload } from "../../../resources/hooks/useCacheQuery"
 import Button from "../UI/Button"
 import AuthRequired from "./AuthRequired"
@@ -68,46 +69,57 @@ function MutuableQuery<T = any, C = any, R extends keyof DefaultReducers = never
 }
 
 type RequiredBy<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
-interface ModifyPayload<T = {}> {
+interface QueryExtenstion<T = {}> {
   modifyPayload: React.Dispatch<React.SetStateAction<T | undefined>>
+  mutate(action?: Partial<Action>): Promise<QueryResponse<T>>;
 }
-export type QueryContextResponse<A extends Action, U = never, T = getActionT<A>> = RequiredBy<UseQueryResponse<T | U>, "payload"> & ModifyPayload<T>
-export const QueryContext = createContext<UseQueryResponse<any> & ModifyPayload>({
+export type QueryContextResponse<A extends Action, U = never, T = getActionT<A>> = RequiredBy<UseQueryResponse<T | U>, "payload"> & QueryExtenstion<T>
+export const QueryContext = createContext<UseQueryResponse<any> & QueryExtenstion>({
   error: false,
   loading: true,
   abort: () => { },
   reset: () => { },
   query: () => new Promise(() => { }),
+  mutate: () => new Promise(() => { }),
   modifyPayload: () => { }
 })
 
 export function QueryProvider(props: { unsuspend?: boolean; action: Action; initFetch?: boolean; children: any; }) {
-  const response = useQuery(props.action, props.initFetch)
+  const response = useMutation((action: any) => ({ ...props.action, ...action }))
   const [payload, modifyPayload] = useState(response.payload)
+
+  useEffect(() => modifyPayload(response.payload), [response.payload])
+  useEffect(() => {
+    if (props.initFetch ?? true) {
+      response.mutate({})
+    }
+  }, [])
 
   const PAYLOAD_VALID = Boolean(response.payload)
   const contextValue = {
     ...response,
     modifyPayload,
+    query: () => response.mutate({}),
+    mutate: (action?: Action) => response.mutate(action),
     payload: Object.freeze(payload || response.payload)
   }
 
-  useEffect(() => modifyPayload(response.payload), [response.payload])
-
+  Object.seal(response)
+  Object.seal(contextValue)
   Object.freeze(response)
   Object.freeze(contextValue)
 
   return (
     <>
-      <ContentTransition disabled={true} in={[response.payload]}>
+      <ContentTransition disabled={true} in={[contextValue.payload]}>
         <QueryContext.Provider value={contextValue}>
           {props.unsuspend && props.children}
-          {PAYLOAD_VALID && !response.error && !props.unsuspend && props.children}
+          {PAYLOAD_VALID && !contextValue.error && !props.unsuspend && props.children}
         </QueryContext.Provider>
       </ContentTransition>
-      {response.loading && !props.unsuspend && <Loader overlap={PAYLOAD_VALID} />}
-      {response.error && (
-        <Error overlap={PAYLOAD_VALID} {...response.payload?.error} onClick={response.query} />
+      {contextValue.loading && !props.unsuspend && <Loader overlap={PAYLOAD_VALID} />}
+      {contextValue.error && (
+        <Error overlap={PAYLOAD_VALID} {...response.payload?.error} onClick={contextValue.query} />
       )}
     </>
   )
@@ -115,6 +127,68 @@ export function QueryProvider(props: { unsuspend?: boolean; action: Action; init
 export function QueryCunsumer<A extends Action = any, U = never>(props: { children: (response: QueryContextResponse<A, U>) => any }) {
   const response = useContextQuery<A>()
   return props.children(response)
+}
+export function QueryPaggination(props: { children: any; use?: string }) {
+  const { payload, modifyPayload } = useContextQuery<Action<any>>()
+  const [loading, setLoading] = useState(false)
+  const [endpoint, setEndpoint] = useState<string>()
+  function updateEndpoint(paggination: PaginationType | null) {
+    setEndpoint(
+      paggination?.next_page_url?.replace(process.env.REACT_APP_SITE_API_URL || "", "")
+    )
+  }
+
+  useEffect(() => updateEndpoint(props.use ? payload[props.use] : payload), [])
+
+  function loadMore() {
+    if (!endpoint) return
+    setLoading(true)
+    ClientAPI
+      .query<any>({
+        method: "GET",
+        endpoint
+      })
+      .then(({ error, payload: newPayload }) => {
+        setLoading(false)
+        if (error || !newPayload) return
+        if (props.use) {
+          updateEndpoint(newPayload[props.use])
+          modifyPayload({
+            ...payload,
+            [props.use]: {
+              ...payload[props.use],
+              data: [
+                ...payload[props.use]["data"],
+                ...newPayload[props.use]["data"]
+              ]
+            }
+          })
+        } else {
+          // modifyPayload([
+          //   ...payload,
+          //   ...newPayload || []
+          // ])
+        }
+      })
+
+  }
+  return (
+    <div className="paggination" style={{ display: "grid" }}>
+      {props.children}
+      <br />
+      <br />
+      <br />
+      <br />
+      <Button
+        color={loading ? "blue" : "yellow"}
+        disabled={loading}
+        onClick={loadMore}
+        className="paggination__button"
+      >
+        {loading ? "Загружаем..." : "Загрузить ещё"}
+      </Button>
+    </div>
+  )
 }
 export function useContextQuery<A extends Action = any, U = never>() {
   const response = useContext(QueryContext) as QueryContextResponse<A, U>

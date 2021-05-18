@@ -226,9 +226,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     const modifiers: string[] = []
 
-    shouldBeLocked: {
-      if (this.props.demo) break shouldBeLocked
-
+    if (!this.props.demo) {
       if (!user.authed) modifiers.push("locked")
       if (user.balance < totalCost) modifiers.push("locked")
       if (outOfLimit) modifiers.push("locked")
@@ -237,7 +235,6 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       if (Case.Conditions?.some(condition => !condition.data.done)) {
         modifiers.push("locked")
       }
-
     }
 
     const caseTrans = Translate(trans => trans.views.case)

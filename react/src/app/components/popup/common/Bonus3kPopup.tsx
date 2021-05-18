@@ -21,6 +21,8 @@ import { fetchGiveawayInfo, fetchGiveawaySave } from "app/api/actions"
 import { Person } from "resources/interfaces/user"
 import { ClientAPI } from "app/api/client"
 import useAddNotify from "resources/hooks/useAddNotify"
+import Popup from "app/controllers/Popup"
+import PlayersListPopup from "./PlayersListPopup"
 
 export default function Bonus3kPopup() {
   const user = useSelector(state => state.user)
@@ -85,8 +87,8 @@ function Bonus3kPopupContainer() {
         </div>
       </form>
       <div className="bonus-3k__participants">
-        <PlayerList title={other?.lastWinners} list={payload.winnerList} />
-        <PlayerList title={other?.lastWinners} list={payload.list} />
+        <PlayerList name="active" title={other?.lastWinners} list={payload.winnerList} />
+        <PlayerList name="winners" title={other?.lastWinners} list={payload.list} />
       </div>
     </>
   )
@@ -97,15 +99,16 @@ export type BonusPlayerType = {
   user: Person
 }
 
-interface PlayerListProps {
+export interface PlayerListProps {
   title?: string
+  name: "active" | "winners"
   list: BonusPlayerType[]
 }
 
 function PlayerList(props: PlayerListProps) {
   const DISPLAYED_PLAYERS = 9
   return (
-    <div className="player-list">
+    <div className="player-list" onClick={() => Popup.open(PlayersListPopup, props)}>
       <h3>{props.title}</h3>
       <div className="player-list__container">
         {[...props.list, ...Array(DISPLAYED_PLAYERS)].slice(0, DISPLAYED_PLAYERS).map(player => (

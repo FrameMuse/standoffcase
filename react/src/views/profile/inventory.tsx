@@ -26,7 +26,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
-import { QueryCunsumer, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
+import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import ClientSocket from "app/socket/ClientSocket";
 import { PopupDefaultLayout } from "app/components/popup/PopupProvider";
 import usePopupContext from "resources/hooks/usePopupContext";
@@ -93,12 +93,13 @@ export default function Inventory() {
 }
 
 function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: number) => void }) {
-  const { loading, payload, modifyPayload } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+  type Action = ReturnType<typeof getUserInventory>
+  const { loading, payload, modifyPayload } = useContextQuery<Action, null>()
 
   useEffect(() => {
-    ClientSocket.add("WITHDRAW_UPDATE_STATUS", payload => {
-      updateDropStatus(payload.status, payload.drop_id)
-      if (payload.status === 7) {
+    ClientSocket.add("WITHDRAW_UPDATE_STATUS", socketPayload => {
+      updateDropStatus(socketPayload.status, socketPayload.drop_id)
+      if (socketPayload.status === 7) {
         updateItemsCount(-1)
       }
     })
@@ -130,7 +131,6 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
       // console.log(drops, drops[dropIndex], "pikachu")
 
       drops.splice(dropIndex, 1, { ...drop, status })
-
       // console.log(drops[dropIndex], "pikachu")
     }
     return drops
@@ -138,19 +138,18 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
 
   function updateDropStatus(status: number, dropId: number) {
     if (!payload) return
-
-    modifyPayload(state => ({
-      ...state,
+    // console.log(arguments, "pikachu");
+    modifyPayload({
       ...payload,
       items: {
-        ...state?.items,
         ...payload.items,
         data: editDropStatusInArray(status, dropId, [...payload.items.data])
       }
-    }))
+    })
   }
 
   function callback(type: ProfileDropCallbackType, drop: WeaponDropProps) {
+    // console.log(arguments, "pikachu");
     switch (type) {
       case "sold":
         updateDropStatus(2, drop.id);
@@ -167,11 +166,13 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
   const drops = payload.items.data
   return (
     <BranchContainer>
-      <div className="weapons-container">
-        {drops.map((drop, index) => (
-          <ProfileDrop {...drop} callback={callback} key={"weapon_" + index} />
-        ))}
-      </div>
+      <QueryPaggination use="items">
+        <div className="weapons-container">
+          {drops.map(drop => (
+            <ProfileDrop {...drop} callback={callback} key={"drop_" + drop.id} />
+          ))}
+        </div>
+      </QueryPaggination>
       {drops.length <= 0 && <Empty />}
     </BranchContainer>
   )
