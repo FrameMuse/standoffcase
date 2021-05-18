@@ -6,54 +6,50 @@
 import { fetchDailyBonus, fetchDailyBonusRecieve } from "app/api/actions";
 import { ClientAPI } from "app/api/client";
 import { LevelProgress } from "app/components/other/BonusLevel";
-import Error from "app/components/other/Error";
-import MutuableQuery from "app/components/other/MutuableQuery";
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import Button from "app/components/UI/Button";
 import { TimerCountDown } from "app/components/UI/Timer";
 import Skeleton from "app/skeletons/skeleton";
 import "assets/scss/popups/bonus-daily.scss"
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import useMutableQuery from "resources/hooks/useCacheQuery";
 import useTranslation from "resources/hooks/useTranslation";
 import { classWithModifiers } from "resources/utils";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import AuthPopup from "./AuthPopup";
 
 export default function BonusDailyPopup() {
-  const { error, payload, query } = useMutableQuery(fetchDailyBonus)
   const user = useSelector(state => state.user)
   if (!user.authed) {
     return <AuthPopup />
   }
-  if (error) {
-    return <Error {...payload?.error} />
-  }
   return (
     <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em" width="62em">
-      <section className="bonus-daily__split">
-        <div className="bonus-daily__container">
-          <PopupArticle heading="h3" title="Уровень бонуса">
-            Открывайте кейсы или апгрейдите
-            для получения очков
+      <QueryProvider action={fetchDailyBonus}>
+        <section className="bonus-daily__split">
+          <div className="bonus-daily__container">
+            <PopupArticle heading="h3" title="Уровень бонуса">
+              Открывайте кейсы или апгрейдите
+              для получения очков
           </PopupArticle>
-          <BonusLevel />
-        </div>
-        <div className="bonus-daily__container">
-          <PopupArticle heading="h3" title="Ваш бонус">
-            Увеличьте уровень для увелечения
-            бонуса
+            <BonusLevel />
+          </div>
+          <div className="bonus-daily__container">
+            <PopupArticle heading="h3" title="Ваш бонус">
+              Увеличьте уровень для увелечения
+              бонуса
           </PopupArticle>
-          <BonusOfYours {...payload?.bonus} update={query} />
-        </div>
-      </section>
-      <section>
-        <PopupArticle heading="h3" title="Умножай бонус">
-          Получай ежедневно бонусы в течении 10 дней и на 11 <br />
+            <BonusOfYours />
+          </div>
+        </section>
+        <section>
+          <PopupArticle heading="h3" title="Умножай бонус">
+            Получай ежедневно бонусы в течении 10 дней и на 11 <br />
           получи бонус в пятикратном размере
         </PopupArticle>
-        <BonusProgress progress={payload?.bonus.progress || 0} />
-      </section>
+          <BonusProgress />
+        </section>
+      </QueryProvider>
     </PopupDefaultLayout>
   )
 }
@@ -86,33 +82,35 @@ function getSvgTextAsBackground(text: string, color = "#1c2229") {
   return bg
 }
 
-function BonusOfYours(props: { value?: number; timer?: number, update: Function }) {
-  const [timer, setTimer] = useState(props.timer)
+function BonusOfYours() {
   const { langCode } = useTranslation()
-  const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
+  const { payload, query } = useContextQuery<typeof fetchDailyBonus>()
+  const [timer, setTimer] = useState(payload.bonus.timer)
   function recieveBonus() {
     ClientAPI
       .query(fetchDailyBonusRecieve)
-      .then(() => props.update())
+      .then(query)
   }
   function endTimer() {
     setTimer(0)
   }
-  const TIMER_NULL = (timer ?? true) || false
-  const TIMER_EXISTS = timer! > 0
+  useEffect(() => setTimer(payload.bonus.timer), [payload.bonus.timer])
+  const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
+  // const TIMER_NULL = (timer ?? true) || false
+  const TIMER_EXISTS = timer > 0
   return (
     <div className="bonus-of-yours">
       <div className="bonus-of-yours-canvas" style={{ backgroundImage: `url("${background}")` }}>
         <span className="bonus-of-yours-canvas__price">
-          {Boolean(props.value) ? props.value?.toPrice() : <Skeleton />}
+          {Boolean(payload.bonus.value) ? payload.bonus.value?.toPrice() : <Skeleton />}
         </span>
       </div>
-      {TIMER_NULL && <Skeleton />}
+      {/* {TIMER_NULL && <Skeleton />} */}
       {TIMER_EXISTS && (
         <Button disabled>
           <em>
             Следующий бонус через
-            <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={props.timer!} onEnd={endTimer} /></span>
+            <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={timer} onEnd={endTimer} /></span>
           </em>
         </Button>
       )}
@@ -123,7 +121,8 @@ function BonusOfYours(props: { value?: number; timer?: number, update: Function 
   )
 }
 
-function BonusProgress(props: { progress: number }) {
+function BonusProgress() {
+  const { payload } = useContextQuery<typeof fetchDailyBonus>()
   const entries = [1, 2, 3, 4, 5, 6, 7]
   return (
     <div className="bonus-progress">
@@ -131,7 +130,7 @@ function BonusProgress(props: { progress: number }) {
         <div className="bonus-progress-lane__entries">
           {entries.map((entry, index) => (
             <div className="bonus-progress-lane-entry" key={"entry_" + index}>
-              <span className={classWithModifiers("bonus-progress-lane-entry__text", [props.progress >= entry && "active"])}>{entry}</span>
+              <span className={classWithModifiers("bonus-progress-lane-entry__text", [payload.bonus.progress >= entry && "active"])}>{entry}</span>
             </div>
           ))}
           <div className="bonus-progress-lane-entry">
@@ -139,7 +138,7 @@ function BonusProgress(props: { progress: number }) {
             <span className={classWithModifiers("bonus-progress-lane-entry__text", ["extra"])}>5x</span>
           </div>
         </div>
-        <div className="bonus-progress-lane__progress" style={{ "--progress": props.progress }} />
+        <div className="bonus-progress-lane__progress" style={{ "--progress": payload.bonus.progress }} />
       </div>
       <p className="bonus-progress__text">
         Когда шкала дойдёт до конца, вы получите бонус х5
