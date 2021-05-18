@@ -15,19 +15,22 @@ import useTranslation from "../../resources/hooks/useTranslation";
 import { Filters } from "../../resources/interfaces/game";
 import Button from "../../app/components/UI/Button";
 import { useSelector } from "react-redux";
-import { getUserInventory, getUserStats } from "../../app/api/actions";
+import { getActionT, getUserInventory, getUserStats } from "../../app/api/actions";
 import { WeaponDropProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
 import useMutableQuery from "../../resources/hooks/useCacheQuery";
 import Error from "../../app/components/other/Error";
 import Loader from "../../app/components/other/Loader";
-import ProfileDrop from "./drop";
+import ProfileDrop, { ProfileDropCallbackType } from "./drop";
 import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
 import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
 import { QueryCunsumer, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import ClientSocket from "app/socket/ClientSocket";
+import { PopupDefaultLayout } from "app/components/popup/PopupProvider";
+import usePopupContext from "resources/hooks/usePopupContext";
+import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const [innerFilters, setInnerFilters] = useState<Partial<Filters>>(filters || { minPrice: 0, maxPrice: 0 })
@@ -83,6 +86,7 @@ export default function Inventory() {
         </QueryCunsumer>
         <CompactFilters onChange={setFilters} display={displayFilters} />
         <InventoryContainer updateItemsCount={updateItemsCount} />
+        <NotifyPopupUpdater />
       </QueryProvider>
     </BranchSection>
   )
@@ -146,7 +150,7 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
     }))
   }
 
-  function callback(type: "sold" | "withdrew", drop: WeaponDropProps) {
+  function callback(type: ProfileDropCallbackType, drop: WeaponDropProps) {
     switch (type) {
       case "sold":
         updateDropStatus(2, drop.id);
@@ -171,4 +175,53 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
       {drops.length <= 0 && <Empty />}
     </BranchContainer>
   )
+}
+
+type WidthdrawNotifyList = getActionT<ReturnType<typeof getUserInventory>>["withdrawNotify"]
+
+function NotifyPopupUpdater() {
+  const { payload } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+  const notifies = payload?.withdrawNotify
+  function showNotifyPopup(drop: WidthdrawNotifyList[0]) {
+    Popup.open(ErrorWithdrawCancelledPopup, {
+      drop,
+      closable: false
+    })
+  }
+  useEffect(() => {
+    // if (!notifies) return
+    notifies?.forEach(showNotifyPopup)
+    // (async () => {
+    //   for await (const notify of notifies) {
+    //     await showNotifyPopup(notify)
+    //   }
+    // })()
+
+    ClientSocket.add("WITHDRAW_NOTIFY", socketPayload => {
+      showNotifyPopup(socketPayload)
+    })
+
+    return () => {
+      ClientSocket.delete("WITHDRAW_NOTIFY")
+    }
+  }, [notifies])
+  // Socket
+  // useEffect(() => {
+  //   if (!payload) return
+
+  // ClientSocket.add("WITHDRAW_NOTIFY", socketPayload => {
+  //   modifyPayload({
+  //     ...payload,
+  //     withdrawNotify: [
+  //       ...notifies || [],
+  //       socketPayload
+  //     ]
+  //   })
+  // })
+
+  //   return () => {
+  //     ClientSocket.delete("WITHDRAW_NOTIFY")
+  //   }
+  // }, [])
+  return null
 }

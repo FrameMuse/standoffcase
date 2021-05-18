@@ -50,6 +50,10 @@ export interface GetCasesRequest {
 
 export interface getInventoryRequest {
   contractItems: WeaponDropProps[]
+  withdrawNotify: Array<{
+    drop_id: number
+    name: string
+  }>
   items: PaginationType<WeaponDropProps[]>
   sum: number
 }

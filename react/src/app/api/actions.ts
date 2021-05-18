@@ -208,6 +208,22 @@ export const fetchWithdrawCreate = (id: number, item_id: number, randomPrice: nu
   }
 }) as Action
 
+export const fetchWithdrawCancel = (id: number) => ({
+  method: "POST",
+  endpoint: "/withdraw/cancel",
+  body: {
+    id
+  }
+}) as Action
+
+export const fetchWithdrawNotify = (id: number) => ({
+  method: "POST",
+  endpoint: "/withdraw/notify",
+  body: {
+    id
+  }
+}) as Action
+
 // Image
 
 export const fetchUploadAvatar = (file: Blob) => ({

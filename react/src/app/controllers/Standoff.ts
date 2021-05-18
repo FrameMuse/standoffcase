@@ -6,7 +6,7 @@
 import { WeaponDropProps } from "resources/interfaces/weapon"
 import { addNotify } from "resources/reducers/errors-stack"
 import WebStore from "../../resources/stores/store"
-import { fetchBonusActivation, postSellItem } from "../api/actions"
+import { fetchBonusActivation, fetchWithdrawCancel, postSellItem } from "../api/actions"
 import { ClientAPI } from "../api/client"
 
 /**
@@ -29,7 +29,7 @@ class Standoff {
       payload: response.payload
     })
 
-    WebStore.store.dispatch({ // TODO: Make it work
+    WebStore.store.dispatch({
       type: "CONTRACT/REMOVE",
       payload: ids
     })
@@ -61,6 +61,19 @@ class Standoff {
     })
 
     WebStore.store.dispatch(addNotify("allWeaponsSold", "success"))
+    return response
+  }
+
+  public static async cancelWithdraw(drop_id: number) {
+    const response = await ClientAPI.query(fetchWithdrawCancel(drop_id))
+    if (response.error) return response
+
+    WebStore.store.dispatch({
+      type: "LOCAL_INVENTORY_UPDATE",
+      payload: []
+    })
+
+    WebStore.store.dispatch(addNotify("withdrawCancelled", "success"))
     return response
   }
 

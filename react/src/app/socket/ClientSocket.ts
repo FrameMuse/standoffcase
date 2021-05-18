@@ -9,6 +9,10 @@ import { BattleJoin } from "../../views/battle/battle";
 import { stat } from "../../views/footer/Statistics";
 import { LiveFeedElementProps } from "views/header/live_feed";
 import { TicketChatMessage } from "views/support/Tickets";
+import { getActionT, getUserInventory } from "app/api/actions";
+
+type WidthdrawNotifyList = getActionT<ReturnType<typeof getUserInventory>>["withdrawNotify"]
+
 
 export default new SocketIO({
   reconnectionDelay: 10
@@ -26,6 +30,7 @@ export interface SocketActions {
     drop_id: number
   }
   BATTLES_JOIN: BattleJoin
+  WITHDRAW_NOTIFY: WidthdrawNotifyList[0]
   BATTLES_CREATE: {
     user_id: number
     case_id: number

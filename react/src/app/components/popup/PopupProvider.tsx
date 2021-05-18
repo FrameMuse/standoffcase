@@ -4,6 +4,8 @@
 */
 
 import { createContext, CSSProperties, memo, PureComponent } from "react"
+import { addNotify } from "resources/reducers/errors-stack"
+import WebStore from "resources/stores/store"
 import usePopupContext from "../../../resources/hooks/usePopupContext"
 import { classAssign, classWithModifiers, getlast } from "../../../resources/utils"
 import Popup, { PopupQueue } from "../../controllers/Popup"
@@ -32,9 +34,17 @@ export class PopupProvider extends PureComponent<{}, PopupProviderState> {
     const { display, queue } = this.state
     const lastPopup = getlast(queue)
     const { Component, Params = {}, Resolve } = lastPopup || {}
+    function outsideResolve() {
+      if (!(Params?.closable ?? true)) {
+        WebStore.store.dispatch(addNotify("unclosablePopup"))
+        return
+      }
+
+      Resolve?.()
+    }
     return (
       <div className={classWithModifiers("popup", [display ? "display" : null])}>
-        <div className="popup__container" onClick={Resolve}>
+        <div className="popup__container" onClick={outsideResolve}>
           {/* <div className="popup__cover" /> */}
           <div className="popup__inner" onClick={event => event.stopPropagation()}>
             <PopupContext.Provider value={lastPopup}>

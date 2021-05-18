@@ -23,8 +23,9 @@ import Button from "../../app/components/UI/Button";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
 import BrowserHistory from "resources/stores/BrowserHistory";
 
-export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { callback?: (type: "sold" | "withdrew", weaponDrop: WeaponDropProps) => void }> {
-  sellDrop() {
+export type ProfileDropCallbackType = "sold" | "withdrew" | "cancelWithdraw"
+export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { callback?: (type: ProfileDropCallbackType, weaponDrop: WeaponDropProps) => void }> {
+  sellDrop = () => {
     Popup.open(ConfirmPopup, {
       onSubmit: () => {
         Standoff
@@ -34,11 +35,21 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
     })
   }
 
-  WithdrawDrop() {
+  WithdrawDrop = () => {
     Popup.open(WithdrawPopup, {
       weaponDrop: this.props,
       onWithdraw: () => {
         this.props.callback?.("withdrew", this.props)
+      }
+    })
+  }
+
+  CancelWithdraw = () => {
+    Popup.open(ConfirmPopup, {
+      onSubmit: () => {
+        Standoff
+          .cancelWithdraw(this.props.id)
+          .then(() => this.props.callback?.("cancelWithdraw", this.props))
       }
     })
   }
@@ -76,7 +87,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.callback || this.props.status > 1} onClick={() => this.sellDrop()}>
+            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.callback || this.props.status > 1} onClick={this.sellDrop}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
             {this.props.callback && (this.props.status === 1) && (
@@ -86,7 +97,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
             )}
           </div>
           <div className="weapon-top__corner">
-            <button className={classWithModifiers("weapon-icon", [...firstIconModifiers, !WITHDRAW_TYPE && "hidden"])} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
+            <button className={classWithModifiers("weapon-icon", [...firstIconModifiers, !WITHDRAW_TYPE && "hidden"])} disabled={firstIconModifiers.includes("locked")} onClick={this.sellDrop}>
               <SVGCornerRightUp />
             </button>
             {WITHDRAW_TYPE && (
@@ -115,18 +126,21 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
   }
 
   renderBottom() {
-    if (!this.props.callback) {
+    if (!this.props.callback && [1, 6].includes(this.props.status)) {
       return super.renderBottom()
     }
 
     return (
       <>
         {super.renderBottom()}
-        {this.props.status === 1 && (
-          <div className="weapon-overlap">
-            <Button className="weapon-overlap__withdraw" onClick={() => this.WithdrawDrop()}>Получить скин</Button>
-          </div>
-        )}
+        <div className="weapon-overlap">
+          {this.props.status === 1 && (
+            <Button className="weapon-overlap__withdraw" onClick={this.WithdrawDrop}>Получить скин</Button>
+          )}
+          {this.props.status === 6 && (
+            <Button className="weapon-overlap__withdraw" onClick={this.CancelWithdraw}>Отменить вывод</Button>
+          )}
+        </div>
       </>
     )
   }

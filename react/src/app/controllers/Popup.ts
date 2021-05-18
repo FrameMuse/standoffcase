@@ -30,7 +30,7 @@ export interface LocalPopup extends PopupParams {
 export interface PopupQueue<P = {}> {
   Component: PopupComponent<Partial<PopupParams> & P>,
   Params: Partial<PopupParams> & P,
-  Resolve: (value?: any) => void
+  Resolve: () => void
 }
 
 class Popup {
