@@ -145,7 +145,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
   }
   renderFinished() {
     if (!this.state.winBonusId) return null
-    const bonuses = Translate(trans => trans.bonuses)
+    const bonuses = Translate(trans => trans.bonuses.list)
     return (
       <div className="wheel-container">
         <div className="wheel-finish">
@@ -162,7 +162,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
           <div className="wheel-finish__content">
             <div className="wheel-finish-bonus">
               <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
-              <div className="wheel-finish-bonus__title">{bonuses[this.state.winBonusId]}</div>
+              <div className="wheel-finish-bonus__title">{bonuses[this.state.winBonusId]?.title}</div>
             </div>
             <div className="wheel-finish__buttons">
               <Button padding="1.5em 4em" onClick={() => this.reset()}>{this.trans.resetWheel}</Button>
