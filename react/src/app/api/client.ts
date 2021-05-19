@@ -27,10 +27,21 @@ const requestHostInterceptor = (host: string) => (_client: Client) => async (act
 }
 
 const responseInterceptor = () => async (_action: Action, response: QueryResponse<{ error?: ErrorObject }>) => {
+  console.log(response);
 
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
-      throw response.errorObject
+      WebStore.store.dispatch(addNotify("API Error: Bad status: " + response.status, "error"))
+    }
+
+    const error = response.payload as any
+    console.log(error);
+    if (error.trace) {
+      console.log(error);
+
+      WebStore.store.dispatch(addNotify(`
+        In file "${error.file}" at ${error.line} line was thrown exception "${error.exception}": "${error.message}"
+      `, "error"))
     }
   }
 
