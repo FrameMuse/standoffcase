@@ -151,6 +151,14 @@ h4 {
   }
 }
 
+
+.player-lest {
+  @include grid(1.5em, null, repeat(6, 1fr));
+  max-height: 20em;
+  overflow: auto;
+}
+
+
 .contract-container {
   @include DropContainer(35em);
 }

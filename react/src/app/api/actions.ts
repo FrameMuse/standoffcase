@@ -408,12 +408,18 @@ export const fetchGiveawaySave = (standoff_id: number) => ({
 export const fetchGiveawayLoadMore = (offset: number) => ({
   method: "GET",
   endpoint: "/bonus/giveaway/loadMore?offset=" + offset,
-}) as Action
+}) as Action<{
+  list: BonusPlayerType[]
+  more: boolean
+}>
 
 export const fetchGiveawayLoadMoreWinner = (offset: number) => ({
   method: "GET",
   endpoint: "/bonus/giveaway/loadMoreWinner?offset=" + offset,
-}) as Action
+}) as Action<{
+  list: BonusPlayerType[]
+  more: boolean
+}>
 
 export const fetchUserLvls: Action<{
   tickets: Array<{
