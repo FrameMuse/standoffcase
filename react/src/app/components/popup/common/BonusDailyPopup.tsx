@@ -11,7 +11,7 @@ import Button from "app/components/UI/Button";
 import { TimerCountDown } from "app/components/UI/Timer";
 import Skeleton from "app/skeletons/skeleton";
 import "assets/scss/popups/bonus-daily.scss"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { classWithModifiers } from "resources/utils";
@@ -19,34 +19,32 @@ import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import AuthPopup from "./AuthPopup";
 
 export default function BonusDailyPopup() {
+  const trans = useTranslation(trans => trans.popup.BonusDaily)
   const user = useSelector(state => state.user)
   if (!user.authed) {
     return <AuthPopup />
   }
   return (
-    <PopupDefaultLayout title="Ежедневный бонус" rowGap="3.5em" width="62em">
+    <PopupDefaultLayout title={trans.title} rowGap="3.5em" width="62em">
       <QueryProvider action={fetchDailyBonus}>
         <section className="bonus-daily__split">
           <div className="bonus-daily__container">
-            <PopupArticle heading="h3" title="Уровень бонуса">
-              Открывайте кейсы или апгрейдите
-              для получения очков
-          </PopupArticle>
+            <PopupArticle heading="h3" title={trans.levelTitle}>
+              {trans.levelDesc}
+            </PopupArticle>
             <BonusLevel />
           </div>
           <div className="bonus-daily__container">
-            <PopupArticle heading="h3" title="Ваш бонус">
-              Увеличьте уровень для увелечения
-              бонуса
-          </PopupArticle>
+            <PopupArticle heading="h3" title={trans.bonusTitle}>
+              {trans.bonusDesc}
+            </PopupArticle>
             <BonusOfYours />
           </div>
         </section>
         <section>
-          <PopupArticle heading="h3" title="Умножай бонус">
-            Получай ежедневно бонусы в течении 10 дней и на 11 <br />
-          получи бонус в пятикратном размере
-        </PopupArticle>
+          <PopupArticle heading="h3" title={trans.getBonusTitle}>
+            {trans.getBonusDesc}
+          </PopupArticle>
           <BonusProgress />
         </section>
       </QueryProvider>
@@ -56,8 +54,8 @@ export default function BonusDailyPopup() {
 
 function BonusLevel() {
   const user = useSelector(state => state.user)
+  const trans = useTranslation(trans => trans.popup.BonusDaily)
   const level = new LevelProgress(user.lvl, user.exp)
-  // user.standoff_photo
   return (
     <div className="bonus-daily-level">
       <div className="bonus-daily-level-shape">
@@ -68,7 +66,7 @@ function BonusLevel() {
         <div className="progress-bar__line" style={{ "--progress": level.progress * 100 }} />
 
         <div className="progress-bar__info">
-          <span className="progress-bar__text">Очки</span>
+          <span className="progress-bar__text">{trans.points}</span>
           <span className="progress-bar__text">{level.exp} / {level.nextExp} XP</span>
         </div>
       </div>
@@ -83,18 +81,24 @@ function getSvgTextAsBackground(text: string, color = "#1c2229") {
 }
 
 function BonusOfYours() {
+  const trans = useTranslation(trans => trans.popup.BonusDaily)
   const { langCode } = useTranslation()
   const { payload, query } = useContextQuery<typeof fetchDailyBonus>()
   const [timer, setTimer] = useState(payload.bonus.timer)
   function recieveBonus() {
     ClientAPI
       .query(fetchDailyBonusRecieve)
-      .then(query)
+      .then(() => {
+        query().then(({ error, payload }) => {
+          if (error || !payload) return
+          setTimer(payload.bonus.timer)
+        })
+      })
   }
   function endTimer() {
     setTimer(0)
   }
-  useEffect(() => setTimer(payload.bonus.timer), [payload.bonus.timer])
+  // useEffect(() => setTimer(payload.bonus.timer), [payload.bonus.timer])
   const background = getSvgTextAsBackground(langCode === "ru" ? "бонус" : "bonus")
   // const TIMER_NULL = (timer ?? true) || false
   const TIMER_EXISTS = timer > 0
@@ -109,19 +113,20 @@ function BonusOfYours() {
       {TIMER_EXISTS && (
         <Button disabled>
           <em>
-            Следующий бонус через
+            {trans.nextIn}
             <span style={{ width: "8ch", display: "inline-block" }}> <TimerCountDown simple distance={timer} onEnd={endTimer} /></span>
           </em>
         </Button>
       )}
       {!TIMER_EXISTS && (
-        <Button color="yellow" onClick={recieveBonus}>Получить бонус</Button>
+        <Button color="yellow" onClick={recieveBonus}>{trans.button}</Button>
       )}
     </div>
   )
 }
 
 function BonusProgress() {
+  const trans = useTranslation(trans => trans.popup.BonusDaily)
   const { payload } = useContextQuery<typeof fetchDailyBonus>()
   const entries = [1, 2, 3, 4, 5, 6, 7]
   return (
@@ -141,7 +146,7 @@ function BonusProgress() {
         <div className="bonus-progress-lane__progress" style={{ "--progress": payload.bonus.progress }} />
       </div>
       <p className="bonus-progress__text">
-        Когда шкала дойдёт до конца, вы получите бонус х5
+        {trans.progressText}
       </p>
     </div>
   )

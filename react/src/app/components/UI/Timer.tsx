@@ -73,11 +73,14 @@ export function TimerCountDown({ distance: initDistance, children, simple, onEnd
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const newDistance = distance - 1000
-      if (newDistance <= 0) {
-        onEnd?.()
-      }
-      setDistance(newDistance)
+
+      setDistance(distance => {
+        const newDistance = distance - 1000
+        if (newDistance < 0) {
+          onEnd?.()
+        }
+        return newDistance
+      })
     }, 1000)
     return () => clearInterval(interval)
   }, [distance, onEnd])
