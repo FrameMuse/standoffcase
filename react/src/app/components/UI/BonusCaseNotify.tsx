@@ -18,7 +18,7 @@ import BonusCasePopup from "../popup/common/BonusCasePopup";
 const TIMER_TIMEOUT = 200
 export default function BonusCaseNotify() {
   const user = useSelector(state => state.user)
-  const bonus = useTranslation(trans => trans.popup.bonus)
+  const trans = useTranslation(trans => trans.popup.bonus)
   const [display, setDisplay] = useState(false)
 
   const [value, setValue] = useState(getTime())
@@ -59,16 +59,15 @@ export default function BonusCaseNotify() {
         {/* <Link className="ghost" to={"/bonus!" + BonusAccessPoint} /> */}
       </div>
       <div className="bonus-case-notify__article">
-        <div className="bonus-case-notify__title">{bonus.title}</div>
+        <div className="bonus-case-notify__title">{trans.title}</div>
         {(user.bonusCase?.enabled || (value.getTime() <= 0)) ? (
           <p className="bonus-case-notify__desc">
-            Уже появился в случайном месте!
-            Открыть успеют первые 100 игроков!
+            {trans.desc2}
           </p>
         ) : (
           <>
             <p className="bonus-case-notify__desc">
-              {bonus.desc} {value.toISOString().split("T")[1].slice(0, 8)}
+              {trans.desc1} {value.toISOString().split("T")[1].slice(0, 8)}
             </p>
           </>
         )

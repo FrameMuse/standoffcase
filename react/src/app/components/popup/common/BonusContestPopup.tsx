@@ -12,8 +12,10 @@ import Button from "../../UI/Button";
 import Input from "../../UI/Input";
 import { PopupDefaultLayout } from "../PopupProvider";
 import AuthPopup from "./AuthPopup";
+import useTranslation from "resources/hooks/useTranslation";
 
 export default function BonusContestPopup() {
+  const trans = useTranslation(trans => trans.popup.BonusContest)
   const user = useSelector(state => state.user)
   if (!user.authed) {
     return <AuthPopup />
@@ -22,42 +24,38 @@ export default function BonusContestPopup() {
     <PopupDefaultLayout nofooter>
       <div className="bonus-contest">
         <div className="bonus-contest-header">
-          <div className="bonus-contest-header__title">Выиграй 1 000 рублей <br /> на баланс</div>
+          <div className="bonus-contest-header__title">{trans.title}</div>
           <div className="bonus-contest-header__right">
-            <span className="bonus-contest-header__text">До конца</span>
+            <span className="bonus-contest-header__text">{trans.tillEnd}</span>
             <span className="bonus-contest-header__end-time">05:13:26:33</span>
           </div>
         </div>
         <div className="bonus-contest-content">
           <div className="bonus-contest-content__application bonus-contest-content__application--hidden">
-            <div className="bonus-contest-content__title">Принять участие</div>
+            <div className="bonus-contest-content__title">{trans.participateText}</div>
             <p className="bonus-contest-content__desc">
-              Для участие в конкурсе на 1000 руб, Вам необходимо
-              добавить в игре в свой ник <em>«StandoffCase.ru»</em> и указать ID,
-              после чего мы проверим, действительно ли Вы добавили
-              наш сайт в свой ник игры.
+              {trans.desc}
             </p>
             <div className="bonus-contest-content__form">
               <Input placeholder="Ваш Standoff 2 ID" />
-              <Button className="bonus-contest-content__button">Участвовать</Button>
+              <Button className="bonus-contest-content__button">{trans.participateButton}</Button>
             </div>
 
             <div className="bonus-contest-notify">
               <div className="bonus-contest-notify__inner">
-                <h2 className="bonus-contest-notify__title">Поздравляем! Вы участник!</h2>
+                <h2 className="bonus-contest-notify__title">{trans.notifyTitle}</h2>
                 <p className="bonus-contest-notify__text">
-                  <span className="blue-color">Ваш статус участника</span> <span className="bonus-contest-notify__status">на модерации</span>
+                  <span className="blue-color">{trans.notifyDesc}</span> <span className="bonus-contest-notify__status">{trans.notifyStatus}</span>
                 </p>
               </div>
             </div>
           </div>
           <section>
-            <div className="bonus-contest-content__title">Информация о розыгрыше</div>
-            <MiniUserTemplate user={user} status="Последний победитель" />
-            <MiniUserTemplate user={user} status="Всего участвует" />
+            <div className="bonus-contest-content__title">{trans.infoTitle}</div>
+            <MiniUserTemplate user={user} status={trans.lastWinner} />
+            <MiniUserTemplate user={user} status={trans.totalPlayers} />
             <p className="bonus-contest-content__attention">
-              Каждые 7 дней в 23:59 по МСК 7-и рандомномым
-              игрокам будет зачислятся 1000 руб на баланс сайта!
+              {trans.infoDesc}
             </p>
           </section>
         </div>

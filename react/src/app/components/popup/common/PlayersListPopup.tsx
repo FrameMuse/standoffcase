@@ -4,9 +4,8 @@
 */
 
 import { fetchGiveawayLoadMore } from "app/api/actions";
-import MutuableQuery, { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import React, { useEffect, useState } from "react";
-import { debounce } from "resources/utils/snippets";
 import { PopupDefaultLayout } from "../PopupProvider";
 import { PlayerListProps } from "./Bonus3kPopup";
 

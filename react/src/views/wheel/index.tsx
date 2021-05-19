@@ -47,22 +47,20 @@ export default () => {
 }
 
 function Header() {
+  const trans = useTranslation(trans => trans.views.wheel)
   const user = useSelector(state => state.user)
   return (
     <div className="wheel-page__header">
-      <Article className="wheel-page-article" title="Барабан бонусов">
+      <Article className="wheel-page-article" title={trans.title}>
         <em>
-          Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
-          <br />
-          секретный код для открытия, каждое новое открытие
-          генерирует 6 случайных бонусов!
+          {trans.desc}
         </em>
       </Article>
       <div className="wheel-open-counter">
         <span className="wheel-open-counter__icon icon" />
         <div className="wheel-open-counter__inner">
           <span className="wheel-open-counter__value">{user.wheelCount || 0}</span>
-          <span className="wheel-open-counter__text">Доступно вращений</span>
+          <span className="wheel-open-counter__text">{trans.availableGames}</span>
         </div>
       </div>
       <div>
@@ -73,6 +71,7 @@ function Header() {
 }
 
 function WheelPromocode() {
+  const trans = useTranslation(trans => trans.views.wheel)
   const [code, setCode] = useState<string | null>(null)
   const addNotify = useAddNotify()
   function getMore() {
@@ -90,17 +89,17 @@ function WheelPromocode() {
   }
   return (
     <div className="wheel-promocode">
-      <Input placeholder="Введите промокод" onChange={event => setCode(event.currentTarget.value)} />
-      <Button color="blue" onClick={getMore}>Активировать</Button>
+      <Input placeholder={trans.promocodePlaceholder} onChange={event => setCode(event.currentTarget.value)} />
+      <Button color="blue" onClick={getMore}>{trans.promocodeButton}</Button>
       <p className="wheel-promocode__text">
-        Используй промокод и получи больше
-        открытий
+        {trans.promocodeText}
       </p>
     </div>
   )
 }
 
 function ExtraSection() {
+  const trans = useTranslation(trans => trans.views.wheel)
   const { payload } = useContextQuery<typeof fetchWheelItems>()
   return (
     <div className="wheel-bonuses-section">
@@ -110,20 +109,17 @@ function ExtraSection() {
           <div className="wheel-your-bonuses__bonuses">{payload.countBonuses}</div>
         </div>
         <div className="wheel-your-bonuses__content">
-          <div className="wheel-your-bonuses__title">Ваши бонусы</div>
+          <div className="wheel-your-bonuses__title">{trans.bonusesTitle}</div>
           <p className="wheel-your-bonuses__text">
-            У вас есть неиспользованные бонусы или дропы
-            из бесплатного кейса, полученного из колеса бонусов.
-            При следующей прокрутке колеса предыдущие бонусы
-            сгорают, используйте их своевременно
+            {trans.bonusesDesc}
           </p>
           <Link className="button button--blue" to="/profile/bonuses">
-            <span className="button__text">Мои бонусы</span>
+            <span className="button__text">{trans.bonusesButton}</span>
           </Link>
         </div>
       </div>
       <div className="wheel-last-bonus">
-        <div className="wheel-last-bonus__title">Последний бонус</div>
+        <div className="wheel-last-bonus__title">{trans.lastBonuses}</div>
         <div className="wheel-last-bonus__bonus">
           <DetailBonusBox id={10} onClick={() => BrowserHistory.push("/profile/bonuses")} />
         </div>

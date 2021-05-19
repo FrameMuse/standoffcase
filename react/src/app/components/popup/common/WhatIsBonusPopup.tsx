@@ -4,15 +4,16 @@
 */
 
 import Icon from "app/components/UI/Icon";
+import useTranslation from "resources/hooks/useTranslation";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 
 export default function WhatIsBonusPopup() {
+  const trans = useTranslation(trans => trans.popup.WhatIsBonus)
   return (
     <PopupDefaultLayout width="65em">
-      <PopupArticle title="Что такое бонусный баланс?">
+      <PopupArticle title={trans.title}>
         <em>
-          <Icon name="b" /> <span>- Бонусный баланс, который начисляется в размере 10% от открытых кейсов за рубли.
-          Кейсы за бонусы можно открыть на главной странице в теме "Бонусные кейсы"</span>
+          <Icon name="b" /> <span>- {trans.desc}</span>
         </em>
       </PopupArticle>
     </PopupDefaultLayout>

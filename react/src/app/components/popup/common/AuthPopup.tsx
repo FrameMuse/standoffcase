@@ -11,23 +11,24 @@ import Button from "app/components/UI/Button";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { classWithModifiers } from "resources/utils";
 import { Link } from "react-router-dom";
+import useTranslation from "resources/hooks/useTranslation";
 
 export default function AuthPopup() {
-
+  const trans = useTranslation(trans => trans.popup.Auth)
   return (
     <PopupDefaultLayout rowGap="2em">
       <img src={renderedDudePNG} alt="dude" className="auth-dude" />
-      <PopupArticle title="Авторизация">
-        Пожалуйста авторизуйтесь удобным для вас способом:
+      <PopupArticle title={trans.title}>
+        {trans.desc}
       </PopupArticle>
       <div className="auth-buttons">
-        <AuthButton type="vk">ВКонтакте</AuthButton>
-        <AuthButton type="fb">Facebook</AuthButton>
-        <AuthButton type="tw">Twitch</AuthButton>
-        <AuthButton type="yt">YouTube</AuthButton>
+        <AuthButton type="vk">{trans.vk}</AuthButton>
+        <AuthButton type="fb">{trans.fb}</AuthButton>
+        <AuthButton type="tw">{trans.tw}</AuthButton>
+        <AuthButton type="yt">{trans.yt}</AuthButton>
       </div>
       <p className="auth-text">
-        Авторизируясь, вы подтверждаете <Link to="/terms-contacts">пользовательское соглашение</Link>
+        {trans.confirmation} <Link to="/terms-contacts">{trans.termsContacts}</Link>
       </p>
     </PopupDefaultLayout>
   )

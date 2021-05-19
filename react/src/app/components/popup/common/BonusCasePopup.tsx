@@ -4,22 +4,21 @@
 */
 
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import usePopupContext from "../../../../resources/hooks/usePopupContext";
 import { getCaseImage } from "resources/utils";
+import useTranslation from "resources/hooks/useTranslation";
 
 export default function BonusCasePopup(props: { time: string }) {
+  const trans = useTranslation(trans => trans.popup.BonusCase)
   return (
     <div style={{ display: "grid" }}>
       <img src={getCaseImage(1)} style={{ height: "20em", margin: "-10em auto 0", transform: "scale(1)" }} />
       <PopupDefaultLayout rowGap="3.5em">
-        <PopupArticle title="Бонусный кейс" type="center">
+        <PopupArticle title={trans.title} type="center">
           <em>
-            Это бесплатный кейс который  появляется каждые 2 часа в случайном <br />
-          месте среди всех кейсов. Всего для открытиядоступно 100 кейсов <br />
-          которые поялвяются на сайтекаждые 2 часа. <br />
+            {trans.desc}
           </em>
         </PopupArticle>
-        TO-DO: [TIMER]
+        {/* TO-DO: [TIMER] */}
       </PopupDefaultLayout>
     </div>
   )
