@@ -6,6 +6,13 @@
     "symbol": "₽",
     "convertion": 1
   },
+  "head": {
+    "title": "StandoffCase - открывай лучшие кейсы Standoff 2",
+    "description": "STANDOFFCASE - самый прибыльный сайт для открытия кейсов Standoff 2! Вас ждет более 30 кейсов! Моментальный вывод в Стандофф! Открывай у нас :)",
+    "keywords": "открытие кейсов standoff 2, открытие кейсов стандофф 2, открытие кейсов, standoff 2, standoff, стандофф 2, стандофф, кейсы стандофф, кейсы standoff 2, кейсы standoff, открытие кейсов стандофф, открытие кейсов standoff, standoff case, standoffcase, стандофф кейсы, standoff кейсы, скины standoff 2, скины стандофф 2, нож standoff 2, нож стандофф 2, керамбит голд, karambit gold, голда стандофф, голда standoff",
+    "og:title": "Заходи и открывай кейсы Standoff 2 со мной!",
+    "og:description": "STANDOFFCASE - самый прибыльный сайт для открытия кейсов Standoff 2! Вас ждет более 30 кейсов! Моментальный вывод в Стандофф! Открывай у нас :)"
+  },
   "general": {
     "searchPlaceholder": "Название ящика",
     "rarity": {

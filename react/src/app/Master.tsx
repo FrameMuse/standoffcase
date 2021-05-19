@@ -8,7 +8,7 @@ import "../assets/scss/base.scss";
 import "../assets/scss/svg.scss";
 import "../assets/scss/icons.scss";
 // STAFF
-import React, { StrictMode, Suspense } from "react";
+import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";
 import { Router as BrowserRouter } from "react-router-dom"
 import WebStore from "../resources/stores/store";
@@ -22,6 +22,8 @@ import ErrorsStack from "./components/other/ErrorsStack";
 import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
+import useTranslation from "resources/hooks/useTranslation";
+import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -75,8 +77,31 @@ function StandoffCase() {
       <PopupNotification />
       <PopupProvider />
       <ErrorsStack />
+      <UpdateMetaTags />
     </Suspense>
   )
 }
 
+function UpdateMetaTags() {
+  const head = useTranslation(trans => trans.head)
+  useEffect(() => {
+    function setMeta(query: string, content?: string) {
+      const meta = window.document.querySelector(`[${query}]`) as HTMLMetaElement | null
+      if (meta && content) {
+        meta.content = content
+      }
+    }
+
+    window.document.title = head.title || "title"
+
+    setMeta('name="description"', head.description)
+    setMeta('name="keywords"', head.keywords)
+    setMeta('property="og:title"', head["og:title"])
+    setMeta('property="og:description"', head["og:description"])
+
+  }, [head])
+  return null
+}
+
 require("../sw")
+serviceWorker.register()

@@ -6,6 +6,13 @@
     "symbol": "$",
     "convertion": 0.01
   },
+  "head": {
+    "title": "Pikachu",
+    "description": "STANDOFFCASE - самый прибыльный сайт для открытия кейсов Standoff 2! Вас ждет более 30 кейсов! Моментальный вывод в Стандофф! Открывай у нас :)",
+    "keywords": "asdads",
+    "og:title": "Jo ma jo",
+    "og:description": "STANDOFFCASE - самый прибыльный сайт для открытия кейсов Standoff 2! Вас ждет более 30 кейсов! Моментальный вывод в Стандофф! Открывай у нас :)"
+  },
   "general": {
     "rarity": {
       "common": "Обычное",
