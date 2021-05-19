@@ -52,7 +52,7 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 }
 
 export default function Inventory() {
-  const { loading: profileLoading, payload: profile, modifyPayload } = useContextQuery<ReturnType<typeof getUserStats>, null>()
+  const { loading: profileLoading, payload: profile, modifyPayload, mutate } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   useTranslation()
 
   const user = useSelector(state => state.user)
@@ -86,10 +86,20 @@ export default function Inventory() {
         </QueryCunsumer>
         <CompactFilters onChange={setFilters} display={displayFilters} />
         <InventoryContainer updateItemsCount={updateItemsCount} />
+        <FiltersMutation filters={filters} />
         <NotifyPopupUpdater />
       </QueryProvider>
     </BranchSection>
   )
+}
+
+function FiltersMutation({ filters }: { filters?: Partial<Filters> }) {
+  const user = useSelector(state => state.user)
+  const { mutate } = useContextQuery()
+  useEffect(() => {
+    mutate(getUserInventory(user.id, "history", filters))
+  }, [filters])
+  return null
 }
 
 function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: number) => void }) {

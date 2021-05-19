@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import { fetchBattles, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import MutuableQuery, { QueryCunsumer } from "../../app/components/other/MutuableQuery";
+import MutuableQuery, { QueryCunsumer, QueryPaggination } from "../../app/components/other/MutuableQuery";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
@@ -37,11 +37,13 @@ export default function Battles() {
       <MutuableQuery action={fetchBattles(user.id)}>
         {({ payload }) => (
           <BranchContainer>
-            <div className="battles-container">
-              {payload.data.map((battle, index) => (
-                <BattleBox key={"battle_" + index} {...battle} />
-              ))}
-            </div>
+            <QueryPaggination>
+              <div className="battles-container">
+                {payload.data.map((battle, index) => (
+                  <BattleBox key={"battle_" + index} {...battle} />
+                ))}
+              </div>
+            </QueryPaggination>
           </BranchContainer>
         )}
       </MutuableQuery>

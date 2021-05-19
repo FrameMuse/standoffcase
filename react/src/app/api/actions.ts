@@ -356,6 +356,10 @@ export const getUserInventory = (id: number, type: "active" | "history", filters
   endpoint: "/user/" + id + "/inventory/" + type + (filters ? "?" + CreateQuery(filters) : ""),
 } as Action<getInventoryRequest>);
 
+export const getUserInventoryFactory = (id: number, type: "active" | "history") => {
+  return (filters?: Partial<Filters>) => getUserInventory(id, type, filters)
+}
+
 // export const getUserRewards = (userId: number) => ({
 //   method: "GET",
 //   endpoint: "/user/" + userId + "/stats",

@@ -4,6 +4,7 @@
 */
 
 import AuthRequired from "app/components/other/AuthRequired"
+import { QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
 import RaritySelector from "app/components/Standoff/RaritySelector"
 import DisplayButton from "app/components/UI/DisplayButton"
 import { useEffect, useState } from "react"
@@ -24,15 +25,19 @@ import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
 export default (props: { setChance: React.Dispatch<React.SetStateAction<number>> }) => {
-  const upgrade = useSelector(state => state.upgrade)
+  const user = useSelector(state => state.user)
   return (
     <Branch>
       <BranchSidebar style={{ width: "40em" }}>
-        <AuthRequired>
-          <Inventory />
-        </AuthRequired>
+        <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
+          <AuthRequired>
+            <Inventory />
+          </AuthRequired>
+        </QueryProvider>
       </BranchSidebar>
-      <Upgrades drop={upgrade.drop || null} {...props} />
+      <QueryProvider unsuspend action={fetchUpgradesList({})}>
+        <Upgrades  {...props} />
+      </QueryProvider>
     </Branch>
   )
 }
@@ -41,8 +46,7 @@ function Inventory() {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
   const [drop, setDrop] = useState<WeaponDropProps | null>(null)
-  const [rarity, setRarity] = useState<WeaponRarity>()
-  const { loading, error, payload, query } = useMutableQuery(getUserInventory(user.id, "active", { rarity }))
+  const { loading, payload, mutate } = useContextQuery<ReturnType<typeof getUserInventory>>()
   const upgrade = useTranslation(trans => trans.views.upgrade)
 
   function setInventoryDrop(drop: WeaponDropProps) {
@@ -55,11 +59,10 @@ function Inventory() {
     })
   }
 
-  if (error) {
-    return (
-      <Error {...payload?.error} onClick={query} />
-    )
+  function setRarity(rarity: WeaponRarity) {
+    mutate(getUserInventory(user.id, "active", { rarity }))
   }
+
   return (
     <>
       <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title}>
@@ -69,25 +72,22 @@ function Inventory() {
         {(loading || !payload) ? (
           <Loader />
         ) : (
-          <InventoryContainer filter={drop => drop.item.price >= 0.2} update={query} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} drops={payload.items.data} />
+          <InventoryContainer filter={drop => drop.item.price >= 0.2} exept={[drop?.id || 0]} action={[upgrade.inventory?.action || "", setInventoryDrop]} />
         )}
       </BranchContainer>
     </>
   )
 }
 
-function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance: React.Dispatch<React.SetStateAction<number>> }) {
+function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateAction<number>> }) {
   const dispatch = useDispatch()
 
+  const drop = useSelector(state => state.upgrade.drop)
+  const upgrade = useTranslation(trans => trans.views.upgrade)
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
-
-  const { error, loading, payload } = useMutableQuery(fetchUpgradesList(filters))
-
-  useEffect(() => payload && setChance(payload.bonus_chance), [payload])
-
-  const upgrade = useTranslation(trans => trans.views.upgrade)
+  const { loading, payload, mutate } = useContextQuery<ReturnType<typeof fetchUpgradesList>>()
 
   function setUpgradeWeapon(weapon: WeaponProps) {
     setWeapon(weapon.item)
@@ -99,6 +99,7 @@ function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance
     })
   }
 
+  useEffect(() => payload && setChance(payload.bonus_chance), [payload])
   useEffect(() => {
     if (!drop) return
     const { price } = drop.item
@@ -109,6 +110,9 @@ function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance
       maxPrice: price * 3.5,
     }))
   }, [drop])
+  useEffect(() => {
+    mutate(fetchUpgradesList(filters))
+  }, [filters])
 
   return (
     <BranchSection>
@@ -117,10 +121,20 @@ function Upgrades({ drop, setChance }: { drop: WeaponDropProps | null; setChance
       </BranchHeader>
       <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
       <BranchContainer>
-        {loading && <Loader />}
-        {error && <Error {...payload?.error} />}
-        {!error && !loading && payload && (
-          <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[upgrade.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
+        {loading && (
+          <div className="weapons-container">
+            <Skeleton width="100%" height="14.75em" />
+            <Skeleton width="100%" height="14.75em" />
+            <Skeleton width="100%" height="14.75em" />
+            <Skeleton width="100%" height="14.75em" />
+            <Skeleton width="100%" height="14.75em" />
+            <Skeleton width="100%" height="14.75em" />
+          </div>
+        )}
+        {!loading && payload && (
+          <QueryPaggination use="items">
+            <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[upgrade.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
+          </QueryPaggination>
         )}
       </BranchContainer>
     </BranchSection>

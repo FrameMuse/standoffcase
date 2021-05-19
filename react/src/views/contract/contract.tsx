@@ -34,6 +34,7 @@ import WeaponImage from "app/components/Standoff/WeaponImage"
 import CanvasDrawing from "./CanvasDrawing"
 import AuthRequired from "app/components/other/AuthRequired"
 import useAddNotify from "resources/hooks/useAddNotify"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
 
 function useContractSlots() {
   const dispatch = useDispatch()
@@ -70,14 +71,17 @@ function useContractSlots() {
 }
 
 function Contract() {
+  const user = useSelector(state => state.user)
   const contract = useTranslation(trans => trans.views.contract)
   const { clear } = useContractSlots()
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
-        <AuthRequired>
-          <ContractSidebar />
-        </AuthRequired>
+        <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
+          <AuthRequired>
+            <ContractSidebar />
+          </AuthRequired>
+        </QueryProvider>
       </BranchSidebar>
       <BranchSection>
         <div className="branch__header">
@@ -98,9 +102,10 @@ function ContractSidebar() {
   const user = useSelector(state => state.user)
   const contract = useTranslation(trans => trans.views.contract)
   const { slots, add, remove } = useContractSlots()
-
-  const [rarity, setRarity] = useState<WeaponRarity>()
-  const { loading, error, payload, query } = useMutableQuery(getUserInventory(user.id, "active", { rarity }))
+  const { loading, payload, mutate } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+  function setRarity(rarity: WeaponRarity) {
+    mutate(getUserInventory(user.id, "active", { rarity }))
+  }
 
   useEffect(() => {
     if (payload?.contractItems) {
@@ -113,12 +118,6 @@ function ContractSidebar() {
       add(...payload.contractItems)
     }
   }, [payload?.contractItems])
-
-  if (error) {
-    return (
-      <Error {...payload?.error} onClick={() => query()} />
-    )
-  }
 
   return (
     <>
@@ -137,7 +136,7 @@ function ContractSidebar() {
       </div>
       <BranchContainer>
         {payload && (
-          <InventoryContainer update={query} maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
+          <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} />
         )}
         {loading && <Loader overlap />}
       </BranchContainer>

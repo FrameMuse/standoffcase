@@ -14,6 +14,7 @@ import useMutableQuery, { QueryPayload } from "../../../resources/hooks/useCache
 import Button from "../UI/Button"
 import AuthRequired from "./AuthRequired"
 import ContentTransition from "./ContentTransition"
+import Empty from "./Empty"
 import Error from "./Error"
 import Loader from "./Loader"
 
@@ -58,14 +59,26 @@ export function Query__UnSafe<T = any, C = any, R extends keyof DefaultReducers 
 }
 
 function MutuableQuery<T = any, C = any, R extends keyof DefaultReducers = never, G = any>(props: MutuableQueryProps<T, C, R> & { requireAuth?: boolean }) {
+  // if (props.requireAuth) {
+  //   return (
+  //     <AuthRequired>
+  //       <Query__UnSafe<T, C, R> {...props} />
+  //     </AuthRequired>
+  //   )
+  // }
+  // return <Query__UnSafe<T, C, R> {...props} />
+
+  const children = (
+    <QueryProvider action={props.action}>
+      <QueryCunsumer children={props.children as any} />
+    </QueryProvider>
+  )
+
   if (props.requireAuth) {
-    return (
-      <AuthRequired>
-        <Query__UnSafe<T, C, R> {...props} />
-      </AuthRequired>
-    )
+    return <AuthRequired>{children}</AuthRequired>
   }
-  return <Query__UnSafe<T, C, R> {...props} />
+
+  return children
 }
 
 type RequiredBy<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>
@@ -164,14 +177,19 @@ export function QueryPaggination(props: { children: any; use?: string }) {
             }
           })
         } else {
-          // modifyPayload([
-          //   ...payload,
-          //   ...newPayload || []
-          // ])
+          modifyPayload({
+            ...payload,
+            data: [
+              ...payload.data,
+              ...newPayload.data
+            ]
+          })
         }
       })
 
   }
+
+  const IS_EMPTY = !(props.use ? payload?.[props.use]?.data : payload?.data)?.length
   return (
     <div className="paggination" style={{ display: "grid" }}>
       {props.children}
@@ -179,14 +197,16 @@ export function QueryPaggination(props: { children: any; use?: string }) {
       <br />
       <br />
       <br />
-      <Button
-        color={loading ? "blue" : "yellow"}
-        disabled={loading}
-        onClick={loadMore}
-        className="paggination__button"
-      >
-        {loading ? "Загружаем..." : "Загрузить ещё"}
-      </Button>
+      {IS_EMPTY ? <Empty /> : (
+        <Button
+          color={loading ? "blue" : "yellow"}
+          disabled={loading}
+          onClick={loadMore}
+          className="paggination__button"
+        >
+          {(loading ? "Загружаем..." : "Загрузить ещё")}
+        </Button>
+      )}
     </div>
   )
 }
