@@ -5,9 +5,12 @@
 
 import { WeaponDropProps } from "resources/interfaces/weapon"
 import { addNotify } from "resources/reducers/errors-stack"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import { BonusAccessPoint } from "routes/origin"
 import WebStore from "../../resources/stores/store"
 import { fetchBonusActivation, fetchWithdrawCancel, postSellItem } from "../api/actions"
 import { ClientAPI } from "../api/client"
+import { Translate } from "./Translation"
 
 /**
  * Standoff controller
@@ -81,7 +84,43 @@ class Standoff {
     const response = await ClientAPI.query(fetchBonusActivation(item_id))
     if (response.error) return response
 
-    WebStore.store.dispatch(addNotify("bonusUsed", "success"))
+    const bonuses = Translate(trans => trans.bonuses.list) as any
+
+    WebStore.store.dispatch(addNotify((
+      bonuses[item_id]?.notify
+    ), "success"))
+
+    switch (item_id) {
+      case 1:
+      case 2:
+      case 3: BrowserHistory.push("/payment"); break;
+
+      case 8: BrowserHistory.push("/case/!" + BonusAccessPoint); break;
+      case 10: BrowserHistory.push("/case/163"); break;
+
+      case 11: BrowserHistory.push("/upgrade"); break;
+      case 12: BrowserHistory.push("/"); break;
+
+      case 15:
+      case 16:
+      case 17:
+      case 18: BrowserHistory.push("/payment"); break;
+
+      case 19: BrowserHistory.push("/contract"); break;
+
+      case 20:
+      case 21:
+      case 22:
+      case 23: BrowserHistory.push("/payment"); break;
+
+      case 35: BrowserHistory.push("/contract"); break;
+      case 37: BrowserHistory.push("/case/163"); break;
+      case 39:
+      case 40: BrowserHistory.push("/battles"); break;
+
+      default:
+        break;
+    }
 
     return response
   }

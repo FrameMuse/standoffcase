@@ -5,6 +5,7 @@
 
 // STAFF
 import { ClientAPI } from "app/api/client"
+import Standoff from "app/controllers/Standoff"
 import { useSelector } from "react-redux"
 import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
@@ -28,8 +29,7 @@ export default function Bonuses() {
 export function BonusesContainer() {
   const user = useSelector(state => state.user)
   function activate(id: number) {
-    ClientAPI
-      .query(fetchBonusActivation(id))
+    Standoff.activateBonus(id)
   }
   return (
     <MutuableQuery requireAuth action={fetchUserBonuses(user.id)}>
