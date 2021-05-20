@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { BonusPlayerType } from "app/components/popup/common/Bonus3kPopup";
+import { BonusPlayerType, PlayerListProps } from "app/components/popup/common/Bonus3kPopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { PaySystemProps } from "views/payment/Payment";
@@ -392,6 +392,8 @@ export const fetchGiveawayInfo: Action<{
   } | null
   list: BonusPlayerType[]
   winnerList: BonusPlayerType[]
+  count_list: number
+  count_winnerList: number
 }> = {
   method: "GET",
   endpoint: "/bonus/giveaway/info"
@@ -405,17 +407,9 @@ export const fetchGiveawaySave = (standoff_id: number) => ({
   }
 }) as Action
 
-export const fetchGiveawayLoadMore = (offset: number) => ({
+export const fetchGiveawayLoadMore = (offset: number, name: PlayerListProps["name"] = "loadMore") => ({
   method: "GET",
-  endpoint: "/bonus/giveaway/loadMore?offset=" + offset,
-}) as Action<{
-  list: BonusPlayerType[]
-  more: boolean
-}>
-
-export const fetchGiveawayLoadMoreWinner = (offset: number) => ({
-  method: "GET",
-  endpoint: "/bonus/giveaway/loadMoreWinner?offset=" + offset,
+  endpoint: `/bonus/giveaway/${name}?offset=` + offset,
 }) as Action<{
   list: BonusPlayerType[]
   more: boolean

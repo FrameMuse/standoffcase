@@ -72,6 +72,7 @@ $playerSize: 4em;
 
 .player-list__container {
   display: flex;
+  cursor: pointer;
 }
 
 .player-list__player {

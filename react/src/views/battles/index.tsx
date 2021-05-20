@@ -222,14 +222,14 @@ function BattlesTable({ battleCases, free }: { battleCases: BattleCase[]; free: 
           <td align="center">{battle.price.toPrice()}</td>
           <td>
             <div className="battles__buttons">
-              {Boolean(battle.battles_count) || ((free.enter || 0) >= battle.price) && (
-                <Button color="green" onClick={() => JoinBattle(battle.id)}>{battles.table?.buttons?.join}</Button>
+              {Boolean(battle.battles_count) && (
+                <Button color="green" onClick={() => JoinBattle(battle.id)}>{String(battles.table?.buttons?.join) + ((Number(free.enter) >= battle.price) ? battles.table?.buttons.free : "")}</Button>
               )}
               {battle.my_battles ? (
                 <Button color="green" onClick={() => Connect(battle.my_battles.id)}>{battles.table?.buttons?.back}</Button>
               ) : (
                 <button className="button" onClick={() => CreateBattle(battle.id)}>
-                  <span className="button__text">{battles.table?.buttons?.create}</span>
+                  <span className="button__text">{String(battles.table?.buttons?.create) + ((Number(free.create) >= battle.price) ? battles.table?.buttons?.free : "")}</span>
                   <div className="add-icon" style={{ marginLeft: "1rem" }}>
                     <span className="add-icon__text">+</span>
                   </div>

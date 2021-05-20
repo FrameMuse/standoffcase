@@ -124,7 +124,8 @@
         "buttons": {
           "join": "Войти",
           "create": "Создать",
-          "back": "Вернуться"
+          "back": "Вернуться",
+          "free": " бесплатно"
         }
       }
     },
@@ -1621,6 +1622,7 @@
         "nothing": "Вы шашлык!",
         "moderation": "Вы модерируетесь!",
         "confirmed": "Вы участник!",
+        "activePlayers": "Активные учасники",
         "lastWinners": "Последние победители",
         "participants": "В розыгрыше участвуют",
         "yourStandoffId": "Ваш Standoff 2 ID"

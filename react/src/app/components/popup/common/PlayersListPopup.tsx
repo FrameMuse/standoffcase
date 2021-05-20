@@ -13,7 +13,7 @@ import { PlayerListProps } from "./Bonus3kPopup";
 export default function PlayersListPopup(props: PlayerListProps) {
   return (
     <PopupDefaultLayout>
-      <QueryProvider action={fetchGiveawayLoadMore(0)}>
+      <QueryProvider action={fetchGiveawayLoadMore(0, props.name)}>
         <PlayersListContainer {...props} />
       </QueryProvider>
     </PopupDefaultLayout>
@@ -21,8 +21,8 @@ export default function PlayersListPopup(props: PlayerListProps) {
 }
 
 function PlayersListContainer(props: PlayerListProps) {
-  const [offset, setOffset] = useState(0)
   const { payload, modifyPayload } = useContextQuery<ReturnType<typeof fetchGiveawayLoadMore>>()
+  const [offset, setOffset] = useState(payload.list.length)
   const [shouldLoad, setShouldLoad] = useState(false)
   // useEffect(() => {
   //   function reflow(top: number) {
@@ -42,7 +42,7 @@ function PlayersListContainer(props: PlayerListProps) {
   //   }
   // }, [contentRef])
   function onScroll(event: React.UIEvent<HTMLDivElement>) {
-    const SCROLL_THRESHOLD = 100 // Pixels
+    const SCROLL_THRESHOLD = 200 // Pixels
     const { offsetHeight, scrollHeight, scrollTop } = event.currentTarget
     const height = scrollHeight - offsetHeight
     // console.log(height, scrollHeight, scrollTop);
@@ -56,16 +56,16 @@ function PlayersListContainer(props: PlayerListProps) {
     // }, 100)
   }
   useEffect(() => {
-    if (shouldLoad) {
+    if (shouldLoad && payload.more) {
       console.log("ok");
 
       ClientAPI
-        .query(fetchGiveawayLoadMore(offset))
+        .query(fetchGiveawayLoadMore(offset, props.name))
         .then(({ error, payload: newPayload }) => {
           if (error || !newPayload) return
 
-          setOffset(s => s + 1)
-          setShouldLoad(false)
+          setOffset(s => s + newPayload.list.length)
+          setShouldLoad(!newPayload.more)
           modifyPayload({
             ...payload,
             list: [
@@ -79,8 +79,8 @@ function PlayersListContainer(props: PlayerListProps) {
   }, [shouldLoad])
   return (
     <div onScroll={onScroll} className="player-lest">
-      {[...Array(50), ...payload.list].map((player, index) => (
-        <img src="" className="player-list__player" key={"avatar_" + index} alt={player as any} />
+      {payload.list.map((player, index) => (
+        <img src={player.user.photo} className="player-lest__player" key={"avatar_" + index} alt="avatar" />
       ))}
     </div>
   )

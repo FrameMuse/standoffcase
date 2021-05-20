@@ -87,8 +87,8 @@ function Bonus3kPopupContainer() {
         </div>
       </form>
       <div className="bonus-3k__participants">
-        <PlayerList name="active" title={other?.lastWinners} list={payload.winnerList} />
-        <PlayerList name="winners" title={other?.lastWinners} list={payload.list} />
+        <PlayerList name="loadMore" count={payload.count_list} title={other?.activePlayers} list={payload.list} />
+        <PlayerList name="loadMoreWinner" count={payload.count_winnerList} title={other?.lastWinners} list={payload.winnerList} />
       </div>
     </>
   )
@@ -101,8 +101,9 @@ export type BonusPlayerType = {
 
 export interface PlayerListProps {
   title?: string
-  name: "active" | "winners"
+  name: "loadMore" | "loadMoreWinner"
   list: BonusPlayerType[]
+  count: number
 }
 
 function PlayerList(props: PlayerListProps) {
@@ -118,7 +119,7 @@ function PlayerList(props: PlayerListProps) {
 
         {props.list.length >= DISPLAYED_PLAYERS && (
           <div className="player-list-counter">
-            <span className="player-list-counter__number">+{props.list.length}</span>
+            <span className="player-list-counter__number">+{props.count - DISPLAYED_PLAYERS}</span>
           </div>
         )}
       </div>
