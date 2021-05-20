@@ -293,7 +293,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}
-        hint={Boolean(this.state.garant) && this.trans.garant}
+        hint={!this.state.success && this.trans.garant}
       />
     )
   }
