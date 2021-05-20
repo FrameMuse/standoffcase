@@ -83,23 +83,27 @@ class Standoff {
   public static async activateBonus(item_id: number) {
     const response = await ClientAPI.query(fetchBonusActivation(item_id))
     if (response.error) return response
+    if (!response.payload?.success) return
 
     const bonuses = Translate(trans => trans.bonuses.list) as any
+    const notify = bonuses[item_id]?.notify
+    if (notify) {
+      WebStore.store.dispatch(addNotify(notify, "success"))
+    }
 
-    WebStore.store.dispatch(addNotify((
-      bonuses[item_id]?.notify
-    ), "success"))
-
+    const { case_id } = response.payload
     switch (item_id) {
       case 1:
       case 2:
       case 3: BrowserHistory.push("/payment"); break;
 
       case 8: BrowserHistory.push("/case/!" + BonusAccessPoint); break;
+      case 9: BrowserHistory.push("/case/" + case_id); break;
       case 10: BrowserHistory.push("/case/163"); break;
 
       case 11: BrowserHistory.push("/upgrade"); break;
       case 12: BrowserHistory.push("/"); break;
+      case 13: BrowserHistory.push("/profile"); break;
 
       case 15:
       case 16:
@@ -113,6 +117,7 @@ class Standoff {
       case 22:
       case 23: BrowserHistory.push("/payment"); break;
 
+      case 34: BrowserHistory.push("/case/" + case_id); break;
       case 35: BrowserHistory.push("/contract"); break;
       case 37: BrowserHistory.push("/case/163"); break;
       case 39:
