@@ -7,6 +7,7 @@
 import { ClientAPI } from "app/api/client"
 import Standoff from "app/controllers/Standoff"
 import { useSelector } from "react-redux"
+import BrowserHistory from "resources/stores/BrowserHistory"
 import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import MutuableQuery from "../../app/components/other/MutuableQuery"
@@ -17,7 +18,7 @@ export default function Bonuses() {
   return (
     <BranchSection>
       <BranchHeader title="Сражения" desc={"Гражданин, Вы имеете при себе " + 3 + " бонуса"}>
-        <Button>Получить бонус</Button>
+        <Button onClick={() => BrowserHistory.push("/wheel/free")}>Получить бонус</Button>
       </BranchHeader>
       <BranchContainer>
         <BonusesContainer />
