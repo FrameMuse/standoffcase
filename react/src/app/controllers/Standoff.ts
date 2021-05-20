@@ -97,13 +97,13 @@ class Standoff {
       case 2:
       case 3: BrowserHistory.push("/payment"); break;
 
-      case 8: BrowserHistory.push("/case/!" + BonusAccessPoint); break;
+      case 8: BrowserHistory.push("/case/125"); break;
       case 9: BrowserHistory.push("/case/" + case_id); break;
       case 10: BrowserHistory.push("/case/163"); break;
 
       case 11: BrowserHistory.push("/upgrade"); break;
       case 12: BrowserHistory.push("/"); break;
-      case 13: BrowserHistory.push("/profile"); break;
+      case 13: BrowserHistory.push("/profile/"); break;
 
       case 15:
       case 16:

@@ -281,11 +281,13 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
 
 export function TemperateCashback({ extraValue = 0 }: { extraValue?: number }) {
   const cashback = useSelector(state => state.user.cashback)
-  const [value, setValue] = useState(extraValue + (cashback?.value || 0))
+  const cashbackPercent = (cashback?.value || 0)
+  const cashbackValue = extraValue * (1 + (cashbackPercent / 100))
+  const [value, setValue] = useState(cashbackValue)
 
   useEffect(() => {
-    setValue(extraValue + (cashback?.value || 0))
-  }, [extraValue, cashback?.value])
+    setValue(cashbackValue)
+  }, [extraValue, cashbackValue])
 
   useEffect(() => {
     if (!cashback) return

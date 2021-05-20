@@ -81,8 +81,10 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
     if (drop && weapon) {
       if ((drop !== prevProps.drop) || (weapon !== prevProps.weapon)) {
+        const chance = this.getChance(drop.item.price, weapon.price)
+        const chanceLimited = chance > 75 ? 75 : chance
         this.setState({
-          chance: drop.item.price > weapon.price ? 200 : this.getChance(drop.item.price, weapon.price)
+          chance: drop.item.price > weapon.price ? 200 : chanceLimited
         })
       }
     }
@@ -164,7 +166,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     if (price < 0.2) price = 0.2
 
     let chance = this.getChance(price, (this.props.weapon?.price || 0))
-    if (chance > 75) chance = 75
+    if (chance > 75) return
 
     this.setState({ price, chance })
   }

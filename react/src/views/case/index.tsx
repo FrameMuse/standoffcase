@@ -50,7 +50,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
         </Article>
 
         <QueryCunsumer<ReturnType<typeof getCasePage>>>
-          {({ payload }) => (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
+          {({ payload }) => !payload.case.free_count && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
             <div className="case-benefits">
               <div className="case-benefits__container">
                 {Boolean(payload.case.is_cashback) && (

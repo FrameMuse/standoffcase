@@ -4,6 +4,7 @@
 */
 
 import { fetchGiveawayLoadMore } from "app/api/actions";
+import { ClientAPI } from "app/api/client";
 import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import React, { useEffect, useState } from "react";
 import { PopupDefaultLayout } from "../PopupProvider";
@@ -20,6 +21,7 @@ export default function PlayersListPopup(props: PlayerListProps) {
 }
 
 function PlayersListContainer(props: PlayerListProps) {
+  const [offset, setOffset] = useState(0)
   const { payload, modifyPayload } = useContextQuery<ReturnType<typeof fetchGiveawayLoadMore>>()
   const [shouldLoad, setShouldLoad] = useState(false)
   // useEffect(() => {
@@ -56,15 +58,23 @@ function PlayersListContainer(props: PlayerListProps) {
   useEffect(() => {
     if (shouldLoad) {
       console.log("ok");
-      modifyPayload({
-        ...payload,
-        list: [
-          ...payload.list,
-          123 as any
-        ]
-      })
 
-      setShouldLoad(false)
+      ClientAPI
+        .query(fetchGiveawayLoadMore(offset))
+        .then(({ error, payload: newPayload }) => {
+          if (error || !newPayload) return
+
+          setOffset(s => s + 1)
+          setShouldLoad(false)
+          modifyPayload({
+            ...payload,
+            list: [
+              ...payload.list,
+              ...newPayload.list
+            ]
+          })
+        })
+
     }
   }, [shouldLoad])
   return (
