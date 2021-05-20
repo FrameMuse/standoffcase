@@ -6,7 +6,9 @@
 import { fetchGiveawayLoadMore } from "app/api/actions";
 import { ClientAPI } from "app/api/client";
 import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
+import Popup from "app/controllers/Popup";
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { PopupDefaultLayout } from "../PopupProvider";
 import { PlayerListProps } from "./Bonus3kPopup";
 
@@ -80,7 +82,10 @@ function PlayersListContainer(props: PlayerListProps) {
   return (
     <div onScroll={onScroll} className="player-lest">
       {payload.list.map((player, index) => (
-        <img src={player.user.photo} className="player-lest__player" key={"avatar_" + index} alt="avatar" />
+        <div>
+          <img src={player.user.photo} className="player-lest__player" key={"avatar_" + index} alt="avatar" />
+          <Link className="ghost" to={"/profile/" + player.user.id} onClick={() => Popup.resolveAll()} />
+        </div>
       ))}
     </div>
   )

@@ -26,6 +26,7 @@ import Game from "app/components/Standoff/Game"
 import Icon from "app/components/UI/Icon"
 import WebStore from "resources/stores/store"
 import { addNotify } from "resources/reducers/errors-stack"
+import SoundController from "app/controllers/SoundController"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -105,9 +106,11 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         .requestUpgrade(this.state.upgradeBy, this.props.weapon.id, this.state.upgradeBy === "amount" ? (this.state.price || 0) : this.props?.drop?.id || 0)
         .then(({ error, payload }) => {
           if (error || !payload) return
-          this.setState({
-            status: "running",
-            ...payload
+          SoundController.play("upgrade")?.then(() => {
+            this.setState({
+              status: "running",
+              ...payload
+            })
           })
         })
         .then(() => {
@@ -282,7 +285,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
     return (
       <Game.Final
-        playSound="upgrade"
+        playSound="getItem"
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}

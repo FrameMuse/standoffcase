@@ -12,6 +12,7 @@ import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { classWithModifiers } from "resources/utils";
 import { Link } from "react-router-dom";
 import useTranslation from "resources/hooks/useTranslation";
+import Popup from "app/controllers/Popup";
 
 export default function AuthPopup() {
   const trans = useTranslation(trans => trans.popup.Auth)
@@ -22,13 +23,13 @@ export default function AuthPopup() {
         {trans.desc}
       </PopupArticle>
       <div className="auth-buttons">
-        <AuthButton type="vk">{trans.vk}</AuthButton>
-        <AuthButton type="fb">{trans.fb}</AuthButton>
-        <AuthButton type="tw">{trans.tw}</AuthButton>
-        <AuthButton type="yt">{trans.yt}</AuthButton>
+        <AuthButton type="vk">{trans.methods?.vk}</AuthButton>
+        <AuthButton type="fb">{trans.methods?.fb}</AuthButton>
+        <AuthButton type="tw">{trans.methods?.tw}</AuthButton>
+        <AuthButton type="yt">{trans.methods?.yt}</AuthButton>
       </div>
       <p className="auth-text">
-        {trans.confirmation} <Link to="/terms-contacts">{trans.termsContacts}</Link>
+        {trans.confirmation} <Link to="/terms-contacts" onClick={() => Popup.resolveAll()}>{trans.termsContacts}</Link>
       </p>
     </PopupDefaultLayout>
   )

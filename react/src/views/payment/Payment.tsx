@@ -350,9 +350,15 @@ class Payment extends Component<{}, PaymentState> {
           promocode: this.state.promocode || undefined,
         }))
         .then(({ error, payload }) => {
-          if (error) return
+          if (error || !payload) return
 
-          window.open(payload?.url)
+          window.location = payload.url as any
+          // const link = payload.url
+          // const a = document.createElement("a")
+          // a.setAttribute('href', link)
+          // a.setAttribute('target', '_blank')
+          // a.click()
+          // window.open(payload.url)
         })
     }
   }

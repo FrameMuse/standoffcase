@@ -13,6 +13,7 @@ import Skeleton from "app/skeletons/skeleton";
 import "assets/scss/popups/bonus-daily.scss"
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import useAddNotify from "resources/hooks/useAddNotify";
 import useTranslation from "resources/hooks/useTranslation";
 import { classWithModifiers } from "resources/utils";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
@@ -81,6 +82,7 @@ function getSvgTextAsBackground(text: string, color = "#1c2229") {
 }
 
 function BonusOfYours() {
+  const addNotify = useAddNotify()
   const trans = useTranslation(trans => trans.popup.BonusDaily)
   const { langCode } = useTranslation()
   const { payload, query } = useContextQuery<typeof fetchDailyBonus>()
@@ -92,6 +94,7 @@ function BonusOfYours() {
         query().then(({ error, payload }) => {
           if (error || !payload) return
           setTimer(payload.bonus.timer)
+          addNotify("dailyBonusUsed", "success")
         })
       })
   }

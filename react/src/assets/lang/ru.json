@@ -1469,10 +1469,10 @@
         "vk": "ВКонтакте",
         "fb": "Facebook",
         "tw": "Twitch",
-        "yt": "YouTube",
-        "confirmation": "Авторизируясь, вы подтверждаете",
-        "termsContacts": "пользовательское соглашение"
-      }
+        "yt": "YouTube"
+      },
+      "confirmation": "Авторизируясь, вы подтверждаете",
+      "termsContacts": "пользовательское соглашение"
     },
     "Withdraw": {
       "title": "Вывод предмета",
@@ -1636,6 +1636,7 @@
     "allWeaponsSold": "Проданы все предметы",
     "withdrawCancelled": "Вывод был отменен",
     "bonusUsed": "Бонус был применён",
+    "dailyBonusUsed": "Баланс пополнен",
     "unclosablePopup": "Чтобы закрыть окно, кликните на кнопку в окне",
     "noCodeEntered": "Введите секретный код",
     "audioNotAllowed": "Нету доступа для проигывания аудио",
