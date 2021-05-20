@@ -41,7 +41,7 @@ class Standoff {
       const totalPrice = drops.reduce((result, drop) => result + drop.item.price, 0)
 
       WebStore.store.dispatch(
-        addNotify("weaponsSold", "success", totalPrice)
+        addNotify("weaponsSold", "success", totalPrice.toPrice())
       )
     } else {
       WebStore.store.dispatch(
