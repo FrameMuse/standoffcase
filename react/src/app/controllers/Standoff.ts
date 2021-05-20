@@ -37,11 +37,17 @@ class Standoff {
       payload: ids
     })
 
-    drops.forEach(drop => {
+    if (drops.length > 1) {
+      const totalPrice = drops.reduce((result, drop) => result + drop.item.price, 0)
+
       WebStore.store.dispatch(
-        addNotify("weaponSold", "success", drop.item.price.toPrice())
+        addNotify("weaponsSold", "success", totalPrice)
       )
-    })
+    } else {
+      WebStore.store.dispatch(
+        addNotify("weaponSold", "success", drops[0].item.price.toPrice())
+      )
+    }
 
     return response
   }
