@@ -103,11 +103,12 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
   useEffect(() => {
     if (!drop) return
     const { price } = drop.item
-
+    const chance = payload.bonus_chance || 1
+    const minPrice = (price * 1.35)
     setFilters(filters => ({
       ...filters,
-      minPrice: price * 1.35,
-      maxPrice: price * 3.5,
+      minPrice: +(minPrice + (minPrice / chance)).toFixed(2),
+      // maxPrice: price * 3.5,
     }))
   }, [drop])
   useEffect(() => {

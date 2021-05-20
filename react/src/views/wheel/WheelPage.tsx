@@ -237,6 +237,11 @@ class WheelPage extends WheelTemplate {
     }
   }
 
+  componentWillUnmount() {
+    SoundController.pause("roulette")
+    SoundController.pause("wheelItem")
+  }
+
   setStatus(status: WheelPageStatus) {
     Ttrace("Popup", () => {
 

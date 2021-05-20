@@ -37,14 +37,14 @@
   background: rgba($color: white, $alpha: 0.05);
   border: 2px solid currentColor;
   border-radius: 100%;
-  color: color(Blue-2);
+  color: color(Red-1);
   transition: 200ms color;
 
-  &--available {
-    color: color(Red-1);
+  &--error {
+    color: color(Blue-2);
   }
 
-  &--complete {
+  &--done {
     color: color(Green-1);
   }
 }
@@ -78,7 +78,7 @@
     font-weight: 800;
   }
 
-  &--complete {
+  &--done {
     background: rgba(92, 186, 60, 0.2);
     color: color(Green-2);
   }

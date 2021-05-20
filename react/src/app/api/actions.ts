@@ -4,6 +4,7 @@
 */
 
 import { BonusPlayerType, PlayerListProps } from "app/components/popup/common/Bonus3kPopup";
+import { BonusTaskProps } from "app/components/popup/common/BonusSinglePopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { PaySystemProps } from "views/payment/Payment";
@@ -70,13 +71,7 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
 }>
 
 export const fetchOnetimeBonus: Action<{
-  list: Array<{
-    id: number
-    type: number
-    name: "vkSub" | "vkSms" | "instagram" | "telegram" | "youtube" | "market"
-    value: number
-    done: boolean
-  }>
+  list: BonusTaskProps[]
 }> = {
   method: "GET",
   endpoint: "/bonus/onetime/info",

@@ -65,6 +65,8 @@
 
 .support-tickets__container {
   @include grid(0.5em);
+  max-height: 6.25em * 5;
+  overflow: auto;
 }
 
 .support-tickets__ticket {}

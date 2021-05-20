@@ -103,5 +103,5 @@ function UpdateMetaTags() {
   return null
 }
 
-require("../sw")
+require("../serviceWorker-firebase")
 serviceWorker.register()
