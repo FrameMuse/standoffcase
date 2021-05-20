@@ -48,7 +48,6 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
         <Article title={caseTranslation.title} type="center" className="case-page-article">
           {caseTranslation.desc}
         </Article>
-
         <QueryCunsumer<ReturnType<typeof getCasePage>>>
           {({ payload }) => !payload.case.free_count && (Boolean(payload.case.is_cashback) || Boolean(payload.case.is_bonus)) && !modes.demo && (
             <div className="case-benefits">

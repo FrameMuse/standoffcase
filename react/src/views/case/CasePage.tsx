@@ -101,6 +101,10 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
+    if (this.payload.case.price <= 0 && Boolean(this.payload.case.free_count)) {
+      this.context.query()
+    }
+
     if (this.props.demo) {
       this.differDemoBalance(
         -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
@@ -221,7 +225,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const { case: Case } = this.payload
     const { loading, openCount, multiplier } = this.state
 
-    const totalCost = Case.price * (this.state.multiplier - 10)
+    const totalCost = Case.price * (this.state.multiplier - (Case.free_count))
     // if (Case.free_count) {
     //   totalCost = 0
     // }
@@ -259,7 +263,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
             )}
             <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
           </div>
-          {Boolean(Case.price) && (
+          {Case.price > 0 && (
             <div className="case-page__multiple">
               <em>{caseTrans.multipleText}</em>
               <SelectorPoints

@@ -65,7 +65,7 @@ function Inventory() {
 
   return (
     <>
-      <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title}>
+      <BranchHeader type="small" desc={(loading || !payload) ? <Skeleton width="10em" /> : (inter(upgrade.inventory?.desc, { itemsCount: payload.items.total }))} title={upgrade.inventory?.title1}>
         <RaritySelector onSelect={setRarity} />
       </BranchHeader>
       <BranchContainer>
@@ -116,7 +116,7 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
 
   return (
     <BranchSection>
-      <BranchHeader title={upgrade.inventory?.title} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.title, { itemsCount: payload?.count })}>
+      <BranchHeader title={upgrade.inventory?.title2} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.desc, { itemsCount: payload?.count })}>
         <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
       </BranchHeader>
       <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
