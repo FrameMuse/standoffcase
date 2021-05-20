@@ -95,6 +95,10 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
+  componentWillUnmount() {
+    SoundController.pause("upgrade")
+  }
+
   requestUpgrade(type: "id" | "amount", upgradeWeaponId: number, value: number | number[]) {
     return ClientAPI
       .query(postUpgradeWeapon(upgradeWeaponId, { [type]: value }))

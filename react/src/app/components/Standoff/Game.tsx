@@ -36,6 +36,7 @@ namespace Game {
     abstract render(): any
   }
 
+
   interface FinalProps {
     hint?: any
     className?: string

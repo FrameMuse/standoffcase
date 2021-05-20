@@ -79,6 +79,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
   }
   componentWillUnmount() {
     ClientSocket.delete("BATTLES_JOIN")
+    SoundController.pause("getItemBattle")
   }
 
   getWinner(status: number): BattleWinner {
@@ -99,15 +100,17 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     const { battle } = this.props
 
     if (battle.id === payload.id) {
-      this.setState({
-        ...payload,
-        status: "running",
-        winner: this.getWinner(payload.status),
-        soldHost: payload.ownerDrop.status !== 1,
-        soldOpponent: payload.opponentDrop?.status !== 1,
-      }, () => {
-        SoundController.play("rouletteBattle")
-      })
+      SoundController
+        .play("rouletteBattle")
+        ?.then(() => {
+          this.setState({
+            ...payload,
+            status: "running",
+            winner: this.getWinner(payload.status),
+            soldHost: payload.ownerDrop.status !== 1,
+            soldOpponent: payload.opponentDrop?.status !== 1,
+          })
+        })
     }
   }
 

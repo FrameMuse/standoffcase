@@ -19,6 +19,9 @@ export default function Newsboard() {
   const translation = useTranslation()
   useEffect(() => {
     SoundController.play("notice")
+    return () => {
+      SoundController.pause("notice")
+    }
   }, [])
   return (
     <div className="news-board">
