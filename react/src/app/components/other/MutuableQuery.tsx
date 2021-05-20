@@ -151,7 +151,7 @@ export function QueryPaggination(props: { children: any; use?: string }) {
     )
   }
 
-  useEffect(() => updateEndpoint(props.use ? payload[props.use] : payload), [])
+  useEffect(() => updateEndpoint(props.use ? payload[props.use] : payload), [payload])
 
   function loadMore() {
     if (!endpoint) return
