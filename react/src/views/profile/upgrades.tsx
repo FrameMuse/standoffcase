@@ -4,6 +4,8 @@
 */
 
 import { useSelector } from "react-redux";
+import useTranslation from "resources/hooks/useTranslation";
+import { inter } from "resources/utils";
 import { fetchUpgrades } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery";
@@ -13,13 +15,14 @@ import Skeleton from "../../app/skeletons/skeleton";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Upgrades() {
+  const trans = useTranslation(trans => trans.views.profile.branch.upgrades)
   const user = useSelector(state => state.user)
   return (
     <MutuableQuery requireAuth action={fetchUpgrades(user.id)}>
       {({ loading, payload }) => (
         <BranchSection>
-          <BranchHeader title="Апгрейды" desc={loading ? <Skeleton width="10em" /> : "Вы совершили " + payload.total + " апгрейдов"}>
-            <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>Новый апгрейд</Button>
+          <BranchHeader title={trans.title} desc={loading ? <Skeleton width="10em" /> : inter(trans.desc, { upgradesCount: payload.total })}>
+            <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>{trans.getMore}</Button>
           </BranchHeader>
           <BranchContainer>
             <QueryPaggination>

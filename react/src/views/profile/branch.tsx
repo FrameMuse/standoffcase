@@ -24,36 +24,35 @@ import Upgrades from "./upgrades"
 
 export default function ProfileBranch() {
   const user = useSelector(state => state.user)
-  useTranslation()
+  const trans = useTranslation(trans => trans.views.profile.branch)
   return (
     <Branch id="branch" className="profile-branch">
       <BrowserRouter basename="/profile">
         <BranchSidebar>
           <div className="branch__header">
             <div className="branch-article">
-              <p className="branch-article__text">Ваш баланс</p>
+              <p className="branch-article__text">{trans.title}</p>
               <h2 className="branch-article__title">{user.balance ? user.balance.toPrice() : <Skeleton />}</h2>
             </div>
-            <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>Пополнить баланс</ButtonTool>
+            <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>{trans.topUp}</ButtonTool>
           </div>
           <QueryCunsumer<ReturnType<typeof getUserStats>, null>>
             {({ payload }) => (
               <BranchContainer>
                 <BranchNav>
-                  <BranchLink to="/" status={payload?.items}>Предметы</BranchLink>
-                  <BranchLink to="contracts" status={payload?.rewards?.contracts}>Контракты</BranchLink>
-                  <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>Сражения</BranchLink>
-                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>Апгрейды</BranchLink>
-                  <BranchLink to="bonuses">Бонусы</BranchLink>
-                  <BranchLink to="deposits">История пополнений</BranchLink>
-                  {/* <BranchLink to="withdraws">История выводов</BranchLink> */}
+                  <BranchLink to="/" status={payload?.items}>{trans.items}</BranchLink>
+                  <BranchLink to="contracts" status={payload?.rewards?.contracts}>{trans.contracts}</BranchLink>
+                  <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>{trans.battles}</BranchLink>
+                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>{trans.upgrades}</BranchLink>
+                  <BranchLink to="bonuses">{trans.bonuses}</BranchLink>
+                  <BranchLink to="deposits">{trans.topUpHistory}</BranchLink>
                 </BranchNav>
                 <BranchNav>
-                  <BranchLink to="settings">Настройки</BranchLink>
-                  <BranchLink to="referal">Реферальная система</BranchLink>
+                  <BranchLink to="settings">{trans.settings}</BranchLink>
+                  <BranchLink to="referal">{trans.referalSystem}</BranchLink>
                 </BranchNav>
                 <BranchNav>
-                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>Выйти</BranchLink>
+                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>{trans.exit}</BranchLink>
                 </BranchNav>
               </BranchContainer>
             )}

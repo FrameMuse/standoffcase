@@ -11,49 +11,47 @@ import CopyImage from "../../assets/images/icons/copy.png"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
-import { useDispatch } from "react-redux"
 import { ClientAPI } from "../../app/api/client"
 import { fetchReferalCodeActive, fetchReferalCodeUpdate, fetchReferalInfo } from "../../app/api/actions"
 import useAddNotify from "../../resources/hooks/useAddNotify"
-import { stopBubbling } from "../../resources/utils"
-import { FormCollection } from "../../resources/interfaces/Object"
 import Table, { TableUser } from "../../app/components/formatting/table"
 import MutuableQuery from "../../app/components/other/MutuableQuery"
 import { debounce } from "../../resources/utils/snippets"
-import { QueryResponse } from "react-fetching-library"
 import { useState } from "react"
+import useTranslation from "resources/hooks/useTranslation"
+import { inter } from "resources/utils"
 
 function getRankImage(id: number) {
   return require("../../assets/images/ranks/" + id + ".png").default
 }
 
 export default function Referal() {
+  const trans = useTranslation(trans => trans.views.profile.branch.referal)
   return (
     <MutuableQuery action={fetchReferalInfo}>
       {({ payload }) => {
         return (
           <BranchSection>
-            <BranchHeader title="Реферальная система" desc="Зарабатывай баланс" />
+            <BranchHeader {...trans} />
             <ReferalMain {...payload} />
             <BranchContainer>
-              <BranchHeader title="Доступные уровни" desc="Соси жопу" />
+              <BranchHeader {...trans.levels} />
               <div className="referal-levels">
                 {payload.lvls.map((lvl, index) => (
                   <div className="referal-levels__level" key={"level_" + index}>
                     <img src={getRankImage(index + 1)} alt="level image" className="referal-levels__image" />
-                    <div className="referal-levels__point">{lvl.exp} рефералов</div>
+                    <div className="referal-levels__point">{lvl.exp} {trans.referals}</div>
                     <p className="referal-levels__bonus">
-                      {lvl.percent}% от пополнения <br />
-                      {lvl.money.toPrice()} получаю
+                      {inter(trans.levels?.bonus, lvl)}
                     </p>
                   </div>
                 ))}
               </div>
             </BranchContainer>
             <BranchContainer>
-              <BranchHeader title="Ваши рефералы" desc="Зарабатывай больше" />
+              <BranchHeader {...trans.yourReferals} />
               <div className="referal__referals">
-                <Table thead="Место, Пользователь, Вложено, Получено вами">
+                <Table thead={trans.yourReferals?.menu || ""}>
                   {payload.list.map((user, index) => (
                     <tr key={"user_" + index}>
                       <td>#{index + 1}</td>
@@ -89,6 +87,8 @@ interface ReferalMainProps {
 }
 
 function ReferalMain(props: ReferalMainProps) {
+  const trans = useTranslation(trans => trans.views.profile.branch.referal)
+  const general = useTranslation(trans => trans.general)
   const addNotify = useAddNotify()
   const [code, setCode] = useState(props.user.code)
 
@@ -118,7 +118,7 @@ function ReferalMain(props: ReferalMainProps) {
       .query(fetchReferalCodeUpdate(code))
       .then(() => {
         setCode(code)
-        addNotify("Новый инвайт-код сохранен!", "success")
+        addNotify("inviteCodeSaved", "success")
       })
   }
 
@@ -126,8 +126,7 @@ function ReferalMain(props: ReferalMainProps) {
     event.preventDefault()
     const codeInput = event.currentTarget.elements.namedItem("invite-code") as HTMLInputElement
     if (String(codeInput.value).length < 3) {
-      addNotify("Минимум 3 символа", "error")
-
+      addNotify("littleCount", "error")
       return
     }
 
@@ -135,8 +134,7 @@ function ReferalMain(props: ReferalMainProps) {
       .query(fetchReferalCodeActive(codeInput.value))
       .then(({ error }) => {
         if (error) return
-
-        addNotify("Код был успешно активирован!", "success")
+        addNotify("codeActivated", "success")
       })
   }
 
@@ -147,42 +145,38 @@ function ReferalMain(props: ReferalMainProps) {
     <BranchContainer>
       <div className="referal-main">
         <div className="referal-flag">
-          <div className="referal-flag__title">Ваш уровень</div>
+          <div className="referal-flag__title">{trans.levelTitle}</div>
           <img src={getRankImage(props.user.level)} alt="rang flag image" className="referal-flag__image" />
           <div className="referal-flag__completion">
-            <div className="referal-flag__title">{props.user.exp} из {nextReferaLevel.exp}</div>
-            <div className="referal-flag__text">до уровня {props.user.level + 1}</div>
+            <div className="referal-flag__title">{props.user.exp} {general.formation?.from} {nextReferaLevel.exp}</div>
+            <div className="referal-flag__text">{trans.tillLevelUp} {props.user.level + 1}</div>
           </div>
         </div>
         <div className="referal-main__container">
           <div className="referal-stats">
             <div className="referal-stats__entry">
               <div className="referal-stats__value">{currentReferalLevel.percent}%</div>
-              <div className="referal-stats__key">Текущий процент от пополения</div>
+              <div className="referal-stats__key">{trans.currentPercent}</div>
             </div>
             <div className="referal-stats__entry">
               <div className="referal-stats__value">{props.count}</div>
-              <div className="referal-stats__key">Текущих рефералов</div>
+              <div className="referal-stats__key">{trans.currentReferals}</div>
             </div>
             <div className="referal-stats__entry">
               <div className="referal-stats__value">{props.user.balance.toPrice()}</div>
-              <div className="referal-stats__key">Текущий заработок от рефералов</div>
+              <div className="referal-stats__key">{trans.currentProfit}</div>
             </div>
           </div>
           <div className="referal-invite">
 
             <div className="referal-invite__section">
-              <div className="referal-invite__title">Ваш инвайт-код</div>
+              <div className="referal-invite__title">{trans.yourInviteCode}</div>
               <Input width="100%" defaultValue={code} onChange={debounce(event => UpdateCode(event.target.value), 250)} />
-              <p className="referal-invite__desc">
-                Делитесь своим кодом с друзьями и получайте бонусы за каждое их пополнение. Вы можете
-                изменить свой инвайт-код на более удобный и запоминающийся. Для этого просто нажмите
-                на соответствующую кнопку. Код может состоять только из латинских букв и цифр.
-              </p>
+              <p className="referal-invite__desc">{trans.levelDesc}</p>
             </div>
 
             <div className="referal-invite__section">
-              <div className="referal-invite__title">Ваша инвайт-ссылка</div>
+              <div className="referal-invite__title">{trans.yourInviteLink}</div>
               <div className="referal-invite__invite" onClick={() => Copy(inviteUrl)}>
                 <Input
                   readOnly
@@ -196,16 +190,15 @@ function ReferalMain(props: ReferalMainProps) {
             </div>
 
             <div className="referal-invite__section">
-              <div className="referal-invite__title">Есть инвайт-код?</div>
+              <div className="referal-invite__title">{trans.haveCode}</div>
               <form className="referal-invite__row" onSubmit={ActivateCode}>
-                <Input className="referal-invite__input" name="invite-code" width="100%" placeholder="Введите инвайт-код" />
-                <Button className="referal-invite__button" type="submit">Активировать</Button>
+                <Input className="referal-invite__input" name="invite-code" width="100%" placeholder={trans.enterCode} />
+                <Button className="referal-invite__button" type="submit">{trans.activate}</Button>
               </form>
               <p className="referal-invite__desc">
-                Инвайт-код можно получить от друга и ввести лишь 1 раз. Вы не можете вводить свой код.
+                {trans.inviteDesc}
               </p>
             </div>
-
           </div>
         </div>
       </div>

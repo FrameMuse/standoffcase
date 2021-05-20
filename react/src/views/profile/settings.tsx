@@ -13,11 +13,13 @@ import { ClientAPI } from "../../app/api/client"
 import Button from "../../app/components/UI/Button"
 import { XHRSendForm } from "../../resources/utils/XHRSendForm"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function Settings() {
+  const trans = useTranslation(trans => trans.views.profile.branch.settings)
   return (
     <BranchSection>
-      <BranchHeader title="Настройки" desc="Настройки вашего профиля" />
+      <BranchHeader {...trans} />
       <BranchContainer>
         <SetupAvatar />
       </BranchContainer>
@@ -35,6 +37,7 @@ export default function Settings() {
 function SetupAvatar() {
   const dispatch = useDispatch()
   const user = useSelector(state => state.user)
+  const trans = useTranslation(trans => trans.views.profile.branch.settings)
   const inputRef = useRef<HTMLInputElement | null>(null)
   function uploadImage(event: React.ChangeEvent<HTMLInputElement>) {
     const file: File = event.target.files?.[0] as File
@@ -56,15 +59,12 @@ function SetupAvatar() {
   }
   return (
     <div className="setup-avatar">
-      <div className="setup-avatar__title">Установить аватарку</div>
-      <p className="setup-avatar__desc">
-        Для успешного вывода скина с сайта необходимо установить аватарку <br />
-        как в вашем Standoff 2 аккаунте.
-      </p>
+      <div className="setup-avatar__title">{trans.avatarTitle}</div>
+      <p className="setup-avatar__desc">{trans.avatarDesc}</p>
       <div className="setup-avatar__bottom">
         <img src={user.getStandoffPhoto()} alt="user's standoff avatar" className="setup-avatar__image" />
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={uploadImage} />
-        <Button className="setup-avatar__button" onClick={() => inputRef.current?.click()}>Загрузить изображение</Button>
+        <Button className="setup-avatar__button" onClick={() => inputRef.current?.click()}>{trans.uploadImagee}</Button>
       </div>
     </div>
   )

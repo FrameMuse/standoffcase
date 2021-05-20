@@ -18,21 +18,16 @@ import { useSelector } from "react-redux";
 import { getActionT, getUserInventory, getUserStats } from "../../app/api/actions";
 import { WeaponDropProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
-import useMutableQuery from "../../resources/hooks/useCacheQuery";
-import Error from "../../app/components/other/Error";
-import Loader from "../../app/components/other/Loader";
 import ProfileDrop, { ProfileDropCallbackType } from "./drop";
-import useAddNotify from "resources/hooks/useAddNotify";
 import Popup from "app/controllers/Popup";
-import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 import Empty from "app/components/other/Empty";
 import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import ClientSocket from "app/socket/ClientSocket";
-import { PopupDefaultLayout } from "app/components/popup/PopupProvider";
-import usePopupContext from "resources/hooks/usePopupContext";
 import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup";
+import { inter } from "resources/utils";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
+  const trans = useTranslation(trans => trans.general.case)
   const [innerFilters, setInnerFilters] = useState<Partial<Filters>>(filters || { minPrice: 0, maxPrice: 0 })
   useEffect(() => filters && setInnerFilters({ ...filters }), [filters])
   function setFilters(filters: Partial<Filters>) {
@@ -42,10 +37,10 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
   return (
     <BranchContainer style={{ display: display ? undefined : "none" }}>
       <Row>
-        <Search width="15em" placeholder="Название скина" value={innerFilters.name} onChange={event => setFilters({ ...innerFilters, name: event.target.value })} />
+        <Search width="15em" placeholder={trans.searchPlaceholder} value={innerFilters.name} onChange={event => setFilters({ ...innerFilters, name: event.target.value })} />
         <PriceFromTo from={innerFilters.minPrice} to={innerFilters.maxPrice} onChange={data => setFilters({ ...innerFilters, ...data })} />
         <RaritySelector onSelect={rarity => setFilters({ ...innerFilters, rarity })} />
-        <Button onClick={() => setFilters({ name: "", minPrice: 0, maxPrice: 0 })}><em className="red-color">Сброс</em></Button>
+        <Button onClick={() => setFilters({ name: "", minPrice: 0, maxPrice: 0 })}><em className="red-color">{trans.searchClear}</em></Button>
       </Row>
     </BranchContainer>
   )
@@ -53,7 +48,7 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 
 export default function Inventory() {
   const { loading: profileLoading, payload: profile, modifyPayload, mutate } = useContextQuery<ReturnType<typeof getUserStats>, null>()
-  useTranslation()
+  const trans = useTranslation(trans => trans.views.profile.branch.inventory)
 
   const user = useSelector(state => state.user)
   const [filters, setFilters] = useState<Partial<Filters>>()
@@ -73,13 +68,13 @@ export default function Inventory() {
       <QueryProvider unsuspend action={getUserInventory(user.id, "history", filters)}>
         <QueryCunsumer<ReturnType<typeof getUserInventory>, null>>
           {({ payload, query }) => (
-            <BranchHeader title="Ваши предметы" desc={profileLoading ? <Skeleton width="10em" /> : "Всего " + ((profile?.items || 0)) + " предметов"}>
+            <BranchHeader title={trans.title} desc={profileLoading ? <Skeleton width="10em" /> : inter(trans.desc, { itemsCount: profile?.items })}>
               <Row>
                 <Button onClick={() => Standoff.sellAll().then(query).then(() => profile?.items && updateItemsCount(-profile.items))}>
-                  <span>Продать все предметы </span>
+                  <span>{trans.sellAllDrops} </span>
                   <span className="green-color">{payload?.sum?.toPrice()}</span>
                 </Button>
-                <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
+                <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
               </Row>
             </BranchHeader>
           )}

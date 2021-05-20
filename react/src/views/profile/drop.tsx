@@ -92,7 +92,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
             </button>
             {this.props.callback && (this.props.status === 1) && (
               <Hint y="4.75em" bottom>
-                <p>Продать предмет</p>
+                <p>{this.trans.sell}</p>
               </Hint>
             )}
           </div>
@@ -102,7 +102,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
             </button>
             {WITHDRAW_TYPE && (
               <Hint y="4.75em" bottom>
-                <p>{this.strings.status?.[this.props.status]}</p>
+                <p>{this.trans.status?.[this.props.status]}</p>
               </Hint>
             )}
             <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])} onClick={goToReferPage}>
@@ -117,7 +117,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
               {this.props.type === 7 && <SVGStar />}
             </div>
             <Hint y="4.75em" right bottom>
-              <p>{this.strings.type?.[this.props.type]}</p>
+              <p>{this.trans.type?.[this.props.type]}</p>
             </Hint>
           </div>
         </div>
@@ -135,10 +135,10 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { cal
         {super.renderBottom()}
         <div className="weapon-overlap">
           {this.props.status === 1 && (
-            <Button className="weapon-overlap__withdraw" onClick={this.WithdrawDrop}>Получить скин</Button>
+            <Button className="weapon-overlap__withdraw" onClick={this.WithdrawDrop}>{this.trans.withdraw}</Button>
           )}
           {this.props.status === 6 && (
-            <Button className="weapon-overlap__withdraw" onClick={this.CancelWithdraw}>Отменить вывод</Button>
+            <Button className="weapon-overlap__withdraw" onClick={this.CancelWithdraw}>{this.trans.cancelWithdraw}</Button>
           )}
         </div>
       </>

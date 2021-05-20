@@ -7,55 +7,58 @@
 import { ClientAPI } from "app/api/client"
 import Standoff from "app/controllers/Standoff"
 import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
 import BrowserHistory from "resources/stores/BrowserHistory"
+import { inter } from "resources/utils"
 import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
-import MutuableQuery from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
 import Button from "../../app/components/UI/Button"
 import DetailBonusBox from "../wheel/DetailBonusBox"
 
 export default function Bonuses() {
+  const user = useSelector(state => state.user)
+  const trans = useTranslation(trans => trans.views.profile.branch.bonuses)
   return (
     <BranchSection>
-      <BranchHeader title="Сражения" desc={"Гражданин, Вы имеете при себе " + 3 + " бонуса"}>
-        <Button onClick={() => BrowserHistory.push("/wheel/free")}>Получить бонус</Button>
-      </BranchHeader>
-      <BranchContainer>
-        <BonusesContainer />
-      </BranchContainer>
+      <MutuableQuery requireAuth action={fetchUserBonuses(user.id)}>
+        {({ payload }) => (
+          <>
+            <BranchHeader title={trans.title} desc={inter(trans.desc, { bonusesCount: payload.length })}>
+              <Button onClick={() => BrowserHistory.push("/wheel/free")}>{trans.getMore}</Button>
+            </BranchHeader>
+            <BranchContainer>
+              <BonusesContainer />
+            </BranchContainer>
+          </>
+        )}
+      </MutuableQuery>
     </BranchSection>
   )
 }
 
 export function BonusesContainer() {
-  const user = useSelector(state => state.user)
+  const { payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
   function activate(id: number) {
     Standoff.activateBonus(id)
   }
+  const bonusesCount: Record<number, number> = {}
+  const bonuses = payload.filter(bonus => {
+    const prevCount = bonusesCount[bonus.item_id]
+    const currCount = bonusesCount[bonus.item_id] = (prevCount || 0) + 1
+
+    if (currCount >= 2) {
+      return false
+    }
+
+    return true
+  })
+
   return (
-    <MutuableQuery requireAuth action={fetchUserBonuses(user.id)}>
-      {({ payload }) => {
-        const bonusesCount: Record<number, number> = {}
-
-        const bonuses = payload.filter(bonus => {
-          const prevCount = bonusesCount[bonus.item_id]
-          const currCount = bonusesCount[bonus.item_id] = (prevCount || 0) + 1
-
-          if (currCount >= 2) {
-            return false
-          }
-
-          return true
-        })
-
-        return (
-          <div className="bonuses-container">
-            {bonuses.map((bonus, index) => (
-              <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => activate(bonus.item_id)} key={"bonus_box_" + index} />
-            ))}
-          </div>
-        )
-      }}
-    </MutuableQuery>
+    <div className="bonuses-container">
+      {bonuses.map((bonus, index) => (
+        <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => activate(bonus.item_id)} key={"bonus_box_" + index} />
+      ))}
+    </div>
   )
 }

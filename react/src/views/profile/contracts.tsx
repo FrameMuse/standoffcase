@@ -4,6 +4,8 @@
 */
 
 import MutuableQuery, { QueryPaggination, useContextQuery } from "app/components/other/MutuableQuery";
+import useTranslation from "resources/hooks/useTranslation";
+import { inter } from "resources/utils";
 import { getUserContracts, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import ContractBox from "../../app/components/Standoff/ContractBox";
@@ -13,12 +15,13 @@ import { User } from "../../resources/interfaces/user";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Contracts({ user }: { user: User }) {
+  const trans = useTranslation(trans => trans.views.profile.branch.contracts)
   const { payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   const contractsCount = profile?.rewards?.contracts
   return (
     <BranchSection>
-      <BranchHeader title="Контракты" desc={contractsCount ? contractsCount + " созданных контракта" : <Skeleton width="15em" />}>
-        <Button onClick={() => BrowserHistory.push("/contract")}>Новый контракт</Button>
+      <BranchHeader title={trans.title} desc={contractsCount ? inter(trans.desc, { contractsCount }) : <Skeleton width="15em" />}>
+        <Button onClick={() => BrowserHistory.push("/contract")}>{trans.getMore}</Button>
       </BranchHeader>
       <BranchContainer>
         <MutuableQuery action={getUserContracts(user.id)}>

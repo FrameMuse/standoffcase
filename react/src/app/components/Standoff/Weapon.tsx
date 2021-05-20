@@ -8,7 +8,7 @@ import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
 import { memo, PureComponent } from 'react'
-import { WeaponDropProps, WeaponItemProps, WeaponRarity } from '../../../resources/interfaces/weapon'
+import { WeaponDropProps, WeaponItemProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'
 import TriangleSVG from '../../../assets/svg/triangle'
 import TextOverflow from '../formatting/TextOverflow'
@@ -25,7 +25,7 @@ export interface WeaponAbstractProps extends WeaponPropsRequireItemOnly {
 
 export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<WeaponAbstractProps & P, S, SS> {
   modifiers: Array<string | null | undefined> = []
-  strings = Translate(trans => trans.general.case)
+  trans = Translate(trans => trans.general.case)
 
   get trianglesCount() {
     return trianglesCount(this.props.item.class_name)
