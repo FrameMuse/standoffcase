@@ -77,7 +77,7 @@ export default () => {
           const user = useSelector(state => state.user)
           const [cases, setCases] = useState(payload.cases)
           useEffect(() => {
-            ClientSocket.add("BATTLES_CREATE", payload => {
+            return ClientSocket.subscribe("BATTLES_CREATE", payload => {
               setCases(cases => {
                 const Case = cases.find(Case => Case.id === payload.case_id)
                 if (Case) {
@@ -92,9 +92,6 @@ export default () => {
                 return [...cases]
               })
             })
-            return () => {
-              ClientSocket.delete("BATTLES_CREATE")
-            }
           }, [])
           return (
             <div className="battles">

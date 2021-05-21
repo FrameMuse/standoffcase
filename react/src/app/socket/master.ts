@@ -4,7 +4,7 @@
 */
 
 import { io, Socket } from "socket.io-client";
-import { RegularObject, ValueOf } from "../../resources/interfaces/Object";
+import { ValueOf } from "../../resources/interfaces/Object";
 import { SocketCallback as SC } from "../../resources/interfaces/socket";
 import WebStore from "../../resources/stores/store";
 import { SocketActions as SA } from "./ClientSocket";
@@ -14,17 +14,12 @@ export default class SocketIO<
   P extends ValueOf<SA> = any,
   > {
   public serving?: boolean
-  private callbacksMap = new Map<A | [A, SC<any>], SC<any>>()
-  private settings: RegularObject | undefined = {
-    reconnectionDelay: 10,
-    query: ""
-  }
+  private entries = new Set<[A, SC<any>]>()
   io?: Socket
 
-  public constructor(settings?: Record<string, string | number>) {
-    this.settings = settings
-    // this.serveSocket()
-  }
+  public constructor(
+    private settings?: Record<string, string | number>
+  ) { }
 
   public setupQuery(params: Record<string, string | number>) {
     if (this.settings) {
@@ -39,21 +34,20 @@ export default class SocketIO<
 
     this.io = io("https://" + window.location.hostname, this.settings);
 
-    this.io.on('standoffcase:App\\Events\\LiveEvent', ({ type, payload }: { type: A, payload: P }) => {
-      if (process.env.NODE_ENV === "development") {
-        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
-      }
-      if (this.callbacksMap.has(type)) {
-        const callback = this.callbacksMap.get(type)
+    this.io.on('standoffcase:App\\Events\\LiveEvent', (action: { type: A, payload: P }) => {
+      const { type, payload } = action
+      const callbacks = this.getCallbacks(type)
 
-        callback?.call(type, payload)
-      } else {
-        if (type && payload) {
-          WebStore.store.dispatch({ type, payload })
-        }
+      if (callbacks.length > 0) {
+        callbacks.forEach(callback => {
+          callback.call(type, payload)
+        })
+        return
       }
-      // this.io?.open()
-    });
+
+      WebStore.store.dispatch(action)
+      console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
+    })
   }
 
   public emit(type: string, payload?: object) {
@@ -66,19 +60,31 @@ export default class SocketIO<
     }
   }
 
-  public set<T extends A = any>(action: T, callback: SC<T>) {
-    this.callbacksMap.set(action, callback);
-  }
-
-  public delete<T extends A = any>(action: T) {
-    this.callbacksMap.delete(action);
+  private getCallbacks<T extends A = any>(findAction: T) {
+    const callbacks: SC<any>[] = []
+    const entries = this.entries.entries()
+    let entry: IteratorResult<[[A, SC<any>], [A, SC<any>]]>
+    while (entry = entries.next(), !entry.done) {
+      const [action, callback] = entry.value[1]
+      if (action === findAction) {
+        callbacks.push(callback)
+      }
+    }
+    return callbacks
   }
 
   public add<T extends A = any>(action: T, callback: SC<T>) {
-    this.callbacksMap.set(action, callback);
+    this.entries.add([action, callback]);
   }
 
-  public remove<T extends A = any>(action: T, callback: SC<T>) {
-    this.callbacksMap.set(action, callback);
+  public delete<T extends A = any>(action: T, callback: SC<T>) {
+    this.entries.delete([action, callback]);
+  }
+
+  public subscribe<T extends A = any>(action: T, callback: SC<T>) {
+    this.add(action, callback)
+    return () => {
+      this.delete(action, callback)
+    }
   }
 }

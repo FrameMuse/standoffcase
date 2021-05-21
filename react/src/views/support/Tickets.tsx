@@ -57,10 +57,10 @@ export default function Tickets() {
     }
 
     ClientSocket.add("TICKET_MSG", NewMessageEvent)
-    ClientSocket.set("TICKET_CLOSE", TicketCloseEvent)
+    ClientSocket.add("TICKET_CLOSE", TicketCloseEvent)
     return () => {
-      ClientSocket.remove("TICKET_MSG", NewMessageEvent)
-      ClientSocket.remove("TICKET_CLOSE", TicketCloseEvent)
+      ClientSocket.delete("TICKET_MSG", NewMessageEvent)
+      ClientSocket.delete("TICKET_CLOSE", TicketCloseEvent)
     }
   }, [payload])
 

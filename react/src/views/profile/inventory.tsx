@@ -102,15 +102,12 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
   const { loading, payload, modifyPayload } = useContextQuery<Action, null>()
 
   useEffect(() => {
-    ClientSocket.add("WITHDRAW_UPDATE_STATUS", socketPayload => {
+    return ClientSocket.subscribe("WITHDRAW_UPDATE_STATUS", socketPayload => {
       updateDropStatus(socketPayload.status, socketPayload.drop_id)
       if (socketPayload.status === 7) {
         updateItemsCount(-1)
       }
     })
-    return () => {
-      ClientSocket.delete("WITHDRAW_UPDATE_STATUS")
-    }
   }, [payload])
 
   if (loading || !payload) {
@@ -203,13 +200,9 @@ function NotifyPopupUpdater() {
     //   }
     // })()
 
-    ClientSocket.add("WITHDRAW_NOTIFY", socketPayload => {
+    return ClientSocket.subscribe("WITHDRAW_NOTIFY", socketPayload => {
       showNotifyPopup(socketPayload)
     })
-
-    return () => {
-      ClientSocket.delete("WITHDRAW_NOTIFY")
-    }
   }, [notifies])
   // Socket
   // useEffect(() => {

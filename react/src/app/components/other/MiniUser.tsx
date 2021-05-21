@@ -41,9 +41,9 @@ export function MiniUserTemplate({ user, status }: MiniUserTemplateProps) {
     <div className="mini-user">
       <div className="mini-user__image">
         <img src={user.photo} alt="avatar" className="mini-user__photo" />
-        {user.lvl && (
+        {Boolean(user.lvl) && (
           <div className="mini-user__level">
-            <LevelImage type="filled" level={user.lvl} />
+            <LevelImage type="filled" level={user.lvl!} />
           </div>
         )}
       </div>

@@ -70,15 +70,19 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     winner: null,
   }
 
+  handleJoinEvent = (payload: BattleJoin) => {
+    this.handleJoin(payload)
+  }
+
   componentDidMount() {
     if (this.props.battle.opponent) {
       this.handleJoin(this.props.battle)
     } else {
-      ClientSocket.set("BATTLES_JOIN", payload => this.handleJoin(payload))
+      ClientSocket.add("BATTLES_JOIN", this.handleJoinEvent)
     }
   }
   componentWillUnmount() {
-    ClientSocket.delete("BATTLES_JOIN")
+    ClientSocket.delete("BATTLES_JOIN", this.handleJoinEvent)
     SoundController.pause("getItemBattle")
   }
 

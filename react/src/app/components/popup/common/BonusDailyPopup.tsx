@@ -10,8 +10,9 @@ import { QueryProvider, useContextQuery } from "app/components/other/MutuableQue
 import Button from "app/components/UI/Button";
 import { TimerCountDown } from "app/components/UI/Timer";
 import Skeleton from "app/skeletons/skeleton";
+import ClientSocket from "app/socket/ClientSocket";
 import "assets/scss/popups/bonus-daily.scss"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import useAddNotify from "resources/hooks/useAddNotify";
 import useTranslation from "resources/hooks/useTranslation";
@@ -48,6 +49,7 @@ export default function BonusDailyPopup() {
           </PopupArticle>
           <BonusProgress />
         </section>
+        <SocketMutation />
       </QueryProvider>
     </PopupDefaultLayout>
   )
@@ -153,4 +155,12 @@ function BonusProgress() {
       </p>
     </div>
   )
+}
+
+function SocketMutation() {
+
+  useEffect(() => {
+    // ClientSocket.add()
+  }, [])
+  return null
 }

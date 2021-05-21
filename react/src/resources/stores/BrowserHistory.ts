@@ -10,5 +10,5 @@ export default createBrowserHistory({
 })
 
 export const ProfileHistory = createBrowserHistory({
-  basename: "/profile"
+  basename: "/profile/"
 })
