@@ -6,12 +6,12 @@
 import { getUserStats } from "app/api/actions"
 import { QueryCunsumer } from "app/components/other/MutuableQuery"
 import { useSelector } from "react-redux"
-import { BrowserRouter, Route, Switch } from "react-router-dom"
+import { BrowserRouter, Route, Router, Switch } from "react-router-dom"
 import Branch, { BranchContainer, BranchHeader, BranchLink, BranchNav, BranchSidebar } from "../../app/components/formatting/branch"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Skeleton from "../../app/skeletons/skeleton"
 import useTranslation from "../../resources/hooks/useTranslation"
-import BrowserHistory from "../../resources/stores/BrowserHistory"
+import BrowserHistory, { ProfileHistory } from "../../resources/stores/BrowserHistory"
 // Pages
 import Battles from "./battles"
 import Bonuses from "./bonuses"
@@ -22,12 +22,14 @@ import Referal from "./referal"
 import Settings from "./settings"
 import Upgrades from "./upgrades"
 
+// export const ProfileHistory = createHisto
+
 export default function ProfileBranch() {
   const user = useSelector(state => state.user)
   const trans = useTranslation(trans => trans.views.profile.branch)
   return (
     <Branch id="branch" className="profile-branch">
-      <BrowserRouter basename="/profile">
+      <Router history={ProfileHistory}>
         <BranchSidebar>
           <div className="branch__header">
             <div className="branch-article">
@@ -71,7 +73,7 @@ export default function ProfileBranch() {
           <Route exact path="/settings" render={() => <Settings />} />
           <Route exact path="/referal" render={() => <Referal />} />
         </Switch>
-      </BrowserRouter>
+      </Router>
     </Branch>
   )
 }

@@ -6,7 +6,7 @@
 // IMAGES
 import Snayper from "../../../../assets/images/snayper.png"
 // STAFF
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Article } from "../../formatting/article";
 import Button from "../../UI/Button";
 import { fetchWithdrawCreate, fetchWithdrawItems } from "../../../api/actions";
@@ -21,6 +21,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { inter } from "resources/utils";
+import BrowserHistory, { ProfileHistory } from "resources/stores/BrowserHistory";
 
 export class Skin {
   item: WeaponItemProps
@@ -57,6 +58,15 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
       })
   }
 
+  useEffect(() => {
+    if (!user.getStandoffPhoto()) {
+      Resolve()
+      addNotify("needAvatar", "error")
+      // BrowserHistory.push("/profile/settings")
+      ProfileHistory.push("/settings")
+    }
+  }, [user])
+
   if (props.weaponDrop.item.price < 25) {
     return (
       <PopupDefaultLayout title={trans.error?.title} desc={<em>{trans.error?.desc}</em>}>
@@ -66,6 +76,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
       </PopupDefaultLayout>
     )
   }
+
 
   return (
     <div className="withdraw">
