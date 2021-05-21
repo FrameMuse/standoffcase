@@ -40,19 +40,19 @@ export default function ProfileBranch() {
             {({ payload }) => (
               <BranchContainer>
                 <BranchNav>
-                  <BranchLink to="/" status={payload?.items}>{trans.items}</BranchLink>
-                  <BranchLink to="contracts" status={payload?.rewards?.contracts}>{trans.contracts}</BranchLink>
-                  <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>{trans.battles}</BranchLink>
-                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>{trans.upgrades}</BranchLink>
-                  <BranchLink to="bonuses">{trans.bonuses}</BranchLink>
-                  <BranchLink to="deposits">{trans.topUpHistory}</BranchLink>
+                  <BranchLink to="/" status={payload?.items}>{trans.menu?.items}</BranchLink>
+                  <BranchLink to="contracts" status={payload?.rewards?.contracts}>{trans.menu?.contracts}</BranchLink>
+                  <BranchLink to="battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>{trans.menu?.battles}</BranchLink>
+                  <BranchLink to="upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>{trans.menu?.upgrades}</BranchLink>
+                  <BranchLink to="bonuses">{trans.menu?.bonuses}</BranchLink>
+                  <BranchLink to="deposits">{trans.menu?.topUpHistory}</BranchLink>
                 </BranchNav>
                 <BranchNav>
-                  <BranchLink to="settings">{trans.settings}</BranchLink>
-                  <BranchLink to="referal">{trans.referalSystem}</BranchLink>
+                  <BranchLink to="settings">{trans.menu?.settings}</BranchLink>
+                  <BranchLink to="referal">{trans.menu?.referalSystem}</BranchLink>
                 </BranchNav>
                 <BranchNav>
-                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>{trans.exit}</BranchLink>
+                  <BranchLink to="exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>{trans.menu?.exit}</BranchLink>
                 </BranchNav>
               </BranchContainer>
             )}
