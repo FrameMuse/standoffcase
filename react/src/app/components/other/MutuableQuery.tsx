@@ -107,6 +107,9 @@ export function QueryProvider(props: { unsuspend?: boolean; action: Action; init
       response.mutate({})
     }
   }, [])
+  useEffect(() => {
+    response.mutate(props.action)
+  }, Object.values(props.action))
 
   const PAYLOAD_VALID = Boolean(response.payload)
   const contextValue = {
