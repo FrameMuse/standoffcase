@@ -179,14 +179,12 @@ class Payment extends Component<{}, PaymentState> {
               let disabled = pageKey !== "method" && !this.state.method
               if (!active) {
                 if (pageKey === "bonus") {
-                  if (this.state.promocode) {
-                    disabled = true
-                  }
+                  if (this.state.promocode) disabled = true
+                  // if (this.state.bo) disabled = true
+
                 }
                 if (pageKey === "promocode") {
-                  if (this.state.bonusId) {
-                    disabled = true
-                  }
+                  if (this.state.bonusId) disabled = true
                 }
               }
               return (
@@ -311,7 +309,6 @@ class Payment extends Component<{}, PaymentState> {
   }
 
   renderBottom({ children }: { children: any }) {
-    const { method, bonusId, promocode } = this.state
     return (
       <div className="payment-bottom">
         {children}
@@ -332,12 +329,7 @@ class Payment extends Component<{}, PaymentState> {
   }
 
   setBonusId(bonusId: PaymentState["bonusId"]) {
-    console.log('====================================');
-    console.log(bonusId, this.state.bonusId);
-    console.log('====================================');
-    // return () => {
     this.setState({ bonusId: this.state.bonusId === bonusId ? null : bonusId })
-    // }
   }
 
   submit() {
