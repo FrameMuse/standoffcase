@@ -85,6 +85,14 @@ $case-open-gap: 1.5em;
   }
 }
 
+.case-page-preview__price {
+  display: grid;
+  place-items: center;
+  background: color(Green-2);
+  border-radius: 0.5em;
+  @include font(1.25em, 500);
+}
+
 /* Lock */
 
 .case-page-lock {
@@ -104,7 +112,9 @@ $case-open-gap: 1.5em;
 /* Exception */
 
 .case-page-exception {
-  // @include grid(2.5em);
+  @include grid {
+    justify-content: center;
+  }
 }
 
 .case-page-exception-article {

@@ -31,6 +31,8 @@ import BrowserHistory from "resources/stores/BrowserHistory"
 import { QueryContext } from "app/components/other/MutuableQuery"
 import { UseQueryResponse } from "react-fetching-library"
 import AuthRequired from "app/components/other/AuthRequired"
+import AuthPopup from "app/components/popup/common/AuthPopup"
+import Popup from "app/controllers/Popup"
 // import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
@@ -109,7 +111,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     if (this.props.demo) {
       this.differDemoBalance(
-        -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+        +this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
       )
     }
   }
@@ -235,10 +237,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
     const modifiers: string[] = []
 
+    if (!user.authed) modifiers.push("locked")
+    if (this.props.demo && user.demo_balance < totalCost) modifiers.push("locked")
     if (!this.props.demo) {
-      if (!user.authed) modifiers.push("locked")
-      if (user.balance < totalCost) modifiers.push("locked")
       if (outOfLimit) modifiers.push("locked")
+      if (user.balance < totalCost) modifiers.push("locked")
 
       if (Case.time > 0 && !Case.free_count) modifiers.push("locked")
       if (Case.Conditions?.some(condition => !condition.data.done)) {
@@ -257,24 +260,22 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
             </div>
           )}
         </div>
-        <If state={!modifiers.includes("locked")}>
-          <div className="case-page-preview__buttons">
-            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
-            {totalCost > 0 && (
-              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }} padding="1.25em" color="green">{Case.payForBonus ? totalCost + " B" : totalCost.toPrice()}</Button>
-            )}
-            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
-          </div>
-          {Case.price > 0 && (
-            <div className="case-page__multiple">
-              <em>{caseTrans.multipleText}</em>
-              <SelectorPoints
-                options={this.multiplierOptions}
-                onSelect={option => setMultiplier(option || 1)}
-              />
-            </div>
+        <div className="case-page-preview__buttons">
+          <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
+          {totalCost > 0 && (
+            <div className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 1.25 + "ch" }}>{Case.payForBonus ? totalCost + " B" : totalCost.toPrice()}</div>
           )}
-        </If>
+          <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
+        </div>
+        {Case.price > 0 && (
+          <div className="case-page__multiple">
+            <em>{caseTrans.multipleText}</em>
+            <SelectorPoints
+              options={this.multiplierOptions}
+              onSelect={option => setMultiplier(option || 1)}
+            />
+          </div>
+        )}
         {/* When unauthed */}
         {
           !user.authed && (
@@ -290,14 +291,26 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
         {/* When insufficient balance */}
         {
-          user.authed && user.balance < totalCost && (
+          user.authed && !this.props.demo && user.balance < totalCost && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
                 <em>
                   {caseTrans.exceptions?.insufficient?.desc}
                 </em>
               </Article>
-              <Button color="green" padding="1.5em 5em">{caseTrans.exceptions?.insufficient?.button}</Button>
+              <Button color="green" padding="1.5em 5em" onClick={() => BrowserHistory.push("/payment", { condition: totalCost - user.balance })}>{caseTrans.exceptions?.insufficient?.button}</Button>
+            </div>
+          )
+        }
+        {
+          user.authed && this.props.demo && user.demo_balance < totalCost && (
+            <div className="case-page-exception">
+              <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.demo_balance).toPrice()]}>
+                <em>
+                  {caseTrans.exceptions?.insufficient?.desc}
+                </em>
+              </Article>
+              {/* <Button color="green" padding="1.5em 5em" onClick={() => BrowserHistory.push("/payment", { condition: totalCost - user.balance })}>{caseTrans.exceptions?.insufficient?.button}</Button> */}
             </div>
           )
         }
