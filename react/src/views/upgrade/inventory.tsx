@@ -86,7 +86,7 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
   const upgrade = useTranslation(trans => trans.views.upgrade)
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
-  const [displayFilters, setDisplayFilters] = useState(false)
+  const [displayFilters, setDisplayFilters] = useState(true)
   const { loading, payload, mutate } = useContextQuery<ReturnType<typeof fetchUpgradesList>>()
 
   function setUpgradeWeapon(weapon: WeaponProps) {
