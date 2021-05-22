@@ -154,6 +154,7 @@ interface RewardProps {
 }
 
 function Reward({ image, value: rawValue, desc, byWidth, link }: RewardProps) {
+  const trans = useTranslation(trans => trans.general)
   const { loading } = useContextQuery<ReturnType<typeof getUserStats>, null>()
 
   if (!rawValue) {
@@ -163,7 +164,10 @@ function Reward({ image, value: rawValue, desc, byWidth, link }: RewardProps) {
   const value = rawValue.map(formatValue)
 
   function formatValue(value?: string | number) {
-    return (value ?? 0).toLocaleString()
+    if (value == null) {
+      return trans.empty
+    }
+    return value.toLocaleString()
   }
 
   return (
@@ -196,14 +200,14 @@ function RewardsContainer({ setRef }: { setRef: React.Dispatch<React.SetStateAct
       <Reward link="/battles" image={BattlePNG} value={[rewards?.battles?.win, rewards?.battles?.lose, rewards?.battles?.draw]} desc={views.profile?.rewards?.battles} />
       <Reward link="/upgrade" image={UpgradePNG} value={[rewards?.upgrades?.win, rewards?.upgrades?.lose]} desc={views.profile?.rewards?.upgrades} />
 
-      <Reward link={"/case/" + rewards?.bestCase?.id} image={getCaseImage(rewards?.bestCase?.id || 0)} value={[caseTrans?.title]} desc={views.profile?.rewards?.bestCase} byWidth />
-      <Reward link="/" image={getWeaponImage(rewards?.bestItemCases?.id || 0)} value={[rewards?.bestItemCases?.subname]} desc={views.profile?.rewards?.bestDrop} byWidth />
+      <Reward link={rewards?.bestCase ? ("/case/" + rewards?.bestCase?.id) : "/"} image={getCaseImage(rewards?.bestCase?.id)} value={[caseTrans?.title]} desc={views.profile?.rewards?.bestCase} byWidth />
+      <Reward link="/" image={getWeaponImage(rewards?.bestItemCases?.id || 0, true)} value={[rewards?.bestItemCases?.subname]} desc={views.profile?.rewards?.bestDrop} byWidth />
 
-      <Reward link="/contract" image={getWeaponImage(rewards?.bestItemContracts?.id || 0)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" byWidth />
-      <Reward link="/upgrade" image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" byWidth />
-      <Reward link="/battles" image={getCaseImage(rewards?.bestCaseBattles?.id || 0)} value={[cases[rewards?.bestCaseBattles?.id || 0]?.title]} desc="Любимый кейс сражения" byWidth />
+      <Reward link="/contract" image={getWeaponImage(rewards?.bestItemContracts?.id || 0, true)} value={[rewards?.bestItemContracts?.subname]} desc="Лучший дроп контракта" byWidth />
+      <Reward link="/upgrade" image={getWeaponImage(rewards?.bestItemUpgrades?.id || 0, true)} value={[rewards?.bestItemUpgrades?.subname]} desc="Лучший дроп апгрейда" byWidth />
+      <Reward link="/battles" image={getCaseImage(rewards?.bestCaseBattles?.id)} value={[cases[rewards?.bestCaseBattles?.id || 0]?.title]} desc="Любимый кейс сражения" byWidth />
       {rewards?.bestItemBattles && (
-        <Reward link="/battles" image={getWeaponImage(rewards.bestItemBattles.id)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" byWidth />
+        <Reward link="/battles" image={getWeaponImage(rewards.bestItemBattles.id, true)} value={[rewards?.bestItemBattles?.subname]} desc="Лучший дроп сражения" byWidth />
       )}
     </div>
   )

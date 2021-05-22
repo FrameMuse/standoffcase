@@ -5,16 +5,20 @@
 
 // IMAGES
 import ZeroCasesPNG from "assets/images/stats/zero_cases.png"
-import ZeroDropsPNG from "assets/images/stats/zero_drops.png"
+import PNGEmpty from "assets/images/icons/empty.png"
 // STAFF
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
 import HTMLParse from 'html-react-parser';
 
-export function getWeaponImage(id?: number) {
+export function getWeaponImage(id?: number, emptyImage?: boolean) {
     if (id && id > 0) {
         return "/assets/images/weapon/" + id + ".png"
+    }
+
+    if (emptyImage) {
+        return PNGEmpty
     }
 
     return "/assets/images/weapon.png"
@@ -37,7 +41,10 @@ export function getBonusInfo(id: number) {
     return [image, title]
 }
 
-export function getCaseImage(id: number) {
+export function getCaseImage(id?: number) {
+    if (id == null) {
+        return PNGEmpty
+    }
     return "/assets/images/case/" + "ru" + "/id_" + id + ".png"
 }
 
