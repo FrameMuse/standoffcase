@@ -10,7 +10,7 @@ import Contract from "./contract"
 import { ReactComponent as SVGIcon } from "../../assets/svg/exit.svg"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import useTranslation from "resources/hooks/useTranslation"
-import Particles from "react-particles-js"
+// import Particles from "react-particles-js"
 
 import asdJSON from "./asd.json"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
@@ -29,7 +29,9 @@ export default () => {
         <Features.Feature title="Получите рандомный предмет" icon={<SVGIcon />} />
         <Features.Feature title="Получите предмет от нашего бота или продайте сайту по цене Steam" icon={<SVGIcon />} />
       </Features> */}
-      <FrequentQuestions defaultQuestion="contracts" />
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="contracts" />
+      </section>
     </>
   )
 }

@@ -4,17 +4,22 @@
 */
 
 import Icon from "app/components/UI/Icon"
+import { TimerCountDown } from "app/components/UI/Timer"
+import ClientSocket, { SocketActions } from "app/socket/ClientSocket"
+import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
+import useTranslation from "resources/hooks/useTranslation"
 import { BonusAccessPoint } from "routes/origin"
 import Hint from "../../app/components/UI/Hint"
-import useTranslation from "../../resources/hooks/useTranslation"
 import { CasePreviewProps } from "../../resources/interfaces/case"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 
 export default function CasePreview(props: CasePreviewProps & { hidden?: boolean }) {
+  const caseLimit = useSelector(state => state.caseLimit[props.id] || props.limit?.value)
   const bonusId = useSelector(state => state.user.bonusCase?.case_id)
   const modes = useSelector(state => state.modes)
+  const caseTrans = useTranslation(trans => trans.views.case)
   return (
     <div className={classWithModifiers("case-preview", [Boolean(props.payForBonus) && "bonus"])} hidden={props.hidden}>
       <div className="case-preview__image-section">
@@ -22,35 +27,40 @@ export default function CasePreview(props: CasePreviewProps & { hidden?: boolean
         {props.limit && !modes.demo && (
           <div className="case-preview-limit">
             <span className="case-preview-limit__icon icon" />
-            <span className="case-preview-limit__text">{props.limit.value} из {props.limit.limit}</span>
+            <span className="case-preview-limit__text">{caseLimit} из {props.limit.limit}</span>
           </div>
         )}
         {(Boolean(props.is_bonus) || Boolean(props.is_cashback)) && !modes.demo && (
           <div className="case-preview-benefits">
             {Boolean(props.is_bonus) && (
-              <BenefitCirlce symbol="B" color="orange" desc={"+ " + (props.price * 0.1).toFixed(2) + " Б за открытие этого кейса"} />
+              <BenefitCirlce symbol="B" color="orange" desc={"+ " + (props.price * 0.1).toFixed(2) + " Б " + caseTrans.benefitText1} />
             )}
             {Boolean(props.is_cashback) && (
-              <BenefitCirlce symbol="%" color="green" desc={"+" + props.cashback.toPrice() + " вернётся кэшбеком на баланс"} />
+              <BenefitCirlce symbol="%" color="green" desc={"+" + props.cashback.toPrice() + " " + caseTrans.benefitText2} />
             )}
           </div>
         )}
       </div>
       <div className="case-preview__title">{props.title || "unnamed > " + props.id}</div>
+      {Boolean(props.time && !props.free) && (
+        <div className="case-preview__timer">
+          <TimerCountDown distance={props.time} />
+        </div>
+      )}
       <div className="case-preview__bottom">
-        {Boolean(props.price) && (
+        {!Boolean(props.payForBonus) && Boolean(props.price) && (
           <div className={classWithModifiers("case-preview__price", [modes.demo && "orange"])}>
             <span className="case-preview__text">{props.price.toPrice()}</span>
           </div>
         )}
-        {Boolean(props.oldPrice) && (
+        {!Boolean(props.payForBonus) && Boolean(props.oldPrice) && (
           <div className="case-preview__old-price">
             <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toPrice()}</span>
           </div>
         )}
         {Boolean(props.payForBonus) && (
           <div className="case-preview__bonus-price">
-            <span>440</span>
+            <span>{props.price}</span>
             <Icon name="b" />
           </div>
         )}

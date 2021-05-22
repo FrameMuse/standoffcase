@@ -19,6 +19,8 @@ import useTranslation from "resources/hooks/useTranslation";
 import Standoff from "app/controllers/Standoff";
 import { trianglesCount } from "./Weapon";
 import SoundController, { SoundName } from "app/controllers/SoundController";
+import WebStore from "resources/stores/store";
+import ClientSocket from "app/socket/ClientSocket";
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"
@@ -34,7 +36,9 @@ namespace Game {
     abstract render(): any
   }
 
+
   interface FinalProps {
+    hint?: any
     className?: string
     playSound?: SoundName
     disableButtons?: boolean
@@ -48,7 +52,7 @@ namespace Game {
     const totalPrice = props.drops.reduce((result, drop) => result + drop.item.price, 0)
     function sellAllDrops() {
       Standoff
-        .sell(props.drops.map(drop => drop.id))
+        .sell(...props.drops)
         .then(() => props.onExit())
     }
     return (
@@ -56,7 +60,7 @@ namespace Game {
         {/* <Article title={final.article?.title} type="center">
           {final.article?.desc}
         </Article> */}
-        <FinalDropsContainer {...props} playSound="getItem" />
+        <FinalDropsContainer {...props} />
         <div className="game-final__bottom">
           <FinalInfo />
           <div className="game-final-info__buttons">
@@ -82,14 +86,19 @@ namespace Game {
     )
   }
 
-  export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound }: FinalProps) {
+  export function FinalDropsContainer({ drops, onSellDrop, disableButtons, playSound, hint }: FinalProps) {
+    const modes = useSelector(state => state.modes)
     const final = useTranslation(trans => trans.game.final)
 
     const dispatch = useDispatch()
     const contracts = useSelector(state => state.contracts)
 
-    const [activeDrop, setActiveDrop] = useState(drops[0])
+    const [activeDrop, setActiveDrop] = useState(getInitDrop())
     const activeDropIndex = drops.indexOf(activeDrop)
+
+    function getInitDrop() {
+      return drops[Math.trunc((drops.length - 1) / 2)]
+    }
 
     function checkIfExists(dropIndex: number) {
       return Boolean(drops[dropIndex])
@@ -129,19 +138,32 @@ namespace Game {
     }
 
     async function sellDrop() {
-      await Standoff.sell(activeDrop.id)
+      if (!modes.demo) {
+        await Standoff.sell(activeDrop)
+      }
       onSellDrop(activeDrop.id)
     }
 
     useEffect(() => {
-      if (playSound) {
-        SoundController.play(playSound)
+      if (!playSound) return
+
+      SoundController.play(playSound)
+      return () => {
+        SoundController.pause(playSound)
       }
     }, [playSound])
 
     useEffect(() => {
-      setActiveDrop(drops[Math.trunc((drops.length - 1) / 2)])
+      setActiveDrop(getInitDrop())
     }, [drops])
+
+    useEffect(() => {
+      WebStore.store.dispatch({
+        type: "LOCAL_INVENTORY_UPDATE"
+      })
+
+      ClientSocket.emit("LIVE_FEED_RELEASE")
+    }, [])
 
     const SHOW_LEFT_ARROW = activeDropIndex > 0
     const SHOW_RIGHT_ARROW = activeDropIndex < (drops.length - 1)
@@ -156,7 +178,7 @@ namespace Game {
                 <TriangleSVG key={"TriangleSVG_" + index} />
               ))}
             </div>
-            <div className="game-final-drop__name">{activeDrop.item.name} {activeDrop.item.subname}</div>
+            <div className="game-final-drop__name">{Boolean(activeDrop.item.StatTrack) && "StatTrack"} {activeDrop.item.name} {activeDrop.item.subname}</div>
             <div className="game-final-drop__skin">
               <TriangleSVG />
               <div className="game-final-drop__images" style={{ "--active-index": activeDropIndex }}>
@@ -181,12 +203,17 @@ namespace Game {
             </div>
           )}
         </div>
+        {hint && (
+          <div className="game-final-drop__hint">{hint}</div>
+        )}
         {!disableButtons && (
           <div className="game-final-drop__buttons">
             <Button className="game-final-drop__button" lazyClick={sellDrop}>{final.buttons?.sellFor} {activeDrop.item.price.toPrice()}</Button>
-            <Button className={classWithModifiers("game-final-drop__button", [contracts.includes(activeDrop) && "yellow"])} onClick={goToContract}>
-              {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
-            </Button>
+            {!modes.demo && (
+              <Button className={classWithModifiers("game-final-drop__button", [contracts.includes(activeDrop) && "yellow"])} onClick={goToContract}>
+                {contracts.includes(activeDrop) ? final.buttons?.inContracts : final.buttons?.addToContract}
+              </Button>
+            )}
           </div>
         )}
       </div>

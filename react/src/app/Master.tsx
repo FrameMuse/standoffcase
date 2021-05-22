@@ -8,7 +8,7 @@ import "../assets/scss/base.scss";
 import "../assets/scss/svg.scss";
 import "../assets/scss/icons.scss";
 // STAFF
-import React, { StrictMode, Suspense } from "react";
+import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";
 import { Router as BrowserRouter } from "react-router-dom"
 import WebStore from "../resources/stores/store";
@@ -22,12 +22,31 @@ import ErrorsStack from "./components/other/ErrorsStack";
 import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
+import useTranslation from "resources/hooks/useTranslation";
+import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
 const Footer = React.lazy(() => import("../views/footer"))
 const PopupProvider = React.lazy(() => import("./components/popup/PopupProvider"))
 
+// ------ Safari audio fix
+function unlockAudio() {
+  const sound1 = new Audio();
+
+  sound1.play();
+  sound1.pause();
+  sound1.currentTime = 0;
+
+  document.body.removeEventListener('keydown', unlockAudio)
+  document.body.removeEventListener('mousedown', unlockAudio)
+  document.body.removeEventListener('touchstart', unlockAudio)
+}
+
+document.body.addEventListener('keydown', unlockAudio);
+document.body.addEventListener('mousedown', unlockAudio);
+document.body.addEventListener('touchstart', unlockAudio);
+// ------ Safari audio fix
 export default function App() {
   return (
     <StrictMode>
@@ -50,7 +69,7 @@ function StandoffCase() {
     <Suspense fallback={<Loader />}>
       <Header />
       <main>
-        <Router lazy loginByPassword="Пенисы на дороге не валяются" />
+        <Router lazy />
       </main>
       <Footer />
       <MiniWheel />
@@ -58,6 +77,31 @@ function StandoffCase() {
       <PopupNotification />
       <PopupProvider />
       <ErrorsStack />
+      <UpdateMetaTags />
     </Suspense>
   )
 }
+
+function UpdateMetaTags() {
+  const head = useTranslation(trans => trans.head)
+  useEffect(() => {
+    function setMeta(query: string, content?: string) {
+      const meta = window.document.querySelector(`[${query}]`) as HTMLMetaElement | null
+      if (meta && content) {
+        meta.content = content
+      }
+    }
+
+    window.document.title = head.title || "title"
+
+    setMeta('name="description"', head.description)
+    setMeta('name="keywords"', head.keywords)
+    setMeta('property="og:title"', head["og:title"])
+    setMeta('property="og:description"', head["og:description"])
+
+  }, [head])
+  return null
+}
+
+require("../serviceWorker-firebase")
+serviceWorker.register()

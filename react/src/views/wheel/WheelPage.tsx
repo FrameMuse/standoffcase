@@ -10,21 +10,29 @@ import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangl
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 // STAFF
 import { PureComponent } from "react"
-import { classWithModifiers, delay, getBonusImage } from "../../resources/utils"
+import { classWithModifiers, delay, getBonusImage, inter } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
-import { fetchWheelSpin } from "../../app/api/actions"
+import { fetchWheelItems, fetchWheelSpin } from "../../app/api/actions"
 import Button from "../../app/components/UI/Button"
 import { Ttrace } from "../../resources/utils/trace"
 import SoundController from "app/controllers/SoundController"
-import Timer from "app/components/UI/Timer"
+import Timer, { TimerCountDown } from "app/components/UI/Timer"
 import useTranslation from "resources/hooks/useTranslation"
 import Standoff from "app/controllers/Standoff"
+import { Translate } from "app/controllers/Translation"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import { QueryContext, QueryContextResponse } from "app/components/other/MutuableQuery"
+import { QueryResponse } from "react-fetching-library"
+import AuthRequired from "app/components/other/AuthRequired"
+import { connect } from "react-redux"
+import { User } from "resources/interfaces/user"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
-interface WheelPagePoprs {
+interface WheelPageProps {
   title: string
+  user: User
 }
 
 interface WheelPageState {
@@ -33,12 +41,14 @@ interface WheelPageState {
   currentInterTriangle: number | null
 }
 
-abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, WheelPageState> {
+abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, WheelPageState> {
   abstract run(): void
   abstract reset(): void
 
-  static contextType = WheelContext
-  context!: React.ContextType<typeof WheelContext>
+  static contextType = QueryContext
+  context!: QueryContextResponse<typeof fetchWheelItems>
+
+  trans = Translate(trans => trans.views.wheel)
 
   get items() {
     return this.context?.payload?.wheel || []
@@ -54,9 +64,11 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   useBonus() {
     if (!this.state.winBonusId) return
 
-    Standoff
-      .activateBonus(this.state.winBonusId)
-      .then(() => this.reset())
+    BrowserHistory.push("/profile/bonuses")
+
+    // Standoff
+    //   .activateBonus(this.state.winBonusId)
+    //   .then(() => this.reset())
   }
 
   render() {
@@ -74,13 +86,20 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
           {this.renderBonuses()}
         </div>
         <div className="wheel-container__bottom">
-          <Timer date={new Date()} />
-          <Button
-            className="wheel-container__button"
-            disabled={status === "running"}
-            children={status === "waiting" ? "Крутить колесо" : "Сбросить колесо"}
-            onClick={() => status === "waiting" ? this.run() : this.reset()}
-          />
+          <AuthRequired onlyButton>
+            {Boolean(this.context?.payload?.time) && Boolean(this.props.user?.wheelCount) ? (
+              <TimerCountDown distance={this.context!.payload!.time} />
+            ) : (
+              <Button
+                // className="wheel-container__button"
+                color="yellow"
+                padding="2em 7.5em"
+                disabled={status === "running"}
+                children={this.trans.spinWheel}
+                onClick={() => status === "waiting" ? this.run() : this.reset()}
+              />
+            )}
+          </AuthRequired>
         </div>
       </div>
     )
@@ -128,37 +147,33 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPagePoprs>, Whee
   }
   renderFinished() {
     if (!this.state.winBonusId) return null
+    const bonuses = Translate(trans => trans.bonuses.list)
     return (
       <div className="wheel-container">
         <div className="wheel-finish">
           <div className="wheel-finish__sidebar">
             <div className="wheel-finish__warnings">
               <WarningBox>
-                Условия получения и ваши текщие
-                бонусывы всегда всегда можете
-                посмотреть в своём профиле
-                в разделе <em>бонусы</em>
+                {inter(this.trans.warning1)}
               </WarningBox>
               <WarningBox>
-                При сследующей прокрутке
-                предыдущие бонусы сгорают!
-                Используйте бонусы во время
+                {this.trans.warning2}
               </WarningBox>
             </div>
           </div>
           <div className="wheel-finish__content">
             <div className="wheel-finish-bonus">
               <img src={getBonusImage(this.state.winBonusId || -1)} alt="bonus" className="wheel-finish-bonus__image" />
-              <div className="wheel-finish-bonus__title">Рандомный кейс при пополнении от 200 ₽</div>
+              <div className="wheel-finish-bonus__title">{bonuses[this.state.winBonusId]?.title}</div>
             </div>
             <div className="wheel-finish__buttons">
-              <Button padding="1.5em 4em" onClick={() => this.reset()}>Крутить ещё</Button>
-              <Button padding="1.5em 4em" color="yellow" onClick={() => this.useBonus()}>Использовать</Button>
+              <Button padding="1.5em 4em" onClick={() => this.reset()}>{this.trans.resetWheel}</Button>
+              <Button padding="1.5em 4em" color="yellow" onClick={() => this.useBonus()}>{this.trans.useBonus}</Button>
             </div>
           </div>
           <div className="wheel-finish__sidebar">
             <div className="wheel-finish__terms">
-              <h3>Условия</h3>
+              <h3>{this.trans.terms}</h3>
               <BonusTerms id={this.state.winBonusId} />
             </div>
           </div>
@@ -202,11 +217,11 @@ class WheelPage extends WheelTemplate {
   }
 
   settings = {
-    iterations: 2,
+    iterations: 5 * 25,
     baseDelay: 50,
     cubicBezier: [0, 0, 0, 2],
     speedSet: {
-      0: 100,
+      0: 75,
       // 15: 75,
       30: 50,
       60: 25,
@@ -224,8 +239,9 @@ class WheelPage extends WheelTemplate {
     }
   }
 
-  componentDidUpdate() {
-    this.context?.state.setStatus(this.state.status)
+  componentWillUnmount() {
+    SoundController.pause("roulette")
+    SoundController.pause("wheelItem")
   }
 
   setStatus(status: WheelPageStatus) {
@@ -237,7 +253,7 @@ class WheelPage extends WheelTemplate {
 
   reset() {
     this.setState(this.initialState)
-    this.context?.reload()
+    this.context?.query()
   }
 
   run() {
@@ -251,12 +267,16 @@ class WheelPage extends WheelTemplate {
           winBonusId: payload.id
         })
 
+        SoundController.play("roulette", true)
         this.animateWheelSite(() => {
           this.nextTriangle()
-          SoundController.play("roulette", true)
         }).then(async () => {
           await delay(1000)
           this.setStatus("finished")
+          this.context.modifyPayload({
+            ...this.context.payload,
+            countBonuses: this.context.payload.countBonuses + 1
+          })
           SoundController.play("wheelItem")
         })
       })
@@ -273,14 +293,6 @@ class WheelPage extends WheelTemplate {
 
     this.setState({ currentInterTriangle })
   }
-
-  // findSpeed(value: number) {
-  //   for (const progress in this.settings.speedSet) {
-  //     const speed = this.settings.speedSet[progress]
-
-
-  //   }
-  // }
 
   buildSpeedSet() {
     // function reduce(value: number) {
@@ -338,4 +350,4 @@ class WheelPage extends WheelTemplate {
   }
 }
 
-export default WheelPage
+export default connect(state => ({ user: state.user }))(WheelPage)

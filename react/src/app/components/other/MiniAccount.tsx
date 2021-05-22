@@ -16,22 +16,22 @@ import useTranslation from "resources/hooks/useTranslation"
 import Icon from "../UI/Icon"
 import { ClientAPI } from "app/api/client"
 import { fetchGetDemo } from "app/api/actions"
-import useAddNotify from "resources/hooks/useAddNotify"
+import WebStore from "resources/stores/store"
+import { addNotify } from "resources/reducers/errors-stack"
+
+export function getDemo() {
+  ClientAPI
+    .query(fetchGetDemo)
+    .then(({ error }) => {
+      if (error) return
+      WebStore.store.dispatch(addNotify("recievedDemo", "success"))
+    })
+}
 
 function MiniAccount(user: User) {
   const modes = useSelector(state => state.modes)
   const history = useHistory()
   const topbar = useTranslation(trans => trans.header.topbar)
-  const addNotify = useAddNotify()
-
-  function getDemo() {
-    ClientAPI
-      .query(fetchGetDemo)
-      .then(({ error }) => {
-        if (error) return
-        addNotify(" успешным получением 1000 демо баланса", "success")
-      })
-  }
 
   return (
     <div className="mini-account">

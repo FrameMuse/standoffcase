@@ -45,7 +45,7 @@
   @content;
 }
 
-@mixin grid($gap, $rows: null, $columns: null) {
+@mixin grid($gap: null, $rows: null, $columns: null) {
   display: grid;
 
   grid: {

@@ -4,40 +4,14 @@
 */
 
 import TopPlace from "./TopPlace";
-import Table, { TableUser } from "../../app/components/formatting/table";
-import { fetchTotalTop } from "../../app/api/actions";
-import QueryWithCover from "app/components/other/QueryWithCover";
-import { Fragment } from "react";
-import useTranslation from "resources/hooks/useTranslation";
+import { TopUserRequest } from "app/api/requests";
 
-export function TotalTop() {
-  const top = useTranslation(trans => trans.views.top)
+export function TotalTop(props: { users: TopUserRequest[] }) {
   return (
-    <QueryWithCover action={fetchTotalTop}>
-      {({ payload }) => (
-        <Fragment>
-          <div className="top__places">
-            <TopPlace user={payload.users[0]} place="1" />
-            <TopPlace user={payload.users[1]} place="2" />
-            <TopPlace user={payload.users[2]} place="3" />
-          </div>
-          <div className="top__table">
-            <Table thead={top.table?.menu || "Not translated"}>
-              {payload.users.map((user, index) => index > 2 && (
-                <tr key={"user_" + user.id}>
-                  <td>#{index + 1}</td>
-                  <TableUser {...user} />
-                  <td>{user.cases}</td>
-                  <td>{user.contracts}</td>
-                  <td>{user.upgrades}</td>
-                  <td>{user.battles}</td>
-                  <td>{user.profit.toPrice()}</td>
-                </tr>
-              ))}
-            </Table>
-          </div>
-        </Fragment>
-      )}
-    </QueryWithCover>
+    <div className="top__places">
+      <TopPlace user={props.users[0]} place="1" />
+      <TopPlace user={props.users[1]} place="2" />
+      <TopPlace user={props.users[2]} place="3" />
+    </div>
   );
 }

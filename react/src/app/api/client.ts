@@ -9,14 +9,16 @@ import { addNotify } from 'resources/reducers/errors-stack';
 import WebStore from '../../resources/stores/store';
 import { СacheProvider } from './cache';
 
-export type Action<T extends object = {}> = BaseAction<T & { error?: ErrorObject }>
+export type Action<T = {}> = BaseAction<T & { error?: ErrorObject }>
 
-const requestHostInterceptor = (host: string) => () => async (action: Action) => {
+const requestHostInterceptor = (host: string) => (_client: Client) => async (action: Action) => {
   return {
     ...action,
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      // 'X-XSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", ""),
+      'X-CSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", "")
     },
     referrer: window.location.hostname,
     credentials: "include",
@@ -24,17 +26,22 @@ const requestHostInterceptor = (host: string) => () => async (action: Action) =>
   } as Action
 }
 
-function requestErrorHandler(client: Client) {
-
-
-  return async (action: Action) => action
-}
-
 const responseInterceptor = () => async (_action: Action, response: QueryResponse<{ error?: ErrorObject }>) => {
+  console.log(response);
 
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
-      throw response.errorObject
+      WebStore.store.dispatch(addNotify("API Error: Bad status: " + response.status, "error"))
+    }
+
+    const error = response.payload as any
+    console.log(error);
+    if (error.trace) {
+      console.log(error);
+
+      WebStore.store.dispatch(addNotify(`
+        In file "${error.file}" at ${error.line} line was thrown exception "${error.exception}": "${error.message}"
+      `, "error"))
     }
   }
 
@@ -43,7 +50,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
   }
 
   if (response.payload?.error) {
-    WebStore.store.dispatch(addNotify(response.payload.error.code, "error"))
+    WebStore.store.dispatch(addNotify(response.payload.error.code, "error", response.payload.error.data))
 
     return {
       ...response,
@@ -56,7 +63,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('https://api.standoff-case.ru/api'), requestErrorHandler],
+  requestInterceptors: [requestHostInterceptor('https://api.standoffpay.ru/api')],
   responseInterceptors: [responseInterceptor],
   cacheProvider: СacheProvider,
   // fetch() {

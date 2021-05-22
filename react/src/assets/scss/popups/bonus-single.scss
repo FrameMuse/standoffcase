@@ -5,7 +5,9 @@
 
 @import "../shared";
 
-.bonus-single {}
+.bonus-single {
+  width: 100%;
+}
 
 .bonus-single__container {
   @include grid(2.5em, null, repeat(2, 1fr));
@@ -35,14 +37,14 @@
   background: rgba($color: white, $alpha: 0.05);
   border: 2px solid currentColor;
   border-radius: 100%;
-  color: color(Blue-2);
+  color: color(Red-1);
   transition: 200ms color;
 
-  &--available {
-    color: color(Red-1);
+  &--error {
+    color: color(Blue-2);
   }
 
-  &--complete {
+  &--done {
     color: color(Green-1);
   }
 }
@@ -76,7 +78,7 @@
     font-weight: 800;
   }
 
-  &--complete {
+  &--done {
     background: rgba(92, 186, 60, 0.2);
     color: color(Green-2);
   }

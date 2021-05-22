@@ -5,9 +5,7 @@
 
 @import "../shared";
 
-.upgrade {
-  @include indent(2.5em);
-}
+.upgrade {}
 
 .upgrade-final {
   .game-final {
@@ -19,6 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  @include indent;
 }
 
 /* Upgrade Balance Range */
@@ -204,15 +203,26 @@
   text-align: center;
 }
 
-.upgrade__actions {
+.upgrade__bottom {
   display: grid;
   row-gap: 2.5em;
   justify-items: center;
   margin-top: 2.5em;
 }
 
+.upgrade__bonus-chance,
+.upgrade__info {
+  @include font(1.25em, 600) {
+    color: color(Blue-2);
+  }
+
+  em {
+    color: color(Green-2);
+  }
+}
+
 .upgrade-circle {
-  $size: clamp(10vw, 25em, 30em);
+  $size: 25em;
   $padding: 2.5em;
   $border-width: 2.5em;
 
@@ -232,6 +242,7 @@
   background: color(Dark) url("../../images/shape-bg.png") no-repeat center/300%;
   border-radius: 100%;
   box-shadow: inset 0 0 1.5em 1.5em hsla(210, 35%, 10%, 0.4);
+  @include Perfomance;
 
   &--running {
     --circle-border-color-1: #{color(Green-2)};

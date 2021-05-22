@@ -7,14 +7,22 @@ import "../../../assets/scss/components/loader.scss"
 
 import { useEffect, useState } from "react";
 import Logo from "../UI/Logo";
-import { getRandomNumber } from "../../../resources/utils";
+import { classWithModifiers, getRandomNumber } from "../../../resources/utils";
 
-export default function Loader() {
+export default function Loader(props: { overlap?: boolean }) {
   const [filled, setFilled] = useState(30);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFilled(filled => filled + getRandomNumber(0, 5))
+      setFilled(filled => {
+        const value = filled + getRandomNumber(0, 5)
+
+        if (value > 99) {
+          return 99
+        }
+
+        return value
+      })
     }, getRandomNumber(0, 100) * 10)
 
     return () => {
@@ -23,7 +31,7 @@ export default function Loader() {
   }, []);
 
   return (
-    <div className="loader">
+    <div className={classWithModifiers("loader", [props.overlap && "overlap"])}>
       <Logo unlink />
       <div className="loader-container">
         <div className="loader-progress">

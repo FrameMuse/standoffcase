@@ -48,6 +48,18 @@
   background: gradient(Green);
 }
 
+.withdraw-avatar {
+  display: flex;
+  align-items: center;
+}
+
+.withdraw-avatar__image {
+  width: 3em;
+  height: 3em;
+  border-radius: 100%;
+  margin-left: 1em;
+}
+
 // Sidebar
 
 .withdraw-sidebar {

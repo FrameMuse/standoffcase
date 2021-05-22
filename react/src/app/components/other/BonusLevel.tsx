@@ -5,15 +5,35 @@
 
 // SCSS
 import { useState } from "react"
+import { useSelector } from "react-redux"
+import { User } from "resources/interfaces/user"
 import "../../../assets/scss/components/bonus-level.scss"
 // STAFF
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 import { classWithModifiers } from "../../../resources/utils"
 import { Article } from "../formatting/article"
-import If from "../UI/If"
 import LevelImage from "../UI/LevelImage"
 
-export default function BonusLevel() {
+export class LevelProgress {
+  static multiplier = 3000
+  constructor(
+    public value: number,
+    public exp: number
+  ) { }
+
+  get nextExp() {
+    return (this.value + 1) * LevelProgress.multiplier
+  }
+
+  get progress() {
+    return (LevelProgress.multiplier + (this.exp - this.nextExp)) / LevelProgress.multiplier
+  }
+}
+
+export default function BonusLevel(props: { type: keyof User["exps"] }) {
+  const user = useSelector(state => state.user)
+  const level = new LevelProgress(user.lvl, user.exp)
+
   const [display, setDisplay] = useState(true)
   const modifiers: string[] = []
 
@@ -21,36 +41,37 @@ export default function BonusLevel() {
     modifiers.push("active")
   }
 
+  const EXP_GAIN = user.exps[props.type]
   return (
     <div className="bonus-level">
       <div className="bonus-level__container">
-        <If state={display}>
-          <Article className="bonus-level-article" title="Уровень">
-            Открыв этот кейс ты получешь + <em>300</em> XP
+        <div className="bonus-level__hide-button" onClick={() => setDisplay(!display)}>
+          <div className={classWithModifiers("bonus-level__chevron", modifiers)}>
+            <SVGChevron />
+          </div>
+        </div>
+        <Article className="bonus-level-article" modifiers={[!display && "closed"]} title="Уровень">
+          Открыв этот кейс ты получешь + <em>{EXP_GAIN}</em> XP
           </Article>
+        <div className={classWithModifiers("bonus-level__content", [!display && "closed"])}>
           <div className="bonus-level__idk">
             <div className="bonus-level__inner">
               <div className="bonus-level-bar">
                 <div />
                 <div className={classWithModifiers("bonus-level-bar__line", [])} />
                 <div className="bonus-level-bar__dataset">
-                  <div className="bonus-level-bar__text">0 XP</div>
-                  <div className="bonus-level-bar__text" style={{ right: "2.5em" }}>1 700 XP</div>
+                  <div className="bonus-level-bar__text"></div>
+                  <div className="bonus-level-bar__text">Осталось {level.nextExp - level.exp} XP</div>
                 </div>
               </div>
               <div className="bonus-level__bars">
-                <XPBar xp={900} percent={50} color="yellow" />
-                <XPBar xp={600} percent={35} color="green" />
+                <XPBar xp={level.exp} percent={level.progress * 100} color="yellow" />
+                <XPBar xp={level.exp + EXP_GAIN} percent={LevelProgress.multiplier / EXP_GAIN} color="green" />
               </div>
             </div>
             <div className="bonus-level__level">
-              <LevelImage level={5} />
+              <LevelImage level={level.value + 1} />
             </div>
-          </div>
-        </If>
-        <div className="bonus-level__hide-button" onClick={() => setDisplay(!display)}>
-          <div className={classWithModifiers("bonus-level__chevron", modifiers)}>
-            <SVGChevron />
           </div>
         </div>
       </div>
@@ -58,7 +79,7 @@ export default function BonusLevel() {
   )
 }
 
-function XPBar({ xp, percent, color }: { xp: number, percent: number, color?: "yellow" | "green" }) {
+function XPBar({ xp, percent, color, prefix }: { prefix?: string; xp: number, percent: number, color?: "yellow" | "green" }) {
   if (xp === 0 || percent === 0) return null
   const modifiers: string[] = []
 
@@ -71,9 +92,10 @@ function XPBar({ xp, percent, color }: { xp: number, percent: number, color?: "y
   }
 
   return (
-    <div className="bonus-level-bar" style={{ width: percent + "%" }}>
-      <div className="bonus-level-bar__text">+ {xp} XP</div>
+    <div className="bonus-level-bar" style={{ width: (percent || 0) + "%" }}>
+      <div className="bonus-level-bar__text">{xp} XP</div>
       <div className={classWithModifiers("bonus-level-bar__line", modifiers)} />
+      <div className="bonus-level-bar__text">{prefix}</div>
       <div />
     </div>
   )

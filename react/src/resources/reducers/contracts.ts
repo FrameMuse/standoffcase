@@ -5,21 +5,21 @@
 
 import { WeaponDropProps } from "../interfaces/weapon"
 
-type Action = { type: string, payload: typeof initState }
+type Action = { type: "CONTRACT/ADD" | "CONTRACT/CLEAR", payload: typeof initState } | { type: "CONTRACT/REMOVE", payload: number[] }
 
 const initState: WeaponDropProps[] = []
 
-export default (state = initState, { type, payload }: Action) => {
-  switch (type) {
+export default (state = initState, action: Action) => {
+  switch (action.type) {
 
     case "CONTRACT/ADD":
-      return [...state, ...payload].slice(0, 8)
+      return [...state, ...action.payload].slice(0, 8)
 
     case "CONTRACT/CLEAR":
       return []
 
     case "CONTRACT/REMOVE":
-      return state.filter(drop => !payload.includes(drop))
+      return state.filter(drop => !action.payload.includes(drop.id))
 
     default:
       return state

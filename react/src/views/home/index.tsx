@@ -5,8 +5,8 @@
 
 import { Fragment } from "react"
 import { getCases } from "../../app/api/actions"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
-import useCacheQuery from "../../resources/hooks/useCacheQuery"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
+import useMutableQuery from "../../resources/hooks/useCacheQuery"
 import Banners from "./banners"
 import CasesLists from "./cases_lists"
 import Filters from "./filters"
@@ -16,17 +16,19 @@ export default () => {
   return (
     <Fragment>
       <Banners />
-      <QueryWithCover action={getCases}>
+      <MutuableQuery action={getCases} >
         {({ payload }) => (
           <Fragment>
             <div className="home-filters">
               <Filters />
               <Menu themes={payload.themes} defaultTopic="summer_pack" />
             </div>
+            {/* <section className="section section--1"> */}
             <CasesLists {...payload} />
+            {/* </section> */}
           </Fragment>
         )}
-      </QueryWithCover>
+      </MutuableQuery>
     </Fragment>
   )
 }

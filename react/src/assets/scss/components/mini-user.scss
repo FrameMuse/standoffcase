@@ -36,8 +36,9 @@
 }
 
 .mini-user__photo {
-  width: inherit;
-  height: inherit;
+  display: block;
+  width: 6em;
+  height: 6em;
   border-radius: 100%;
   object-fit: cover;
 }
@@ -46,8 +47,8 @@
   --level-image-size: 135%;
 
   position: absolute;
+  top: -1em;
   right: -1em;
-  bottom: -1em;
 }
 
 /// Level image
@@ -56,13 +57,16 @@
   --icon-size: 3em;
   // --level-image-size: 100%;
 
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  // place-items: center;
 
   font-size: var(--level-image-size); // For scalling
 }
 
 .level-image__shape {
+  --shape-opacity: 0.4;
+
   @mixin addSetting($setting-name) {
     #{"&--" + $setting-name} {
       @content;
@@ -78,7 +82,7 @@
       }
 
       .fill-color-2 {
-        fill: rgba($color: $hex, $alpha: 0.4);
+        fill: rgba($color: $hex, $alpha: var(--shape-opacity));
       }
 
       .stroke-color-1 {
@@ -86,7 +90,7 @@
       }
 
       .stroke-color-2 {
-        stroke: rgba($color: $hex, $alpha: 0.4);
+        stroke: rgba($color: $hex, $alpha: var(--shape-opacity));
       }
     }
   }
@@ -105,18 +109,21 @@
 
   // Modifiers
   @include addSetting("filled") {
-    .fill-color-2 {
-      fill: currentColor;
-    }
+    --shape-opacity: 0.6;
+    // .fill-color-2 {
+    //   fill: currentColor;
+    // }
 
-    .stroke-color-2 {
-      stroke: currentColor;
-    }
+    // .stroke-color-2 {
+    //   stroke: currentColor;
+    // }
   }
 }
 
 .level-image__level {
   position: absolute;
+  align-self: center;
+  transform: translate3d(0, 0, 0);
   // top: 0;
   // left: 0;
   @include font(1em, 700);

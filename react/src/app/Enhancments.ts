@@ -5,7 +5,6 @@
 
 import { useEffect } from "react"
 import { useHistory } from "react-router-dom"
-import { stopBubbling } from "../resources/utils"
 import { ClientAPI } from "./api/client"
 import Viewport from "./controllers/Viewport"
 
@@ -26,6 +25,8 @@ declare global {
 
 export default function Enhancments() {
   const history = useHistory()
+  // History
+  let prevLocation: any
 
   useEffect(() => {
     // Viewport
@@ -42,15 +43,14 @@ export default function Enhancments() {
       "(max-width: 560px)": "mobile"
     })
 
-    // History
-    let prevLocation = window.location as any
 
     history.listen((location) => {
       if (!location) return null
-      if (location.pathname !== prevLocation.pathname) {
+      if (location.pathname !== prevLocation?.pathname) {
         // console.log(location);
-
-        window.scrollTo(0, 0)
+        if (location.pathname.search("profile/") < 0) {
+          window.scrollTo(0, 0)
+        }
       }
 
       prevLocation = location

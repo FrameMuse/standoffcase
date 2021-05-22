@@ -3,8 +3,12 @@
 ** Full License is in the root directory
 */
 
+import { BonusPlayerType, PlayerListProps } from "app/components/popup/common/Bonus3kPopup";
+import { BonusTaskProps } from "app/components/popup/common/BonusSinglePopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
+import { PaySystemProps } from "views/payment/Payment";
+import { BonusProps } from "views/profile/bonuses";
 import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
@@ -62,9 +66,36 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   method: "GET",
   endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
 }) as Action<{
-  bonus: number
+  bonus_chance: number
   count: number
   items: PaginationType<WeaponItemProps[]>
+}>
+
+export const fetchOnetimeBonus: Action<{
+  list: BonusTaskProps[]
+}> = {
+  method: "GET",
+  endpoint: "/bonus/onetime/info",
+}
+
+export const fetchOnetimeBonusActivation = (id: number) => ({
+  method: "GET",
+  endpoint: "/bonus/onetime/" + id,
+})
+
+
+export const fetchPaymentCreate = (body: {
+  type: PaySystemProps["send"]["type"]
+  method: PaySystemProps["send"]["method"]
+  amount: number
+  bonus?: number
+  promocode?: string | number
+}) => ({
+  method: "POST",
+  endpoint: "/payment/create",
+  body
+}) as Action<{
+  url: string
 }>
 
 // Battle
@@ -72,6 +103,10 @@ export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
 export const fetchBattlesList: Action<{
   active: number
   total: number
+  free: {
+    create: number | null
+    enter: number | null
+  }
   userStats: UserStatsStats
   cases: BattleCase[]
 
@@ -127,6 +162,8 @@ export const fetchBattleJoin = (case_id: number) => ({
   userItem: WeaponDropProps
 }>
 
+export type getActionT<A extends Action, T = any> = A extends Action<infer T> ? T : never
+
 // Wheel
 
 export const fetchWheelItems: Action<WheelRequest> = {
@@ -164,6 +201,22 @@ export const fetchWithdrawCreate = (id: number, item_id: number, randomPrice: nu
     id,
     item_id,
     randomPrice
+  }
+}) as Action
+
+export const fetchWithdrawCancel = (id: number) => ({
+  method: "POST",
+  endpoint: "/withdraw/cancel",
+  body: {
+    id
+  }
+}) as Action
+
+export const fetchWithdrawNotify = (id: number) => ({
+  method: "POST",
+  endpoint: "/withdraw/notify",
+  body: {
+    id
   }
 }) as Action
 
@@ -245,9 +298,9 @@ export const fetchReferalCodeActive = (code: string) => ({
 
 
 export const fetchBonusActivation = (item_id: number) => ({
-  method: "GET",
+  method: "POST",
   endpoint: `/bonus/${item_id}/active`
-}) as Action<{ percent: number }>
+}) as Action<{ success: boolean; case_id: number }>
 
 export const fetchPaymentPromocode = (promocode: string | number) => ({
   method: "GET",
@@ -267,7 +320,7 @@ export const fetchUserProfile = (userId: number) => ({
 export const fetchUserBonuses = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/bonuses",
-}) as Action<Array<{ item_id: number; status: number }>>
+}) as Action<BonusProps[]>
 
 export const fetchPaymentBonuses: Action<{
   id: number
@@ -278,6 +331,17 @@ export const fetchPaymentBonuses: Action<{
 }[]> = {
   method: "GET",
   endpoint: "/payment/bonuses"
+}
+
+export const fetchPaymentHistory: Action<PaginationType<Array<{
+  id: number
+  amount: number
+  recieved_amount: number
+  status: number
+  updated_at: string // ISO Date
+}>>> = {
+  method: "GET",
+  endpoint: "/payment/history"
 }
 
 export const getUserStats = (userId: number) => ({
@@ -299,12 +363,75 @@ export const getUserInventory = (id: number, type: "active" | "history", filters
   endpoint: "/user/" + id + "/inventory/" + type + (filters ? "?" + CreateQuery(filters) : ""),
 } as Action<getInventoryRequest>);
 
+export const getUserInventoryFactory = (id: number, type: "active" | "history") => {
+  return (filters?: Partial<Filters>) => getUserInventory(id, type, filters)
+}
+
 // export const getUserRewards = (userId: number) => ({
 //   method: "GET",
 //   endpoint: "/user/" + userId + "/stats",
 // } as Action<UserRewardsRequest>)
 
+export const fetchDailyBonus: Action<{
+  bonus: {
+    progress: number
+    value: number
+    timer: number
+  }
+}> = {
+  method: "GET",
+  endpoint: "/bonus/everyday/info"
+}
 
+export const fetchDailyBonusRecieve: Action<{
+  success: boolean
+}> = {
+  method: "POST",
+  endpoint: "/bonus/everyday/get"
+}
+
+export const fetchGiveawayInfo: Action<{
+  time: string // Date ISO
+  me: {
+    id: number
+    user_id: number
+    status: "nothing" | "moderation" | "confirmed"
+  } | null
+  list: BonusPlayerType[]
+  winnerList: BonusPlayerType[]
+  count_list: number
+  count_winnerList: number
+}> = {
+  method: "GET",
+  endpoint: "/bonus/giveaway/info"
+}
+
+export const fetchGiveawaySave = (standoff_id: number) => ({
+  method: "POST",
+  endpoint: "/bonus/giveaway/save",
+  body: {
+    standoff_id
+  }
+}) as Action
+
+export const fetchGiveawayLoadMore = (offset: number, name: PlayerListProps["name"] = "loadMore") => ({
+  method: "GET",
+  endpoint: `/bonus/giveaway/${name}?offset=` + offset,
+}) as Action<{
+  list: BonusPlayerType[]
+  more: boolean
+}>
+
+export const fetchUserLvls: Action<{
+  tickets: Array<{
+    id: number
+    value: number
+    condition: number
+  }>
+}> = {
+  method: "GET",
+  endpoint: "/user/lvls"
+}
 
 export const createTicket = (title: string, msg: string) => ({
   method: "POST",
@@ -342,8 +469,9 @@ export const postUpgradeWeapon = (selectItem: number, bodyOverload: { amount?: n
   }
 } as Action<{
   item: WeaponDropProps
-  // success: boolean
+  success: boolean
   winNum: number
+  garant: number
 }>)
 
 

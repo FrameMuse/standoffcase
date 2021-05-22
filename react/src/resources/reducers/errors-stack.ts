@@ -25,10 +25,11 @@ export default (state = initState, { type, payload }: Action) => {
   }
 }
 
-export const addNotify = (message: ErrorsStackErrorProps["message"], type: ErrorsStackErrorProps["type"]) => ({
+export const addNotify = (message: ErrorsStackErrorProps["message"], type?: ErrorsStackErrorProps["type"], data?: any) => ({
   type: "NOTIFY_STACK/ADD",
   payload: {
     type,
-    message
+    message,
+    data
   }
 })

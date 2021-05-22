@@ -20,25 +20,36 @@ import Standoff from "../../app/controllers/Standoff";
 import Popup from "../../app/controllers/Popup";
 import WithdrawPopup from "../../app/components/popup/common/WithdrawPopup";
 import Button from "../../app/components/UI/Button";
-import { Fragment } from "react";
 import ConfirmPopup from "../../app/components/popup/common/ConfirmPopup";
+import BrowserHistory from "resources/stores/BrowserHistory";
 
-export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { shouldRemoveDrop: (weaponDrop: WeaponDropProps) => void }> {
-  sellDrop() {
+export type ProfileDropCallbackType = "sold" | "withdrew" | "cancelWithdraw"
+export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { callback?: (type: ProfileDropCallbackType, weaponDrop: WeaponDropProps) => void }> {
+  sellDrop = () => {
     Popup.open(ConfirmPopup, {
       onSubmit: () => {
         Standoff
-          .sell(this.props.id)
-          .then(() => this.props.shouldRemoveDrop(this.props))
+          .sell(this.props)
+          .then(() => this.props.callback?.("sold", this.props))
       }
     })
   }
 
-  WithdrawDrop() {
+  WithdrawDrop = () => {
     Popup.open(WithdrawPopup, {
       weaponDrop: this.props,
       onWithdraw: () => {
-        this.props.shouldRemoveDrop(this.props)
+        this.props.callback?.("withdrew", this.props)
+      }
+    })
+  }
+
+  CancelWithdraw = () => {
+    Popup.open(ConfirmPopup, {
+      onSubmit: () => {
+        Standoff
+          .cancelWithdraw(this.props.id)
+          .then(() => this.props.callback?.("cancelWithdraw", this.props))
       }
     })
   }
@@ -49,35 +60,52 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
     const firstIconModifiers: string[] = []
     const secondIconModifiers: string[] = []
 
-    if (this.props.status !== 1) {
-      firstIconModifiers.push("locked")
+    firstIconModifiers.push("locked")
+
+    if (this.props.status === 6) {
+      firstIconModifiers.push("yellow")
+    }
+
+    if (this.props.status === 7) {
+      firstIconModifiers.push("green")
+    }
+
+    const WITHDRAW_TYPE = [6, 7].includes(this.props.status)
+    const goToReferPage = () => {
+      switch (this.props.type) {
+        case 1: BrowserHistory.push("/case/" + this.props.case_id); break;
+        case 2: BrowserHistory.push("/contract"); break;
+        case 3: BrowserHistory.push("/upgrade"); break;
+        case 4: BrowserHistory.push("/battles"); break;
+        case 5: BrowserHistory.push("/wheel"); break;
+        case 6: BrowserHistory.push("/"); break;
+        case 7: BrowserHistory.push("/bonuses"); break;
+      }
     }
 
     return (
       <div className="weapon-top">
         <div className="weapon-top__info">
           <div className="weapon-top__row">
-            <button className="weapon-price" onClick={() => this.sellDrop()}>
+            <button className={classWithModifiers("weapon-price", [this.props.status === 1 && "green"])} disabled={!this.props.callback || this.props.status > 1} onClick={this.sellDrop}>
               <span className="weapon-price__text">{item.price.toPrice()}</span>
             </button>
-            <Hint y="4.75em" bottom>
-              <p>Продать предмет</p>
-            </Hint>
-          </div>
-          <div className="weapon-top__corner">
-            <button className={classWithModifiers("weapon-icon", firstIconModifiers)} disabled={firstIconModifiers.includes("locked")} onClick={() => this.sellDrop()}>
-              <SVGCornerRightUp />
-            </button>
-            {firstIconModifiers.includes("locked") ? (
+            {this.props.callback && (this.props.status === 1) && (
               <Hint y="4.75em" bottom>
-                <p>{this.strings.status?.[this.props.status]}</p>
-              </Hint>
-            ) : (
-              <Hint y="4.75em" bottom>
-                <p>Продать предмет</p>
+                <p>{this.trans.sell}</p>
               </Hint>
             )}
-            <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])}>
+          </div>
+          <div className="weapon-top__corner">
+            <button className={classWithModifiers("weapon-icon", [...firstIconModifiers, !WITHDRAW_TYPE && "hidden"])} disabled={firstIconModifiers.includes("locked")} onClick={this.sellDrop}>
+              <SVGCornerRightUp />
+            </button>
+            {WITHDRAW_TYPE && (
+              <Hint y="4.75em" bottom>
+                <p>{this.trans.status?.[this.props.status]}</p>
+              </Hint>
+            )}
+            <div className={classWithModifiers("weapon-icon", [...secondIconModifiers, "status"])} onClick={goToReferPage}>
               {this.props.type === 1 && (
                 <img src={PNGOpenCaseBlue} className="icon" />
               )}
@@ -89,7 +117,7 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
               {this.props.type === 7 && <SVGStar />}
             </div>
             <Hint y="4.75em" right bottom>
-              <p>{this.strings.type?.[this.props.type]}</p>
+              <p>{this.trans.type?.[this.props.type]}</p>
             </Hint>
           </div>
         </div>
@@ -98,13 +126,22 @@ export default class ProfileDrop extends WeaponComponent<WeaponDropProps & { sho
   }
 
   renderBottom() {
+    if (!this.props.callback && [1, 6].includes(this.props.status)) {
+      return super.renderBottom()
+    }
+
     return (
-      <Fragment>
+      <>
         {super.renderBottom()}
         <div className="weapon-overlap">
-          <Button className="weapon-overlap__withdraw" onClick={() => this.WithdrawDrop()}>Получить скин</Button>
+          {this.props.status === 1 && (
+            <Button className="weapon-overlap__withdraw" onClick={this.WithdrawDrop}>{this.trans.withdraw}</Button>
+          )}
+          {this.props.status === 6 && (
+            <Button className="weapon-overlap__withdraw" onClick={this.CancelWithdraw}>{this.trans.cancelWithdraw}</Button>
+          )}
         </div>
-      </Fragment>
+      </>
     )
   }
 }

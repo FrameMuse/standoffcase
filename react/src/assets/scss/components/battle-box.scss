@@ -102,6 +102,7 @@
 .battle-box-user {
   display: flex;
   align-items: center;
+  cursor: pointer;
 
   &--align-right {
     flex-direction: row-reverse;

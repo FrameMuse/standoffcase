@@ -8,6 +8,7 @@ import "../../../assets/scss/components/error.scss"
 // STAFF
 import useTranslation from "resources/hooks/useTranslation";
 import Button from "../UI/Button";
+import { classWithModifiers } from "resources/utils";
 
 export interface ErrorObject {
   code: number
@@ -16,13 +17,14 @@ export interface ErrorObject {
 
 export interface ErrorProps extends Partial<ErrorObject> {
   message?: string
+  overlap?: boolean
   onClick?: () => void
 }
 
-export default function Error({ message, code, data, onClick }: ErrorProps) {
+export default function Error({ message, overlap, code, data, onClick }: ErrorProps) {
   const notifies = useTranslation(trans => trans.notifies)
   return (
-    <div className="error">
+    <div className={classWithModifiers("error", [overlap && "overlap"])}>
       <div className="error__title">Ошибка</div>
       {message && <p className="error__desc">{message}</p>}
       {code && (

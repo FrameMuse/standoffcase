@@ -18,6 +18,9 @@ export default (state: payload = {}, { type, payload }: { type: string, payload:
     case "UPDATE/SET":
       return { ...state, ...payload }
 
+    case "UPDATE/CLEAR":
+      return {}
+
     default:
       return state
   }

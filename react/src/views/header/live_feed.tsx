@@ -23,39 +23,27 @@ import { Link } from 'react-router-dom'
 // TimeAgo
 import Ru from 'timeago.js/lib/lang/ru';
 import { register } from 'timeago.js';
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 register("ru", Ru)
 
 function LiveFeed() {
-  const liveFeed = useSelector(state => state.liveFeed)
   const [filter, setFilter] = useState(true)
-  /**
-   * + Works only when 'filter' is true
-   * + Drops all items, except with rarity: Legendary, Arcane
-   */
-  function filterPredicate(element: LiveFeedElementProps) {
-    if (!filter) return true
-    if (!element.payback) return false
-    if (!["Legendary", "Arcane"].includes(element.item.class_name)) {
-      return false
-    }
-
-    return true
-  }
+  const liveFeedTrans = useTranslation(trans => trans.header.liveFeed)
+  const liveFeed = useSelector(state => filter ? state.liveFeed.TopliveList : state.liveFeed.liveList)
   return (
     <div className="live-feed">
       <div className="live-feed__header">
         <div className="live-feed__left">
           <span className="live-feed__status" />
-          <h2 className="live-feed__title">Live-лента</h2>
+          <h2 className="live-feed__title">{liveFeedTrans.title}</h2>
         </div>
         <div className="live-feed-filter">
-          <span className="live-feed-filter__key">Top</span>
-          <span className="live-feed-filter__value" onClick={() => setFilter(!filter)}>{filter ? "filtered" : "all"}</span>
+          <span className={classWithModifiers("live-feed-filter__value", [filter && "active"])} onClick={() => setFilter(true)}>{liveFeedTrans.best}</span>
+          <span className={classWithModifiers("live-feed-filter__value", [!filter && "active"])} onClick={() => setFilter(false)}>{liveFeedTrans.all}</span>
         </div>
       </div>
       <div className="live-feed__container">
-        {liveFeed.filter(filterPredicate).map((element, index) => (
+        {liveFeed.map((element, index) => (
           <LiveFeedElement key={"live_feed_element_" + index} {...element} />
         ))}
       </div>
@@ -81,13 +69,25 @@ export interface LiveFeedElementProps {
 
 function LiveFeedElement(props: LiveFeedElementProps) {
   const user = useSelector(state => state.user)
+  const datetime = new Date(props.created_at).getTime()
   const translation = useTranslation()
+  // const [display, setDisplay] = useState(getIfDisplay())
+  // function getIfDisplay() {
+  //   return Date.now() > datetime
+  // }
+  // useEffect(() => {
+  //   const interval = setInterval(() => setDisplay(getIfDisplay()), 2500)
+  //   return () => {
+  //     clearInterval(interval)
+  //   }
+  // }, [props.created_at])
+  // if (!display) return null
   return (
     <div className={classWithModifiers("live-feed-element", [props.item.class_name?.toLowerCase()])}>
       <div className="live-feed-element__inner">
         <div className="live-feed-element__info">
           <p className="live-feed-element__title live-feed-hover__hide">
-            {props.item.name}
+            {Boolean(props.item.StatTrack) && "StatTrack"} {props.item.name}
             <br />
             {props.item.subname}
           </p>
@@ -96,7 +96,7 @@ function LiveFeedElement(props: LiveFeedElementProps) {
           </div>
           <TimeAgo
             className="live-feed-element__timeago"
-            datetime={new Date(props.created_at).getTime()}
+            datetime={datetime - 3500}
             locale={translation.langCode}
           />
           <Link className="ghost" to={"/profile/" + (props.user_id === user.id ? "" : props.user_id)} />

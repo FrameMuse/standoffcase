@@ -15,11 +15,15 @@ export default () => {
   const bonuses = useTranslation(trans => trans.views.bonuses)
   return (
     <>
-      <Article title={bonuses.article?.title}>
-        {inter(bonuses.article?.desc)}
-      </Article>
-      <Bonuses />
-      <FrequentQuestions defaultQuestion="bonuses" />
+      <section className="section section--emphasize">
+        <Article title={bonuses.article?.title}>
+          {inter(bonuses.article?.desc)}
+        </Article>
+        <Bonuses />
+      </section>
+      <section className="section">
+        <FrequentQuestions defaultQuestion="bonuses" />
+      </section>
     </>
   )
 }

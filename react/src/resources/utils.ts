@@ -5,16 +5,22 @@
 
 // IMAGES
 import ZeroCasesPNG from "assets/images/stats/zero_cases.png"
-import ZeroDropsPNG from "assets/images/stats/zero_drops.png"
+import PNGEmpty from "assets/images/icons/empty.png"
 // STAFF
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
-import HTMLParse from 'html-react-parser';
+import HTMLParse, { HTMLReactParserOptions } from 'html-react-parser';
+import { createElement } from "react";
+import { Link } from "react-router-dom";
 
-export function getWeaponImage(id?: number) {
+export function getWeaponImage(id?: number, emptyImage?: boolean) {
     if (id && id > 0) {
         return "/assets/images/weapon/" + id + ".png"
+    }
+
+    if (emptyImage) {
+        return PNGEmpty
     }
 
     return "/assets/images/weapon.png"
@@ -22,7 +28,7 @@ export function getWeaponImage(id?: number) {
 
 export function getBonusImage(id?: number) {
     if (id && id > 0) {
-        return "/assets/images/wheel/items/" + Translation.getLang() + "/" + id + ".png"
+        return "/assets/images/wheel/items/" + "ru" + "/" + id + ".png"
     }
 
     return ZeroCasesPNG
@@ -37,8 +43,11 @@ export function getBonusInfo(id: number) {
     return [image, title]
 }
 
-export function getCaseImage(id: number) {
-    return "/assets/images/case/" + Translation.getLang() + "/id_" + id + ".png"
+export function getCaseImage(id?: number) {
+    if (id == null) {
+        return PNGEmpty
+    }
+    return "/assets/images/case/" + "ru" + "/id_" + id + ".png"
 }
 
 export function getRankImage(rank: number) {
@@ -59,6 +68,16 @@ export function getRandomChars(length: number) {
 * URL.createObjectURL()
 */
 
+const options: HTMLReactParserOptions = {
+    htmlparser2: {
+        lowerCaseTags: false
+    },
+    replace: (domNode: any) => {
+        if (domNode.name === "link") {
+            return createElement(Link, domNode.attribs)
+        }
+    }
+}
 export function inter(text?: string, Vars?: Record<string, string | number | undefined>) {
     if (!text) {
         return ""
@@ -74,7 +93,7 @@ export function inter(text?: string, Vars?: Record<string, string | number | und
 
     // Search for HTML symbols
     if (text.search(/<.*>/)) {
-        return HTMLParse(text)
+        return HTMLParse(text, options)
     }
 
     return text

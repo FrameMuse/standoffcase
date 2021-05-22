@@ -9,6 +9,7 @@ import '../../../assets/scss/components/selector.scss'
 import { Component, Fragment } from 'react'
 
 interface SelectorProps<T, options = T[] | undefined> {
+  choice?: number
   options?: options
   children?: options extends undefined ? never : T[]
   onSelect?(choice: T | null, choiceIndex: number | null): void
@@ -31,6 +32,20 @@ export default abstract class SelectorComponent<T>
     displayMenu: this.props.defaultToggleMenu || false
   }
 
+  componentDidMount() {
+    this.props?.onSelect?.(this.choice, this.state.choice)
+  }
+
+  componentDidUpdate(prevProps: this["props"]) {
+    if (this.props.choice !== prevProps.choice) {
+      if (this.props.choice) {
+        this.setState({
+          choice: this.props.choice
+        })
+      }
+    }
+  }
+
   setChoice(value: number) {
     const choice = (value === this.state.choice && this.props.nulish) ? null : value
 
@@ -51,7 +66,20 @@ export default abstract class SelectorComponent<T>
 
   get choice() {
     const { state, props } = this
-    return (props.options?.[state.choice || 0]) || (props.children?.[state.choice || 0])
+
+    if (props.nulish && !state.choice) {
+      return null
+    }
+
+    if (props.options) {
+      return props.options[state.choice || 0]
+    }
+
+    if (props.children) {
+      return props.children[state.choice || 0]
+    }
+
+    return null
   }
 
   abstract render(): JSX.Element

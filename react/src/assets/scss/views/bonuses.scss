@@ -6,10 +6,12 @@
 @import "../shared";
 
 .bonuses {
-  @include indent(3.5em);
   display: flex;
   justify-content: center;
   overflow: hidden;
+
+  @include indent;
+  // border-bottom: 1px solid color(hr);
 }
 
 .bonuses__bonus {
@@ -55,9 +57,16 @@
     transition: 200ms color;
   }
 
+  transition: 450ms background-position-y;
+
+  &:hover {
+    background-position-y: 90%;
+  }
+
   &:hover::before {
     color: color(Blue-1);
   }
+
 }
 
 .bonus-article {

@@ -10,18 +10,28 @@ type Action = { type: string, payload: typeof initState }
 // @ts-ignore
 const initState: User & UserEnhancments & { loaded: boolean } = {
   authed: false,
-  balance: 1562,
-  bonus_balance: 120,
+  balance: 0,
+  bonus_balance: 0,
   photo: "/assets/images/avatar.jpg",
   loaded: false,
   // account_type: "VK",
   // created_at: 0,
   // dist_id: 0,
+  bonusCase: {
+    case_id: 0,
+    open: 0,
+    cooldown: 0,
+    enabled: 0,
+    id: 0,
+    limit: 0,
+    started_at: null,
+    value: 0
+  },
   firstname: "FrameMuse",
   id: 0,
-  lastname: "Фреймъюсович",
-  lvl: 5,
-  exp: 1500,
+  lastname: "Фреймъюсович разработчик",
+  lvl: 0,
+  exp: 0,
   access_level: "admin",
   standoff_photo: null,
 
@@ -43,11 +53,11 @@ export const CachedUserInfo = {
   ...JSON.parse(localStorage.getItem("UserInfoCache") || "null")
 }
 
-export default (state = CachedUserInfo, { type, payload }: Action) => {
+export default (state: User & UserEnhancments & { loaded: boolean } = CachedUserInfo, { type, payload }: Action) => {
   switch (type) {
 
     case "USER_INFO_UPDATE": {
-      const newState = { ...state, ...payload, loaded: true }
+      const newState = { ...state, ...payload }
       // Cache
       localStorage.setItem("UserInfoCache", JSON.stringify(newState))
       return newState

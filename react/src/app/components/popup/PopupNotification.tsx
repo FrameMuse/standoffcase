@@ -11,8 +11,9 @@ import Button from "../UI/Button";
 import { PopupArticle } from "./PopupProvider";
 
 export default function PopupNotification() {
-  const [display, setDisplay] = useState(Notification.permission === "default")
+  const [display, setDisplay] = useState(Boolean(window.Notification) && Notification.permission === "default")
   function subscribe() {
+    if (!window.Notification) return
     Notification
       .requestPermission()
       .then(permission => {

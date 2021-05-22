@@ -10,7 +10,7 @@ import { updateUserInfo } from "../resources/reducers/user"
 // import { ClientAPI } from "./api/client"
 import WebStore from "../resources/stores/store"
 import { User } from "../resources/interfaces/user"
-import useCacheQuery from "resources/hooks/useCacheQuery"
+import { useQuery } from "react-fetching-library"
 
 export default function Preload({ children }: { children: any }) {
   const dispatch = WebStore.store.dispatch
@@ -21,7 +21,7 @@ export default function Preload({ children }: { children: any }) {
     ClientSocket.setupQuery({ userId: payload.id })
     ClientSocket.serveSocket()
   }
-  const { payload } = useCacheQuery(getUserInfo)
+  const { payload } = useQuery(getUserInfo)
   if (!ClientSocket.serving && payload) {
     Setup(payload)
   }

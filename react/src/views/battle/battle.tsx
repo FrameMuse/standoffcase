@@ -10,7 +10,7 @@ import VSLogo from "../../assets/images/vs1.png"
 // STAFF
 import { PureComponent } from 'react'
 import { User } from '../../resources/interfaces/user'
-import { getCaseImage } from '../../resources/utils'
+import { getCaseImage, inter } from '../../resources/utils'
 import BattleUser from "./BattleUser"
 import { Translate } from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
@@ -25,6 +25,9 @@ import { connect } from "react-redux"
 import Weapon from "../../app/components/Standoff/Weapon"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import Game from "app/components/Standoff/Game"
+import WebStore from "resources/stores/store"
+import { addNotify } from "resources/reducers/errors-stack"
+import SoundController from "app/controllers/SoundController"
 
 type BattleStatus = "searching" | "running" | "finish"
 export type BattleWinner = "host" | "opponent" | "draw"
@@ -33,6 +36,7 @@ export type BattleUser = Pick<User, "id" | "photo" | "firstname" | "lastname" | 
 export interface BattleJoin {
   id: number
   status: number
+  garant: number
   owner: BattleUser
   ownerDrop: WeaponDropProps
   opponentDrop?: WeaponDropProps
@@ -66,15 +70,20 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     winner: null,
   }
 
+  handleJoinEvent = (payload: BattleJoin) => {
+    this.handleJoin(payload)
+  }
+
   componentDidMount() {
     if (this.props.battle.opponent) {
       this.handleJoin(this.props.battle)
     } else {
-      ClientSocket.set("BATTLES_JOIN", payload => this.handleJoin(payload))
+      ClientSocket.add("BATTLES_JOIN", this.handleJoinEvent)
     }
   }
   componentWillUnmount() {
-    ClientSocket.delete("BATTLES_JOIN")
+    ClientSocket.delete("BATTLES_JOIN", this.handleJoinEvent)
+    SoundController.pause("getItemBattle")
   }
 
   getWinner(status: number): BattleWinner {
@@ -95,13 +104,17 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     const { battle } = this.props
 
     if (battle.id === payload.id) {
-      this.setState({
-        ...payload,
-        status: "running",
-        winner: this.getWinner(payload.status),
-        soldHost: payload.ownerDrop.status !== 1,
-        soldOpponent: payload.opponentDrop?.status !== 1,
-      })
+      SoundController
+        .play("rouletteBattle")
+        ?.then(() => {
+          this.setState({
+            ...payload,
+            status: "running",
+            winner: this.getWinner(payload.status),
+            soldHost: payload.ownerDrop.status !== 1,
+            soldOpponent: payload.opponentDrop?.status !== 1,
+          })
+        })
     }
   }
 
@@ -200,18 +213,21 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       </div>
     )
   }
+  cancelBattle = () => {
+    ClientAPI
+      .query(fetchBattleCancel(this.props.battle.id))
+      .then(({ error }) => {
+        if (error) return
+        BrowserHistory.push("/battles")
+      })
+  }
   renderBottom() {
     const { status, soldHost, soldOpponent, soldAll } = this.state
 
     const battle = Translate(trans => trans.views.battle)
     const cases = Translate(trans => trans.cases)
     const caseId = this.props.battle.case.id as unknown as keyof typeof cases
-    const caseTranslation = cases[caseId]
-    const cancelBattle = () => {
-      ClientAPI
-        .query(fetchBattleCancel(this.props.battle.id))
-        .then(() => window.location.href = "/battles")
-    }
+    const casePrice = this.props.battle.case.price
     return (
       <div className="battle-bottom">
         {/* <div className="battle-bottom-info">
@@ -220,10 +236,13 @@ class Battle extends PureComponent<BattleProps, BattleState> {
             {battle.bottom?.text} {caseTranslation?.title}
           </p>
         </div> */}
-        <Game.FinalInfo />
+        <div>
+          <Game.FinalInfo />
+          <div className="battle-bottom__info">{inter(battle.bottom?.grantedPrize, { price1: (casePrice * 0.025).toPrice(), price2: (casePrice * 0.05).toPrice() })}</div>
+        </div>
         <div className="battle-bottom__buttons">
           {status === "searching" && (
-            <Button className="battle-bottom__button" onClick={cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
+            <Button className="battle-bottom__button" onClick={this.cancelBattle}>{battle.bottom?.buttons?.cancel}</Button>
           )}
           {status === "finish" && (this.didIWin ?? true) && ((!soldHost || !soldOpponent) && !soldAll) && (
             <Button className="battle-bottom__button" color="yellow" onClick={() => this.sellAllItems()}>{battle.bottom?.buttons?.sellAll}</Button>
@@ -330,13 +349,27 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     )
   }
 
-  onScrollingEnd() {
+  finish() {
     // alert("end")
     this.setState({
       status: "finish",
       // soldHost: false,
       // soldOpponent: false
     })
+
+    SoundController.play("getItemBattle")
+
+    if (this.props.battle.garant) {
+      WebStore.store.dispatch({
+        type: "USER_INFO_UPDATE",
+        payload: {
+          balance: this.props.user.balance + this.props.battle.garant
+        }
+      })
+
+      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
+    }
+
 
     if (process.env.NODE_ENV === "development") {
       console.log('==================================== penis');
@@ -349,7 +382,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     if (this.state.ownerDrop) {
       const item = this.state.ownerDrop.item
       const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
     }
 
     return <Error message="Неизвестная ошибка: 66" />
@@ -358,7 +391,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     if (this.state.opponentDrop) {
       const item = this.state.opponentDrop.item
       const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.onScrollingEnd()} scrollWeapons={[items]} />
+      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
     }
 
     return <Error message="Неизвестная ошибка: 67" />

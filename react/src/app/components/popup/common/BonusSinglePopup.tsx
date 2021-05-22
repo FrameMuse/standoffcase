@@ -10,74 +10,104 @@ import { ReactComponent as SVGCrossMark } from "assets/svg/crossmark.svg"
 import { ReactComponent as SVGCheckMark } from "assets/svg/checkmark.svg"
 // STAFF
 import { PopupDefaultLayout } from "../PopupProvider"
-import { classWithModifiers, inter } from "resources/utils"
+import { classAssign, classWithModifiers, inter } from "resources/utils"
 import Button from "app/components/UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
 import AuthPopup from "./AuthPopup"
 import { useSelector } from "react-redux"
+import MutuableQuery from "app/components/other/MutuableQuery"
+import { fetchOnetimeBonus } from "app/api/actions"
+import { NotificationSubscribe } from "serviceWorker-firebase"
 
 export default function BonusSinglePopup() {
-  const { article, tasks } = useTranslation(trans => trans.popup.bonusSingle)
+  const { article } = useTranslation(trans => trans.popup.bonusSingle)
   const user = useSelector(state => state.user)
-  if (!user.authed) {
-    return <AuthPopup />
-  }
+  if (!user.authed) return <AuthPopup />
   return (
-    <PopupDefaultLayout {...article} rowGap="3.5em">
+    <PopupDefaultLayout {...article} rowGap="3.5em" width="65em">
       <div className="bonus-single">
-        <div className="bonus-single__container">
-          <BonusTask {...tasks?.identifyWithVk} type="available" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeVK} type="disabled" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribePUSH} type="complete" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeTG} type="complete" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeYT} type="available" onClick={() => { }} />
-          <BonusTask {...tasks?.subscribeINST} type="available" onClick={() => { }} />
-        </div>
+        <MutuableQuery action={fetchOnetimeBonus}>
+          {({ payload }) => {
+            return (
+              <div className="bonus-single__container">
+                {payload.list.map(bonus => (
+                  <BonusTask {...bonus} key={"bonus_" + bonus.id} />
+                ))}
+              </div>
+            )
+          }}
+        </MutuableQuery>
       </div>
     </PopupDefaultLayout>
   )
 }
 
-interface BonusTaskProps {
-  title?: string
-  reward?: string // Actually number
-  fallback?: string
-  buttonName?: string
-  buttonName2?: string
-  onClick(): void
-  type: "disabled" | "available" | "complete"
+export interface BonusTaskProps {
+  id: number
+  type: number
+  name: "vkSub" | "vkSms" | "instagram" | "push" | "telegram" | "youtube" | "market"
+  value: number
+  done: boolean
+  link?: string
 }
 
 function BonusTask(props: BonusTaskProps) {
-  const completeText = "Задание выполнено"
+  const user = useSelector(state => state.user)
+  const { tasks } = useTranslation(trans => trans.popup.bonusSingle)
+  const task = tasks?.[props.name]
+  let hasError: boolean | null = null
+  function submit() {
+    switch (props.name) {
+      case "push":
+        NotificationSubscribe()
+        break;
+
+      // case "vkSms":
+
+      //   break;
+
+      default:
+        break;
+    }
+  }
+  if (!tasks || !task) return null
+  if (user.account_type > 0) hasError = true
   return (
     <div className="bonus-task">
       <div className="bonus-task__top">
-        <div className={classWithModifiers("bonus-task__circle", [props.type])}>
-          {props.type === "complete" ? (
-            <SVGCheckMark />
-          ) : (
-            <SVGCrossMark />
-          )}
+        <div className={classWithModifiers("bonus-task__circle", [props.done && "done", hasError && "error"])}>
+          {props.done ? <SVGCheckMark /> : <SVGCrossMark />}
         </div>
-        <h3 className="bonus-task__title">{inter(props.title)}</h3>
+        <h3 className="bonus-task__title">{inter(task.title)}</h3>
       </div>
       <div className="bonus-task__bottom">
-        {props.type === "disabled" && props.fallback && (
-          <p className="bonus-task__text">{props.fallback}</p>
+        {hasError && (
+          <p className="bonus-task__text">{task.fallback}</p>
         )}
-        {props.type !== "disabled" && (
-          <Button
-            className={classWithModifiers("bonus-task__button", [props.type])}
-            disabled={props.type === "complete"}
-            onClick={props.onClick}
+        {props?.link ? (
+          <a
+            href={props?.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}
           >
-            {props.type === "available" && props.buttonName}
-            {props.type === "complete" && completeText}
+            <span className="button__text">
+              {!props.done && task.buttonName}
+              {props.done && tasks.completeText}
+            </span>
+          </a>
+        ) : (
+          <Button
+            className={classWithModifiers("bonus-task__button", [props.done && "done"])}
+            disabled={props.done}
+            onClick={submit}
+          >
+            {!props.done && task.buttonName}
+            {props.done && tasks.completeText}
           </Button>
         )}
-        {props.type === "available" && (
-          <label className="bonus-task__reward">{Number(props.reward).toPrice()}</label>
+        {!hasError && !props.done && (
+          <label className="bonus-task__reward">{props.value.toPrice()}</label>
         )}
       </div>
     </div>

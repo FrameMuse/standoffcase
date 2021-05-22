@@ -8,7 +8,7 @@ import FrequentQuestions from "views/support/FrequentQuestions"
 import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import BonusLevel from "../../app/components/other/BonusLevel"
-import QueryWithCover from "../../app/components/other/QueryWithCover"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import useTranslation from "../../resources/hooks/useTranslation"
 import { RegularObject } from "../../resources/interfaces/Object"
@@ -30,7 +30,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
 
   return (
     <>
-      <QueryWithCover requireAuth action={fetchBattleInfo(state.battle_id)}>
+      <MutuableQuery requireAuth action={fetchBattleInfo(state.battle_id)}>
         {function ({ payload }) {
           const caseTranslation = cases[payload.battle.case.id]
           return (
@@ -39,7 +39,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
                 {caseTranslation?.title || "Not translated"}
               </Article>
               <Battle {...payload} />
-              <BonusLevel />
+              <BonusLevel type="battle" />
               <div className="battle-inventory">
                 <Article type="center" title={battle.article?.inventoryTitle} />
                 <div className="case-inventory__container">
@@ -50,8 +50,10 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
             </div>
           )
         }}
-      </QueryWithCover>
-      <FrequentQuestions defaultQuestion="battles" />
+      </MutuableQuery>
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="battles" />
+      </section>
     </>
   )
 }

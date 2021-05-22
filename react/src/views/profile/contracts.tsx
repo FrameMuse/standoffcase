@@ -3,29 +3,39 @@
 ** Full License is in the root directory
 */
 
-import { getUserContracts } from "../../app/api/actions";
+import MutuableQuery, { QueryPaggination, useContextQuery } from "app/components/other/MutuableQuery";
+import useTranslation from "resources/hooks/useTranslation";
+import { inter } from "resources/utils";
+import { getUserContracts, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import Loader from "../../app/components/other/Loader";
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
-import useCacheQuery from "../../resources/hooks/useCacheQuery";
 import { User } from "../../resources/interfaces/user";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Contracts({ user }: { user: User }) {
-  const { loading, payload } = useCacheQuery(getUserContracts(user.id))
+  const emptyBlock = useTranslation(trans => trans.general.emptyBlock)
+  const trans = useTranslation(trans => trans.views.profile.branch.contracts)
+  const { payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
+  const contractsCount = profile?.rewards?.contracts
   return (
     <BranchSection>
-      <BranchHeader title="Контракты" desc={payload?.total ? payload.total + " созданных контракта" : <Skeleton width="15em" />}>
-        <Button onClick={() => BrowserHistory.push("/contract")}>Новый контракт</Button>
+      <BranchHeader title={trans.title} desc={contractsCount != null ? inter(trans.desc, { contractsCount }) : <Skeleton width="15em" />}>
+        <Button onClick={() => BrowserHistory.push("/contract")}>{trans.getMore}</Button>
       </BranchHeader>
       <BranchContainer>
-        <div className="contract-container">
-          {loading ? <Loader /> : payload?.data?.map((contract, index) => (
-            <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
-          ))}
-        </div>
+        <MutuableQuery action={getUserContracts(user.id)}>
+          {({ payload }) => (
+            <QueryPaggination empty={emptyBlock.toContracts} emptyLink="/contract">
+              <div className="contract-container">
+                {payload.data.map((contract, index) => (
+                  <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
+                ))}
+              </div>
+            </QueryPaggination>
+          )}
+        </MutuableQuery>
       </BranchContainer>
     </BranchSection>
   )

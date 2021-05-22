@@ -9,7 +9,7 @@ import "../../assets/scss/views/wheel.scss"
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
 import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery, { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery";
 import WheelInventory from "./WheelInventory";
 import WheelPage, { WheelPageStatus } from "./WheelPage";
 import useTranslation from "../../resources/hooks/useTranslation";
@@ -19,9 +19,8 @@ import { useSelector } from "react-redux";
 import Input from "../../app/components/UI/Input";
 import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
-import useRestrictedArea from "resources/hooks/useRestrictedArea";
 import BrowserHistory from "resources/stores/BrowserHistory";
 import { ClientAPI } from "app/api/client";
 import useAddNotify from "resources/hooks/useAddNotify";
@@ -29,45 +28,39 @@ import useAddNotify from "resources/hooks/useAddNotify";
 export interface WheelRequest {
   list: number[]
   wheel: number[]
+  time: number
+  countBonuses: number
 }
 
 export default () => {
   useTranslation()
-
-  const [status, setStatus] = useState<WheelPageStatus>("waiting")
   return (
     <div className="wheel-page">
       <Header />
-      <QueryWithCover requireAuth action={fetchWheelItems}>
-        {payload => (
-          <WheelContext.Provider value={{ ...payload, state: { status, setStatus } }}>
-            <WheelPage />
-            <ExtraSection />
-            <WheelInventory />
-          </WheelContext.Provider>
-        )}
-      </QueryWithCover>
+      <QueryProvider action={fetchWheelItems}>
+        <WheelPage />
+        <ExtraSection />
+        <WheelInventory />
+      </QueryProvider>
     </div>
   )
 }
 
 function Header() {
+  const trans = useTranslation(trans => trans.views.wheel)
   const user = useSelector(state => state.user)
   return (
     <div className="wheel-page__header">
-      <Article className="wheel-page-article" title="Барабан бонусов">
+      <Article className="wheel-page-article" title={trans.title}>
         <em>
-          Крути барабан бонусов бесплатно 1 раз в 5 дней или вводи
-          <br />
-          секретный код для открытия, каждое новое открытие
-генерирует 6 случайных бонусов!
+          {trans.desc}
         </em>
       </Article>
       <div className="wheel-open-counter">
         <span className="wheel-open-counter__icon icon" />
         <div className="wheel-open-counter__inner">
           <span className="wheel-open-counter__value">{user.wheelCount || 0}</span>
-          <span className="wheel-open-counter__text">Доступно вращений</span>
+          <span className="wheel-open-counter__text">{trans.availableGames}</span>
         </div>
       </div>
       <div>
@@ -78,50 +71,55 @@ function Header() {
 }
 
 function WheelPromocode() {
+  const trans = useTranslation(trans => trans.views.wheel)
   const [code, setCode] = useState<string | null>(null)
   const addNotify = useAddNotify()
   function getMore() {
-    if (!code) return
+    if (!code) {
+      addNotify("noCodeEntered")
+      return
+    }
 
     ClientAPI
       .query(fetchWheelPromocode(code))
-      .then(() => addNotify("promocodeAcivate", "success"))
+      .then(({ error }) => {
+        if (error) return
+        addNotify("promocodeAcivate", "success")
+      })
   }
   return (
     <div className="wheel-promocode">
-      <Input placeholder="Введите промокод" onChange={event => setCode(event.currentTarget.value)} />
-      <Button color="blue" onClick={getMore}>Активировать</Button>
+      <Input style={{ textTransform: "uppercase" }} placeholder={trans.promocodePlaceholder} onChange={event => setCode(event.currentTarget.value)} />
+      <Button color="blue" onClick={getMore}>{trans.promocodeButton}</Button>
       <p className="wheel-promocode__text">
-        Используй промокод и получи больше
-        открытий
+        {trans.promocodeText}
       </p>
     </div>
   )
 }
 
 function ExtraSection() {
+  const trans = useTranslation(trans => trans.views.wheel)
+  const { payload } = useContextQuery<typeof fetchWheelItems>()
   return (
     <div className="wheel-bonuses-section">
       <div className="wheel-your-bonuses">
         <div className="wheel-your-bonuses__counter">
           <img src={WheelBonusesBg} alt="bonus bg" className="wheel-your-bonuses__image" />
-          <div className="wheel-your-bonuses__bonuses">222</div>
+          <div className="wheel-your-bonuses__bonuses">{payload.countBonuses}</div>
         </div>
         <div className="wheel-your-bonuses__content">
-          <div className="wheel-your-bonuses__title">Ваши бонусы</div>
+          <div className="wheel-your-bonuses__title">{trans.bonusesTitle}</div>
           <p className="wheel-your-bonuses__text">
-            У вас есть неиспользованные бонусы или дропы
-            из бесплатного кейса, полученного из колеса бонусов.
-            При следующей прокрутке колеса предыдущие бонусы
-            сгорают, используйте их своевременно
+            {trans.bonusesDesc}
           </p>
           <Link className="button button--blue" to="/profile/bonuses">
-            <span className="button__text">Мои бонусы</span>
+            <span className="button__text">{trans.bonusesButton}</span>
           </Link>
         </div>
       </div>
       <div className="wheel-last-bonus">
-        <div className="wheel-last-bonus__title">Последний бонус</div>
+        <div className="wheel-last-bonus__title">{trans.lastBonuses}</div>
         <div className="wheel-last-bonus__bonus">
           <DetailBonusBox id={10} onClick={() => BrowserHistory.push("/profile/bonuses")} />
         </div>

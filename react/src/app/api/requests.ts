@@ -35,7 +35,9 @@ export interface GetCasePageRequest {
   case: {
     id: number
     price: number
+    free_count: number
     payForBonus: number // Boolean
+    time: number
   } & CaseOpenState
   items: WeaponItemProps[]
 }
@@ -47,6 +49,11 @@ export interface GetCasesRequest {
 }
 
 export interface getInventoryRequest {
+  contractItems: WeaponDropProps[]
+  withdrawNotify: Array<{
+    drop_id: number
+    name: string
+  }>
   items: PaginationType<WeaponDropProps[]>
   sum: number
 }
@@ -61,6 +68,7 @@ export type GetTicketsListRequest = Array<{
 
 export interface UserRewardsRequest {
   items: number
+  bonuses: number
   rewards: {
     battles: {
       win: number
@@ -88,6 +96,7 @@ export interface UserRewardsRequest {
 
 export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo">, GameStats {
   profit: number
+  place: number
 }
 
 // export asd 

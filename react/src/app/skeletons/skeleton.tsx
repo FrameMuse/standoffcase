@@ -4,11 +4,13 @@
 */
 
 // SCSS
+import { CSSProperties } from "react"
+import { classAssign } from "resources/utils"
 import "../../assets/scss/components/skeleton.scss"
 
-export default function Skeleton({ width, height, children }: { width?: string, height?: string; children?: any }) {
+export default function Skeleton({ width, height, style, className, children }: { width?: string; style?: CSSProperties; className?: string; height?: string; children?: any }) {
   if (children) return children
   return (
-    <div className="skeleton" style={{ width, height }} />
+    <div className={classAssign(["skeleton", className])} style={{ width, height, ...style }} />
   )
 }

@@ -10,7 +10,7 @@ import { classWithModifiers } from "../../../resources/utils";
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 
 export default function DisplayButton({ children, onChange }: { children?: any, onChange?(state: boolean): void }) {
-  const [state, setState] = useState(false)
+  const [state, setState] = useState<boolean | null>(null)
   const modifiers: Array<string | undefined> = []
 
   if (state) {
@@ -21,7 +21,9 @@ export default function DisplayButton({ children, onChange }: { children?: any, 
     modifiers.push("down")
   }
 
-  useEffect(() => onChange && onChange(state), [onChange, state])
+  useEffect(() => {
+    onChange && state && onChange(state)
+  }, [onChange, state])
 
   return (
     <ButtonTool

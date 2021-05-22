@@ -24,7 +24,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers, getWeaponImage, inter } from "../../resources/utils"
 import { CreateContractRequest } from "../../app/api/requests"
 import Standoff from "../../app/controllers/Standoff"
-import useCacheQuery from "resources/hooks/useCacheQuery"
+import useMutableQuery from "resources/hooks/useCacheQuery"
 import Loader from "app/components/other/Loader"
 import Error from "app/components/other/Error"
 import Game from "app/components/Standoff/Game"
@@ -33,71 +33,55 @@ import LevelImage from "app/components/UI/LevelImage"
 import WeaponImage from "app/components/Standoff/WeaponImage"
 import CanvasDrawing from "./CanvasDrawing"
 import AuthRequired from "app/components/other/AuthRequired"
+import useAddNotify from "resources/hooks/useAddNotify"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
 
 function useContractSlots() {
   const dispatch = useDispatch()
+  const addNotify = useAddNotify()
+
   const slots = useSelector(state => state.contracts)
   const mockSlots: (WeaponDropProps | null)[] = [...slots, ...Array(8 - slots.length)]
 
-  function add(drop: WeaponDropProps) {
+  function add(...drops: WeaponDropProps[]) {
     dispatch({
       type: "CONTRACT/ADD",
-      payload: [drop]
+      payload: drops
     })
   }
 
-  function remove(drop: WeaponDropProps) {
+  function remove(...drops: WeaponDropProps[]) {
     dispatch({
       type: "CONTRACT/REMOVE",
-      payload: [drop]
+      payload: drops.map(drop => drop.id)
     })
   }
 
   function clear() {
+    if (slots.length > 0) {
+      addNotify("itemsCleared", "success")
+    } else {
+      addNotify("nothingToClear")
+    }
+
     dispatch({ type: "CONTRACT/CLEAR" })
   }
 
   return { slots, mockSlots, add, remove, clear }
 }
 
-// function createContract() {
-//   if (!payload) return
-
-//   const ids = slots.map(slot => slot.id)
-//   ClientAPI
-//     .query(postCreateContract(ids))
-//     .then(({ error, payload: dropPayload }) => {
-//       if (error || !dropPayload) return
-
-//       reload()
-//       setDrop(dropPayload)
-//       setStatus("finished")
-//       clear()
-//     })
-// }
-
-// function sellDrop() {
-//   if (!drop) return
-
-//   Standoff
-//     .sell(drop.id)
-//     .then(() => {
-//       reload()
-//       setDrop(null)
-//       setStatus("waiting")
-//     })
-// }
-
 function Contract() {
+  const user = useSelector(state => state.user)
   const contract = useTranslation(trans => trans.views.contract)
   const { clear } = useContractSlots()
-
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
-        <AuthRequired>
-          <ContractSidebar />
-        </AuthRequired>
+        <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
+          <AuthRequired>
+            <ContractSidebar />
+          </AuthRequired>
+        </QueryProvider>
       </BranchSidebar>
       <BranchSection>
         <div className="branch__header">
@@ -117,16 +101,23 @@ function Contract() {
 function ContractSidebar() {
   const user = useSelector(state => state.user)
   const contract = useTranslation(trans => trans.views.contract)
-  const { slots, add } = useContractSlots()
-
-  const [rarity, setRarity] = useState<WeaponRarity>()
-  const { loading, error, payload, reload } = useCacheQuery(getUserInventory(user.id, "active", { rarity }))
-
-  if (error) {
-    return (
-      <Error {...payload?.error} onClick={() => reload()} />
-    )
+  const { slots, add, remove } = useContractSlots()
+  const { loading, payload, mutate } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+  function setRarity(rarity: WeaponRarity) {
+    mutate(getUserInventory(user.id, "active", { rarity }))
   }
+
+  useEffect(() => {
+    if (payload?.contractItems) {
+      const slotsIds = slots.map(slot => slot.id)
+      if (payload.contractItems.every(item => slotsIds.includes(item.id))) {
+        return
+      }
+
+      remove(...payload.contractItems)
+      add(...payload.contractItems)
+    }
+  }, [payload?.contractItems])
 
   return (
     <>
@@ -138,17 +129,16 @@ function ContractSidebar() {
               <Skeleton width="7.5em" />
             </>
           ) : (
-            inter(contract.sidebardesc, { itemsCount: payload.items.total - slots.length })
+            inter(contract.sidebardesc, { itemsCount: payload.items.total })
           )}
         </Article>
         <RaritySelector onSelect={setRarity} />
       </div>
       <BranchContainer>
-        {(loading || !payload) ? (
-          <Loader />
-        ) : (
-          <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} drops={payload.items.data} />
+        {payload && (
+          <InventoryContainer maxHeight="59em" action={[contract.buttons?.add || "", add]} exept={slots.map(slot => slot.id)} />
         )}
+        {loading && <Loader overlap />}
       </BranchContainer>
     </>
   )
@@ -178,13 +168,13 @@ function ContractToSign() {
   const user = useSelector(state => state.user)
   const contractSign = useTranslation(trans => trans.views.contract.sign)
   const { slots, mockSlots } = useContractSlots()
-  const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
+  const { loading, error, payload: weapon } = useMutableQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
     return <Error {...weapon?.error} />
   }
 
-  const quadIdString = (1 / 10 ** 11).toFixed(11).replace(".", "")
+  const quadIdString = ((weapon?.id || 0) / 10 ** 11).toFixed(11).replace(".", "")
   const quadIdArray = quadIdString.match(/\d{4}/g)
   return (
     <BranchContainer>
@@ -267,7 +257,7 @@ function ContractToSign() {
 
 function MaxPossibleDrop() {
   const { slots } = useContractSlots()
-  const { loading, error, payload: weapon } = useCacheQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
+  const { loading, error, payload: weapon } = useMutableQuery(fetchMaxContractDrop(slots.map(slot => slot.id)))
 
   if (error || weapon?.error) {
     return <Error {...weapon?.error} />
@@ -284,7 +274,13 @@ function MaxPossibleDrop() {
       )}
       <div className="contract-max-drop__info">
         <div className="contract-max-drop__name">
-          {(!loading && weapon) ? `${weapon.name} - ${weapon.subname}` : <Skeleton />}
+          {(!loading && weapon) ? (
+            <>
+              {weapon.name}
+              <br />
+              {weapon.subname}
+            </>
+          ) : <Skeleton />}
         </div>
         <div className="weapon-price contract-max-drop__price">
           {(!loading && weapon) ? weapon.price.toPrice() : <Skeleton />}
@@ -325,10 +321,9 @@ function ContractCreatePanel({ goNext }: { goNext: () => void }) {
 }
 
 function ContractFinal({ wait }: { wait: () => void }) {
-  const { slots, clear } = useContractSlots()
+  const { slots } = useContractSlots()
   const [action] = useState(postCreateContract(slots.map(slot => slot.id)))
-  const { loading, error, payload } = useCacheQuery(action)
-  useEffect(() => clear(), [])
+  const { loading, error, payload } = useMutableQuery(action)
 
   if (error) {
     return <Error {...payload?.error} />
@@ -338,26 +333,19 @@ function ContractFinal({ wait }: { wait: () => void }) {
     return <Loader />
   }
 
-  function sellDrop() {
-    if (!payload) return
-
-    Standoff
-      .sell(payload.id)
-      .then(wait)
-  }
-
   return (
     <Game.Final
       className="contract-final"
-      playSound="getItem"
+      playSound="contract"
       drops={[payload]}
-      onSellDrop={sellDrop}
+      onSellDrop={wait}
       onExit={wait}
     />
   )
 }
 
 function ContractSwitchContent() {
+  const dispatch = useDispatch()
   const { slots } = useContractSlots()
   const [status, setStatus] = useState<Game.status>("waiting")
 
@@ -385,7 +373,11 @@ function ContractSwitchContent() {
       )
 
     case "finished":
-      return <ContractFinal wait={() => setStatus("waiting")} />
+      return (
+        <ContractFinal
+          wait={() => (setStatus("waiting"), dispatch({ type: "CONTRACT/CLEAR" }))}
+        />
+      )
 
     default:
       return null

@@ -29,7 +29,7 @@ export function StandoffLogo() {
     <div className="standoff-logo">
       <img className="standoff-logo__text" src={StandoffLogoText} alt="standoff" />
       <img className="standoff-logo__case" src={StandoffLogoCase} alt="case" />
-      <Link className="ghost" to="/" />
+      <Link className="ghost standoff-logo__link" to="/" />
     </div>
   )
 }

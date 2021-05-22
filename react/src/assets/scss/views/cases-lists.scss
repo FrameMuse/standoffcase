@@ -18,7 +18,7 @@ $case-width: 25em;
 
 .cases-list {
   &--bonus {
-    background: url("../../images/bg/dada.png") no-repeat center/contain;
+    background: url("../../images/bg/smoke.png") no-repeat center/cover;
   }
 }
 
@@ -180,4 +180,12 @@ $case-width: 25em;
 
 .case-preview-benefits__symbol {
   @include font($weight: 500);
+}
+
+.case-preview__timer {
+  margin-top: 1rem;
+  font-size: 75%;
+  // @include font(1.5em, 600) {
+  //   // color: color(Blue-2);
+  // }
 }

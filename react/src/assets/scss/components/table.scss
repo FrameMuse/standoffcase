@@ -49,3 +49,15 @@
   border-radius: 100%;
   object-fit: cover;
 }
+
+.usual-table__empty {
+  &:last-child {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    padding: 1.75em;
+    color: color(Blue-2);
+    text-align: center !important;
+  }
+}

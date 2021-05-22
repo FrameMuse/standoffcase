@@ -5,7 +5,7 @@
 
 import { PureComponent } from "react"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import { classWithModifiers } from "../../resources/utils"
+import { classWithModifiers, inter } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
@@ -16,9 +16,7 @@ import { ClientAPI } from "../../app/api/client"
 import { postUpgradeWeapon } from "../../app/api/actions"
 import { connect } from "react-redux"
 import { User } from "../../resources/interfaces/user"
-import FinalDrop from "../case/FinalDrop"
-import Button from "../../app/components/UI/Button"
-import Error, { ErrorObject } from "../../app/components/other/Error"
+import { ErrorObject } from "../../app/components/other/Error"
 import Standoff from "../../app/controllers/Standoff"
 import AuthRequired from "app/components/other/AuthRequired"
 import WeaponImage from "app/components/Standoff/WeaponImage"
@@ -26,6 +24,9 @@ import Hint from "app/components/UI/Hint"
 import { Translate } from "app/controllers/Translation"
 import Game from "app/components/Standoff/Game"
 import Icon from "app/components/UI/Icon"
+import WebStore from "resources/stores/store"
+import { addNotify } from "resources/reducers/errors-stack"
+import SoundController from "app/controllers/SoundController"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
@@ -33,6 +34,8 @@ interface UpgradeMasterProps {
   user: User
   drop: WeaponDropProps
   weapon: WeaponItemProps
+  chance: number
+  setChance: React.Dispatch<React.SetStateAction<number>>
 }
 
 interface UpgradeMasterState {
@@ -45,6 +48,7 @@ interface UpgradeMasterState {
   item: WeaponDropProps | null
   success?: boolean
   amount?: number
+  garant?: number
   winNum?: number
 }
 
@@ -56,7 +60,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   state: UpgradeMasterState = {
     status: "waiting",
     price: 0,
-    chance: 40,
+    chance: 0,
     upgradeBy: "amount",
     item: null
   }
@@ -69,13 +73,19 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
+  getChance(a: number, b: number) {
+    return UpgradeChanceFormula(a, b) + this.props.chance
+  }
+
   componentDidUpdate(prevProps: UpgradeMasterProps) {
     const { drop, weapon } = this.props
 
     if (drop && weapon) {
       if ((drop !== prevProps.drop) || (weapon !== prevProps.weapon)) {
+        const chance = this.getChance(drop.item.price, weapon.price)
+        const chanceLimited = chance > 75 ? 75 : chance
         this.setState({
-          chance: drop.item.price > weapon.price ? 200 : UpgradeChanceFormula(drop.item.price, weapon.price)
+          chance: drop.item.price > weapon.price ? 200 : chanceLimited
         })
       }
     }
@@ -83,6 +93,10 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     if (drop !== prevProps.drop) {
       this.setUpgradeBy("id")
     }
+  }
+
+  componentWillUnmount() {
+    SoundController.pause("upgrade")
   }
 
   requestUpgrade(type: "id" | "amount", upgradeWeaponId: number, value: number | number[]) {
@@ -96,16 +110,33 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         .requestUpgrade(this.state.upgradeBy, this.props.weapon.id, this.state.upgradeBy === "amount" ? (this.state.price || 0) : this.props?.drop?.id || 0)
         .then(({ error, payload }) => {
           if (error || !payload) return
-          this.setState({
-            status: "running",
-            ...payload
+          SoundController.play("upgrade")?.then(() => {
+            this.setState({
+              status: "running",
+              ...payload
+            })
           })
+        })
+        .then(() => {
+          this.props.setChance(0)
         })
     }
   }
 
   finish() {
     this.setStatus("finished")
+
+    if (this.state.garant) {
+      WebStore.store.dispatch(
+        addNotify("youGotPrize", undefined, this.state.garant.toPrice())
+      )
+      WebStore.store.dispatch({
+        type: "USER_INFO_UPDATE",
+        payload: {
+          balance: this.props.user.balance + this.state.garant
+        }
+      })
+    }
   }
 
   setStatus(status: CasePageStatus) {
@@ -114,15 +145,18 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   reset() {
     this.setState(this.initialState)
+    WebStore.store.dispatch({
+      type: "UPDATE/CLEAR"
+    })
   }
 
   get weaponError() {
     if (!this.props.drop) {
-      return "Выберите предмет, который хотите проебать"
+      return this.trans.chooseSkin1 || null
     }
 
     if (!this.props.weapon) {
-      return "Выберите предмет, который не хотите получить"
+      return this.trans.chooseSkin2 || null
     }
 
     return null
@@ -135,33 +169,26 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
   }
 
   rangeInput(event: any) {
-    const price = +event.target.value
+    let price = +event.target.value
+    if (price < 0.2) price = 0.2
 
-    this.setState(() => ({
-      price,
-      chance: price / (this.props.weapon?.price || 0) * 100
-    }))
-  }
+    let chance = this.getChance(price, (this.props.weapon?.price || 0))
+    if (chance > 75) return
 
-  sellItem() {
-    if (this.state.item) {
-      Standoff
-        .sell(this.state.item.id)
-        .then(() => this.reset())
-    }
+    this.setState({ price, chance })
   }
 
   trans = Translate(trans => trans.views.upgrade)
 
   render() {
-    if (this.state.status === "finished" && this.state.success) {
+    if (this.state.status === "finished" && !this.state.garant) {
       return (
         <div className="upgrade-final">
           {this.renderFinal()}
         </div>
       )
     }
-
+    const price = this.props.drop?.item?.price || this.state.price
     return (
       <div className="upgrade">
         <div className="upgrade__container">
@@ -173,10 +200,16 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
             weapon={this.props.weapon}
           />
         </div>
-        <div className="upgrade__actions">
+        <div className="upgrade__bottom">
+          <div className="upgrade__bonus-chance" hidden={!Boolean(this.props.chance)}>
+            {inter(this.trans.bonusChance, { chance: this.props.chance })}
+          </div>
+          <div className="upgrade__info">
+            {inter(this.trans.grantedPrize, { price1: (price * 0.05).toPrice(), price2: (price * 0.12).toPrice() })}
+          </div>
           <Tumbler {...this.trans.toggle} value={Number(this.state.upgradeBy === "id")} onChange={value => this.setUpgradeBy(value ? "id" : "amount")} />
           <AuthRequired onlyButton>
-            <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.setStatus("waiting") : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
+            <ButtonTool type="magic" color="yellow" disabled={this.state.status === "running"} onClick={() => this.state.status === "finished" ? this.reset() : this.run()}>{this.state.status === "waiting" ? this.trans.submit : this.trans.tryAgain}</ButtonTool>
           </AuthRequired>
         </div>
       </div>
@@ -188,6 +221,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       const { user, weapon } = this.props
       const { price } = this.state
       const wprice = (weapon?.price || 0) * 0.75
+
       return (
         <div>
           <UpgradeWeapon
@@ -197,7 +231,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           />
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
-            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" onInput={e => this.rangeInput(e)} />
+            <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" value={this.state.price} onInput={e => this.rangeInput(e)} />
             {!Boolean(wprice) && (
               <Hint y="1.5em">
                 <p>{this.trans.chooseSkin1}</p>
@@ -215,7 +249,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   renderCircle() {
     const { status, chance, winNum } = this.state
-    if (this.state.status === "finished" && !this.state.success) {
+    if (this.state.status === "finished" && this.state.garant) {
       return this.renderLose()
     }
     return (
@@ -251,7 +285,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
       return null
     }
 
-    const wait = () => this.setState({ status: "waiting" })
+    const wait = () => this.reset()
 
     return (
       <Game.Final
@@ -259,6 +293,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}
+        hint={!this.state.success && this.trans.garant}
       />
     )
   }

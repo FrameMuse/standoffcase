@@ -16,6 +16,7 @@ import popup from "./popup"
 import contracts from "./contracts"
 import filters from "./filters"
 import modes from "./modes"
+import caseLimit from "./case-limit"
 
 export const reducers = {
   user,
@@ -30,6 +31,7 @@ export const reducers = {
   contracts,
   filters,
   modes,
+  caseLimit,
 }
 
 export default combineReducers(reducers)

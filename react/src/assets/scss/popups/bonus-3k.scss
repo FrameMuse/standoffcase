@@ -11,6 +11,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  width: 100%;
   padding-bottom: 2.5em;
   margin-bottom: 2.5em;
   border-bottom: 1px solid color(hr);
@@ -19,7 +20,9 @@
 .bonus-3k__contest {
   @include grid(1em);
 
-  &--submited {
+  &--nothing,
+  &--moderation,
+  &--confirmed {
     &>:not(.bonus-3k-overlap) {
       opacity: 0.1;
     }
@@ -64,10 +67,12 @@ $playerSize: 4em;
 .player-list {
   --indent-coef: 1;
   @include grid(1.5em);
+  @include row-gap(5em);
 }
 
 .player-list__container {
   display: flex;
+  cursor: pointer;
 }
 
 .player-list__player {

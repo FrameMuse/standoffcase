@@ -48,6 +48,8 @@ export function ReusableButton(props: ButtonProps & ButtonHTMLAttributes<any>) {
     <button
       {...props}
       onClick={props.onClick || lazyClick}
+      // @ts-expect-error
+      lazyClick={undefined}
       style={{ ...props.style, padding: props.padding }}
       className={classAssign([classWithModifiers("button", modifiers), props.className])}
     >

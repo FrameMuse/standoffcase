@@ -40,11 +40,14 @@
 .support-sections__main {
   padding: 2.5em 0;
   padding-left: 3.5em;
+  width: 100%;
 }
 
 /* Form */
 
-.support-form {}
+.support-form {
+  // flex: 1;
+}
 
 .support-form__container {
   @include grid(1.5em);
@@ -62,6 +65,8 @@
 
 .support-tickets__container {
   @include grid(0.5em);
+  max-height: 6.25em * 5;
+  overflow: auto;
 }
 
 .support-tickets__ticket {}
@@ -140,7 +145,7 @@
 /// FQ
 
 .frequent-questions {
-  padding-top: 2.5em;
+  // padding-top: 2.5em;
 }
 
 .frequent-questions__container {

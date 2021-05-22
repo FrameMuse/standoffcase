@@ -13,12 +13,13 @@ export interface ArticleProps {
   heading?: "h2" | "h3"
   className?: string
   children?: any
+  modifiers?: any[]
 }
 
 export function Article(props: ArticleProps) {
   const Heading = props.heading as keyof JSX.IntrinsicElements;
   return (
-    <div className={classWithModifiers(props.className || "", [props.type || "left"])}>
+    <div className={classWithModifiers(props.className || "", [...props.modifiers || [], props.type || "left"])}>
       <Heading className={props.className + "__title"}>{props.title}</Heading>
       {props.children && <p className={props.className + "__text"}>{props.children}</p>}
     </div>

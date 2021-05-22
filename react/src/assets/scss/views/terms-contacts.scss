@@ -5,6 +5,7 @@
 
 @import "../shared";
 
+.privacy,
 .terms-contacts {
   margin: 3.5em 0;
 
@@ -16,6 +17,7 @@
 
   h3 {
     color: color(White);
+    margin: 0.75em 0;
   }
 }
 
@@ -31,7 +33,7 @@
 .entries-block__key {
   flex-basis: 15em;
   flex-shrink: 0;
-  
+
   @include font(1.25em, 600) {
     color: color(Blue-2);
   }

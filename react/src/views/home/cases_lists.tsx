@@ -38,7 +38,7 @@ function CasesLists(props: CasesListsProps) {
    * Add bonus case at a random place in a random list
    */
   function AddBonusToArray(listArray: CasesListProps["cases"], listIndex: number): CasesListProps["cases"] {
-    if (!user.bonusCase?.enabled) {
+    if ((!user.bonusCase?.enabled || user.bonusCase.open) || filters.search) {
       return listArray
     }
     // Check if this list fit

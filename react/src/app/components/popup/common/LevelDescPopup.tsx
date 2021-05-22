@@ -14,11 +14,13 @@ import OpenCaseBluePNG from "assets/images/icons/open-case-blue.png";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { useSelector } from "react-redux";
 import LevelImage from "app/components/UI/LevelImage";
-import QueryWithCover from "app/components/other/QueryWithCover";
-import { fetchWheelItems } from "app/api/actions";
+import MutuableQuery from "app/components/other/MutuableQuery";
+import { fetchUserLvls } from "app/api/actions";
 import DetailBonusBox from "views/wheel/DetailBonusBox";
+import useTranslation from "resources/hooks/useTranslation";
 
 export default function LevelDescPopup() {
+  const trans = useTranslation(trans => trans.popup.LevelDesc)
   const user = useSelector(state => state.user)
   return (
     <div className="level-desc">
@@ -26,35 +28,33 @@ export default function LevelDescPopup() {
         <LevelImage level={user.lvl} />
       </div>
       <PopupDefaultLayout className="level-desc__content" width="56em" rowGap="3.5em">
-        <PopupArticle type="center" title="Уровень">
-          Получай опыт - поднимай уровень. За каждый новый <br />
-          уровень тебя ждёт подарок!
+        <PopupArticle type="center" title={trans.title}>
+          {trans.desc}
         </PopupArticle>
         <div className="level-desc__ways">
-          <LevelDescWay icon={<img src={OpenCaseBluePNG} className="icon" />} title="Открытие кейса" xp="300" />
-          <LevelDescWay icon={<FillTextSVG />} title="Создание контракта" xp="300" />
-          <LevelDescWay icon={<ChevronsUpSVG />} title="Апгрейд скина" xp="300" />
-          <LevelDescWay icon={<ShieldSVG />} title="Участие в сражение" xp="300" />
+          <LevelDescWay icon={<img src={OpenCaseBluePNG} className="icon" />} title={trans.case} xp={user.exps.case} />
+          <LevelDescWay icon={<FillTextSVG />} title={trans.contract} xp={user.exps.contract} />
+          <LevelDescWay icon={<ChevronsUpSVG />} title={trans.upgrade} xp={user.exps.upgrade} />
+          <LevelDescWay icon={<ShieldSVG />} title={trans.battle} xp={user.exps.battle} />
         </div>
-        <PopupArticle type="center" title="Какие подарки?">
-          Повышая уровень ты можешь получить один <br />
-          из этих призов.
+        <PopupArticle type="center" title={trans.prizeTitle}>
+          {trans.prizeDesc}
         </PopupArticle>
-        <QueryWithCover action={fetchWheelItems}>
+        <MutuableQuery action={fetchUserLvls}>
           {({ payload }) => (
             <div className="level-bonuses wheel-inventory bonuses-container">
-              {payload.list.map((bonusId, index) => (
-                <DetailBonusBox termsInHeader id={bonusId} key={"prize_" + index} />
+              {payload.tickets.map((ticket, index) => (
+                <DetailBonusBox termsInHeader {...ticket} key={"prize_" + index} />
               ))}
             </div>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </PopupDefaultLayout>
     </div>
   )
 }
 
-function LevelDescWay(props: { icon: any; title: string; xp: string | number }) {
+function LevelDescWay(props: { icon: any; title?: string; xp: string | number }) {
   return (
     <div className="level-desc-way">
       <div className="level-desc-way__circle">{props.icon}</div>

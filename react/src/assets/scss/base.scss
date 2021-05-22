@@ -9,8 +9,9 @@
 
 body {
   // background: #12161a;
-  background: #12161a url("../images/bg/bg666.png") no-repeat top/cover;
-  background-attachment: fixed;
+  background: #12161a url("../images/bg/bg666.png") no-repeat top/100%;
+  background-blend-mode: luminosity;
+  // background-attachment: fixed;
 }
 
 header {
@@ -20,13 +21,35 @@ header {
 }
 
 main {
-  padding-top: 2.5em;
+  // padding-top: 2.5em;
   // background: url("../images/bg/bg.png") no-repeat top/contain;
+  // background: hsla(0, 0, 0, 0.2); 
 
-  &>.page-article:first-child {
+  // &>.page-article:first-child {
+  //   margin-bottom: 2.5em;
+  //   border-bottom: 1px solid color(hr);
+  // }
+}
+
+section.section {
+  padding-bottom: 2.5em;
+  // margin-bottom: 2.5em;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid color(hr);
+  }
+
+  &--1 {
+    padding-bottom: 5em;
+  }
+
+  &--2 {
     padding-bottom: 2.5em;
     margin-bottom: 2.5em;
-    border-bottom: 1px solid color(hr);
+  }
+
+  &--emphasize {
+    background: hsla(0, 0, 0, 0.2);
   }
 }
 
@@ -117,11 +140,31 @@ h4 {
 
 .weapons-container {
   @include DropContainer(17em) {
-    align-content: baseline;
+    align-content: start;
   }
 
   min-width: 34em;
+
+  .skeleton {
+    background: color(Dark) url("../images/shape-bg.png") no-repeat center/300%;
+    border-radius: 0.5em;
+  }
 }
+
+
+.player-lest {
+  @include grid(1.5em, null, repeat(6, 1fr));
+  // max-width: 5em;
+  max-height: 20em;
+  overflow: auto;
+}
+
+.player-lest__player {
+  @include Image(5em) {
+    border-radius: 100%;
+  }
+}
+
 
 .contract-container {
   @include DropContainer(35em);
@@ -136,7 +179,7 @@ h4 {
 }
 
 .bonuses-container {
-  @include DropContainer(20em);
+  @include DropContainer(15em);
 }
 
 // TextOverflow

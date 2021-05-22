@@ -4,34 +4,38 @@
 */
 
 import { useSelector } from "react-redux";
-import { useHistory } from "react-router-dom";
+import useTranslation from "resources/hooks/useTranslation";
+import { inter } from "resources/utils";
 import { fetchUpgrades } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import Button from "../../app/components/UI/Button";
 import Skeleton from "../../app/skeletons/skeleton";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Upgrades() {
+  const emptyBlock = useTranslation(trans => trans.general.emptyBlock)
+  const trans = useTranslation(trans => trans.views.profile.branch.upgrades)
   const user = useSelector(state => state.user)
-  const history = useHistory()
   return (
-    <QueryWithCover requireAuth action={fetchUpgrades(user.id)}>
+    <MutuableQuery requireAuth action={fetchUpgrades(user.id)}>
       {({ loading, payload }) => (
         <BranchSection>
-          <BranchHeader title="Апгрейды" desc={loading ? <Skeleton width="10em" /> : "Вы совершили " + payload.total + " апгрейдов"}>
-            <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>Новый апгрейд</Button>
+          <BranchHeader title={trans.title} desc={loading ? <Skeleton width="10em" /> : inter(trans.desc, { upgradesCount: payload.total })}>
+            <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>{trans.getMore}</Button>
           </BranchHeader>
           <BranchContainer>
-            <div className="upgrades-container">
-              {payload.data.map((upgrade, index) => (
-                <UpgradeBox key={"upgrade_" + index} {...upgrade} />
-              ))}
-            </div>
+            <QueryPaggination empty={emptyBlock.toUpgrades} emptyLink="/upgrade">
+              <div className="upgrades-container">
+                {payload.data.map((upgrade, index) => (
+                  <UpgradeBox key={"upgrade_" + index} {...upgrade} />
+                ))}
+              </div>
+            </QueryPaggination>
           </BranchContainer>
         </BranchSection>
       )}
-    </QueryWithCover>
+    </MutuableQuery>
   )
 }

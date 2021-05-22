@@ -28,13 +28,16 @@
   @include grid(2.5em) {
     justify-items: center;
   }
+
   padding: 2.5em 0;
   background: color(Dark);
   border-radius: 0.5em;
 }
 
 .referal-flag__title {
-  @include font(1.5em, 700);
+  @include font(1.5em, 700) {
+    text-align: center;
+  }
 }
 
 .referal-flag__image {
@@ -75,6 +78,7 @@
     text-align: center
   }
 }
+
 .referal-stats__value {
   @include font(2em, 700);
 }
@@ -105,16 +109,23 @@
 
 .referal-invite__input {
   flex: 1;
+
+  user-select: all;
+  cursor: pointer;
+
+  .input__icon {
+    user-select: none;
+  }
 }
 
 .referal-invite__invite {
   display: flex;
-  user-select: all;
-  cursor: pointer;
+  // user-select: all;
+  // cursor: pointer;
 
-  & > * {
-    pointer-events: none;
-  }
+  // & > * {
+  //   pointer-events: none;
+  // }
 }
 
 .referal-invite__copy {
@@ -162,5 +173,6 @@
   @include Paragraph {
     text-align: center;
   }
+
   margin-top: 1rem;
 }

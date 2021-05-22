@@ -5,54 +5,66 @@
 
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import QueryWithCover from "../../app/components/other/QueryWithCover";
+import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery";
 import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from "../../app/api/actions";
-import WeaponList from "../../app/components/Standoff/WeaponList";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import BattleBox from "../../app/components/Standoff/BattleBox";
+import ProfileDrop from "views/profile/drop";
 
 export default function ProfileAnotherInventory({ userId }: { userId: number }) {
   return (
     <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
       <SwitchContentRoute path="Предметы">
-        <QueryWithCover requireAuth action={getUserInventory(userId, "active")}>
+        <MutuableQuery animated action={getUserInventory(userId, "history")}>
           {({ payload }) => (
-            <WeaponList items={payload.items.data.map(item => item.item)} />
+            <QueryPaggination use="items">
+              <div className="weapons-container">
+                {payload.items.data.map((drop, index) => (
+                  <ProfileDrop {...drop} key={"weapon_" + index} />
+                ))}
+              </div>
+            </QueryPaggination>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Контракты">
-        <QueryWithCover requireAuth action={getUserContracts(userId)}>
+        <MutuableQuery animated action={getUserContracts(userId)}>
           {({ payload }) => (
-            <div className="contract-container">
-              {payload.data.map((contract, index) => (
-                <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
-              ))}
-            </div>
+            <QueryPaggination>
+              <div className="contract-container">
+                {payload.data.map((contract, index) => (
+                  <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
+                ))}
+              </div>
+            </QueryPaggination>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Сражения">
-        <QueryWithCover requireAuth action={fetchBattles(userId)}>
+        <MutuableQuery action={fetchBattles(userId)}>
           {({ payload }) => (
-            <div className="upgrades-container">
-              {payload.data.map((battle, index) => (
-                <BattleBox key={"battle_" + index} {...battle} {...battle} />
-              ))}
-            </div>
+            <QueryPaggination>
+              <div className="upgrades-container">
+                {payload.data.map((battle, index) => (
+                  <BattleBox key={"battle_" + index} {...battle} {...battle} />
+                ))}
+              </div>
+            </QueryPaggination>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
       <SwitchContentRoute path="Апгрейды">
-        <QueryWithCover requireAuth action={fetchUpgrades(userId)}>
+        <MutuableQuery action={fetchUpgrades(userId)}>
           {({ payload }) => (
-            <div className="upgrades-container">
-              {payload.data.map((upgrade, index) => (
-                <UpgradeBox key={"upgrade_" + index} {...upgrade} {...upgrade} />
-              ))}
-            </div>
+            <QueryPaggination>
+              <div className="upgrades-container">
+                {payload.data.map((upgrade, index) => (
+                  <UpgradeBox key={"upgrade_" + index} {...upgrade} {...upgrade} />
+                ))}
+              </div>
+            </QueryPaggination>
           )}
-        </QueryWithCover>
+        </MutuableQuery>
       </SwitchContentRoute>
     </SwitchContent>
   )

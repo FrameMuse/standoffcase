@@ -27,4 +27,5 @@ export interface WeaponDropProps {
   type: number
   status: number
   item: WeaponItemProps
+  case_id?: number
 }

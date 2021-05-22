@@ -12,7 +12,7 @@ import { TicketContext } from './TicketFactory';
 
 export default function TicketChat({ id }: { id: number; }) {
   const user = useSelector(state => state.user);
-  const [messages, dispatchMessages] = useContext(TicketContext);
+  const { state: messages, dispatch: dispatchMessages } = useContext(TicketContext);
 
   function postSendRequest(message: string) {
     ClientAPI

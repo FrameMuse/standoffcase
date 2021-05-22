@@ -24,6 +24,7 @@ Route.path("/profile", view("profile"))
 Route.path("/battles/:battleHash", view("battle"), ["DemoExclude"])
 Route.path("/battles", view("battles"), ["ExactPath", "DemoExclude"])
 
+Route.path("/privacy", view("privacy"))
 Route.path("/terms-contacts", view("terms-contacts"))
 
 if (process.env.NODE_ENV === "development") {

@@ -6,24 +6,58 @@
 @import "../shared";
 
 .bonus-level {
-  $indent: 3.5em;
-
   display: grid;
-  @include indent($indent, $indent, $indent);
 
-  // border-top: 1px solid color(hr);
+  @include indent {
+    padding-top: 2.5em;
+    margin-top: 2.5em;
+  }
+
+  border-top: 1px solid color(hr);
 }
 
 .bonus-level-article {
   @include Article {
     justify-items: center;
+
+    &>:first-child {
+      transform: translate(0%);
+      transition: 800ms transform;
+    }
+
+    p {
+      transition: 800ms opacity;
+    }
+  }
+
+
+  &--closed {
+    &>:first-child {
+      transform: translate(calc(-50vw + 50% + 3.5vw + 2em), -1.25em);
+    }
+
+    p {
+      opacity: 0;
+    }
+  }
+}
+
+.bonus-level__container {
+  display: grid;
+}
+
+.bonus-level__content {
+  height: 100%;
+  overflow: hidden;
+  transition: 800ms height;
+
+  &--closed {
+    height: 0px;
   }
 }
 
 .bonus-level__hide-button {
-  position: absolute;
-  top: 0;
-
+  justify-self: baseline;
   padding: 0.5em;
   background: color(Blue-3);
   border-radius: 0.5em;
@@ -69,6 +103,9 @@
 /* Bar */
 
 .bonus-level-bar {
+  width: 0%;
+  
+
   @include grid(1em, 1fr auto 1fr) {
     &:not(:last-child) {
       flex-shrink: 0;
@@ -80,6 +117,8 @@
   &:first-child &__line {
     border-radius: 10em 0 0 10em;
   }
+
+  transition: 2500ms width;
 }
 
 .bonus-level__level {

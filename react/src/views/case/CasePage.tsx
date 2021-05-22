@@ -8,14 +8,13 @@
 import Button from "../../app/components/UI/Button"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import { ClientAPI } from "../../app/api/client"
-import { openCase } from "../../app/api/actions"
+import { getActionT, getCasePage, openCase } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
 import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import { GetCasePageRequest } from "../../app/api/requests"
 import Error, { ErrorObject } from "../../app/components/other/Error";
-import CaseContext from "./CaseContext";
 import CaseScrolling from "./CaseScrolling";
 import { connect } from "react-redux";
 import { User } from "../../resources/interfaces/user";
@@ -24,16 +23,26 @@ import If from "../../app/components/UI/If";
 import SelectorPoints from "../../app/components/UI/SelectorPoints";
 import Loader from "../../app/components/other/Loader";
 import Game from "app/components/Standoff/Game";
-import Standoff from "app/controllers/Standoff";
 import { Translate } from "app/controllers/Translation";
 import WebStore from "resources/stores/store"
+import { TimerCountDown } from "app/components/UI/Timer"
+import SoundController from "app/controllers/SoundController"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import { QueryContext } from "app/components/other/MutuableQuery"
+import { UseQueryResponse } from "react-fetching-library"
+import AuthRequired from "app/components/other/AuthRequired"
+import AuthPopup from "app/components/popup/common/AuthPopup"
+import Popup from "app/controllers/Popup"
+import { getDemo } from "app/components/other/MiniAccount"
+// import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
 
-interface CasePageProps extends GetCasePageRequest {
+interface CasePageProps {
   title?: string
   user: User
   demo: boolean
+  setMultiplier: React.Dispatch<React.SetStateAction<number>>
 }
 
 export interface CasePageState {
@@ -49,8 +58,8 @@ export interface CasePageState {
   currentDropIndex: number
 }
 
-class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
+class CasePage extends Game.Component<CasePageProps, CasePageState> {
   state: CasePageState = {
     status: "waiting",
     openCount: 0,
@@ -60,17 +69,39 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     currentDropIndex: 30
   }
 
-  static contextType = CaseContext
-  context!: React.ContextType<typeof CaseContext>
+  static contextType = QueryContext
+  context!: UseQueryResponse<getActionT<ReturnType<typeof getCasePage>>>
+  get payload() {
+    return this.context.payload as GetCasePageRequest
+  }
 
-  shouldComponentUpdate(_props: any, state: CasePageState) {
-    return (
-      this.state.status !== state.status ||
-      this.state.error !== state.error ||
-      this.state.loading !== state.loading ||
-      this.state.drops !== state.drops ||
-      this.state.multiplier !== state.multiplier
-    )
+  componentDidUpdate() {
+    this.props.setMultiplier(this.state.multiplier)
+
+    if (this.props.demo) {
+      if ((this.payload.case.price <= 0) || this.payload.case.payForBonus) {
+        BrowserHistory.replace("/")
+      }
+    }
+  }
+
+  componentWillUnmount() {
+    if (this.props.demo) {
+      this.differDemoBalance(
+        -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+      )
+    }
+
+    SoundController.pause("cases")
+  }
+
+  differDemoBalance(price: number) {
+    WebStore.store.dispatch({
+      type: "USER_INFO_UPDATE",
+      payload: {
+        demo_balance: this.props.user.demo_balance + price
+      }
+    })
   }
 
   wait(callback?: () => void) {
@@ -81,7 +112,15 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
-    // this.context.setPageArticle(true)
+    if (this.payload.case.price <= 0 || Boolean(this.payload.case.free_count)) {
+      this.context.query()
+    }
+
+    if (this.props.demo) {
+      this.differDemoBalance(
+        +this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+      )
+    }
   }
 
   run(callback?: () => void) {
@@ -97,10 +136,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       status: "finished",
       loading: false,
       error: undefined,
-      openCount: this.state.openCount + this.state.multiplier
+      // openCount: this.state.openCount + this.state.multiplier
     }, callback)
-
-    // this.context.setPageArticle(false)
   }
 
   putFastMark(payload: number[]) {
@@ -118,7 +155,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.props.case.id, this.state.multiplier, fast, this.props.demo, this.props.case.price <= 0))
+      .query(openCase(this.payload.case.id, this.state.multiplier, fast, this.props.demo, this.payload.case.price <= 0))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error })
@@ -126,22 +163,25 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         }
 
         this.setState({
-          drops: payload.items, // Here drops are items cuz backer is a dude
+          drops: [...payload.items], // Here drops are items cuz backer is a dude
           scrollWeapons: this.getScrollItems(payload.items),
-          // currentDropIndex: this.state.currentDropIndex,
+          // currentDropIndex: (scrollWeapons.length / 2) + 1,
         })
 
         if (fast) {
           this.finish(clearLoadingTimer)
           this.putFastMark(payload.items.map(item => item.id))
         } else {
-          this.run(clearLoadingTimer)
+          this.run(() => {
+            clearLoadingTimer()
+            SoundController.play("cases", true)
+          })
         }
       })
   }
 
   render() {
-    const { case: Case } = this.props
+    const { case: Case } = this.payload
 
     if (this.state.error) {
       return (
@@ -163,17 +203,12 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       <div className="case-page">
         {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.conditions?.map(condition => {
-              if (Boolean(condition.data.done)) {
-                return (
-                  <CaseStateFulfilled />
-                )
-              }
-
-              return (
-                <CaseStateCondition {...condition.data} key={condition.id} />
-              )
-            })}
+            {Case.Conditions!.length > 0 && Case.Conditions!.every(condition => condition.data.done) && (
+              <CaseStateFulfilled />
+            )}
+            {Case.Conditions?.map(condition => !condition.data.done && (
+              <CaseStateCondition {...condition.data} key={condition.id} />
+            ))}
           </div>
         )}
         <div className="case-page__content">
@@ -197,49 +232,57 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   renderPreview() {
     const setMultiplier = (multiplier: number) => this.setState({ multiplier })
 
-    const { user, case: Case } = this.props
+    const { user } = this.props
+    const { case: Case } = this.payload
     const { loading, openCount, multiplier } = this.state
 
-    const totalCost = Case.price * this.state.multiplier
+    const totalCost = Case.price * (this.state.multiplier - (Case.free_count))
+    // if (Case.free_count) {
+    //   totalCost = 0
+    // }
     const outOfLimit = Case.limit && ((Case.limit.value + openCount) >= Case.limit.limit)
 
     const modifiers: string[] = []
-    if (!user.authed || user.balance < totalCost || outOfLimit) {
-      if (this.props.demo) return
 
-      modifiers.push("locked")
+    if (!user.authed) modifiers.push("locked")
+    if (this.props.demo && user.demo_balance < totalCost) modifiers.push("locked")
+    if (!this.props.demo) {
+      if (outOfLimit) modifiers.push("locked")
+      if (user.balance < totalCost) modifiers.push("locked")
+
+      if (Case.time > 0 && !Case.free_count) modifiers.push("locked")
+      if (Case.Conditions?.some(condition => !condition.data.done)) {
+        modifiers.push("locked")
+      }
     }
 
     const caseTrans = Translate(trans => trans.views.case)
-
     return (
       <div className="case-page-preview">
         <div className="case-page-preview__preview">
-          <img src={getCaseImage(this.props.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
+          <img src={getCaseImage(this.payload.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
           {modifiers.includes("locked") && (
             <div className="case-page-lock">
               <span className="case-page-lock__icon icon" />
             </div>
           )}
         </div>
-        <If state={!modifiers.includes("locked")}>
-          <div className="case-page-preview__buttons">
-            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
-            {Case.price > 0 && (
-              <Button disabled style={{ justifyContent: "center", width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }} padding="1.25em" color="green">{(Case.price * multiplier).toPrice()}</Button>
-            )}
-            <ButtonTool disabled={loading} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
-          </div>
-          {Boolean(Case.price) && (
-            <div className="case-page__multiple">
-              <em>{caseTrans.multipleText}</em>
-              <SelectorPoints
-                options={this.multiplierOptions}
-                onSelect={option => setMultiplier(option || 1)}
-              />
-            </div>
+        <div className="case-page-preview__buttons">
+          <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
+          {totalCost > 0 && (
+            <Button color={this.props.demo ? "orange" : "green"} className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }}>{Case.payForBonus ? totalCost + " B" : totalCost.toPrice()}</Button>
           )}
-        </If>
+          <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
+        </div>
+        {Case.price > 0 && (
+          <div className="case-page__multiple">
+            <em>{caseTrans.multipleText}</em>
+            <SelectorPoints
+              options={this.multiplierOptions}
+              onSelect={option => setMultiplier(option || 1)}
+            />
+          </div>
+        )}
         {/* When unauthed */}
         {
           !user.authed && (
@@ -249,30 +292,42 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
                   {caseTrans.exceptions?.unauthed?.desc}
                 </em>
               </Article>
-              <Button color="yellow" padding="1.5em 5em">{caseTrans.exceptions?.unauthed?.button}</Button>
+              <AuthRequired onlyButton padding="1.5em 5.5em" />
             </div>
           )
         }
         {/* When insufficient balance */}
         {
-          user.balance < totalCost && (
+          user.authed && !this.props.demo && user.balance < totalCost && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.balance).toPrice()]}>
                 <em>
                   {caseTrans.exceptions?.insufficient?.desc}
                 </em>
               </Article>
-              <Button color="green" padding="1.5em 5em">{caseTrans.exceptions?.insufficient?.button}</Button>
+              <Button color="green" padding="1.5em 5em" onClick={() => BrowserHistory.push("/payment", { condition: totalCost - user.balance })}>{caseTrans.exceptions?.insufficient?.button}</Button>
+            </div>
+          )
+        }
+        {
+          user.authed && this.props.demo && user.demo_balance < totalCost && (
+            <div className="case-page-exception">
+              <Article className="case-page-exception-article" title={[totalCost.toPrice(), " - " + caseTrans.exceptions?.insufficient?.title + " ", (totalCost - user.demo_balance).toPrice()]}>
+                <em>
+                  {caseTrans.exceptions?.insufficient?.desc}
+                </em>
+              </Article>
+              <Button color="orange" padding="1.5em 5em" onClick={() => getDemo()}>{caseTrans.exceptions?.insufficient?.getDemo}</Button>
             </div>
           )
         }
         {/* When out of limit */}
         {
-          outOfLimit && (
+          Boolean(Case.time && !Case.free_count) && (
             <div className="case-page-exception">
               <Article className="case-page-exception-article" title={caseTrans.exceptions?.limit?.title}>
                 <em>
-                  {caseTrans.exceptions?.limit?.desc}
+                  <TimerCountDown distance={Case.time} />
                 </em>
               </Article>
             </div>
@@ -287,15 +342,11 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   shufflePrizeItems(item: WeaponItemProps) {
     const items: WeaponItemProps[] = []
 
-    if (this.props.items) {
-      while (items.length < 50) {
-        // Add item needed to drop
-        if (items.length === this.state.currentDropIndex) {
-          items.push(item)
-        }
-        // Fill up
-        items.push(...shuffleArray(this.props.items))
+    if (this.payload.items) {
+      while (items.length <= 50) {
+        items.push(...shuffleArray([...this.payload.items]))
       }
+      items.splice(this.state.currentDropIndex, 0, item)
     }
 
     return items
@@ -307,7 +358,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
   renderScrolling() {
     return (
-      <CaseScrolling onScrollingEnd={() => this.finish()} {...this.state} />
+      <CaseScrolling onScrollingEnd={() => this.finish()} {...this.payload} {...this.state} />
     )
   }
 
@@ -321,15 +372,39 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         drops: state.drops.filter(drop => drop.id !== id),
       }))
     }
+
+    if (this.props.demo) {
+      const drop = this.state.drops.find(drop => drop.id === id)
+
+      if (drop) {
+        this.differDemoBalance(+drop.item.price)
+      }
+    }
   }
 
   renderFinal() {
+    const exit = () => {
+      if (this.props.user.bonusCase?.enabled && this.payload.case.id === this.props.user.bonusCase?.case_id) {
+        BrowserHistory.push("/")
+        return
+      }
+
+      this.wait()
+    }
+    const sellDrop = (id: number) => {
+      if (this.props.user.bonusCase?.enabled && this.payload.case.id === this.props.user.bonusCase?.case_id) {
+        BrowserHistory.push("/")
+        return
+      }
+
+      this.sellDrop(id)
+    }
     return (
       <Game.Final
         playSound="getItem"
         drops={this.state.drops}
-        onExit={() => this.wait()}
-        onSellDrop={id => this.sellDrop(id)}
+        onExit={exit}
+        onSellDrop={sellDrop}
       />
     )
   }

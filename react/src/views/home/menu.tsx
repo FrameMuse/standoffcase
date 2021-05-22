@@ -18,9 +18,9 @@ interface MenuProps {
 
 export default function Menu({ themes }: MenuProps) {
   const dispatch = useDispatch()
+  const modes = useSelector(state => state.modes)
   const filters = useSelector(state => state.filters)
   const themesTranslation = useTranslation(trans => trans.themes)
-
   return (
     <div className="home-menu">
       <div className="home-menu__inner">
@@ -29,6 +29,12 @@ export default function Menu({ themes }: MenuProps) {
 
           if (filters.menuChoice.includes(topic)) {
             modifiers.push("active")
+          }
+
+          if (modes.demo) {
+            if (["free", "bonus"].includes(topic)) {
+              return null
+            }
           }
 
           return (

@@ -7,41 +7,42 @@
 import "../../assets/scss/views/profile/profile.scss"
 // STAFF
 import MiniUser from "../../app/components/other/MiniUser"
-import { ViewProps } from "../../resources/interfaces/router"
 import Level from "./level"
 import ProfileBranch from "./branch"
 import Rewards from "./rewards"
-import { createContext } from "react"
 import { getUserStats } from "../../app/api/actions"
-import useCacheQuery from "../../resources/hooks/useCacheQuery"
-import { UserRewardsRequest } from "../../app/api/requests"
-import { QueryResponse } from "react-fetching-library"
 import { useSelector } from "react-redux"
 import AuthRequired from "app/components/other/AuthRequired"
-
-export const ProfileContext = createContext<QueryResponse<UserRewardsRequest> & { loading: boolean }>({ error: false, loading: true })
+import FrequentQuestions from "views/support/FrequentQuestions"
+import { QueryProvider } from "app/components/other/MutuableQuery"
 
 export default () => {
   return (
     <AuthRequired>
       <Profile />
+      <section className="section section--1">
+        <FrequentQuestions defaultQuestion="cases" />
+      </section>
     </AuthRequired>
   )
 }
 
 function Profile() {
   const user = useSelector(state => state.user)
-  const response = useCacheQuery(getUserStats(user.id))
   return (
-    <ProfileContext.Provider value={response}>
-      <div className="profile">
-        <div className="profile__user-and-level">
-          <MiniUser />
-          <Level />
+    <QueryProvider unsuspend action={getUserStats(user.id)}>
+      <section className="section section--emphasize">
+        <div className="profile">
+          <div className="profile__user-and-level">
+            <MiniUser />
+            <Level />
+          </div>
+          <Rewards />
         </div>
-        <Rewards />
-      </div>
-      <ProfileBranch />
-    </ProfileContext.Provider>
+      </section>
+      <section className="section">
+        <ProfileBranch />
+      </section>
+    </QueryProvider>
   )
 }

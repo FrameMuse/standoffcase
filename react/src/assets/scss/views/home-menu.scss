@@ -26,21 +26,26 @@
 .home-menu__item {
   padding: 1em;
   @include row-gap(1em);
+  margin-bottom: 1em;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 0.5em;
   cursor: pointer;
-  transition: 100ms background-color;
+  transition: 200ms color, 200ms broder-color, 200ms background-color;
 
   &:hover {
     background: rgba(52, 106, 168, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
   }
 
-  @at-root &--active,
+  &--active,
   &--active:hover {
-    background: color(Blue-4);
-    border-color: color(Blue-2);
+    background: color(Broom);
+    border-color: color(Broom);
+
+    .home-menu__text {
+      color: color(Dark);
+    }
   }
 }
 

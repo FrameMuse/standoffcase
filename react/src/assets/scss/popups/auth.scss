@@ -21,6 +21,10 @@
     color: color(Blue-2);
     justify-self: center;
   }
+
+  a {
+    text-decoration: underline;
+  }
 }
 
 .auth-buttons {
@@ -47,5 +51,12 @@
 
   &--yt {
     background: #ef2e2e !important;
+  }
+
+  transition: 350ms transform;
+  will-change: transform;
+
+  &:hover {
+    transform: scale(0.95);
   }
 }

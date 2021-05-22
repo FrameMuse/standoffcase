@@ -51,6 +51,7 @@ export interface OtherGeneralInfo {
     case_id: number
     cooldown: number
     enabled: number // Boolean
+    open: number // Boolean
     id: number
     limit: number
     started_at: string | null
@@ -60,6 +61,13 @@ export interface OtherGeneralInfo {
     end: string
     value: number
   } | null
+  exps: {
+    case: number
+    battle: number
+    upgrade: number
+    contract: number
+  }
+  link: string | null
 }
 
 export interface Client {
@@ -67,6 +75,7 @@ export interface Client {
   balance: number
   demo_balance: number
   bonus_balance: number
+  account_type: number
   access_level: "default" | "admin" | "moderator"
   standoff_photo: string | null
 }

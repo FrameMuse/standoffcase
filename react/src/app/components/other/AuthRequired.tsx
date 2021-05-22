@@ -5,10 +5,12 @@
 
 import Popup from 'app/controllers/Popup'
 import { useSelector } from 'react-redux'
+import useTranslation from 'resources/hooks/useTranslation'
 import AuthPopup from '../popup/common/AuthPopup'
 import Button from '../UI/Button'
 
-export default function AuthRequired(props: { children?: any; onlyButton?: boolean }) {
+export default function AuthRequired(props: { padding?: string; children?: any; onlyButton?: boolean }) {
+  const trans = useTranslation(trans => trans.authRequired)
   const userAuthed = useSelector(state => state.user.authed)
   const auth = () => Popup.open(AuthPopup)
 
@@ -18,15 +20,15 @@ export default function AuthRequired(props: { children?: any; onlyButton?: boole
 
   if (props.onlyButton) {
     return (
-      <Button color="yellow" onClick={auth}>Авторизоваться</Button>
+      <Button color="yellow" padding={props.padding} onClick={auth}>{trans.button}</Button>
     )
   }
 
   return (
     <div className="error">
-      <div className="error__title">Недоступно!</div>
-      <p className="error__desc">Секция недоступна, потому Вы не авторизованы.</p>
-      <Button color="yellow" onClick={auth}>Авторизоваться</Button>
+      <div className="error__title">{trans.title}</div>
+      <p className="error__desc">{trans.desc}</p>
+      <Button color="yellow" onClick={auth}>{trans.button}</Button>
     </div>
   )
 }

@@ -115,7 +115,7 @@
 }
 
 .detail-bonus__image {
-  max-width: 75%;
+  max-width: var(--bonus-image-width, 75%);
   max-height: 10em;
   justify-self: center;
 }

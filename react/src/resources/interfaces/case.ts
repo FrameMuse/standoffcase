@@ -7,6 +7,7 @@ export interface CasePreviewProps extends CaseOpenState {
   id: number
   title: string
   image: string
+  time: number
   price: number
   oldPrice: number
   payForBonus: number
@@ -19,7 +20,7 @@ export interface CaseOpenState {
 
   free: { count: number } | null
   limit: CaseStateLimitProps | null
-  conditions: CaseStateConditionProps[] | null
+  Conditions: CaseStateConditionProps[] | null
 }
 
 export interface CaseStateLimitProps {

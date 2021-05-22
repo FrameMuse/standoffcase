@@ -8,10 +8,10 @@ import "../../../assets/scss/popups/withdraw.scss"
 // STAFF
 import { ReactElement } from "react";
 
-export function BulletPointsContainer({ children }: { children: ReactElement<HTMLElement>[]; }) {
+export function BulletPointsContainer({ children }: { children?: ReactElement<HTMLElement>[]; }) {
   return (
     <div className="bullet-points">
-      {children.map((child, index) => (
+      {children?.map((child, index) => (
         <div className="bullet-points__point" key={index}>
           <div className="bullet-points__circle">
             <span className="bullet-points__index">{index}</span>
