@@ -16,6 +16,7 @@ import { fetchPaymentBonuses, fetchPaymentCreate, fetchPaymentPromocode } from "
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
 import { ClientAPI } from "app/api/client"
+import { debounce } from "resources/utils/snippets"
 export interface PaySystemProps {
   title?: string
   image: string
@@ -379,7 +380,7 @@ function Promocode({ onChange }: { onChange: (value: number) => void }) {
   }
   return (
     <div className="payment-promo">
-      <Input style={{ textTransform: "uppercase" }} color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} placeholder={payment.placeholder} />
+      <Input style={{ textTransform: "uppercase" }} color="white" width="20em" onChange={debounce(event => getPromocodePercent(event.target.value), 600)} placeholder={payment.placeholder} />
       <div className="payment-promo-bar">
         <div className="payment-promo-bar__progress" style={{ width: percent + "%" }} />
         <div className="payment-promo-bar__inner">
