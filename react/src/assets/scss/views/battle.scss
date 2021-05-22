@@ -331,6 +331,7 @@
 .battles__buttons {
   display: flex;
   justify-content: flex-end;
+  min-height: 3.5em;
 
   &>* {
     padding: 1rem 2rem;
