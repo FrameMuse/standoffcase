@@ -12,9 +12,9 @@ function TopBoard(props: { users: TopUserRequest[]; }) {
   return (
     <div className="top__table">
       <Table thead={top.table?.menu || "Not translated"}>
-        {props.users.map((user, index) => (
+        {props.users.map(user => (
           <tr key={"user_" + user.id}>
-            <td>#{index + 1}</td>
+            <td>#{user.place}</td>
             <TableUser {...user} />
             <td>{user.cases}</td>
             <td>{user.contracts}</td>

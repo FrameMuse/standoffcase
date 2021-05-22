@@ -96,6 +96,7 @@ export interface UserRewardsRequest {
 
 export interface TopUserRequest extends Pick<User, "id" | "firstname" | "lastname" | "photo">, GameStats {
   profit: number
+  place: number
 }
 
 // export asd 
