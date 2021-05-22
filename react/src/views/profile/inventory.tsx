@@ -20,7 +20,6 @@ import { WeaponDropProps } from "../../resources/interfaces/weapon";
 import Standoff from "../../app/controllers/Standoff";
 import ProfileDrop, { ProfileDropCallbackType } from "./drop";
 import Popup from "app/controllers/Popup";
-import Empty from "app/components/other/Empty";
 import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
 import ClientSocket from "app/socket/ClientSocket";
 import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup";
@@ -47,7 +46,7 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
 }
 
 export default function Inventory() {
-  const { loading: profileLoading, payload: profile, modifyPayload, mutate } = useContextQuery<ReturnType<typeof getUserStats>, null>()
+  const { loading: profileLoading, payload: profile, modifyPayload } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   const trans = useTranslation(trans => trans.views.profile.branch.inventory)
 
   const user = useSelector(state => state.user)
