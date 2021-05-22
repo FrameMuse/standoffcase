@@ -5,7 +5,6 @@
 
 import { useEffect } from "react"
 import { useHistory } from "react-router-dom"
-import { stopBubbling } from "../resources/utils"
 import { ClientAPI } from "./api/client"
 import Viewport from "./controllers/Viewport"
 
@@ -49,8 +48,9 @@ export default function Enhancments() {
       if (!location) return null
       if (location.pathname !== prevLocation?.pathname) {
         // console.log(location);
-
-        window.scrollTo(0, 0)
+        if (location.pathname.search("profile/") < 0) {
+          window.scrollTo(0, 0)
+        }
       }
 
       prevLocation = location

@@ -20,7 +20,7 @@ export default function Contracts({ user }: { user: User }) {
   const contractsCount = profile?.rewards?.contracts
   return (
     <BranchSection>
-      <BranchHeader title={trans.title} desc={contractsCount ? inter(trans.desc, { contractsCount }) : <Skeleton width="15em" />}>
+      <BranchHeader title={trans.title} desc={contractsCount != null ? inter(trans.desc, { contractsCount }) : <Skeleton width="15em" />}>
         <Button onClick={() => BrowserHistory.push("/contract")}>{trans.getMore}</Button>
       </BranchHeader>
       <BranchContainer>
