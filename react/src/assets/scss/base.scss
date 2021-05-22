@@ -139,7 +139,7 @@ h4 {
 }
 
 .weapons-container {
-  @include DropContainer(17em) {
+  @include DropContainer(15em) {
     align-content: start;
   }
 
