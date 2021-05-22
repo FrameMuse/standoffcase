@@ -105,7 +105,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       error: undefined,
     }, callback)
 
-    if (this.payload.case.price <= 0 && Boolean(this.payload.case.free_count)) {
+    if (this.payload.case.price <= 0 || Boolean(this.payload.case.free_count)) {
       this.context.query()
     }
 
