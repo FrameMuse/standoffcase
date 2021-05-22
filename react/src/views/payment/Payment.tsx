@@ -162,9 +162,8 @@ class Payment extends Component<{}, PaymentState> {
     method: null,
     bonusId: null,
     promocode: null,
-    sum: 100
+    sum: window.history.state.state?.condition || 100
   }
-
 
   render() {
     this.trans = Translate(trans => trans.views.payment)

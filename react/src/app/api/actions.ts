@@ -8,6 +8,7 @@ import { BonusTaskProps } from "app/components/popup/common/BonusSinglePopup";
 import { ContractBoxProps } from "app/components/Standoff/ContractBox";
 import { NewsboardElementProps } from "views/header/Newsboard";
 import { PaySystemProps } from "views/payment/Payment";
+import { BonusProps } from "views/profile/bonuses";
 import { WheelRequest } from "views/wheel";
 import { Filters } from "../../resources/interfaces/game";
 import { PaginationType } from "../../resources/interfaces/Object";
@@ -319,7 +320,7 @@ export const fetchUserProfile = (userId: number) => ({
 export const fetchUserBonuses = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/bonuses",
-}) as Action<Array<{ item_id: number; status: number }>>
+}) as Action<BonusProps[]>
 
 export const fetchPaymentBonuses: Action<{
   id: number

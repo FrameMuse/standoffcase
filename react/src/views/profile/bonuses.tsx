@@ -37,11 +37,14 @@ export default function Bonuses() {
   )
 }
 
+export interface BonusProps {
+  item_id: number
+  status: number
+  condition?: number
+}
+
 export function BonusesContainer() {
   const { payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
-  function activate(id: number) {
-    Standoff.activateBonus(id)
-  }
   const bonusesCount: Record<number, number> = {}
   const bonuses = payload.filter(bonus => {
     const prevCount = bonusesCount[bonus.item_id]
@@ -57,7 +60,7 @@ export function BonusesContainer() {
   return (
     <div className="bonuses-container">
       {bonuses.map((bonus, index) => (
-        <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => activate(bonus.item_id)} key={"bonus_box_" + index} />
+        <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => Standoff.activateBonus(bonus)} key={"bonus_box_" + index} />
       ))}
     </div>
   )

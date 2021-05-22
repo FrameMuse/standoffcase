@@ -7,6 +7,7 @@ import { WeaponDropProps } from "resources/interfaces/weapon"
 import { addNotify } from "resources/reducers/errors-stack"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import { BonusAccessPoint } from "routes/origin"
+import { BonusProps } from "views/profile/bonuses"
 import WebStore from "../../resources/stores/store"
 import { fetchBonusActivation, fetchWithdrawCancel, postSellItem } from "../api/actions"
 import { ClientAPI } from "../api/client"
@@ -86,7 +87,7 @@ class Standoff {
     return response
   }
 
-  public static async activateBonus(item_id: number) {
+  public static async activateBonus({ item_id, condition }: BonusProps) {
     const response = await ClientAPI.query(fetchBonusActivation(item_id))
     if (response.error) return response
     if (!response.payload?.success) return
@@ -97,11 +98,12 @@ class Standoff {
       WebStore.store.dispatch(addNotify(notify, "success"))
     }
 
+    const state = { condition }
     const { case_id } = response.payload
     switch (item_id) {
       case 1:
       case 2:
-      case 3: BrowserHistory.push("/payment"); break;
+      case 3: BrowserHistory.push("/payment", state); break;
 
       case 8: BrowserHistory.push("/case/125"); break;
       case 9: BrowserHistory.push("/case/" + case_id); break;
@@ -114,14 +116,14 @@ class Standoff {
       case 15:
       case 16:
       case 17:
-      case 18: BrowserHistory.push("/payment"); break;
+      case 18: BrowserHistory.push("/payment", state); break;
 
       case 19: BrowserHistory.push("/contract"); break;
 
       case 20:
       case 21:
       case 22:
-      case 23: BrowserHistory.push("/payment"); break;
+      case 23: BrowserHistory.push("/payment", state); break;
 
       case 34: BrowserHistory.push("/case/" + case_id); break;
       case 35: BrowserHistory.push("/contract"); break;
