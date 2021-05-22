@@ -91,9 +91,11 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
               <TimerCountDown distance={this.context!.payload!.time} />
             ) : (
               <Button
-                className="wheel-container__button"
+                // className="wheel-container__button"
+                color="yellow"
+                padding="2em 7.5em"
                 disabled={status === "running"}
-                children={status === "waiting" ? this.trans.spinWheel : this.trans.resetWheel}
+                children={this.trans.spinWheel}
                 onClick={() => status === "waiting" ? this.run() : this.reset()}
               />
             )}

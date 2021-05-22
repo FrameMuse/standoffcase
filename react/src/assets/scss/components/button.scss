@@ -21,7 +21,10 @@
     background: color(Red-1);
   }
 
-  &--blue {
+  &--blue,
+  &:disabled {
+    background: color(Blue-3);
+
     .button__text {
       color: color(Blue-1);
     }
