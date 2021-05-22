@@ -83,7 +83,7 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
   const dispatch = useDispatch()
 
   const drop = useSelector(state => state.upgrade.drop)
-  const upgrade = useTranslation(trans => trans.views.upgrade)
+  const trans = useTranslation(trans => trans.views.upgrade)
   const [weapon, setWeapon] = useState<WeaponItemProps | null>(null)
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(true)
@@ -117,8 +117,8 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
 
   return (
     <BranchSection>
-      <BranchHeader title={upgrade.inventory?.title2} desc={loading ? <Skeleton width="10em" /> : inter(upgrade.inventory?.desc, { itemsCount: payload?.count })}>
-        <DisplayButton onChange={setDisplayFilters}>{displayFilters ? "Спрятать" : "Показать"} фильтры</DisplayButton>
+      <BranchHeader title={trans.inventory?.title2} desc={loading ? <Skeleton width="10em" /> : inter(trans.inventory?.desc, { itemsCount: payload?.count })}>
+        <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
       </BranchHeader>
       <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
       <BranchContainer>
@@ -134,7 +134,7 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
         )}
         {!loading && payload && (
           <QueryPaggination use="items">
-            <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[upgrade.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
+            <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[trans.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
           </QueryPaggination>
         )}
       </BranchContainer>
