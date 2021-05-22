@@ -34,6 +34,7 @@ import AuthRequired from "app/components/other/AuthRequired"
 import AuthPopup from "app/components/popup/common/AuthPopup"
 import Popup from "app/controllers/Popup"
 import { getDemo } from "app/components/other/MiniAccount"
+import { addNotify } from "resources/reducers/errors-stack"
 // import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
@@ -96,12 +97,15 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   }
 
   differDemoBalance(price: number) {
+    const demo_balance = this.props.user.demo_balance + price
     WebStore.store.dispatch({
       type: "USER_INFO_UPDATE",
       payload: {
-        demo_balance: this.props.user.demo_balance + price
+        demo_balance
       }
     })
+
+    WebStore.store.dispatch(addNotify("demoRecieved", "success", price.toPrice()))
   }
 
   wait(callback?: () => void) {
@@ -368,18 +372,18 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     if (this.state.drops.length <= 1) {
       this.wait()
     } else {
+      if (this.props.demo) {
+        const drop = this.state.drops.find(drop => drop.id === id)
+
+        if (drop) {
+          this.differDemoBalance(+drop.item.price)
+        }
+      }
       this.setState(state => ({
         drops: state.drops.filter(drop => drop.id !== id),
       }))
     }
 
-    if (this.props.demo) {
-      const drop = this.state.drops.find(drop => drop.id === id)
-
-      if (drop) {
-        this.differDemoBalance(+drop.item.price)
-      }
-    }
   }
 
   renderFinal() {
