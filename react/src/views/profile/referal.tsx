@@ -42,7 +42,10 @@ export default function Referal() {
                     <img src={getRankImage(index + 1)} alt="level image" className="referal-levels__image" />
                     <div className="referal-levels__point">{lvl.exp} {trans.referals}</div>
                     <p className="referal-levels__bonus">
-                      {inter(trans.levels?.bonus, lvl)}
+                      {inter(trans.levels?.bonus, {
+                        ...lvl,
+                        money: lvl.money.toPrice()
+                      })}
                     </p>
                   </div>
                 ))}
