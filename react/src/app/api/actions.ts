@@ -333,6 +333,17 @@ export const fetchPaymentBonuses: Action<{
   endpoint: "/payment/bonuses"
 }
 
+export const fetchPaymentHistory: Action<PaginationType<Array<{
+  id: number
+  amount: number
+  recieved_amount: number
+  status: number
+  updated_at: string // ISO Date
+}>>> = {
+  method: "GET",
+  endpoint: "/payment/history"
+}
+
 export const getUserStats = (userId: number) => ({
   method: "GET",
   endpoint: "/user/" + userId + "/stats",

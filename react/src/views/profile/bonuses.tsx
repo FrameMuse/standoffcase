@@ -4,16 +4,15 @@
 */
 
 // STAFF
-import { ClientAPI } from "app/api/client"
 import Empty from "app/components/other/Empty"
 import Standoff from "app/controllers/Standoff"
 import { useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
 import BrowserHistory from "resources/stores/BrowserHistory"
 import { inter } from "resources/utils"
-import { fetchBonusActivation, fetchUserBonuses } from "../../app/api/actions"
+import { fetchUserBonuses } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
-import MutuableQuery, { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { useContextQuery } from "../../app/components/other/MutuableQuery"
 import Button from "../../app/components/UI/Button"
 import DetailBonusBox from "../wheel/DetailBonusBox"
 
@@ -61,8 +60,8 @@ export function BonusesContainer() {
     return true
   })
 
-  if (!loading && !payload) {
-    return <Empty link="/bonuses">{trans.toBonuses}</Empty>
+  if (!loading && payload.length <= 0) {
+    return <Empty link="/wheel/free">{trans.toBonuses}</Empty>
   }
 
   return (

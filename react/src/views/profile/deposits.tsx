@@ -3,44 +3,34 @@
 ** Full License is in the root directory
 */
 
+import { fetchPaymentHistory } from "app/api/actions";
+import MutuableQuery from "app/components/other/MutuableQuery";
 import useTranslation from "resources/hooks/useTranslation";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import Table from "../../app/components/formatting/table";
 import Price from "../../app/helpers/Price";
 
 export default function Deposits() {
-  const trans = useTranslation(trans => trans.views.profile.branch.contracts)
+  const trans = useTranslation(trans => trans.views.profile.branch.deposits)
   const price = new Price(7800)
   return (
     <BranchSection>
       <BranchHeader {...trans} />
       <BranchContainer>
-        <Table thead={trans.menu || ""}>
-          <tr>
-            <td>#364565</td>
-            <td>Яндекс.Деньги</td>
-            <td>08.11.2020</td>
-            <td className="green-color">{"+ " + price}</td>
-          </tr>
-          <tr>
-            <td>#364565</td>
-            <td>Яндекс.Деньги</td>
-            <td>08.11.2020</td>
-            <td className="green-color">{"+ " + price}</td>
-          </tr>
-          <tr>
-            <td>#364565</td>
-            <td>Яндекс.Деньги</td>
-            <td>08.11.2020</td>
-            <td className="green-color">{"+ " + price}</td>
-          </tr>
-          <tr>
-            <td>#364565</td>
-            <td>Яндекс.Деньги</td>
-            <td>08.11.2020</td>
-            <td className="green-color">{"+ " + price}</td>
-          </tr>
-        </Table>
+        <MutuableQuery action={fetchPaymentHistory}>
+          {({ payload }) => (
+            <Table thead={trans.menu || ""}>
+              {payload.data.map(deposit => (
+                <tr key={deposit.id}>
+                  <td>#{deposit.id}</td>
+                  <td>{deposit.amount.toPrice()}</td>
+                  <td>{deposit.updated_at.toLocaleDateTime(true)}</td>
+                  <td className="green-color">{"+ " + deposit.recieved_amount}</td>
+                </tr>
+              ))}
+            </Table>
+          )}
+        </MutuableQuery>
       </BranchContainer>
     </BranchSection>
   )
