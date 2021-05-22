@@ -77,7 +77,7 @@ function Bonus3kPopupContainer() {
         <PopupArticle heading="h3" title={contestArticle?.title}>
           {inter(contestArticle?.desc)}
         </PopupArticle>
-        <Input name="standoff_id" placeholder={other?.yourStandoffId} width="100%" />
+        <Input autoComplete="false" name="standoff_id" placeholder={other?.yourStandoffId} width="100%" />
         <Button color="yellow">{other?.submit}</Button>
         <div className="bonus-3k-overlap">
           <div className="bonus-3k-overlap__circle">
