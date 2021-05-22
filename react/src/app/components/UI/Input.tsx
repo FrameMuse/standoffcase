@@ -29,7 +29,6 @@ function Input(props: InputProps) {
       <input
         {...props}
         type={props.type || "text"}
-        style={{ width: props.width, color: props.color }}
         className="input__input"
       />
     </label>

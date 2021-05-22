@@ -379,7 +379,7 @@ function Promocode({ onChange }: { onChange: (value: number) => void }) {
   }
   return (
     <div className="payment-promo">
-      <Input color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} placeholder={payment.placeholder} />
+      <Input style={{ textTransform: "uppercase" }} color="white" width="20em" onChange={event => getPromocodePercent(event.target.value)} placeholder={payment.placeholder} />
       <div className="payment-promo-bar">
         <div className="payment-promo-bar__progress" style={{ width: percent + "%" }} />
         <div className="payment-promo-bar__inner">

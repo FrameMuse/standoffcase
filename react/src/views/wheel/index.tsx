@@ -89,7 +89,7 @@ function WheelPromocode() {
   }
   return (
     <div className="wheel-promocode">
-      <Input placeholder={trans.promocodePlaceholder} onChange={event => setCode(event.currentTarget.value)} />
+      <Input style={{ textTransform: "uppercase" }} placeholder={trans.promocodePlaceholder} onChange={event => setCode(event.currentTarget.value)} />
       <Button color="blue" onClick={getMore}>{trans.promocodeButton}</Button>
       <p className="wheel-promocode__text">
         {trans.promocodeText}
