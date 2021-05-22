@@ -87,7 +87,7 @@ class Standoff {
     return response
   }
 
-  public static async activateBonus({ item_id, condition }: BonusProps) {
+  public static async activateBonus({ item_id, item }: BonusProps) {
     const response = await ClientAPI.query(fetchBonusActivation(item_id))
     if (response.error) return response
     if (!response.payload?.success) return
@@ -98,7 +98,7 @@ class Standoff {
       WebStore.store.dispatch(addNotify(notify, "success"))
     }
 
-    const state = { condition }
+    const state = item
     const { case_id } = response.payload
     switch (item_id) {
       case 1:

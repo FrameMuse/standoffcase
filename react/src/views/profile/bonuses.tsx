@@ -40,7 +40,9 @@ export default function Bonuses() {
 export interface BonusProps {
   item_id: number
   status: number
-  condition?: number
+  item: {
+    condition: number
+  }
 }
 
 export function BonusesContainer() {
