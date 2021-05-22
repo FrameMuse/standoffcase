@@ -86,11 +86,14 @@ $case-open-gap: 1.5em;
 }
 
 .case-page-preview__price {
-  display: grid;
-  place-items: center;
-  background: color(Green-2);
-  border-radius: 0.5em;
-  @include font(1.25em, 500);
+  padding: unset;
+  pointer-events: none;
+  // cursor: text;
+  // display: grid;
+  // place-items: center;
+  // background: color(Green-2);
+  // border-radius: 0.5em;
+  // @include font(1.25em, 500);
 }
 
 /* Lock */

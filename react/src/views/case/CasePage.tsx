@@ -33,6 +33,7 @@ import { UseQueryResponse } from "react-fetching-library"
 import AuthRequired from "app/components/other/AuthRequired"
 import AuthPopup from "app/components/popup/common/AuthPopup"
 import Popup from "app/controllers/Popup"
+import { getDemo } from "app/components/other/MiniAccount"
 // import { Dispatch, SetStateAction } from "react"
 
 type CasePageStatus = "waiting" | "running" | "finished"
@@ -76,6 +77,12 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
   componentDidUpdate() {
     this.props.setMultiplier(this.state.multiplier)
+
+    if (this.props.demo) {
+      if ((this.payload.case.price <= 0) || this.payload.case.payForBonus) {
+        BrowserHistory.replace("/")
+      }
+    }
   }
 
   componentWillUnmount() {
@@ -263,7 +270,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
         <div className="case-page-preview__buttons">
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{caseTrans.buttons?.open}</ButtonTool>
           {totalCost > 0 && (
-            <div className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 1.25 + "ch" }}>{Case.payForBonus ? totalCost + " B" : totalCost.toPrice()}</div>
+            <Button color={this.props.demo ? "orange" : "green"} className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }}>{Case.payForBonus ? totalCost + " B" : totalCost.toPrice()}</Button>
           )}
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{caseTrans.buttons?.openFast}</ButtonTool>
         </div>
@@ -310,7 +317,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
                   {caseTrans.exceptions?.insufficient?.desc}
                 </em>
               </Article>
-              {/* <Button color="green" padding="1.5em 5em" onClick={() => BrowserHistory.push("/payment", { condition: totalCost - user.balance })}>{caseTrans.exceptions?.insufficient?.button}</Button> */}
+              <Button color="orange" padding="1.5em 5em" onClick={() => getDemo()}>{caseTrans.exceptions?.insufficient?.getDemo}</Button>
             </div>
           )
         }
