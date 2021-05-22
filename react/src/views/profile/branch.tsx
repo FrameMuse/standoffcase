@@ -34,7 +34,7 @@ export default function ProfileBranch() {
         <div className="branch__header">
           <div className="branch-article">
             <p className="branch-article__text">{trans.title}</p>
-            <h2 className="branch-article__title">{user.balance ? user.balance.toPrice() : <Skeleton />}</h2>
+            <h2 className="branch-article__title">{user.balance != null ? user.balance.toPrice() : <Skeleton />}</h2>
           </div>
           <ButtonTool padding="1.5em 2.5em" color="green" onClick={() => BrowserHistory.push("/payment")}>{trans.topUp}</ButtonTool>
         </div>
@@ -46,7 +46,7 @@ export default function ProfileBranch() {
                 <BranchLink to="/profile/contracts" status={payload?.rewards?.contracts}>{trans.menu?.contracts}</BranchLink>
                 <BranchLink to="/profile/battles" status={(payload?.rewards?.battles?.win || 0) + (payload?.rewards?.battles?.lose || 0)}>{trans.menu?.battles}</BranchLink>
                 <BranchLink to="/profile/upgrades" status={(payload?.rewards?.upgrades?.win || 0) + (payload?.rewards?.upgrades?.lose || 0)}>{trans.menu?.upgrades}</BranchLink>
-                <BranchLink to="/profile/bonuses">{trans.menu?.bonuses}</BranchLink>
+                <BranchLink to="/profile/bonuses" status={payload?.bonuses || 0}>{trans.menu?.bonuses}</BranchLink>
                 <BranchLink to="/profile/deposits">{trans.menu?.topUpHistory}</BranchLink>
               </BranchNav>
               <BranchNav>

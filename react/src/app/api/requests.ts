@@ -68,6 +68,7 @@ export type GetTicketsListRequest = Array<{
 
 export interface UserRewardsRequest {
   items: number
+  bonuses: number
   rewards: {
     battles: {
       win: number
