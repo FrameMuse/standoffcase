@@ -5,6 +5,8 @@
 
 // SCSS
 import "../../assets/scss/components/setup-avatar.scss"
+// SVG
+import UnkwonUserImage from "../../assets/svg/unknown.svg"
 // STAFF
 import { useRef } from "react"
 import { useDispatch, useSelector } from "react-redux"
@@ -62,7 +64,7 @@ function SetupAvatar() {
       <div className="setup-avatar__title">{trans.avatarTitle}</div>
       <p className="setup-avatar__desc">{trans.avatarDesc}</p>
       <div className="setup-avatar__bottom">
-        <img src={user.getStandoffPhoto()} alt="standoff avatar" className="setup-avatar__image" />
+        <img src={user.getStandoffPhoto()} onError={el => el.currentTarget.src = UnkwonUserImage} alt="standoff avatar" className="setup-avatar__image" />
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={uploadImage} />
         <Button className="setup-avatar__button" onClick={() => inputRef.current?.click()}>{trans.uploadImage}</Button>
       </div>
