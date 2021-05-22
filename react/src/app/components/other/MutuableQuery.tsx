@@ -144,7 +144,7 @@ export function QueryCunsumer<A extends Action = any, U = never>(props: { childr
   const response = useContextQuery<A>()
   return props.children(response)
 }
-export function QueryPaggination(props: { children: any; use?: string }) {
+export function QueryPaggination(props: { children: any; use?: string; empty?: string; emptyLink?: string }) {
   const [loading, setLoading] = useState(false)
   const { payload, modifyPayload } = useContextQuery<Action<any>>()
   const [paginationData, setPaginationData] = useState<{
@@ -217,9 +217,9 @@ export function QueryPaggination(props: { children: any; use?: string }) {
 
   }
 
-  if (isLastPage) return props.children
-
   const IS_EMPTY = !(props.use ? payload?.[props.use]?.data : payload?.data)?.length
+  if (!IS_EMPTY && isLastPage) return props.children
+
   return (
     <div className="paggination" style={{ display: "grid" }}>
       {props.children}
@@ -227,7 +227,7 @@ export function QueryPaggination(props: { children: any; use?: string }) {
       <br />
       <br />
       <br />
-      {IS_EMPTY ? <Empty /> : (
+      {IS_EMPTY ? <Empty link={props.emptyLink} children={props.empty} /> : (
         <Button
           color={loading ? "blue" : "yellow"}
           disabled={loading}

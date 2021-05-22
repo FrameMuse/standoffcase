@@ -5,6 +5,7 @@
 
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
+import useTranslation from "resources/hooks/useTranslation";
 import { fetchBattles, getUserStats } from "../../app/api/actions";
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
 import MutuableQuery, { QueryCunsumer, QueryPaggination } from "../../app/components/other/MutuableQuery";
@@ -25,6 +26,7 @@ export interface BattleItem {
 
 export default function Battles() {
   const user = useSelector(state => state.user)
+  const trans = useTranslation(trans => trans.general.emptyBlock)
   return (
     <BranchSection>
       <QueryCunsumer<ReturnType<typeof getUserStats>, null>>
@@ -37,7 +39,7 @@ export default function Battles() {
       <MutuableQuery action={fetchBattles(user.id)}>
         {({ payload }) => (
           <BranchContainer>
-            <QueryPaggination>
+            <QueryPaggination empty={trans.toBattles} emptyLink="/battles">
               <div className="battles-container">
                 {payload.data.map((battle, index) => (
                   <BattleBox key={"battle_" + index} {...battle} />

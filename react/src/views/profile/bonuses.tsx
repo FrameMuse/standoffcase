@@ -5,6 +5,7 @@
 
 // STAFF
 import { ClientAPI } from "app/api/client"
+import Empty from "app/components/other/Empty"
 import Standoff from "app/controllers/Standoff"
 import { useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
@@ -46,7 +47,8 @@ export interface BonusProps {
 }
 
 export function BonusesContainer() {
-  const { payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
+  const trans = useTranslation(trans => trans.general.emptyBlock)
+  const { loading, payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
   const bonusesCount: Record<number, number> = {}
   const bonuses = payload.filter(bonus => {
     const prevCount = bonusesCount[bonus.item_id]
@@ -58,6 +60,10 @@ export function BonusesContainer() {
 
     return true
   })
+
+  if (!loading && !payload) {
+    return <Empty link="/bonuses">{trans.toBonuses}</Empty>
+  }
 
   return (
     <div className="bonuses-container">

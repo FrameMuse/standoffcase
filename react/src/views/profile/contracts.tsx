@@ -15,6 +15,7 @@ import { User } from "../../resources/interfaces/user";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Contracts({ user }: { user: User }) {
+  const emptyBlock = useTranslation(trans => trans.general.emptyBlock)
   const trans = useTranslation(trans => trans.views.profile.branch.contracts)
   const { payload: profile } = useContextQuery<ReturnType<typeof getUserStats>, null>()
   const contractsCount = profile?.rewards?.contracts
@@ -26,7 +27,7 @@ export default function Contracts({ user }: { user: User }) {
       <BranchContainer>
         <MutuableQuery action={getUserContracts(user.id)}>
           {({ payload }) => (
-            <QueryPaggination>
+            <QueryPaggination empty={emptyBlock.toContracts} emptyLink="/contract">
               <div className="contract-container">
                 {payload.data.map((contract, index) => (
                   <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />

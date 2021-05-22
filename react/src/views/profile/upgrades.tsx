@@ -15,6 +15,7 @@ import Skeleton from "../../app/skeletons/skeleton";
 import BrowserHistory from "../../resources/stores/BrowserHistory";
 
 export default function Upgrades() {
+  const emptyBlock = useTranslation(trans => trans.general.emptyBlock)
   const trans = useTranslation(trans => trans.views.profile.branch.upgrades)
   const user = useSelector(state => state.user)
   return (
@@ -25,7 +26,7 @@ export default function Upgrades() {
             <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>{trans.getMore}</Button>
           </BranchHeader>
           <BranchContainer>
-            <QueryPaggination>
+            <QueryPaggination empty={emptyBlock.toUpgrades} emptyLink="/upgrade">
               <div className="upgrades-container">
                 {payload.data.map((upgrade, index) => (
                   <UpgradeBox key={"upgrade_" + index} {...upgrade} />
