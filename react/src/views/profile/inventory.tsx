@@ -38,7 +38,7 @@ export function CompactFilters({ onChange, display, filters }: { filters?: Parti
       <Row>
         <Search width="15em" placeholder={trans.searchPlaceholder} value={innerFilters.name} onChange={event => setFilters({ ...innerFilters, name: event.target.value })} />
         <PriceFromTo from={innerFilters.minPrice} to={innerFilters.maxPrice} onChange={data => setFilters({ ...innerFilters, ...data })} />
-        <RaritySelector onSelect={rarity => setFilters({ ...innerFilters, rarity })} />
+        <RaritySelector choice={innerFilters.rarity ? undefined : 0} onSelect={rarity => setFilters({ ...innerFilters, rarity })} />
         <Button onClick={() => setFilters({ name: "", minPrice: 0, maxPrice: 0 })}><em className="red-color">{trans.searchClear}</em></Button>
       </Row>
     </BranchContainer>

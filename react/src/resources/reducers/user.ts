@@ -50,7 +50,8 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
 
 export const CachedUserInfo = {
   ...initState,
-  ...JSON.parse(localStorage.getItem("UserInfoCache") || "null")
+  ...JSON.parse(localStorage.getItem("UserInfoCache") || "null"),
+  standoff_photo: null
 }
 
 export default (state: User & UserEnhancments & { loaded: boolean } = CachedUserInfo, { type, payload }: Action) => {

@@ -118,7 +118,7 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
   return (
     <BranchSection>
       <BranchHeader title={trans.inventory?.title2} desc={loading ? <Skeleton width="10em" /> : inter(trans.inventory?.desc, { itemsCount: payload?.count })}>
-        <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
+        <DisplayButton defaultValue={true} onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
       </BranchHeader>
       <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
       <BranchContainer>

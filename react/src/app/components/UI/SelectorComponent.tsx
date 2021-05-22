@@ -37,8 +37,10 @@ export default abstract class SelectorComponent<T>
   }
 
   componentDidUpdate(prevProps: this["props"]) {
+
     if (this.props.choice !== prevProps.choice) {
-      if (this.props.choice) {
+      // console.log(this.props.choice);
+      if (this.props.choice != null) {
         this.setState({
           choice: this.props.choice
         })
@@ -99,5 +101,5 @@ export default abstract class SelectorComponent<T>
 }
 
 export function Option<C = any>(props: C) {
-  return <Fragment {...props} />
+  return <span {...props} />
 }

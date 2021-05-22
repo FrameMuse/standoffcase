@@ -21,7 +21,7 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { inter } from "resources/utils";
-import { ProfileHistory } from "resources/stores/BrowserHistory";
+import BrowserHistory from "resources/stores/BrowserHistory";
 import { Link } from "react-router-dom";
 import Popup from "app/controllers/Popup";
 
@@ -61,11 +61,10 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   }
 
   useEffect(() => {
-    if (!user.getStandoffPhoto()) {
+    if (!user.standoff_photo) {
       Resolve()
       addNotify("needAvatar", "error")
-      // BrowserHistory.push("/profile/settings")
-      ProfileHistory.push("/settings")
+      BrowserHistory.push("/profile/settings")
     }
   }, [user])
 
