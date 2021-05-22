@@ -11,7 +11,7 @@ import { Component, Fragment, useState } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
-import MutuableQuery, { QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryContext, QueryContextResponse, QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
 import { fetchPaymentBonuses, fetchPaymentCreate, fetchPaymentPromocode } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
@@ -165,6 +165,9 @@ class Payment extends Component<{}, PaymentState> {
     sum: window.history.state.state?.condition || 100
   }
 
+  static contextType = QueryContext
+  context!: QueryContextResponse<typeof fetchPaymentBonuses>
+
   render() {
     this.trans = Translate(trans => trans.views.payment)
 
@@ -179,7 +182,7 @@ class Payment extends Component<{}, PaymentState> {
               if (!active) {
                 if (pageKey === "bonus") {
                   if (this.state.promocode) disabled = true
-                  // if (this.state.bo) disabled = true
+                  if (this.context.payload.length <= 0) disabled = true
 
                 }
                 if (pageKey === "promocode") {
@@ -247,42 +250,43 @@ class Payment extends Component<{}, PaymentState> {
   bonuses = Translate(trans => trans.bonuses)
 
   renderBonus() {
+    if (this.context.payload.length <= 0) {
+      this.setState({ page: "promocode" })
+    }
     const Bottom = (props: any) => this.renderBottom(props)
     return (
       <>
-        <QueryProvider action={fetchPaymentBonuses}>
-          <QueryCunsumer<typeof fetchPaymentBonuses>>
-            {({ payload }) => {
-              const bonusesCount: Record<number, number> = {}
-              const bonuses = payload.filter(bonus => {
-                const prevCount = bonusesCount[bonus.item.id]
-                const currCount = bonusesCount[bonus.item.id] = (prevCount || 0) + 1
+        <QueryCunsumer<typeof fetchPaymentBonuses>>
+          {({ payload }) => {
+            const bonusesCount: Record<number, number> = {}
+            const bonuses = payload.filter(bonus => {
+              const prevCount = bonusesCount[bonus.item.id]
+              const currCount = bonusesCount[bonus.item.id] = (prevCount || 0) + 1
 
-                if (currCount >= 2) {
-                  return false
-                }
+              if (currCount >= 2) {
+                return false
+              }
 
-                if (this.state.sum < bonus.item.condition) {
-                  return false
-                }
+              if (this.state.sum < bonus.item.condition) {
+                return false
+              }
 
-                return true
-              })
+              return true
+            })
 
-              return (
-                <div className="payment-bonuses">
-                  {bonuses.map((bonus, index) => (
-                    <div className={classWithModifiers("payment-bonuses__bonus", [bonus.item.id === this.state.bonusId && "active"])} onClick={() => this.setBonusId(bonus.item.id)} key={"bonus_" + index}>
-                      <img src={getBonusImage(bonus.item.id)} alt="bonus" className="payment-bonuses__image" />
-                      <div className="payment-bonuses__title">{this.bonuses.list?.[bonus.item.id]?.title}</div>
-                      <div className="payment-bonuses__count">{bonusesCount[bonus.item.id]}</div>
-                    </div>
-                  ))}
-                </div>
-              )
-            }}
-          </QueryCunsumer>
-        </QueryProvider>
+            return (
+              <div className="payment-bonuses">
+                {bonuses.map((bonus, index) => (
+                  <div className={classWithModifiers("payment-bonuses__bonus", [bonus.item.id === this.state.bonusId && "active"])} onClick={() => this.setBonusId(bonus.item.id)} key={"bonus_" + index}>
+                    <img src={getBonusImage(bonus.item.id)} alt="bonus" className="payment-bonuses__image" />
+                    <div className="payment-bonuses__title">{this.bonuses.list?.[bonus.item.id]?.title}</div>
+                    <div className="payment-bonuses__count">{bonusesCount[bonus.item.id]}</div>
+                  </div>
+                ))}
+              </div>
+            )
+          }}
+        </QueryCunsumer>
         <Bottom>
           {!Boolean(this.state.bonusId) && (
             <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>
