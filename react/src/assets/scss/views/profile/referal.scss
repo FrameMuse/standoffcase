@@ -35,7 +35,9 @@
 }
 
 .referal-flag__title {
-  @include font(1.5em, 700);
+  @include font(1.5em, 700) {
+    text-align: center;
+  }
 }
 
 .referal-flag__image {

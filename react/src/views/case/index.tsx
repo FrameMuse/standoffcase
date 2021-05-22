@@ -117,7 +117,7 @@ function ConditionsUpdater() {
     if (!payload) return
     if (user.vkgroup) deleteCondition(1)
     if (user.vksms) deleteCondition(2)
-  }, [user.vksms, user.vkgroup, payload])
+  }, [user.vksms, user.vkgroup, modifyPayload])
   return null
 }
 
