@@ -10,7 +10,9 @@ import PNGEmpty from "assets/images/icons/empty.png"
 import Translation from "../app/controllers/Translation";
 import { IndexedArray } from "./interfaces/Array";
 import { RegularObject } from "./interfaces/Object";
-import HTMLParse from 'html-react-parser';
+import HTMLParse, { HTMLReactParserOptions } from 'html-react-parser';
+import { createElement } from "react";
+import { Link } from "react-router-dom";
 
 export function getWeaponImage(id?: number, emptyImage?: boolean) {
     if (id && id > 0) {
@@ -66,9 +68,14 @@ export function getRandomChars(length: number) {
 * URL.createObjectURL()
 */
 
-const options = {
+const options: HTMLReactParserOptions = {
     htmlparser2: {
-        lowerCaseTags: false,
+        lowerCaseTags: false
+    },
+    replace: (domNode: any) => {
+        if (domNode.name === "link") {
+            return createElement(Link, domNode.attribs)
+        }
     }
 }
 export function inter(text?: string, Vars?: Record<string, string | number | undefined>) {
