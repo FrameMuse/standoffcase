@@ -92,7 +92,8 @@ function BonusOfYours() {
   function recieveBonus() {
     ClientAPI
       .query(fetchDailyBonusRecieve)
-      .then(() => {
+      .then(({ error, payload }) => {
+        if (error || !payload) return
         query().then(({ error, payload }) => {
           if (error || !payload) return
           setTimer(payload.bonus.timer)
