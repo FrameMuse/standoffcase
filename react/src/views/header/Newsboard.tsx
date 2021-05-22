@@ -120,7 +120,7 @@ function NewsboardElement({
     title: string
     link: string
   } | undefined = button && JSON.parse(button.toString())
-  console.log(12, ParseContent(content));
+  // console.log(12, ParseContent(content));
 
   return (
     <div className="news-board__element">

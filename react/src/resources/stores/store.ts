@@ -58,9 +58,5 @@ class WebStore {
 
 // Create new store
 WebStore.create(combinedReducers)
-WebStore.subscribe(action => {
-  console.log(action);
-
-})
 
 export default WebStore

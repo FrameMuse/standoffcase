@@ -12,8 +12,5 @@ const colors = {
 
 export default function SVGIcon(props: { name: Lowercase<string>, color: keyof typeof colors }) {
   const SVG = require("" + "../../../assets/svg/" + props.name + ".jsx")
-  console.log('====================================');
-  console.log(SVG);
-  console.log('====================================');
   return <SVG fill={colors[props.color]} />
 }

@@ -59,7 +59,7 @@ function PlayersListContainer(props: PlayerListProps) {
   }
   useEffect(() => {
     if (shouldLoad && payload.more) {
-      console.log("ok");
+      // console.log("ok");
 
       ClientAPI
         .query(fetchGiveawayLoadMore(offset, props.name))

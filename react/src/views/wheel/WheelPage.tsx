@@ -334,7 +334,7 @@ class WheelPage extends WheelTemplate {
       function animate() {
         const progress = Math.round(iteration / iterations * 100)
         const speed = (100 / 2) / speedSet[progress]
-        console.log(progress, speed, baseDelay * speed);
+        // console.log(progress, speed, baseDelay * speed);
 
         if (iteration <= iterations) {
           // const delay = baseDelay * ease(0.75, iteration / iterations, ...cubicBezier)

@@ -15,7 +15,7 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
 
   function calcIndent(ref: HTMLElement) {
     const target = ref.children[currentDropIndex] as HTMLElement // currentDropIndex is index of target to scroll to
-    console.log(target, currentDropIndex)
+    // console.log(target, currentDropIndex)
 
     if (!clientContainer) {
       throw new Error("clientContainer is null")
@@ -26,9 +26,9 @@ export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDr
       const halfContentWidth = clientContainer.clientWidth / 2
       const halfChildWidth = offsetWidth / 2
 
-      console.log('====================================')
-      console.log(clientContainer)
-      console.log('====================================')
+      // console.log('====================================')
+      // console.log(clientContainer)
+      // console.log('====================================')
 
       setIndent(offsetLeft - halfContentWidth + offsetWidth - halfChildWidth)
     } else {

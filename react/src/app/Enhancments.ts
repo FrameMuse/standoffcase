@@ -47,7 +47,6 @@ export default function Enhancments() {
     history.listen((location) => {
       if (!location) return null
       if (location.pathname !== prevLocation?.pathname) {
-        // console.log(location);
         if (location.pathname.search("profile/") < 0) {
           window.scrollTo(0, 0)
         }
@@ -84,9 +83,9 @@ if (process.env.NODE_ENV === "development") {
   }
 }
 
-if (process.env.NODE_ENV === "production") {
-  console.log = () => { }
-}
+// if (process.env.NODE_ENV === "production") {
+//   console.log = () => { }
+// }
 
 
 // Extentions

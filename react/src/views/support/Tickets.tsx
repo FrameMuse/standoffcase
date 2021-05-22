@@ -48,7 +48,7 @@ export default function Tickets() {
 
       data.splice(ticketIndex, 1, { ...ticket })
 
-      console.log(data);
+      // console.log(data);
 
       modifyPayload({
         ...payload,
@@ -64,7 +64,7 @@ export default function Tickets() {
     }
   }, [payload])
 
-  console.log(payload.data);
+  // console.log(payload.data);
 
 
   return (

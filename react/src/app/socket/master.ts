@@ -46,7 +46,9 @@ export default class SocketIO<
       }
 
       WebStore.store.dispatch(action)
-      console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
+      if (process.env.NODE_ENV === "development") {
+        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
+      }
     })
   }
 
