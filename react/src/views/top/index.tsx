@@ -37,7 +37,7 @@ export default (props: ViewProps) => {
               <div className="switch-content-menu__text">{top.tops?.daily}</div>
             </div>
           </div>
-          <MutuableQuery animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
+          <MutuableQuery requireAuth animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
             {({ payload }) => {
               if (page === "daily") {
                 return <DailyPrize />
@@ -49,7 +49,7 @@ export default (props: ViewProps) => {
         </div>
       </section>
       <section className="section">
-        <MutuableQuery animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
+        <MutuableQuery requireAuth animated action={page === "common" ? fetchTotalTop : fetchDailyTop}>
           {({ payload }) => (
             <TopBoard {...payload} />
           )}

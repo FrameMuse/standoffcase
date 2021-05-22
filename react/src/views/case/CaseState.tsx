@@ -87,7 +87,7 @@ function Follow(props: { to?: string; children: any; scrollToId?: string; onClic
     <Button className="case-state__button" onClick={click}>{props.children}</Button>
   )
 }
-export function CaseStateCondition({ id, value, threshold }: CaseStateConditionProps["data"]) {
+export function CaseStateCondition({ id, type, value, threshold }: CaseStateConditionProps["data"]) {
   const user = useSelector(state => state.user)
   const caseStates = useTranslation(trans => trans.caseStates)
 
@@ -102,7 +102,7 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
   }
 
   function ConditionFragment() {
-    switch (id) {
+    switch (type) {
       case 1: {
         if (user.account_type !== 0) {
           return <VKAuth />
@@ -195,7 +195,7 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/upgrade">{caseCondition?.button}</Follow>
+            <Follow to="/battles">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
@@ -206,7 +206,7 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/battles">{caseCondition?.button}</Follow>
+            <Follow to="/upgrades">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
@@ -217,7 +217,7 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/profile/referal" scrollToId="branch">{caseCondition?.button}</Follow>
+            <Follow to="/profile" scrollToId="branch">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
@@ -228,7 +228,7 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/profile" scrollToId="branch">{caseCondition?.button}</Follow>
+            <Follow onClick={() => Popup.open(LevelDescPopup)} scrollToId="branch">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
@@ -249,22 +249,22 @@ export function CaseStateCondition({ id, value, threshold }: CaseStateConditionP
         return (
           <Fragment>
             <p className="case-state__text">{caseCondition?.text}</p>
-            <Follow to="/payment">{caseCondition?.button}</Follow>
-            <CaseProgressBar values={[value, threshold]} />
-          </Fragment>
-        )
-      }
-
-      case 14: {
-        const caseCondition = caseStates.conditions?.[id]
-        return (
-          <Fragment>
-            <p className="case-state__text">{caseCondition?.text}</p>
             <Follow to="/">{caseCondition?.button}</Follow>
             <CaseProgressBar values={[value, threshold]} />
           </Fragment>
         )
       }
+
+      // case 14: {
+      //   const caseCondition = caseStates.conditions?.[id]
+      //   return (
+      //     <Fragment>
+      //       <p className="case-state__text">{caseCondition?.text}</p>
+      //       <Follow to="/">{caseCondition?.button}</Follow>
+      //       <CaseProgressBar values={[value, threshold]} />
+      //     </Fragment>
+      //   )
+      // }
 
       default:
         return <>unknown condition type</>
