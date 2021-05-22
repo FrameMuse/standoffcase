@@ -1854,19 +1854,19 @@
           "title": "Продать или купить любой скин на StandoffMarket.ru",
           "buttonName": "Перейти"
         },
-        "new1": {
+        "case": {
           "title": "Открыть любой платный ящик",
           "buttonName": "Перейти"
         },
-        "new2": {
+        "contract": {
           "title": "Создать любой контракт",
           "buttonName": "Перейти"
         },
-        "new3": {
+        "upgrade": {
           "title": "Создать любой апгрейд",
           "buttonName": "Перейти"
         },
-        "new4": {
+        "battle": {
           "title": "Принять участие в сражении",
           "buttonName": "Перейти"
         }

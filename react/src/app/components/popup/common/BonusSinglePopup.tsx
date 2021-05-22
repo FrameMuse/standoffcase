@@ -18,6 +18,8 @@ import { useSelector } from "react-redux"
 import MutuableQuery from "app/components/other/MutuableQuery"
 import { fetchOnetimeBonus } from "app/api/actions"
 import { NotificationSubscribe } from "serviceWorker-firebase"
+import { Link } from "react-router-dom"
+import Popup from "app/controllers/Popup"
 
 export default function BonusSinglePopup() {
   const { article } = useTranslation(trans => trans.popup.bonusSingle)
@@ -45,7 +47,7 @@ export default function BonusSinglePopup() {
 export interface BonusTaskProps {
   id: number
   type: number
-  name: "vkSub" | "vkSms" | "instagram" | "push" | "telegram" | "youtube" | "market"
+  name: "vkSub" | "vkSms" | "instagram" | "push" | "telegram" | "youtube" | "market" | "contract" | "battle" | "upgrade"
   value: number
   done: boolean
   link?: string
@@ -56,11 +58,18 @@ function BonusTask(props: BonusTaskProps) {
   const { tasks } = useTranslation(trans => trans.popup.bonusSingle)
   const task = tasks?.[props.name]
   let hasError: boolean | null = null
+  let localLink = ""
   function submit() {
     switch (props.name) {
       case "push":
         NotificationSubscribe()
         break;
+
+      case "battle":
+      case "upgrade":
+      case "contract":
+        localLink = "/" + props.name
+        break
 
       // case "vkSms":
 
@@ -69,6 +78,18 @@ function BonusTask(props: BonusTaskProps) {
       default:
         break;
     }
+  }
+  switch (props.name) {
+    case "battle":
+      localLink = "/battles"
+      break
+    case "upgrade":
+    case "contract":
+      localLink = "/" + props.name
+      break
+
+    default:
+      break;
   }
   if (!tasks || !task) return null
   if (user.account_type > 0) hasError = true
@@ -96,6 +117,13 @@ function BonusTask(props: BonusTaskProps) {
               {props.done && tasks.completeText}
             </span>
           </a>
+        ) : localLink ? (
+          <Link to={localLink} onClick={() => Popup.resolveAll()} className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}>
+            <span className="button__text">
+              {!props.done && task.buttonName}
+              {props.done && tasks.completeText}
+            </span>
+          </Link>
         ) : (
           <Button
             className={classWithModifiers("bonus-task__button", [props.done && "done"])}
