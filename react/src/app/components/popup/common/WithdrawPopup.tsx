@@ -21,7 +21,9 @@ import useAddNotify from "resources/hooks/useAddNotify";
 import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { inter } from "resources/utils";
-import BrowserHistory, { ProfileHistory } from "resources/stores/BrowserHistory";
+import { ProfileHistory } from "resources/stores/BrowserHistory";
+import { Link } from "react-router-dom";
+import Popup from "app/controllers/Popup";
 
 export class Skin {
   item: WeaponItemProps
@@ -29,7 +31,7 @@ export class Skin {
     this.item = weapon
   }
   toString() {
-    return [this.item.name, " ", this.item.subname]
+    return [this.item.StatTrack && "StatTrack ", this.item.name, " ", this.item.subname]
   }
 }
 
@@ -93,6 +95,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
                 <div className="withdraw-avatar">
                   <span>{trans.bulletPoints?.[0].yourAvatar}</span>
                   <img src={user.getStandoffPhoto()} className="withdraw-avatar__image" />
+                  <Link className="ghost" onClick={() => Popup.resolveAll()} to="/profile/settings" />
                 </div>
               </p>
               <p title={trans.bulletPoints?.[1].title}>
