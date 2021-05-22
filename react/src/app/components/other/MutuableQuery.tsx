@@ -142,30 +142,55 @@ export function QueryCunsumer<A extends Action = any, U = never>(props: { childr
   return props.children(response)
 }
 export function QueryPaggination(props: { children: any; use?: string }) {
-  const { payload, modifyPayload } = useContextQuery<Action<any>>()
   const [loading, setLoading] = useState(false)
-  const [endpoint, setEndpoint] = useState<string>()
-  function updateEndpoint(paggination: PaginationType | null) {
-    setEndpoint(
-      paggination?.next_page_url?.replace(process.env.REACT_APP_SITE_API_URL || "", "")
-    )
+  const { payload, modifyPayload } = useContextQuery<Action<any>>()
+  const [paginationData, setPaginationData] = useState<{
+    nextPageUrl: string | null
+    lastPageUrl: string | null
+  }>(getPaginationURLs(payload))
+  const { nextPageUrl, lastPageUrl } = paginationData
+  const isLastPage = Boolean((lastPageUrl && (nextPageUrl === null)) || (nextPageUrl === lastPageUrl))
+
+  useEffect(() => updatePaginationData(payload), [getPaginationData(payload)?.last_page_url])
+
+  function removeHostPath(url?: string | null) {
+    return url?.replace(process.env.REACT_APP_SITE_API_URL || "", "") || null
   }
 
-  useEffect(() => updateEndpoint(props.use ? payload[props.use] : payload), [payload])
+  function getPaginationData(payload: any): PaginationType | null {
+    return props.use ? payload[props.use] : payload
+  }
+
+  function getPaginationURLs(payload: any) {
+    const paginationData = getPaginationData(payload)
+
+    const nextPageUrl = removeHostPath(paginationData?.next_page_url)
+    const lastPageUrl = removeHostPath(paginationData?.last_page_url)
+
+    return {
+      nextPageUrl,
+      lastPageUrl
+    }
+  }
+
+  function updatePaginationData(pl: any) {
+    setPaginationData(getPaginationURLs(pl))
+  }
 
   function loadMore() {
-    if (!endpoint) return
+    if (!nextPageUrl || isLastPage) return
     setLoading(true)
+
     ClientAPI
       .query<any>({
         method: "GET",
-        endpoint
+        endpoint: nextPageUrl
       })
       .then(({ error, payload: newPayload }) => {
         setLoading(false)
         if (error || !newPayload) return
         if (props.use) {
-          updateEndpoint(newPayload[props.use])
+          updatePaginationData(newPayload)
           modifyPayload({
             ...payload,
             [props.use]: {
@@ -188,6 +213,8 @@ export function QueryPaggination(props: { children: any; use?: string }) {
       })
 
   }
+
+  if (isLastPage) return props.children
 
   const IS_EMPTY = !(props.use ? payload?.[props.use]?.data : payload?.data)?.length
   return (

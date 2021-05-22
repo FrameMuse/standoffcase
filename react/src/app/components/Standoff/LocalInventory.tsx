@@ -42,12 +42,12 @@ export function InventoryContainer({ exept, filter, maxHeight, action }: Invento
   }
 
   return (
-    <QueryPaggination use="items">
-      <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
-        {drops.map(drop => (filter?.(drop) ?? true) && !exept?.includes(drop.id) && (
-          <Weapon {...drop} action={action} key={"drop_key_" + drop.id} />
-        ))}
-      </div>
-    </QueryPaggination>
+    // <QueryPaggination use="items">
+    <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
+      {drops.map(drop => (filter?.(drop) ?? true) && !exept?.includes(drop.id) && (
+        <Weapon {...drop} action={action} key={"drop_key_" + drop.id} />
+      ))}
+    </div>
+    // </QueryPaggination>
   )
 }

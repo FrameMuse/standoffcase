@@ -175,7 +175,7 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
           ))}
         </div>
       </QueryPaggination>
-      {drops.length <= 0 && <Empty />}
+      {/* {drops.length <= 0 && <Empty />} */}
     </BranchContainer>
   )
 }
