@@ -64,6 +64,11 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
   useBonus() {
     if (!this.state.winBonusId) return
 
+    if (this.state.winBonusId === 14) {
+      Standoff.activateBonus({ item_id: this.state.winBonusId, item: { condition: 0 }, status: 0 })
+      return
+    }
+
     BrowserHistory.push("/profile/bonuses")
 
     // Standoff
