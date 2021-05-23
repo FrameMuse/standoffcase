@@ -47,7 +47,7 @@ export default function BonusSinglePopup() {
 export interface BonusTaskProps {
   id: number
   type: number
-  name: "vkSub" | "vkSms" | "instagram" | "push" | "telegram" | "youtube" | "market" | "contract" | "battle" | "upgrade"
+  name: "vkSub" | "vkSms" | "instagram" | "push" | "telegram" | "youtube" | "market" | "contract" | "battle" | "upgrade" | "case"
   value: number
   done: boolean
   link?: string
@@ -65,16 +65,6 @@ function BonusTask(props: BonusTaskProps) {
         NotificationSubscribe()
         break;
 
-      case "battle":
-      case "upgrade":
-      case "contract":
-        localLink = "/" + props.name
-        break
-
-      // case "vkSms":
-
-      //   break;
-
       default:
         break;
     }
@@ -83,6 +73,7 @@ function BonusTask(props: BonusTaskProps) {
     case "battle":
       localLink = "/battles"
       break
+    case "case":
     case "upgrade":
     case "contract":
       localLink = "/" + props.name
