@@ -76,6 +76,13 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     return this.context.payload as GetCasePageRequest
   }
 
+  get totalDropsPrice() {
+    if (this.state.drops.length <= 0) {
+      return null
+    }
+    return this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
+  }
+
   componentDidUpdate() {
     this.props.setMultiplier(this.state.multiplier)
 
@@ -88,9 +95,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
 
   componentWillUnmount() {
     if (this.props.demo) {
-      this.differDemoBalance(
-        -this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
-      )
+      const price = this.totalDropsPrice
+      price && this.differDemoBalance(+price)
     }
 
     SoundController.pause("cases")
@@ -114,6 +120,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
       multiplier: 1,
       loading: false,
       error: undefined,
+      drops: []
     }, callback)
 
     if (this.payload.case.price <= 0 || Boolean(this.payload.case.free_count)) {
@@ -121,9 +128,8 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     }
 
     if (this.props.demo) {
-      this.differDemoBalance(
-        +this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
-      )
+      const price = this.totalDropsPrice
+      price && this.differDemoBalance(+price)
     }
   }
 
