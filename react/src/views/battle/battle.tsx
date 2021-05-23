@@ -350,7 +350,6 @@ class Battle extends PureComponent<BattleProps, BattleState> {
   }
 
   async finish() {
-    await SoundController.play("getItemBattle")
     // alert("end")
     this.setState({
       status: "finish",
@@ -358,6 +357,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
       // soldOpponent: false
     })
 
+    SoundController.play("getItemBattle")
     if (this.props.battle.garant) {
       WebStore.store.dispatch({
         type: "USER_INFO_UPDATE",

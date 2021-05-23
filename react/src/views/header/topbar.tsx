@@ -20,6 +20,7 @@ import AuthPopup from 'app/components/popup/common/AuthPopup'
 
 function Topbar() {
   const user = useSelector(state => state.user)
+  const modes = useSelector(state => state.modes)
   const topbar = useTranslation(trans => trans.header.topbar)
   const dispatch = useDispatch()
   function toggleDemo(state: number) {
@@ -36,7 +37,7 @@ function Topbar() {
         <StandoffLogo />
         <LangSelector />
         <div className="topbar-demo">
-          <Tumbler type="1" onChange={toggleDemo} />
+          <Tumbler type="1" value={Number(modes.demo)} onChange={toggleDemo} />
           <span className="topbar-demo__text">{topbar.demo?.title}</span>
           <QuestionMark />
           <Hint y="4em" bottom>

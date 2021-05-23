@@ -27,10 +27,12 @@ export default function Tumbler(props: TumblerProps) {
       }
     }
 
-    _setState(value)
+    if (props.value == null) {
+      _setState(value)
+    }
   }
   useEffect(() => {
-    if (props.value) {
+    if (props.value != null) {
       _setState(props.value)
     }
   }, [props.value])
