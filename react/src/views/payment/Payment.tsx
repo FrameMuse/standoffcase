@@ -11,7 +11,7 @@ import { Component, Fragment, useState } from "react"
 import { classWithModifiers, getBonusImage } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
-import MutuableQuery, { QueryContext, QueryContextResponse, QueryCunsumer, QueryProvider } from "../../app/components/other/MutuableQuery"
+import { QueryContext, QueryContextResponse, QueryCunsumer } from "../../app/components/other/MutuableQuery"
 import { fetchPaymentBonuses, fetchPaymentCreate, fetchPaymentPromocode } from "../../app/api/actions"
 import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
@@ -223,6 +223,16 @@ class Payment extends Component<{}, PaymentState> {
 
   renderMethod() {
     const Bottom = (props: any) => this.renderBottom(props)
+    const onInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+      const target = event.currentTarget
+      const sum = Number(target.value)
+      if (sum < 1 || !target.value) {
+        this.setState({ sum: 1 })
+        target.value = "1"
+        return
+      }
+      this.setState({ sum })
+    }
     return (
       <Fragment>
         <div className="pay-systems">
@@ -237,7 +247,7 @@ class Payment extends Component<{}, PaymentState> {
         <p className="payment__text">{this.trans.pages?.method?.text}</p>
         <div className="payment-sum">
           <h2 className="payment-sum__title">{this.trans.pages?.method?.sum}</h2>
-          <Input type="number" color="white" icon={Translation.get().currency.symbol} iconColor="broom" width="5em" defaultValue={this.state.sum} onChange={event => this.setState({ sum: +event.target.value })} />
+          <Input type="number" color="white" icon={Translation.get().currency.symbol} iconColor="broom" width="5em" defaultValue={this.state.sum} onBlur={onInput} />
         </div>
         <Bottom>
           {!this.state.method && <Button disabled className="payment-bottom__button">{this.trans.buttons?.chooseMethod}</Button>}
