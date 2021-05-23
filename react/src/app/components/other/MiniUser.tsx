@@ -22,7 +22,10 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
         </div>
       </div>
       <div className="mini-user__info">
-        <div className="mini-user__name">{user.getFullName()}</div>
+        <div className="mini-user__name">
+          {user.getFullName()}
+          <sup> ID{user.id}</sup>
+        </div>
         {user.link && (
           <a rel="noopener noreferrer" target="_blank" className="mini-user__link" href={user.link}>Профиль ВК</a>
         )}
