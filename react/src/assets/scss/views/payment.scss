@@ -137,8 +137,7 @@
 
 .payment-bonuses__title {
   @include font(1.25em, 600, 1.25);
-  margin-top: 1rem;
-  margin-left: 1.5rem;
+  margin: 1rem 1.5rem 0;
 }
 
 .payment-bonuses__count {
@@ -148,7 +147,7 @@
   background: color(Broom);
   border-radius: 0.25em;
 
-  @include font(1.25rem, 700) {
+  @include font(1rem, 700) {
     color: color(Dark);
   }
 }
