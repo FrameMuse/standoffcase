@@ -182,7 +182,7 @@ class Payment extends Component<{}, PaymentState> {
               if (!active) {
                 if (pageKey === "bonus") {
                   if (this.state.promocode) disabled = true
-                  if (this.context.payload.length <= 0) disabled = true
+                  if (this.skipBonus) disabled = true
 
                 }
                 if (pageKey === "promocode") {
@@ -259,8 +259,20 @@ class Payment extends Component<{}, PaymentState> {
 
   bonuses = Translate(trans => trans.bonuses)
 
-  renderBonus() {
+  get skipBonus() {
     if (this.context.payload.length <= 0) {
+      return true
+    }
+
+    if (this.context.payload.filter(bonus => bonus.item.condition < this.state.sum).length <= 0) {
+      return true
+    }
+
+    return false
+  }
+
+  renderBonus() {
+    if (this.skipBonus) {
       this.setState({ page: "promocode" })
     }
     const Bottom = (props: any) => this.renderBottom(props)
