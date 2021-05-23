@@ -47,7 +47,7 @@ export interface BonusProps {
 
 export function BonusesContainer({ noEvent }: { noEvent?: boolean }) {
   const trans = useTranslation(trans => trans.general.emptyBlock)
-  const { loading, payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
+  const { loading, payload, modifyPayload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
   const bonusesCount: Record<number, number> = {}
   const bonuses = payload.filter(bonus => {
     const prevCount = bonusesCount[bonus.item_id] || 0
@@ -59,6 +59,21 @@ export function BonusesContainer({ noEvent }: { noEvent?: boolean }) {
 
     return true
   })
+  const bonusesSorted = bonuses.sort((bonusA, bonusB) => bonusB.item_id - bonusA.item_id)
+
+  function activateBonus(bonus: BonusProps) {
+    Standoff
+      .activateBonus(bonus)
+      .then((response) => {
+        if (response?.error) return
+
+        const newPayload = [...payload]
+        const bonusIndex = payload.indexOf(bonus)
+
+        newPayload.splice(bonusIndex, 1)
+        modifyPayload(newPayload)
+      })
+  }
 
   if (!loading && payload.length <= 0) {
     return <Empty link="/wheel/free">{trans.toBonuses}</Empty>
@@ -66,11 +81,11 @@ export function BonusesContainer({ noEvent }: { noEvent?: boolean }) {
 
   return (
     <div className="bonuses-container">
-      {bonuses.map((bonus, index) => (
+      {bonusesSorted.map((bonus, index) => (
         <DetailBonusBox
           id={bonus.item_id}
           count={bonusesCount[bonus.item_id]}
-          onClick={noEvent ? undefined : (() => Standoff.activateBonus(bonus))}
+          onClick={noEvent ? undefined : (() => activateBonus(bonus))}
           key={"bonus_box_" + index}
         />
       ))}
