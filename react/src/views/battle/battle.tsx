@@ -358,7 +358,9 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     })
 
     SoundController.play("getItemBattle")
-    if (this.props.battle.garant) {
+
+
+    if (this.props.battle.garant && !this.didIWin) {
       WebStore.store.dispatch({
         type: "USER_INFO_UPDATE",
         payload: {
