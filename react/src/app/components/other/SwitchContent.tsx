@@ -19,7 +19,7 @@ interface SwitchContentProps {
 }
 
 interface SwitchContentRouteProps {
-  path: string
+  path?: string
   hint?: any
   children: any
 }
