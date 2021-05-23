@@ -9,17 +9,16 @@ import "../../assets/scss/views/wheel.scss"
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
 import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
-import MutuableQuery, { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery";
+import { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery";
 import WheelInventory from "./WheelInventory";
-import WheelPage, { WheelPageStatus } from "./WheelPage";
+import WheelPage from "./WheelPage";
 import useTranslation from "../../resources/hooks/useTranslation";
-import { WheelContext } from "./WheelContext";
 import { Article } from "../../app/components/formatting/article";
 import { useSelector } from "react-redux";
 import Input from "../../app/components/UI/Input";
 import Button from "../../app/components/UI/Button";
 import { Link } from "react-router-dom";
-import { useContext, useEffect, useState } from "react";
+import { useState } from "react";
 import DetailBonusBox from "./DetailBonusBox";
 import BrowserHistory from "resources/stores/BrowserHistory";
 import { ClientAPI } from "app/api/client";
@@ -29,6 +28,7 @@ export interface WheelRequest {
   list: number[]
   wheel: number[]
   time: number
+  lastItem: number
   countBonuses: number
 }
 
@@ -118,12 +118,14 @@ function ExtraSection() {
           </Link>
         </div>
       </div>
-      <div className="wheel-last-bonus">
-        <div className="wheel-last-bonus__title">{trans.lastBonuses}</div>
-        <div className="wheel-last-bonus__bonus">
-          <DetailBonusBox id={10} onClick={() => BrowserHistory.push("/profile/bonuses")} />
+      {payload.lastItem > 0 && (
+        <div className="wheel-last-bonus">
+          <div className="wheel-last-bonus__title">{trans.lastBonuses}</div>
+          <div className="wheel-last-bonus__bonus">
+            <DetailBonusBox id={payload.lastItem} onClick={() => BrowserHistory.push("/profile/bonuses")} />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
