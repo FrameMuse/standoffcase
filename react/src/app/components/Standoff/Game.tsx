@@ -149,14 +149,14 @@ namespace Game {
       onSellDrop(activeDrop.id)
     }
 
-    useEffect(() => {
-      if (!playSound) return
+    // useEffect(() => {
+    //   if (!playSound) return
 
-      SoundController.play(playSound)
-      return () => {
-        SoundController.pause(playSound)
-      }
-    }, [playSound])
+    //   SoundController.play(playSound)
+    //   return () => {
+    //     SoundController.pause(playSound)
+    //   }
+    // }, [playSound])
 
     useEffect(() => {
       setActiveDrop(getInitDrop())

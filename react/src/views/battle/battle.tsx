@@ -83,6 +83,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
   }
   componentWillUnmount() {
     ClientSocket.delete("BATTLES_JOIN", this.handleJoinEvent)
+
+    SoundController.pause("rouletteBattle")
     SoundController.pause("getItemBattle")
   }
 
@@ -100,21 +102,19 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
   }
 
-  handleJoin(payload: BattleJoin) {
+  async handleJoin(payload: BattleJoin) {
     const { battle } = this.props
 
     if (battle.id === payload.id) {
-      SoundController
-        .play("rouletteBattle")
-        ?.then(() => {
-          this.setState({
-            ...payload,
-            status: "running",
-            winner: this.getWinner(payload.status),
-            soldHost: payload.ownerDrop.status !== 1,
-            soldOpponent: payload.opponentDrop?.status !== 1,
-          })
-        })
+      await SoundController.play("rouletteBattle")
+
+      this.setState({
+        ...payload,
+        status: "running",
+        winner: this.getWinner(payload.status),
+        soldHost: payload.ownerDrop.status !== 1,
+        soldOpponent: payload.opponentDrop?.status !== 1,
+      })
     }
   }
 
@@ -349,15 +349,14 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     )
   }
 
-  finish() {
+  async finish() {
+    await SoundController.play("getItemBattle")
     // alert("end")
     this.setState({
       status: "finish",
       // soldHost: false,
       // soldOpponent: false
     })
-
-    SoundController.play("getItemBattle")
 
     if (this.props.battle.garant) {
       WebStore.store.dispatch({

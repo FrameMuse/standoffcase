@@ -100,6 +100,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     }
 
     SoundController.pause("cases")
+    SoundController.pause("getItem")
   }
 
   differDemoBalance(price: number) {
@@ -133,7 +134,9 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     }
   }
 
-  run(callback?: () => void) {
+  async run(callback?: () => void) {
+    await SoundController.play("cases", true)
+
     this.setState({
       status: "running",
       loading: false,
@@ -142,12 +145,15 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
   }
 
   finish(callback?: () => void) {
-    this.setState({
-      status: "finished",
-      loading: false,
-      error: undefined,
-      // openCount: this.state.openCount + this.state.multiplier
-    }, callback)
+    SoundController
+      .play("getItem")
+      ?.then(() => {
+        this.setState({
+          status: "finished",
+          loading: false,
+          error: undefined
+        }, callback)
+      })
   }
 
   putFastMark(payload: number[]) {
@@ -182,10 +188,7 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
           this.finish(clearLoadingTimer)
           this.putFastMark(payload.items.map(item => item.id))
         } else {
-          this.run(() => {
-            clearLoadingTimer()
-            SoundController.play("cases", true)
-          })
+          this.run(() => clearLoadingTimer())
         }
       })
   }
@@ -411,7 +414,6 @@ class CasePage extends Game.Component<CasePageProps, CasePageState> {
     }
     return (
       <Game.Final
-        playSound="getItem"
         drops={this.state.drops}
         onExit={exit}
         onSellDrop={sellDrop}

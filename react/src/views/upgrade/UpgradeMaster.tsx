@@ -97,6 +97,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   componentWillUnmount() {
     SoundController.pause("upgrade")
+    SoundController.pause("getItem")
   }
 
   requestUpgrade(type: "id" | "amount", upgradeWeaponId: number, value: number | number[]) {
@@ -123,7 +124,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
-  finish() {
+  async finish() {
+    await SoundController.play("getItem")
+
     this.setStatus("finished")
 
     if (this.state.garant) {
@@ -289,7 +292,6 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
     return (
       <Game.Final
-        playSound="getItem"
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}

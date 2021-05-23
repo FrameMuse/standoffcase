@@ -393,7 +393,7 @@
         },
         "inventory": {
           "title": "Ваши предметы",
-          "desc": "Всего $itemsCount предметов",
+          "desc": "Всего $itemsCount активных предметов",
           "sellAllDrops": "Продать все предметы",
           "filters": "фильтры",
           "hide": "Спрятать",

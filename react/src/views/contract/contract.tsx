@@ -35,6 +35,7 @@ import CanvasDrawing from "./CanvasDrawing"
 import AuthRequired from "app/components/other/AuthRequired"
 import useAddNotify from "resources/hooks/useAddNotify"
 import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import SoundController from "app/controllers/SoundController"
 
 function useContractSlots() {
   const dispatch = useDispatch()
@@ -336,7 +337,6 @@ function ContractFinal({ wait }: { wait: () => void }) {
   return (
     <Game.Final
       className="contract-final"
-      playSound="contract"
       drops={[payload]}
       onSellDrop={wait}
       onExit={wait}
@@ -352,6 +352,10 @@ function ContractSwitchContent() {
   useEffect(() => {
     if (slots.length < 3 && status !== "finished") {
       setStatus("waiting")
+    }
+
+    return () => {
+      SoundController.pause("contract")
     }
   }, [slots])
 
@@ -373,6 +377,7 @@ function ContractSwitchContent() {
       )
 
     case "finished":
+      SoundController.play("contract")
       return (
         <ContractFinal
           wait={() => (setStatus("waiting"), dispatch({ type: "CONTRACT/CLEAR" }))}
