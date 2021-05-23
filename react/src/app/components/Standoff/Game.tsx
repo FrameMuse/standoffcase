@@ -48,12 +48,14 @@ namespace Game {
   }
 
   export function Final(props: FinalProps) {
+    const modes = useSelector(state => state.modes)
     const final = useTranslation(trans => trans.game.final)
     const totalPrice = props.drops.reduce((result, drop) => result + drop.item.price, 0)
-    function sellAllDrops() {
-      Standoff
-        .sell(...props.drops)
-        .then(() => props.onExit())
+    async function sellAllDrops() {
+      if (!modes.demo) {
+        await Standoff.sell(...props.drops)
+      }
+      props.onExit()
     }
     return (
       <div className={classAssign(["game-final", props.className])}>
@@ -66,7 +68,7 @@ namespace Game {
           <div className="game-final-info__buttons">
             <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{final.buttons?.again}</ButtonTool>
             {props.drops.length > 1 && (
-              <Button padding="1.5em 3.5em" color="yellow" onClick={sellAllDrops}>{final.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
+              <Button padding="1.5em 3.5em" color="yellow" lazyClick={sellAllDrops}>{final.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
             )}
           </div>
         </div>
