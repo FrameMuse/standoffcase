@@ -366,11 +366,9 @@ function Promocode({ onChange }: { onChange: (value: number) => void }) {
   function getPromocodePercent(promocode: string | number) {
     ClientAPI
       .query(fetchPaymentPromocode(promocode))
-      .then(({ error, payload }) => {
-        if (!payload || error) return
-
-        onChange(payload.percent)
-        setPercent(payload.percent)
+      .then(({ payload }) => {
+        onChange(payload?.percent || 0)
+        setPercent(payload?.percent || 0)
       })
   }
   return (
