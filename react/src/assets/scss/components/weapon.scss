@@ -159,6 +159,7 @@ button.weapon-price:disabled {
   padding: 0.75em;
   background: color(Blue-3);
   border-radius: 0.5em;
+  color: color(Blue-1);
   opacity: 1;
   transition: 200ms color, 200ms border-color, 200ms background-color, 200ms opacity;
 

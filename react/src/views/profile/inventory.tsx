@@ -24,6 +24,7 @@ import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from 
 import ClientSocket from "app/socket/ClientSocket";
 import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup";
 import { inter } from "resources/utils";
+import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const trans = useTranslation(trans => trans.general.case)
@@ -53,7 +54,7 @@ export default function Inventory() {
   const [filters, setFilters] = useState<Partial<Filters>>()
   const [displayFilters, setDisplayFilters] = useState(false)
 
-  function updateItemsCount(items?: number) {
+  function differItemsCount(items?: number) {
     if (!profile || !items) return
 
     modifyPayload({
@@ -62,24 +63,51 @@ export default function Inventory() {
     })
   }
 
+  function sellAllWithConfirm() {
+    return new Promise(resolve => {
+      Popup.open(ConfirmPopup, {
+        onSubmit: () => Standoff.sellAll().then(resolve)
+      })
+    })
+  }
+
+  function InventoryHeader() {
+    const { payload, modifyPayload, query } = useContextQuery<ReturnType<typeof getUserInventory>, null>()
+    function differItemsSum(sum: number) {
+      if (!payload) return
+
+      modifyPayload(payload => payload && ({
+        ...payload,
+        sum: ((payload.sum + sum) <= 0) ? 0 : (payload.sum + sum)
+      }))
+    }
+    function sellAllEvent() {
+      if (!payload || !profile) return
+
+      sellAllWithConfirm()
+        .then(query)
+        .then(() => differItemsSum(-payload.sum))
+        .then(() => differItemsCount(-profile.items))
+    }
+    return (
+      <BranchHeader title={trans.title} desc={profileLoading ? <Skeleton width="10em" /> : inter(trans.desc, { itemsCount: profile?.items })}>
+        <Row>
+          <Button onClick={sellAllEvent}>
+            <span>{trans.sellAllDrops} </span>
+            <span className="green-color">{payload?.sum?.toPrice()}</span>
+          </Button>
+          <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
+        </Row>
+      </BranchHeader>
+    )
+  }
+
   return (
     <BranchSection>
       <QueryProvider unsuspend action={getUserInventory(user.id, "history", filters)}>
-        <QueryCunsumer<ReturnType<typeof getUserInventory>, null>>
-          {({ payload, query }) => (
-            <BranchHeader title={trans.title} desc={profileLoading ? <Skeleton width="10em" /> : inter(trans.desc, { itemsCount: profile?.items })}>
-              <Row>
-                <Button onClick={() => Standoff.sellAll().then(query).then(() => profile?.items && updateItemsCount(-profile.items))}>
-                  <span>{trans.sellAllDrops} </span>
-                  <span className="green-color">{payload?.sum?.toPrice()}</span>
-                </Button>
-                <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
-              </Row>
-            </BranchHeader>
-          )}
-        </QueryCunsumer>
+        <InventoryHeader />
         <CompactFilters onChange={setFilters} display={displayFilters} />
-        <InventoryContainer updateItemsCount={updateItemsCount} />
+        <InventoryContainer differItemsCount={differItemsCount} />
         <FiltersMutation filters={filters} />
         <NotifyPopupUpdater />
       </QueryProvider>
@@ -96,7 +124,7 @@ function FiltersMutation({ filters }: { filters?: Partial<Filters> }) {
   return null
 }
 
-function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: number) => void }) {
+function InventoryContainer({ differItemsCount }: { differItemsCount: (items: number) => void }) {
   type Action = ReturnType<typeof getUserInventory>
   const { loading, payload, modifyPayload } = useContextQuery<Action, null>()
 
@@ -104,7 +132,7 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
     return ClientSocket.subscribe("WITHDRAW_UPDATE_STATUS", socketPayload => {
       updateDropStatus(socketPayload.status, socketPayload.drop_id)
       if (socketPayload.status === 7) {
-        updateItemsCount(-1)
+        differItemsCount(-1)
       }
     })
   }, [payload])
@@ -138,23 +166,30 @@ function InventoryContainer({ updateItemsCount }: { updateItemsCount: (items: nu
   }
 
   function updateDropStatus(status: number, dropId: number) {
-    if (!payload) return
     // console.log(arguments, "pikachu");
-    modifyPayload({
+    modifyPayload(payload => payload && ({
       ...payload,
       items: {
         ...payload.items,
         data: editDropStatusInArray(status, dropId, [...payload.items.data])
       }
-    })
+    }))
+  }
+
+  function differItemsSum(sum: number) {
+    modifyPayload(payload => payload && ({
+      ...payload,
+      sum: payload!.sum + sum
+    }))
   }
 
   function callback(type: ProfileDropCallbackType, drop: WeaponDropProps) {
     // console.log(arguments, "pikachu");
     switch (type) {
       case "sold":
+        differItemsSum(-drop.item.price)
+        differItemsCount(-1)
         updateDropStatus(2, drop.id);
-        updateItemsCount(-1)
         break;
       case "withdrew":
         updateDropStatus(6, drop.id);

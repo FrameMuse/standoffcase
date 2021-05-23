@@ -100,7 +100,7 @@ export const QueryContext = createContext<UseQueryResponse<any> & QueryExtenstio
 export function QueryProvider(props: { unsuspend?: boolean; action: Action; initFetch?: boolean; children: any; }) {
   const response = useMutation((action: any) => ({ ...props.action, ...action }))
   const [payload, modifyPayload] = useState(response.payload)
-
+  Object.freeze(payload)
   useEffect(() => modifyPayload(response.payload), [response.payload])
   useEffect(() => {
     if (props.initFetch ?? true) {
@@ -111,13 +111,13 @@ export function QueryProvider(props: { unsuspend?: boolean; action: Action; init
     response.mutate(props.action)
   }, Object.values(props.action))
 
-  const PAYLOAD_VALID = Boolean(response.payload)
+  const PAYLOAD_VALID = Boolean(payload)
   const contextValue = {
     ...response,
     modifyPayload,
     query: () => response.mutate({}),
     mutate: (action?: Action) => response.mutate(action),
-    payload: Object.freeze(payload || response.payload)
+    payload
   }
 
   Object.seal(response)
