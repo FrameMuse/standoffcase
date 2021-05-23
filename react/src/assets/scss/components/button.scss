@@ -107,15 +107,14 @@
 }
 
 .button__text {
-  // @include font(1.25em, 800);
-  @include font(1.25rem, 600);
-  // letter-spacing: 0.5px;
-  text-align: center;
+  @include font(1.25rem, 600) {
+    text-align: center;
+    white-space: nowrap;
+  }
 
   em {
     color: color(Blue-1);
     @include font(null, 600);
-    // margin-left: 0.25em;
   }
 }
 
