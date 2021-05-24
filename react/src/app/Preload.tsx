@@ -11,6 +11,7 @@ import { updateUserInfo } from "../resources/reducers/user"
 import WebStore from "../resources/stores/store"
 import { User } from "../resources/interfaces/user"
 import { useQuery } from "react-fetching-library"
+import Loader from "./components/other/Loader"
 
 export default function Preload({ children }: { children: any }) {
   const dispatch = WebStore.store.dispatch
@@ -21,10 +22,13 @@ export default function Preload({ children }: { children: any }) {
     ClientSocket.setupQuery({ userId: payload.id })
     ClientSocket.serveSocket()
   }
-  const { payload } = useQuery(getUserInfo)
+  const { loading, payload } = useQuery(getUserInfo)
   if (!ClientSocket.serving && payload) {
     Setup(payload)
   }
+
+  if (loading) return <Loader />
+
   return children
 
   // return (
