@@ -7,7 +7,7 @@
 import '../../assets/scss/views/topbar.scss'
 // STAFF
 import LangSelector from '../../app/components/UI/LangSelector'
-import Logo, { StandoffLogo } from '../../app/components/UI/Logo'
+import { StandoffLogo } from '../../app/components/UI/Logo'
 import TopbarProfile from './topbar_profile'
 import Tumbler from 'app/components/UI/Tumbler'
 import { QuestionMark } from 'views/wheel'
@@ -17,6 +17,7 @@ import { switchMode } from 'resources/reducers/modes'
 import useTranslation from 'resources/hooks/useTranslation'
 import Popup from 'app/controllers/Popup'
 import AuthPopup from 'app/components/popup/common/AuthPopup'
+import BrowserHistory from 'resources/stores/BrowserHistory'
 
 function Topbar() {
   const user = useSelector(state => state.user)
@@ -28,6 +29,8 @@ function Topbar() {
       Popup.open(AuthPopup)
       return 0
     }
+
+    !state && BrowserHistory.push("/")
 
     dispatch(switchMode("demo", Boolean(state)))
   }
