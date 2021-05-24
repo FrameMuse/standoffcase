@@ -34,7 +34,7 @@ const PopupProvider = React.lazy(() => import("./components/popup/PopupProvider"
 function unlockAudio() {
   const sound1 = new Audio();
 
-  sound1.play();
+  sound1.play().catch(() => { });
   sound1.pause();
   sound1.currentTime = 0;
 
