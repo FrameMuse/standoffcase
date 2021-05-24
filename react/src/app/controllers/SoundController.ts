@@ -121,15 +121,14 @@ class SoundController extends AudioTools {
       throw new Error("Can't play this audio type");
     }
 
-    try {
-      soundRef.onsecuritypolicyviolation = () => {
-        throw new Error("Security Policy Violation - SPV")
-      }
-
-      return soundRef.play()
-    } catch (error) {
-
+    soundRef.onsecuritypolicyviolation = () => {
+      throw new Error("Security Policy Violation - SPV")
     }
+
+    return new Promise(resolve => {
+      soundRef.onplay = resolve
+      soundRef.play().catch(() => { })
+    })
   }
 
   public static pause(name: SoundName) {
