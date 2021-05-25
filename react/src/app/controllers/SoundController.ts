@@ -127,7 +127,7 @@ class SoundController extends AudioTools {
 
     return new Promise(resolve => {
       soundRef.onplay = resolve
-      soundRef.play().catch(() => { })
+      soundRef.play().catch(resolve)
     })
   }
 
