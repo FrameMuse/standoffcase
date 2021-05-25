@@ -8,11 +8,11 @@ import "../../assets/scss/views/case.scss"
 // STAFF
 import { Article } from "../../app/components/formatting/article"
 import { ViewProps } from "../../resources/interfaces/router"
-import CasePage from "./CasePage"
+import CaseContainer from "./CaseContainer"
 import Inventory from "./inventory"
 import { getCasePage } from "../../app/api/actions"
 import useTranslation from "../../resources/hooks/useTranslation"
-import MutuableQuery, { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
+import { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
 import { createElement, useEffect, useState } from "react"
 import { classWithModifiers } from "../../resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
@@ -66,7 +66,7 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
             </div>
           )}
         </QueryCunsumer>
-        <CasePage setMultiplier={setMultiplier} />
+        <CaseContainer setMultiplier={setMultiplier} />
         <QueryCunsumer<ReturnType<typeof getCasePage>>>
           {({ payload }) => payload.case.price > 0 && !payload.case.payForBonus && (
             <BonusLevel type="case" />

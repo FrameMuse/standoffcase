@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { useEffect, useLayoutEffect, useState } from "react"
+import { useLayoutEffect, useState } from "react"
 import Weapon from "../../app/components/Standoff/Weapon"
 import { randomInt } from "../../resources/utils/random"
-import { CasePageState } from "./CasePage"
+import { CaseContainerState } from "./CaseContainer"
 
-export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDropIndex }: Pick<CasePageState, "currentDropIndex" | "scrollWeapons"> & { onScrollingEnd: () => void }) {
+export default function CaseScrolling({ onScrollingEnd, scrollWeapons, currentDropIndex }: Pick<CaseContainerState, "currentDropIndex" | "scrollWeapons"> & { onScrollingEnd: () => void }) {
   const [indent, setIndent] = useState<number | null>(null)
   const [innerRef, setInnerRef] = useState<HTMLElement | null>(null)
   const [clientContainer, setClientContainer] = useState<HTMLElement | null>(null)
