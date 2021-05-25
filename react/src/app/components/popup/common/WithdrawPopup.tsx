@@ -22,7 +22,7 @@ import { useSelector } from "react-redux";
 import useTranslation from "resources/hooks/useTranslation";
 import { inter } from "resources/utils";
 import BrowserHistory from "resources/stores/BrowserHistory";
-import { Link } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import Popup from "app/controllers/Popup";
 
 export class Skin {
@@ -43,6 +43,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   const trans = useTranslation(trans => trans.popup.Withdraw)
   const user = useSelector(state => state.user)
   const addNotify = useAddNotify()
+  const history = useHistory()
   const { Resolve } = usePopupContext()
   const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
   const [skin, setSkin] = useState<Skin>()
@@ -53,20 +54,16 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
     ClientAPI
       .query(fetchWithdrawCreate(props.weaponDrop.id, skin.item.id, randomPrice))
       .then(({ error }) => {
-        if (error) return
-        props.onWithdraw()
+        if (error) {
+          history.push("/profile/settings")
+        } else {
+          props.onWithdraw()
+          addNotify("awaitWithdrawAdmission")
+        }
+
         Resolve()
-        addNotify("awaitWithdrawAdmission")
       })
   }
-
-  useEffect(() => {
-    if (!user.standoff_photo) {
-      Resolve()
-      addNotify("needAvatar", "error")
-      BrowserHistory.push("/profile/settings")
-    }
-  }, [user])
 
   if (props.weaponDrop.item.price < 25) {
     return (
