@@ -3,15 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "watches": {
-    "sass": "sass/**"
+    "sass": "scss/**"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && node postBuild.js",
+    "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "sass": "node-sass sass/ -o build/css/",
-    "dev": "rerun-script"
+    "scss": "node-sass src/assets/scss/ -o src/assets/css/",
+    "build-css": "node-sass --include-path scss src/assets/scss/base.scss public/css/main.css",
+    "dev": "rerun-script",
+    "watch-css": "nodemon -e scss -x \"npm run build-css\""
   },
   "dependencies": {
     "firebase": "^8.6.1",
@@ -53,6 +55,7 @@
     "@types/react-router-dom": "^5.1.6",
     "@types/smoothscroll-polyfill": "^0.3.1",
     "node-sass": "^6.0.0",
+    "nodemon": "^2.0.7",
     "rerun-script": "^0.6.0"
   },
   "eslintConfig": {
