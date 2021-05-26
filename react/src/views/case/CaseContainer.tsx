@@ -278,9 +278,23 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return [1, 2, 3, 4, 5]
   }
 
-  Exceptions() {
+  get balance() {
     const { user, demo } = this.props
-    const balance = demo ? user.demo_balance : user.balance
+    const { payForBonus } = this.payload.case
+
+    if (demo) {
+      return user.bonus_balance
+    }
+
+    if (payForBonus) {
+      return user.bonus_balance
+    }
+
+    return user.balance
+  }
+
+  Exceptions() {
+    const { user } = this.props
 
     if (!user.authed) return <UnAuthException />
     if (this.isExempted) return null
@@ -289,7 +303,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
       return <LimitException />
     }
 
-    if (balance < this.cost) {
+    if (this.balance < this.cost) {
       return <InSufficientBalanceException cost={this.cost} />
     }
 
@@ -297,11 +311,10 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   shouldLockPreview() {
-    const { user } = this.props
     const Case = this.payload.case
 
     if (this.islimitExceeded) return true
-    if (user.balance < this.cost) return true
+    if (this.balance < this.cost) return true
 
     if (Case.time > 0 && !Case.free_count) return true
     if (Case.Conditions?.some(condition => !condition.data.done)) {

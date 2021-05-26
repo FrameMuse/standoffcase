@@ -6,7 +6,6 @@
 // IMAGES
 import Fist from "../../assets/images/icons/fist.png"
 import HistoryLane from "../../assets/images/icons/history-line.png"
-import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
 // STAFF
 import { useHistory } from "react-router-dom"
 import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList, getActionT } from "../../app/api/actions"
@@ -21,10 +20,8 @@ import { getCaseImage } from "../../resources/utils"
 import SelectorPoints from "app/components/UI/SelectorPoints"
 import { PriceRange } from "app/helpers/PriceRange"
 import { useEffect, useState } from "react"
-import Input from "app/components/UI/Input"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import Search from "app/components/UI/Search"
-import useRestrictedArea from "resources/hooks/useRestrictedArea"
 import ClientSocket from "app/socket/ClientSocket"
 import { useSelector } from "react-redux"
 
@@ -34,6 +31,7 @@ export default () => {
 
   const cases = useTranslation(trans => trans.cases)
   const battles = useTranslation(trans => trans.views.battles)
+  const statistics = useSelector(state => state.statistics)
 
   /**
    * 
@@ -131,7 +129,7 @@ export default () => {
                       <img src={HistoryLane} alt="fist" className="icon" />
                     </div>
                     <div className="battles-box__entry">
-                      <div className="battles-box__value">{payload.total}</div>
+                      <div className="battles-box__value">{statistics.battles}</div>
                       <div className="battles-box__key">{battles.stats?.total}</div>
                     </div>
                   </div>
