@@ -22,6 +22,7 @@ import { Link } from "react-router-dom"
 import Popup from "app/controllers/Popup"
 import { ClientAPI } from "app/api/client"
 import useAddNotify from "resources/hooks/useAddNotify"
+import OuterLink from "app/components/other/OuterLink"
 
 export default function BonusSinglePopup() {
   const { article } = useTranslation(trans => trans.popup.bonusSingle)
@@ -203,22 +204,38 @@ function BonusTask(props: BonusTaskProps) {
         if (user.account_type > 0) {
           return (
             <div className="bonus-task__bottom">
-              {task?.fallback}
+              <p className="bonus-task__text">{task?.fallback}</p>
             </div>
           )
         }
         break
 
-      // case "case":
-      // case "battle":
-      // case "contract":
-      //   break;
-      // case "market":
-      // case "instagram":
+      case "telegram":
+        return (
+          <div className="bonus-task__bottom">
+            <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_TELEGRAM} className="button bonus-task__button">
+              <span className="button__text">{task?.buttonName}</span>
+            </OuterLink>
+          </div>
+        )
 
-      //   break;
+      case "youtube":
+        return (
+          <div className="bonus-task__bottom">
+            <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_YOTUBE} className="button bonus-task__button">
+              <span className="button__text">{task?.buttonName}</span>
+            </OuterLink>
+          </div>
+        )
 
-      //   break;
+      case "instagram":
+        return (
+          <div className="bonus-task__bottom">
+            <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_INSTAGRAM} className="button bonus-task__button">
+              <span className="button__text">{task?.buttonName}</span>
+            </OuterLink>
+          </div>
+        )
 
       default:
         break;

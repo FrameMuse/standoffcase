@@ -39,21 +39,25 @@ try {
 }
 
 export function NotificationSubscribe() {
-  messaging.getToken({ vapidKey })
-    .then(function (currentToken) {
-      // console.log(currentToken);
+  try {
+    messaging?.getToken({ vapidKey })
+      .then(function (currentToken) {
+        // console.log(currentToken);
 
-      if (currentToken) {
-        sendTokenToServer(currentToken);
-      } else {
-        // console.warn('Не удалось получить токен.');
+        if (currentToken) {
+          sendTokenToServer(currentToken);
+        } else {
+          // console.warn('Не удалось получить токен.');
+          setTokenSentToServer(false);
+        }
+      })
+      .catch(function (err) {
+        // console.warn('При получении токена произошла ошибка.', err);
         setTokenSentToServer(false);
-      }
-    })
-    .catch(function (err) {
-      // console.warn('При получении токена произошла ошибка.', err);
-      setTokenSentToServer(false);
-    });
+      });
+  } catch (error) {
+
+  }
 }
 
 // отправка ID на сервер

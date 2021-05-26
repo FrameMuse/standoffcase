@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-export default function OuterLink(props: HTMLAnchorElement["attributes"]) {
+export default function OuterLink(props: React.ComponentProps<"a">) {
   return (
     <a
       {...props}
