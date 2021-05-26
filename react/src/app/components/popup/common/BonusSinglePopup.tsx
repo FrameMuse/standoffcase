@@ -15,11 +15,13 @@ import Button from "app/components/UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
 import AuthPopup from "./AuthPopup"
 import { useSelector } from "react-redux"
-import MutuableQuery from "app/components/other/MutuableQuery"
-import { fetchOnetimeBonus } from "app/api/actions"
+import MutuableQuery, { useContextQuery } from "app/components/other/MutuableQuery"
+import { fetchOnetimeBonus, fetchOnetimeBonusActivation } from "app/api/actions"
 import { NotificationSubscribe } from "serviceWorker-firebase"
 import { Link } from "react-router-dom"
 import Popup from "app/controllers/Popup"
+import { ClientAPI } from "app/api/client"
+import useAddNotify from "resources/hooks/useAddNotify"
 
 export default function BonusSinglePopup() {
   const { article } = useTranslation(trans => trans.popup.bonusSingle)
@@ -53,12 +55,106 @@ export interface BonusTaskProps {
   link?: string
 }
 
+// function BonusTask(props: BonusTaskProps) {
+//   const user = useSelector(state => state.user)
+//   const { tasks } = useTranslation(trans => trans.popup.bonusSingle)
+//   const task = tasks?.[props.name]
+//   let hasError: boolean | null = null
+//   let localLink = ""
+//   function submit() {
+//     switch (props.name) {
+//       case "push":
+//         NotificationSubscribe()
+//         break;
+
+//       default:
+//         break;
+//     }
+//   }
+//   switch (props.name) {
+//     case "vkSms":
+//     case "vkSub":
+//       if (user.account_type > 0) hasError = true
+//       break
+//     case "battle":
+//       localLink = "/battles"
+//       break
+//     case "case":
+//       localLink = "/"
+//       break
+//     case "upgrade":
+//     case "contract":
+//       localLink = "/" + props.name
+//       break
+
+//     default:
+//       break;
+//   }
+//   if (!tasks || !task) return null
+//   return (
+//     <div className="bonus-task">
+//       <div className="bonus-task__top">
+//         <div className={classWithModifiers("bonus-task__circle", [props.done && "done", hasError && "error"])}>
+//           {props.done ? <SVGCheckMark /> : <SVGCrossMark />}
+//         </div>
+//         <h3 className="bonus-task__title">{inter(task.title)}</h3>
+//       </div>
+//       {hasError && (
+//         <div className="bonus-task__bottom">
+//           <p className="bonus-task__text">{task.fallback}</p>
+//         </div>
+//       )}
+
+//       {!hasError && (<div className="bonus-task__bottom">
+//         {props?.link ? (
+//           <a
+//             href={props?.link}
+//             target="_blank"
+//             rel="noopener noreferrer"
+//             className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}
+//           >
+//             <span className="button__text">
+//               {!props.done && task.buttonName}
+//               {props.done && tasks.completeText}
+//             </span>
+//           </a>
+//         ) : localLink ? (
+//           <Link to={localLink} onClick={() => Popup.resolveAll()} className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}>
+//             <span className="button__text">
+//               {!props.done && task.buttonName}
+//               {props.done && tasks.completeText}
+//             </span>
+//           </Link>
+//         ) : (
+//           <Button
+//             className={classWithModifiers("bonus-task__button", [props.done && "done"])}
+//             disabled={props.done}
+//             onClick={submit}
+//           >
+//             {!props.done && task.buttonName}
+//             {props.done && tasks.completeText}
+//           </Button>
+//         )}
+//         {!hasError && !props.done && (
+//           <label className="bonus-task__reward">{props.value.toPrice()}</label>
+//         )}
+//       </div>)}
+//     </div>
+//   )
+// }
+
 function BonusTask(props: BonusTaskProps) {
+  const { modifyPayload } = useContextQuery<typeof fetchOnetimeBonus>()
   const user = useSelector(state => state.user)
+  const addNotify = useAddNotify()
   const { tasks } = useTranslation(trans => trans.popup.bonusSingle)
   const task = tasks?.[props.name]
-  let hasError: boolean | null = null
-  let localLink = ""
+  const modifiers: string[] = []
+
+  if (props.done) {
+    modifiers.push("done")
+  }
+
   function submit() {
     switch (props.name) {
       case "push":
@@ -66,69 +162,109 @@ function BonusTask(props: BonusTaskProps) {
         break;
 
       default:
+        ClientAPI
+          .query(fetchOnetimeBonusActivation(props.id))
+          .then(({ error, payload }) => {
+            if (error || !payload) return
+
+            addNotify("singleBonusActivated", "success")
+            modifyPayload(state => {
+              if (!state) return state
+
+              const list = [...state.list]
+              const task = list.find(task => task.id === props.id)
+              if (!task) return state
+              const taskIndex = list.indexOf(task)
+              list.splice(taskIndex, 1, {
+                ...props,
+                done: true
+              })
+              return { ...state, list }
+            })
+          })
         break;
     }
   }
-  switch (props.name) {
-    case "battle":
-      localLink = "/battles"
-      break
-    case "case":
-    case "upgrade":
-    case "contract":
-      localLink = "/" + props.name
-      break
 
-    default:
-      break;
+  function renderBottom() {
+    if (props.done) {
+      return (
+        <div className="bonus-task__bottom">
+          <Button disabled className={classWithModifiers("bonus-task__button", modifiers)}>
+            {tasks?.completeText}
+          </Button>
+        </div>
+      )
+    }
+
+    switch (props.name) {
+      case "vkSms":
+      case "vkSub":
+        if (user.account_type > 0) {
+          return (
+            <div className="bonus-task__bottom">
+              {task?.fallback}
+            </div>
+          )
+        }
+        break
+
+      // case "case":
+      // case "battle":
+      // case "contract":
+      //   break;
+      // case "market":
+      // case "instagram":
+
+      //   break;
+
+      //   break;
+
+      default:
+        break;
+    }
+
+    return (
+      <div className="bonus-task__bottom">
+        <Button onClick={submit} className={classWithModifiers("bonus-task__button", modifiers)}>
+          {task?.buttonName}
+        </Button>
+        <label className="bonus-task__reward">{props.value.toPrice()}</label>
+      </div>
+    )
   }
-  if (!tasks || !task) return null
-  if (user.account_type > 0) hasError = true
   return (
     <div className="bonus-task">
       <div className="bonus-task__top">
-        <div className={classWithModifiers("bonus-task__circle", [props.done && "done", hasError && "error"])}>
+        <div className={classWithModifiers("bonus-task__circle", modifiers)}>
           {props.done ? <SVGCheckMark /> : <SVGCrossMark />}
         </div>
-        <h3 className="bonus-task__title">{inter(task.title)}</h3>
+        <h3 className="bonus-task__title">{inter(task?.title)}</h3>
       </div>
-      <div className="bonus-task__bottom">
-        {hasError && (
-          <p className="bonus-task__text">{task.fallback}</p>
-        )}
-        {props?.link ? (
-          <a
-            href={props?.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}
-          >
-            <span className="button__text">
-              {!props.done && task.buttonName}
-              {props.done && tasks.completeText}
-            </span>
-          </a>
-        ) : localLink ? (
-          <Link to={localLink} onClick={() => Popup.resolveAll()} className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}>
-            <span className="button__text">
-              {!props.done && task.buttonName}
-              {props.done && tasks.completeText}
-            </span>
-          </Link>
-        ) : (
-          <Button
-            className={classWithModifiers("bonus-task__button", [props.done && "done"])}
-            disabled={props.done}
-            onClick={submit}
-          >
-            {!props.done && task.buttonName}
-            {props.done && tasks.completeText}
-          </Button>
-        )}
-        {!hasError && !props.done && (
-          <label className="bonus-task__reward">{props.value.toPrice()}</label>
-        )}
-      </div>
-    </div>
-  )
+      {modifiers.includes("error") ? (
+        <div className="bonus-task__bottom">
+          <p className="bonus-task__text">{task?.fallback}</p>
+        </div>
+      ) : renderBottom()}
+
+      {/* <Link to={localLink} onClick={() => Popup.resolveAll()} className={classAssign(["button", classWithModifiers("bonus-task__button", [props.done && "done"])])}>
+        <span className="button__text">
+          {!props.done && task.buttonName}
+          {props.done && tasks.completeText}
+        </span>
+      </Link>
+
+      <Button
+        className={classWithModifiers("bonus-task__button", [props.done && "done"])}
+        disabled={props.done}
+        onClick={submit}
+      >
+        {!props.done && task.buttonName}
+        {props.done && tasks.completeText}
+      </Button> */}
+
+      {/* {!hasError && !props.done && ( */}
+      {/* <label className="bonus-task__reward">{props.value.toPrice()}</label> */}
+      {/* )} */}
+    </div>)
 }

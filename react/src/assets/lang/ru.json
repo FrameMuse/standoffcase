@@ -1873,12 +1873,12 @@
       "tasks": {
         "completeText": "Задание выполнено",
         "vkSub": {
-          "title": "Подписаться на сообщество ВКонтакте",
+          "title": "Подписаться на <a href=\"https://vk.com/standoffcase\" target=\"_blank\">сообщество ВКонтакте</a>",
           "buttonName": "Я подписался(ась)",
           "fallback": "Для выполнения этого задания \n необходимо авторизоваться через ВКонтакте."
         },
         "vkSms": {
-          "title": "Разрешить сообщения от сообщества ВКонтакте",
+          "title": "Разрешить сообщения от <a href=\"https://vk.com/standoffcase\" target=\"_blank\">сообщества ВКонтакте</a>",
           "buttonName": "Я разрешил(а)",
           "fallback": "Для выполнения этого задания \n необходимо авторизоваться через ВКонтакте."
         },
@@ -1887,36 +1887,36 @@
           "buttonName": "Подписаться"
         },
         "telegram": {
-          "title": "Подписаться на Telegram канал",
+          "title": "Подписаться на <a href=\"https://t.me/standoffcaseru\" target=\"_blank\">Telegram канал</a>",
           "buttonName": "Перейти и подписаться"
         },
         "youtube": {
-          "title": "Подписаться на YouTube канал",
+          "title": "Подписаться на <a href=\"https://www.youtube.com/channel/UCpPYX9suGwFC921OMwqqDbQ\" target=\"_blank\">YouTube канал</a>",
           "buttonName": "Перейти и подписаться"
         },
         "instagram": {
-          "title": "Подписаться на Instagram канал",
+          "title": "Подписаться на <a href=\"https://www.instagram.com/standoffcase\" target=\"_blank\">Instagram канал</a>",
           "buttonName": "Перейти и подписаться"
         },
         "market": {
-          "title": "Продать или купить любой скин на StandoffMarket.ru",
-          "buttonName": "Перейти"
+          "title": "Продать или купить любой скин на <a href=\"https://standoffmarket.ru\" target=\"_blank\">StandoffMarket.ru</a>",
+          "buttonName": "Я продал или купил"
         },
         "case": {
-          "title": "Открыть любой платный ящик",
-          "buttonName": "Перейти"
+          "title": "Открыть любой <Link to=\"/\" children=\"платный ящик\" />",
+          "buttonName": "Я открыл(а)"
         },
         "contract": {
-          "title": "Создать любой контракт",
-          "buttonName": "Перейти"
+          "title": "Создать любой <Link to=\"/contract\" children=\"контракт\" />",
+          "buttonName": "Я создал(а)"
         },
         "upgrade": {
-          "title": "Создать любой апгрейд",
-          "buttonName": "Перейти"
+          "title": "Создать любой <Link to=\"/upgrade\" children=\"апгрейд\" />",
+          "buttonName": "Я создал(а)"
         },
         "battle": {
-          "title": "Принять участие в сражении",
-          "buttonName": "Перейти"
+          "title": "Принять участие в <Link to=\"/battles\" children=\"сражении\" />",
+          "buttonName": "Я принял(а)"
         }
       }
     },
@@ -1951,6 +1951,7 @@
     "needAvatar": "Для вывода установите аватарку в настройках профиля!",
     "demoRecieved": "Вы получили data",
     "bonusUsed": "Бонус был применён",
+    "singleBonusActivated": "Бонус был активирован",
     "dailyBonusUsed": "Баланс пополнен",
     "unclosablePopup": "Чтобы закрыть окно, кликните на кнопку в окне",
     "noCodeEntered": "Введите секретный код",

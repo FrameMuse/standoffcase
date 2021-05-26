@@ -79,9 +79,9 @@ export const fetchOnetimeBonus: Action<{
 }
 
 export const fetchOnetimeBonusActivation = (id: number) => ({
-  method: "GET",
+  method: "POST",
   endpoint: "/bonus/onetime/" + id,
-})
+}) as Action
 
 
 export const fetchPaymentCreate = (body: {
