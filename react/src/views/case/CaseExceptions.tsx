@@ -33,7 +33,7 @@ export function InSufficientBalanceException(props: { cost: number }) {
   const trans = useTranslation(trans => trans.views.case.exceptions)
   const { payload } = useContextQuery<ReturnType<typeof getCasePage>>()
 
-  const balance = (modes.demo ? user.demo_balance : user.balance)
+  const balance = payload.case.payForBonus ? user.bonus_balance : (modes.demo ? user.demo_balance : user.balance)
   const toPay = props.cost - balance
   const title = `${toCurrency(props.cost)} - ${trans.insufficient?.title} ${toCurrency(toPay)}`
 
@@ -47,7 +47,7 @@ export function InSufficientBalanceException(props: { cost: number }) {
 
   function toCurrency(price: number) {
     if (payload.case.payForBonus) {
-      return price + " B"
+      return price.toFixed(2) + " B"
     }
     return price.toPrice()
   }
