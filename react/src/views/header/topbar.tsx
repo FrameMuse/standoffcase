@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../assets/scss/views/topbar.scss'
+import '../../assets/css/views/topbar.css'
 // STAFF
 import LangSelector from '../../app/components/UI/LangSelector'
 import { StandoffLogo } from '../../app/components/UI/Logo'

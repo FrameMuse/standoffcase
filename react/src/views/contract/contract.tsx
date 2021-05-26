@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/scss/views/contract.scss"
+import "assets/css/views/contract.css"
 // IMAGES
 import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg"
 // STAFF

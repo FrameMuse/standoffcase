@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import "../../../assets/scss/components/loader.scss"
+import "../../../assets/css/components/loader.css"
 
 import { useEffect, useState } from "react";
 import Logo from "../UI/Logo";

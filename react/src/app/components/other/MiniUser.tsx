@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/mini-user.scss"
+import "../../../assets/css/components/mini-user.css"
 // STAFF
 import { useSelector } from 'react-redux'
 import { Link as a } from 'react-router-dom'

@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/wheel.scss"
+import "../../assets/css/views/wheel.css"
 // IMAGES
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF

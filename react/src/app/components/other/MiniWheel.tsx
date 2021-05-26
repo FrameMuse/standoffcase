@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/mini-wheel.scss"
+import "../../../assets/css/components/mini-wheel.css"
 // IMAGES
 import WheelImage from "../../../assets/images/mini-wheel.png"
 import { ReactComponent as SVGBonusHeading } from "../../../assets/svg/bonus-heading.svg"

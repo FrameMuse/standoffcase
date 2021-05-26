@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/errors-stack.scss"
+import "../../../assets/css/components/errors-stack.css"
 // STAFF
 import { useDispatch, useSelector } from "react-redux"
 import { classWithModifiers } from "../../../resources/utils"

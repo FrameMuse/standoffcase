@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/cases-lists.scss"
+import "../../assets/css/views/cases-lists.css"
 // STAFF
 import CasesList from "./CasesList"
 import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"

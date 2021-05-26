@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/input.scss'
+import '../../../assets/css/components/input.css'
 // STAFF
 import { InputHTMLAttributes } from 'react'
 import { classWithModifiers } from '../../../resources/utils'

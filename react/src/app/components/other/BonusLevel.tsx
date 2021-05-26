@@ -7,7 +7,7 @@
 import { useState } from "react"
 import { useSelector } from "react-redux"
 import { User } from "resources/interfaces/user"
-import "../../../assets/scss/components/bonus-level.scss"
+import "../../../assets/css/components/bonus-level.css"
 // STAFF
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 import { classWithModifiers } from "../../../resources/utils"

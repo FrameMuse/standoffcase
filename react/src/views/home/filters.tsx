@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../assets/scss/views/filters.scss'
+import '../../assets/css/views/filters.css'
 // SVG
 import { ReactComponent as SVGSearch } from '../../assets/svg/search.svg'
 // STAFF

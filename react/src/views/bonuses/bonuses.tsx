@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/bonuses.scss"
+import "../../assets/css/views/bonuses.css"
 // STAFF
 import Popup from "../../app/controllers/Popup"
 import useTranslation from "resources/hooks/useTranslation"

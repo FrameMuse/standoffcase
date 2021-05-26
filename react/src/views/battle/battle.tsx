@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/battle.scss"
+import "../../assets/css/views/battle.css"
 // IMAGES
 import VSLogo from "../../assets/images/vs1.png"
 // STAFF

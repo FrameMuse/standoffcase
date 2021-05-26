@@ -5,7 +5,7 @@
 
 // SCSS
 import { useDispatch, useSelector } from "react-redux"
-import "../../assets/scss/views/home-menu.scss"
+import "../../assets/css/views/home-menu.css"
 // STAFF
 import useTranslation from "../../resources/hooks/useTranslation"
 import { setFilter, setMenuChoice } from "../../resources/reducers/filters"

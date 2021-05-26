@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/components/bonus-box.scss"
+import "../../assets/css/components/bonus-box.css"
 // STAFF
 import Button from "../../app/components/UI/Button";
 import { getBonusImage } from "../../resources/utils";
