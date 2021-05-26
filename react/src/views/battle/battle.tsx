@@ -52,6 +52,7 @@ interface BattleProps {
   user: User
   battle: BattleResponse
   items: Array<WeaponItemProps>
+  referred?: boolean
 }
 export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDrop" | "opponent"> {
   error?: ErrorObject
@@ -59,6 +60,7 @@ export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDro
   winner: BattleWinner | null
   garant: number
 
+  referred?: boolean
   soldHost?: boolean
   soldOpponent?: boolean
   soldAll?: boolean
@@ -69,7 +71,18 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     ...this.props.battle,
     status: "searching",
     winner: null,
-    garant: 0
+    garant: 0,
+    referred: this.props.referred
+  }
+
+  deleteReferrer() {
+    BrowserHistory.replace({
+      ...BrowserHistory.location,
+      state: {
+        ...BrowserHistory.location.state as any,
+        referred: false
+      }
+    })
   }
 
   handleJoinEvent = (payload: BattleJoin) => {
@@ -82,6 +95,8 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     } else {
       ClientSocket.add("BATTLES_JOIN", this.handleJoinEvent)
     }
+    // No referrer on page update
+    this.deleteReferrer()
   }
   componentWillUnmount() {
     ClientSocket.delete("BATTLES_JOIN", this.handleJoinEvent)
@@ -362,7 +377,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     SoundController.play("getItemBattle")
 
 
-    if (this.state.garant && !this.didIWin) {
+    if (!this.didIWin && this.state.referred && this.state.garant) {
       WebStore.store.dispatch({
         type: "USER_INFO_UPDATE",
         payload: {

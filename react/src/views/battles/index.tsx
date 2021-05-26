@@ -212,7 +212,7 @@ export function useBattleConnection() {
       .query(fetchBattleCreate(caseId))
       .then(({ error, payload }) => {
         if (error || !payload) return
-        history.push("/battles/playing", payload)
+        history.push("/battles/playing", { ...payload, referred: true })
       })
   }
 
@@ -221,7 +221,7 @@ export function useBattleConnection() {
       .query(fetchBattleJoin(case_id))
       .then(({ error, payload }) => {
         if (error || !payload) return
-        history.push("/battles/playing", payload)
+        history.push("/battles/playing", { ...payload, referred: true })
       })
   }
 
