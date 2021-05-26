@@ -159,7 +159,7 @@ export const fetchBattleJoin = (case_id: number) => ({
   battle_id: number
   status: number
   ownerItem: WeaponDropProps
-  userItem: WeaponDropProps
+  opponentItem: WeaponDropProps
 }>
 
 export type getActionT<A extends Action, T = any> = A extends Action<infer T> ? T : never

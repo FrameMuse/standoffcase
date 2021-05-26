@@ -211,20 +211,16 @@ export function useBattleConnection() {
     ClientAPI
       .query(fetchBattleCreate(caseId))
       .then(({ error, payload }) => {
-        if (error) {
-          return
-        }
-        // alert("Created!")
+        if (error || !payload) return
         history.push("/battles/playing", payload)
       })
   }
 
-  function JoinBattle(id: number) {
+  function JoinBattle(case_id: number) {
     ClientAPI
-      .query(fetchBattleJoin(id))
+      .query(fetchBattleJoin(case_id))
       .then(({ error, payload }) => {
-        if (error) return
-
+        if (error || !payload) return
         history.push("/battles/playing", payload)
       })
   }
