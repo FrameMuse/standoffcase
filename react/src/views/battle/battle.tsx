@@ -57,6 +57,7 @@ export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDro
   error?: ErrorObject
   status: BattleStatus
   winner: BattleWinner | null
+  garant: number
 
   soldHost?: boolean
   soldOpponent?: boolean
@@ -68,6 +69,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     ...this.props.battle,
     status: "searching",
     winner: null,
+    garant: 0
   }
 
   handleJoinEvent = (payload: BattleJoin) => {
@@ -360,15 +362,15 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     SoundController.play("getItemBattle")
 
 
-    if (this.props.battle.garant && !this.didIWin) {
+    if (this.state.garant && !this.didIWin) {
       WebStore.store.dispatch({
         type: "USER_INFO_UPDATE",
         payload: {
-          balance: this.props.user.balance + this.props.battle.garant
+          balance: this.props.user.balance + this.state.garant
         }
       })
 
-      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
+      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.state.garant.toPrice()))
     }
 
 
