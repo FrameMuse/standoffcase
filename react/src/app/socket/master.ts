@@ -38,6 +38,10 @@ export default class SocketIO<
       const { type, payload } = action
       const callbacks = this.getCallbacks(type)
 
+      if (process.env.NODE_ENV === "development") {
+        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
+      }
+
       if (callbacks.length > 0) {
         callbacks.forEach(callback => {
           callback.call(type, payload)
@@ -46,9 +50,6 @@ export default class SocketIO<
       }
 
       WebStore.store.dispatch(action)
-      if (process.env.NODE_ENV === "development") {
-        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
-      }
     })
   }
 
