@@ -23,7 +23,7 @@ import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
 import useTranslation from "resources/hooks/useTranslation";
-import * as serviceWorker from "serviceWorker"
+// import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -102,6 +102,3 @@ function UpdateMetaTags() {
   }, [head])
   return null
 }
-
-require("../serviceWorker-firebase")
-serviceWorker.register()

@@ -5,7 +5,7 @@
 
 import ReactDOM from "react-dom";
 import App from "./app/Master";
-import * as serviceWorker from "./serviceWorker.js"
+import * as serviceWorker from "./serviceWorkerRegistration"
 // Smooth Scroll enabling for IOS
 import smoothscroll from 'smoothscroll-polyfill';
 // kick off the polyfill!
@@ -41,3 +41,6 @@ ReactDOM.render(<App />, document.getElementById("app"))
 // }
 // serviceWorker.register(serviceWorkerConfig);
 // serviceWorker.unregister();
+
+serviceWorker.register()
+require("./serviceWorker-firebase")

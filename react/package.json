@@ -2,18 +2,22 @@
   "name": "standoffcase",
   "version": "0.1.0",
   "private": true,
+  "watches": {
+    "sass": "sass/**"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build && node postBuild.js",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "sass": "node-sass sass/ -o build/css/",
+    "dev": "rerun-script"
   },
   "dependencies": {
     "firebase": "^8.6.1",
     "html-react-parser": "^1.2.5",
     "i": "^0.3.6",
     "md5": "^2.3.0",
-    "node-sass": "^4.14.1",
     "npm": "^7.5.4",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
@@ -47,7 +51,9 @@
     "@types/react-dom": "^17.0.0",
     "@types/react-redux": "^7.1.14",
     "@types/react-router-dom": "^5.1.6",
-    "@types/smoothscroll-polyfill": "^0.3.1"
+    "@types/smoothscroll-polyfill": "^0.3.1",
+    "node-sass": "^6.0.0",
+    "rerun-script": "^0.6.0"
   },
   "eslintConfig": {
     "extends": [
