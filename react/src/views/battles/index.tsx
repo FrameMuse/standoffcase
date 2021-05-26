@@ -12,7 +12,7 @@ import { fetchBattleCreate, fetchBattleJoin, fetchBattlesList, getActionT } from
 import { ClientAPI } from "../../app/api/client"
 import { Article } from "../../app/components/formatting/article"
 import Table from "../../app/components/formatting/table"
-import MutuableQuery from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { useContextQuery } from "../../app/components/other/MutuableQuery"
 import UserStats from "../../app/components/other/UserStats"
 import Button from "../../app/components/UI/Button"
 import useTranslation from "../../resources/hooks/useTranslation"
@@ -83,9 +83,24 @@ export default () => {
                     Case.my_battles = {
                       id: payload.battle_id
                     }
+                  } else {
+                    Case.battles_count += 1
                   }
-
-                  Case.battles_count += 1
+                }
+                return [...cases]
+              })
+            })
+          }, [])
+          useEffect(() => {
+            return ClientSocket.subscribe("BATTLES_CANCEL", payload => {
+              setCases(cases => {
+                const Case = cases.find(Case => Case.id === payload.case_id)
+                if (Case) {
+                  if (user.id === payload.user_id) {
+                    Case.my_battles = null
+                  } else {
+                    Case.battles_count -= 1
+                  }
                 }
                 return [...cases]
               })
@@ -139,6 +154,7 @@ export default () => {
               <div className="battles__table">
                 <BattlesTable free={payload.free} battleCases={cases.filter(casePriceRange).filter(caseNameSearch)} />
               </div>
+              <HandleJoin />
             </div>
           )
         }}
@@ -150,13 +166,42 @@ export default () => {
   )
 }
 
+function HandleJoin() {
+  const { modifyPayload } = useContextQuery<typeof fetchBattlesList>()
+  useEffect(() => {
+    return ClientSocket.subscribe("BATTLES_CREATE", payload => {
+      modifyPayload(state => state && ({
+        ...state,
+        active: state.active + 1
+      }))
+    })
+  }, [])
+  useEffect(() => {
+    return ClientSocket.subscribe("BATTLES_JOIN", payload => {
+      modifyPayload(state => state && ({
+        ...state,
+        active: state.active - 1
+      }))
+    })
+  }, [])
+  useEffect(() => {
+    return ClientSocket.subscribe("BATTLES_CANCEL", payload => {
+      modifyPayload(state => state && ({
+        ...state,
+        active: state.active - 1
+      }))
+    })
+  }, [])
+  return null
+}
+
 export interface BattleCase {
   id: number
   price: number
   battles_count: number
   my_battles: {
     id: number
-  }
+  } | null
 }
 
 export function useBattleConnection() {
@@ -221,7 +266,7 @@ function BattlesTable({ battleCases, free }: { battleCases: BattleCase[]; free: 
                 <Button color="green" onClick={() => JoinBattle(battle.id)}>{String(battles.table?.buttons?.join) + ((Number(free.enter) >= battle.price) ? battles.table?.buttons.free : "")}</Button>
               )}
               {battle.my_battles ? (
-                <Button color="green" onClick={() => Connect(battle.my_battles.id)}>{battles.table?.buttons?.back}</Button>
+                <Button color="green" onClick={() => battle.my_battles && Connect(battle.my_battles.id)}>{battles.table?.buttons?.back}</Button>
               ) : (
                 <button className="button" onClick={() => CreateBattle(battle.id)}>
                   <span className="button__text">{String(battles.table?.buttons?.create) + ((Number(free.create) >= battle.price) ? battles.table?.buttons?.free : "")}</span>

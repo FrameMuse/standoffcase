@@ -7,22 +7,33 @@
     "convertion": 0.01
   },
   "head": {
-    "title": "StandoffCase - Open the best Standoff 2 cases",
+    "title": "StandoffCase.net - Open the best Standoff 2 cases",
     "description": "STANDOFFCASE - the most profitable site for opening cases Standoff 2! More than 30 cases are waiting for you! Instant withdrawal to Standoff! Open with us :)",
     "keywords": "opening cases standoff 2, opening cases standoff 2, opening cases, standoff 2, standoff, standoff 2, standoff, standoff 2, standoff, cases standoff 2, cases standoff, opening cases standoff, opening standoff cases, standoff case, standoffcase, standoff cases, standoff cases, standoff skins standoff 2, standoff 2 skins, knife standoff 2, knife standoff 2, karambit gold, karambit gold, gold standoff, gold standoff",
     "og:title": "Come in and open Standoff 2 cases with me!",
     "og:description": "STANDOFFCASE - the most profitable site for opening cases Standoff 2! More than 30 cases are waiting for you! Instant withdrawal to Standoff! Open with us :)"
   },
   "general": {
+	"empty": "Empty",
+    "socProfile": "Social profile the network",
+    "emptyBlock": {
+      "title": "Oops, there is nothing :\\",
+      "desc": "As you can see, there are no items.",
+      "defaultButton": "To the main",
+      "toContracts": "Into contracts",
+      "toBattles": "Into battles",
+      "toUpgrades": "In upgrades",
+      "toBonuses": "Into the drum of bonuses"
+    },
     "searchPlaceholder": "Name of the box",
     "rarity": {
       "any": "Any quality",
-      "common": "Regular",
-      "uncommon": "Unusual",
+      "common": "Common",
+      "uncommon": "UnCommon",
       "rare": "Rare",
       "epic": "Epic",
       "legendary": "Legendary",
-      "arcane": "Arcana"
+      "arcane": "Arcane"
     },
     "ticket": {
       "message": "Your Message",
@@ -223,7 +234,7 @@
       "multipleText": "How much to open?",
       "buttons": {
         "open": "Open [Enter].",
-        "openFast": "Open it quickly [F]."
+        "openFast": "Open fast [F]."
       },
       "exceptions": {
         "unauthed": {
@@ -288,7 +299,7 @@
     "payment": {
       "title": "Top up your balance",
       "placeholder": "Enter a promo code",
-      "desc": "The balance is topped up instantly, but if this does not happen within one hour, write to \n us by e-mail admin@standoffcase.com with detailed information about payment.",
+      "desc": "The balance is topped up instantly, but if this does not happen within one hour, write to \n us by e-mail admin@standoffcase.net with detailed information about payment.",
       "menu": {
         "method": "Payment system",
         "bonus": "Bonus",
@@ -298,7 +309,7 @@
         "method": {
           "title": "Choice of method",
           "desc": "You will be redirected to the payment system's site to replenish your balance.",
-          "text": "Balance is topped up instantly, but if this has not happened within an hour please send \n us by e-mail admin@standoffcase.com with detailed information about payment.",
+          "text": "Balance is topped up instantly, but if this has not happened within an hour please send \n us by e-mail admin@standoffcase.net with detailed information about payment.",
           "sum": "Amount",
           "methods": {
             "first": "First way",
@@ -326,6 +337,13 @@
       }
     },
     "profile": {
+	"anotherMenu": [
+        "Items",
+        "Contracts",
+        "Battles",
+        "Upgrades",
+        "Bonuses"
+      ],
       "rewards": {
         "cases": "Total Boxes Opened",
         "contracts": "Total contracts signed",
@@ -548,17 +566,17 @@
       "article1": {
         "title": "General Terms",
         "lines": [
-          "1. This Policy defines the procedure of processing and protection by the website standoffcase.com (hereinafter - the Site) of information about individuals (hereinafter - Users), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.com, as well as the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
+          "1. This Policy defines the procedure of processing and protection by the website standoffcase.net (hereinafter - the Site) of information about individuals (hereinafter - Users), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.net, as well as the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
           "2. The purpose of this Policy is to ensure the proper protection of information about Users, including their personal data, from unauthorized access and disclosure, compliance with legislation on advertising, including when the User receives advertising information.\n\n",
           "Relationships associated with the collection, storage, distribution and protection of information provided by the User shall be governed by this Policy and the applicable laws of the Russian Federation.\n\n 4.",
-          "4. Personal data, allowed for processing under this Privacy Policy, is provided by the User by filling out the registration form on the Internet site standoffcase.com, and includes the following information: - surname, first name, patronymic of the User; - contact phone number of the User; - email address (e-mail); By filling out the registration form, the User expresses his full consent to the terms of this Policy. Clicking \"Send\", the User agrees to the processing and transfer to the Site of their personal data, left when filling out the registration form on the Internet - site standoffcase.com. The User also agrees to receive advertising information from the Site by any communication channels provided by the User when filling out the registration form on the Internet site standoffcase.com."
+          "4. Personal data, allowed for processing under this Privacy Policy, is provided by the User by filling out the registration form on the Internet site standoffcase.net, and includes the following information: - surname, first name, patronymic of the User; - contact phone number of the User; - email address (e-mail); By filling out the registration form, the User expresses his full consent to the terms of this Policy. Clicking \"Send\", the User agrees to the processing and transfer to the Site of their personal data, left when filling out the registration form on the Internet - site standoffcase.net. The User also agrees to receive advertising information from the Site by any communication channels provided by the User when filling out the registration form on the Internet site standoffcase.net."
         ]
       },
       "article2": {
         "title": "The purposes of collecting, processing and storing information provided by the Users",
         "lines": [
           "Processing of personal data of the User shall be performed in compliance with the legislation of the Russian Federation. The Company processes the User's personal data for the purposes of:\n\n",
-          "1. This Policy defines the procedure of processing and protection of information about individuals (hereinafter referred to as \"Users\"), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.com, as well as on the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
+          "1. This Policy defines the procedure of processing and protection of information about individuals (hereinafter referred to as \"Users\"), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.net, as well as on the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
           "1.1. provide the User with information about the services provided by the Site, special offers and other information on behalf of the Site.\n\n"
         ]
       },
@@ -716,7 +734,7 @@
     },
     "125": {
       "title": "Free every 24 hours",
-      "desc": "Free every 24 hours, you need to subscribe \n to the StandoffCase community on VKontakte and allow messages!"
+      "desc": "Free every 24 hours, you need to subscribe \n to the standoffcase.netmunity on VKontakte and allow messages!"
     },
     "126": {
       "title": "Free every hour",
@@ -1511,7 +1529,7 @@
         "questions": [
           {
             "question": "Where can I ask my question?",
-            "answer": "If you are completely familiar with the FAQ, namely every question-answer on our website, then you can ask a question to the developers, to do this, go to support, create your appeal and wait for an answer within 24 hours, please do not spam, because all players of our site will get answers! Our E-Mail: admin@standoffcase.com"
+            "answer": "If you are completely familiar with the FAQ, namely every question-answer on our website, then you can ask a question to the developers, to do this, go to support, create your appeal and wait for an answer within 24 hours, please do not spam, because all players of our site will get answers! Our E-Mail: admin@standoffcase.net"
           }
         ]
       },
@@ -1670,7 +1688,7 @@
       "title": "Win 1 000 rubles to your balance",
       "tillEnd": "Till the end",
       "participateText": "To participate",
-      "desc": "To participate in the contest for 1000 rubles, you need to add <em>\"standoffcase.com\"</em> in your game nickname and specify your ID, then we will check if you really added our site in your game nickname.",
+      "desc": "To participate in the contest for 1000 rubles, you need to add <em>\"standoffcase.net\"</em> in your game nickname and specify your ID, then we will check if you really added our site in your game nickname.",
       "participateButton": "Participate",
       "notifyTitle": "Congratulations! You are a member!",
       "notifyDesc": "Your member status",
@@ -1699,48 +1717,57 @@
       "desc2": "Already appeared in a random place. The first 100 players will have time to open it!"
     },
     "bonusSingle": {
-      "article": {
-        "title": "Разовый бонус",
-        "desc": "Выполните задания ниже и получите дополнительный баланс"
+    "article": {
+      "title": "One-Time Bonus",
+      "desc": "Complete the tasks below and get an extra balance"
+    },
+    "tasks": {
+      "completeText": "Job complete",
+      "vkSub": {
+        "title": "Subscribe to <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">VKontakte Community</a>",
+        "buttonName": "I signed up.",
+        "fallback": "To complete this task \n You need to be logged in via VKontakte."
       },
-      "tasks": {
-        "completeText": "Задание выполнено",
-        "vkSub": {
-          "title": "Идентифицировать профиль через ВКонтакте",
-          "buttonName": "Войти"
-        },
-        "vkSms": {
-          "title": "Подписаться на нашу страницу VK",
-          "buttonName": "Подписаться",
-          "fallback": "Для выполнения этого задания \n необходимо войти через ВКонтакте."
-        },
-        "push": {
-          "title": "Подписаться на PUSH рассылку",
-          "buttonName": "Подписаться"
-        },
-        "telegram": {
-          "title": "Подписаться на Telegram канал",
-          "buttonName": "Подписаться"
-        },
-        "youtube": {
-          "title": "Подписаться на YouTube канал",
-          "buttonName": "Подписаться"
-        },
-        "instagram": {
-          "title": "Подписаться на Instagram канал",
-          "buttonName": "Подписаться"
-        },
-        "market": {
-          "title": "market",
-          "buttonName": "market"
-        },
-        "new1": {
-          "title": "market",
-          "buttonName": "market"
-        },
-        "new2": {
-          "title": "market",
-          "buttonName": "market"
+      "vkSms": {
+        "title": "Allow messages from <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">the community VKontakte</a>",
+        "buttonName": "I Allowed",
+        "fallback": "To perform this task \n You must be signed in via VKontakte."
+      },
+      "push": {
+        "title": "Subscribe to the PUSH mailing list",
+        "buttonName": "Subscribe"
+      },
+      "telegram": {
+        "title": "Subscribe to your <a href=\"https://t.me/standoffcaseru\" target=\"_blank\">Telegram feed</a>",
+        "buttonName": "Go to it and subscribe"
+      },
+      "youtube": {
+        "title": "Subscribe to <a href=\"https://www.youtube.com/channel/UCpPYX9suGwFC921OMwqqDbQ\" target=\"_blank\">YouTube channel</a>",
+        "buttonName": "Go to and subscribe"
+      },
+      "instagram": {
+        "title": "Subscribe to <a href=\"https://www.instagram.com/standoffcase\" target=\"_blank\">Instagram</a>feed",
+        "buttonName": "Go to subscribe"
+      },
+      "market": {
+        "title": "Sell or buy any skin on <a href=\"https://standoffmarket.ru\" target=\"_blank\">StandoffMarket.ru</a>",
+        "buttonName": "I bought or sold"
+      },
+      "case": {
+        "title": "Reveal any <link to=\"/\" children=\"pay case\" />",
+        "buttonName": "I've unlocked"
+      },
+      "contract": {
+        "title": "Create any <link to=\"/contract\" children=\"contract\" />",
+        "buttonName": "I created(s)"
+      },
+      "upgrade": {
+        "title": "Create Any <link to=\"/upgrade\" children=\"upgrade\" />",
+        "buttonName": "I have created(s)"
+      },
+      "battle": {
+        "title": "Take part in the <link to=\"/battles\" children=\"battle\" />",
+        "buttonName": "I have participated"
         }
       }
     },
@@ -1751,7 +1778,7 @@
       },
       "contestArticle": {
         "title": "What do I need to do?",
-        "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"StandoffCase.com\"</em> \n and specify your account ID"
+        "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"standoffcase.net\"</em> \n and specify your account ID"
       },
       "other": {
         "submit": "Change your nickname and participate",

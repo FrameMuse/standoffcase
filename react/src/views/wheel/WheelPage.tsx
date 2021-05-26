@@ -92,7 +92,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
         </div>
         <div className="wheel-container__bottom">
           <AuthRequired onlyButton>
-            {Boolean(this.context?.payload?.time) && Boolean(this.props.user?.wheelCount) ? (
+            {Boolean(this.context?.payload?.time) && !Boolean(this.props.user?.wheelCount) ? (
               <TimerCountDown distance={this.context!.payload!.time} />
             ) : (
               <Button
