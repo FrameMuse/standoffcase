@@ -40,7 +40,7 @@ export default function TermsAndContacts() {
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.support}</span>
-              <span className="entries-block__value"><a href="mailto:admin@standoffcase.net">support@standoffcase.ru</a></span>
+              <span className="entries-block__value"><a href="mailto:yes@standoffcasesupport.ru">support@standoffcase.ru</a></span>
             </div>
           </div>
         </BranchContainer>
