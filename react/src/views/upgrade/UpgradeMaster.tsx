@@ -9,7 +9,7 @@ import { classWithModifiers, inter } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
-import "../../assets/scss/views/upgrade-master.scss"
+import "../../assets/css/views/upgrade-master.css"
 // Images
 import PNGPodium from "../../assets/images/podium.png"
 import { ClientAPI } from "../../app/api/client"
@@ -97,6 +97,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   componentWillUnmount() {
     SoundController.pause("upgrade")
+    SoundController.pause("getItem")
   }
 
   requestUpgrade(type: "id" | "amount", upgradeWeaponId: number, value: number | number[]) {
@@ -123,7 +124,9 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     }
   }
 
-  finish() {
+  async finish() {
+    await SoundController.play("getItem")
+
     this.setStatus("finished")
 
     if (this.state.garant) {
@@ -289,7 +292,6 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
     return (
       <Game.Final
-        playSound="getItem"
         drops={[this.state.item]}
         onSellDrop={wait}
         onExit={wait}

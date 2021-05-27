@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/checkbox.scss'
+import '../../../assets/css/components/checkbox.css'
 // SVG
 import { ReactComponent as SVGCheckmark } from '../../../assets/svg/checkmark.svg';
 

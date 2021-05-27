@@ -4,14 +4,16 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/mini-user.scss"
+import "../../../assets/css/components/mini-user.css"
 // STAFF
 import { useSelector } from 'react-redux'
 import { Link as a } from 'react-router-dom'
 import { LevelInfo, Person, User } from '../../../resources/interfaces/user'
 import LevelImage from "../UI/LevelImage"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo }) {
+  const trans = useTranslation(trans => trans.general)
   const user = useSelector(state => ({ ...state.user, ...EUser }))
   return (
     <div className="mini-user">
@@ -22,9 +24,12 @@ export default function MiniUser({ user: EUser }: { user?: Person & LevelInfo })
         </div>
       </div>
       <div className="mini-user__info">
-        <div className="mini-user__name">{user.getFullName()}</div>
-        {user.link && (
-          <a rel="noopener noreferrer" target="_blank" className="mini-user__link" href={user.link}>Профиль ВК</a>
+        <div className="mini-user__name">
+          {user.getFullName()}
+          <sup> ID{user.id}</sup>
+        </div>
+        {Boolean(user.link) && (
+          <a rel="noopener noreferrer" target="_blank" className="mini-user__link" href={user.link!}>{trans.socProfile}</a>
         )}
       </div>
     </div>

@@ -5,16 +5,19 @@
 
 import ContractBox from "../../app/components/Standoff/ContractBox";
 import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery";
-import { fetchBattles, fetchUpgrades, getUserContracts, getUserInventory } from "../../app/api/actions";
+import MutuableQuery, { QueryPaggination, QueryProvider } from "../../app/components/other/MutuableQuery";
+import { fetchBattles, fetchUpgrades, fetchUserBonuses, getUserContracts, getUserInventory } from "../../app/api/actions";
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
 import BattleBox from "../../app/components/Standoff/BattleBox";
 import ProfileDrop from "views/profile/drop";
+import { BonusesContainer } from "views/profile/bonuses";
+import useTranslation from "resources/hooks/useTranslation";
 
 export default function ProfileAnotherInventory({ userId }: { userId: number }) {
+  const trans = useTranslation(trans => trans.views.profile)
   return (
-    <SwitchContent menu="Предметы, Контракты, Сражения, Апгрейды">
-      <SwitchContentRoute path="Предметы">
+    <SwitchContent menu={trans.anotherMenu || []}>
+      <SwitchContentRoute path={trans.anotherMenu?.[0]}>
         <MutuableQuery animated action={getUserInventory(userId, "history")}>
           {({ payload }) => (
             <QueryPaggination use="items">
@@ -27,7 +30,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
           )}
         </MutuableQuery>
       </SwitchContentRoute>
-      <SwitchContentRoute path="Контракты">
+      <SwitchContentRoute path={trans.anotherMenu?.[1]}>
         <MutuableQuery animated action={getUserContracts(userId)}>
           {({ payload }) => (
             <QueryPaggination>
@@ -40,7 +43,7 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
           )}
         </MutuableQuery>
       </SwitchContentRoute>
-      <SwitchContentRoute path="Сражения">
+      <SwitchContentRoute path={trans.anotherMenu?.[2]}>
         <MutuableQuery action={fetchBattles(userId)}>
           {({ payload }) => (
             <QueryPaggination>
@@ -53,18 +56,23 @@ export default function ProfileAnotherInventory({ userId }: { userId: number }) 
           )}
         </MutuableQuery>
       </SwitchContentRoute>
-      <SwitchContentRoute path="Апгрейды">
+      <SwitchContentRoute path={trans.anotherMenu?.[3]}>
         <MutuableQuery action={fetchUpgrades(userId)}>
           {({ payload }) => (
             <QueryPaggination>
               <div className="upgrades-container">
                 {payload.data.map((upgrade, index) => (
-                  <UpgradeBox key={"upgrade_" + index} {...upgrade} {...upgrade} />
+                  <UpgradeBox key={"upgrade_" + index} {...upgrade} />
                 ))}
               </div>
             </QueryPaggination>
           )}
         </MutuableQuery>
+      </SwitchContentRoute>
+      <SwitchContentRoute path={trans.anotherMenu?.[4]}>
+        <QueryProvider action={fetchUserBonuses(userId)}>
+          <BonusesContainer noEvent />
+        </QueryProvider>
       </SwitchContentRoute>
     </SwitchContent>
   )

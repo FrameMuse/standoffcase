@@ -7,22 +7,33 @@
     "convertion": 0.01
   },
   "head": {
-    "title": "StandoffCase - Open the best Standoff 2 cases",
+    "title": "StandoffCase.net - Open the best Standoff 2 cases",
     "description": "STANDOFFCASE - the most profitable site for opening cases Standoff 2! More than 30 cases are waiting for you! Instant withdrawal to Standoff! Open with us :)",
     "keywords": "opening cases standoff 2, opening cases standoff 2, opening cases, standoff 2, standoff, standoff 2, standoff, standoff 2, standoff, cases standoff 2, cases standoff, opening cases standoff, opening standoff cases, standoff case, standoffcase, standoff cases, standoff cases, standoff skins standoff 2, standoff 2 skins, knife standoff 2, knife standoff 2, karambit gold, karambit gold, gold standoff, gold standoff",
     "og:title": "Come in and open Standoff 2 cases with me!",
     "og:description": "STANDOFFCASE - the most profitable site for opening cases Standoff 2! More than 30 cases are waiting for you! Instant withdrawal to Standoff! Open with us :)"
   },
   "general": {
+	"empty": "Empty",
+    "socProfile": "Social profile the network",
+    "emptyBlock": {
+      "title": "Oops, there is nothing :\\",
+      "desc": "As you can see, there are no items.",
+      "defaultButton": "To the main",
+      "toContracts": "Into contracts",
+      "toBattles": "Into battles",
+      "toUpgrades": "In upgrades",
+      "toBonuses": "Into the drum of bonuses"
+    },
     "searchPlaceholder": "Name of the box",
     "rarity": {
       "any": "Any quality",
-      "common": "Regular",
-      "uncommon": "Unusual",
+      "common": "Common",
+      "uncommon": "UnCommon",
       "rare": "Rare",
       "epic": "Epic",
       "legendary": "Legendary",
-      "arcane": "Arcana"
+      "arcane": "Arcane"
     },
     "ticket": {
       "message": "Your Message",
@@ -223,7 +234,7 @@
       "multipleText": "How much to open?",
       "buttons": {
         "open": "Open [Enter].",
-        "openFast": "Open it quickly [F]."
+        "openFast": "Open fast [F]."
       },
       "exceptions": {
         "unauthed": {
@@ -288,7 +299,7 @@
     "payment": {
       "title": "Top up your balance",
       "placeholder": "Enter a promo code",
-      "desc": "The balance is topped up instantly, but if this does not happen within one hour, write to \n us by e-mail admin@standoffcase.com with detailed information about payment.",
+      "desc": "The balance is topped up instantly, but if this does not happen within one hour, write to \n us by e-mail admin@standoffcase.net with detailed information about payment.",
       "menu": {
         "method": "Payment system",
         "bonus": "Bonus",
@@ -298,7 +309,7 @@
         "method": {
           "title": "Choice of method",
           "desc": "You will be redirected to the payment system's site to replenish your balance.",
-          "text": "Balance is topped up instantly, but if this has not happened within an hour please send \n us by e-mail admin@standoffcase.com with detailed information about payment.",
+          "text": "Balance is topped up instantly, but if this has not happened within an hour please send \n us by e-mail admin@standoffcase.net with detailed information about payment.",
           "sum": "Amount",
           "methods": {
             "first": "First way",
@@ -326,6 +337,13 @@
       }
     },
     "profile": {
+	"anotherMenu": [
+        "Items",
+        "Contracts",
+        "Battles",
+        "Upgrades",
+        "Bonuses"
+      ],
       "rewards": {
         "cases": "Total Boxes Opened",
         "contracts": "Total contracts signed",
@@ -548,17 +566,17 @@
       "article1": {
         "title": "General Terms",
         "lines": [
-          "1. This Policy defines the procedure of processing and protection by the website standoffcase.com (hereinafter - the Site) of information about individuals (hereinafter - Users), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.com, as well as the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
+          "1. This Policy defines the procedure of processing and protection by the website standoffcase.net (hereinafter - the Site) of information about individuals (hereinafter - Users), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.net, as well as the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
           "2. The purpose of this Policy is to ensure the proper protection of information about Users, including their personal data, from unauthorized access and disclosure, compliance with legislation on advertising, including when the User receives advertising information.\n\n",
           "Relationships associated with the collection, storage, distribution and protection of information provided by the User shall be governed by this Policy and the applicable laws of the Russian Federation.\n\n 4.",
-          "4. Personal data, allowed for processing under this Privacy Policy, is provided by the User by filling out the registration form on the Internet site standoffcase.com, and includes the following information: - surname, first name, patronymic of the User; - contact phone number of the User; - email address (e-mail); By filling out the registration form, the User expresses his full consent to the terms of this Policy. Clicking \"Send\", the User agrees to the processing and transfer to the Site of their personal data, left when filling out the registration form on the Internet - site standoffcase.com. The User also agrees to receive advertising information from the Site by any communication channels provided by the User when filling out the registration form on the Internet site standoffcase.com."
+          "4. Personal data, allowed for processing under this Privacy Policy, is provided by the User by filling out the registration form on the Internet site standoffcase.net, and includes the following information: - surname, first name, patronymic of the User; - contact phone number of the User; - email address (e-mail); By filling out the registration form, the User expresses his full consent to the terms of this Policy. Clicking \"Send\", the User agrees to the processing and transfer to the Site of their personal data, left when filling out the registration form on the Internet - site standoffcase.net. The User also agrees to receive advertising information from the Site by any communication channels provided by the User when filling out the registration form on the Internet site standoffcase.net."
         ]
       },
       "article2": {
         "title": "The purposes of collecting, processing and storing information provided by the Users",
         "lines": [
           "Processing of personal data of the User shall be performed in compliance with the legislation of the Russian Federation. The Company processes the User's personal data for the purposes of:\n\n",
-          "1. This Policy defines the procedure of processing and protection of information about individuals (hereinafter referred to as \"Users\"), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.com, as well as on the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
+          "1. This Policy defines the procedure of processing and protection of information about individuals (hereinafter referred to as \"Users\"), which may be obtained by the Site when the User fills out the registration form on the website standoffcase.net, as well as on the websites www.facebook.com, www.twitch.com, www.vk.com and www.google.com.\n\n",
           "1.1. provide the User with information about the services provided by the Site, special offers and other information on behalf of the Site.\n\n"
         ]
       },
@@ -580,6 +598,110 @@
           "1. The Site has the right to modify this Privacy Policy. When making changes in the current edition, the date of the last update is indicated. The new version of the Policy comes into effect from the moment of its posting, unless otherwise stipulated by the new version of the Policy.\n\n",
           "2. The law of the Russian Federation applies to this Policy and the relations between the User and the Site, arising in connection with the application of the Privacy Policy.\n\n",
           "3. Prior to recourse to court for disputes arising out of the relationship between the User and the Website, it is mandatory to comply with the claim procedure for dispute resolution.\n\n"
+        ]
+      }
+    }
+  },
+  "termsContacts": {
+      "title": "Контакты",
+      "entries": {
+        "regNumber": "Reg. number:",
+        "beneficiary": "Beneficiary:",
+        "beneficiaryAddress": "Beneficiary’s address:",
+        "domainName": "Доменное имя:",
+        "vkGroup": "Группа ВКонтакте:",
+        "support": "Поддержка:"
+      },
+      "updated_at": "Обновлено от",
+      "intro": "Пожалуйста ознакомьтесь с пользователським соглашением нашего сайта standoffcase.net до начала его использования Авторизация на сайте standoffcase.net осуществляется через учетную запись пользователя VK, Twitch, YouTube, Facebook. Сайт и VK, Twitch, YouTube, Facebook являются разными ресурсами, не подчиненными один другому. Авторизуясь на нашем сайте, Вы автоматически соглашаетесь с пользовательским соглашением сайта Если Вы не согласны с пользовательским соглашением, то просим Вас не авторизирвоаться и не использовать наш сайт! Владелец: Beneficiary: CRYSTAL FUTURE OU, Reg. number: 14198230, Beneficiary’s address: HARJU MAAKOND, TALLINN, KESKLINNA LINNAOSA, PIKK TN 7-5, 10123",
+      "article1": {
+        "title": "1. Термины и определения",
+        "lines": [
+          "1.1. В настоящем Соглашении, если из текста прямо не вытекает иное, следующие термины будут иметь указанные ниже значения:",
+          "1.2. Сайт - совокупность информации, текстов, графических элементов, дизайна, изображений, фото и видеоматериалов и иных результатов интеллектуальной деятельности, а также программ для ЭВМ, содержащихся в информационной системе, обеспечивающей доступность такой информации в сети интернет по сетевому адресу standoffcase.net, так же наш сайт является интернет-ресурсом, предназначенным для оказания развлекательно-аттракционных услуг физическим лицам и не является сайтом для азартных игр, так как на сайте нельзя умножить и вывести реальные деньги!",
+          "1.3. Названия заголовков (статей) соглашения предназначены исключительно для удобства пользования текстом, соглашения и буквального юридического значения не имеют.",
+          "1.4. Кейс – безрискованная составляющая сайта с гарантированным выигрышем, открыв который можно получить предметы (скины) в свой личный инвентарь на сайте для дальнейшего их вывода в игру Standoff 2!",
+          "1.5. Скин – виртуальный инвентарь многопользовательской, мобильной сетевой игры Standoff 2, на Сайте возможно использование виртуальных игровых атрибутов (виртуального инвентаря сетевой игры Standoff 2 и их элементы) - предоставленный Администратором Пользователю на безвозмездной основе по правилам Сайта.",
+          "1.6. Баланс - виртуальный игровой баланс – сумма счета каждого игрока, который возможно увеличить, но невозможно вернуть обратно в реальные деньги, а лишь обменять на виртуальные предметы, данный баланс становится доступен после авторизации пользователя на сайте.",
+          "1.7. Все остальные термины и определения, встречающиеся в тексте соглашения, толкуются сторонами в соответствии с законодательством Российской Федерации и сложившимися в сети интернет обычными правилами толкования соответствующих терминов."
+        ]
+      },
+      "article2": {
+        "title": "2. Предмет соглашения",
+        "lines": [
+          "2.1. Администратор предоставляет пользователю:",
+          "2.1.1 безвозмездную простую (неисключительную) лицензию на использование сайта и его программных средств по их прямому назначению, как то предусмотрено явными пользовательскими функциями сайта и личного кабинета;",
+          "2.1.2 возмездную простую (неисключительную) лицензию на использование кейса по его прямому назначению, при этом стоимость лицензии на использование определенного кейса указана на сайте.",
+          "2.2 Указанная в пункте 2.1.1 соглашения лицензия предоставляется пользователю на срок, в течение которого, и в пределах территории, на которой сайт и личный кабинет остаются доступными для пользователя.",
+          "2.3. Указанная в пункте 2.1.2 соглашения лицензия предоставляется пользователю в пределах территории, на которой кейс остается доступным для пользователя в течение срока с момента оплаты пользователем вознаграждения за использование конкретного кейса до момента определения инвентаря с помощью такого кейса.",
+          "2.4. Пользователю запрещается:",
+          "2.4.1 обходить технические ограничения, установленные на сайте и в кейсе;",
+          "2.4.2 изучать технологию, декомпилировать или дизассемблировать сайт, кейс и личный кабинет, за исключением случаев, прямо предусмотренных законодательством российской федерации;",
+          "2.4.3 создавать копии экземпляров сайта, кейсов и личного кабинета, а также их внешнего оформления (дизайна);",
+          "2.4.4 изменять сайт, кейсы и личный кабинет каким бы то ни было способом;",
+          "2.4.5 совершать действия, направленные на изменение функционирования и работоспособности сайта;",
+          "2.4.6 предоставлять доступ к личному кабинету третьему лицу;",
+          "2.4.7 осуществлять указанные выше действия в отношении любой части сайта."
+        ]
+      },
+      "article3": {
+        "title": "3. Функции Сайта, Кейса и Личного кабинета",
+        "lines": [
+          "3.1. Пользователь посредством Сайта имеет возможность:",
+          "3.1.1. знакомиться с содержанием и характеристиками инвентаря, выбор которого происходит посредством определенного кейса, и стоимостью лицензии на использование такого кейса;",
+          "3.1.1. приобретать лицензию на использование кейса и получать соответствующий инвентарь в порядке, указанном в соглашении."
+        ]
+      },
+      "article4": {
+        "title": "4. Особые условия",
+        "lines": [
+          "4.1. Сайт может содержать ссылки на другие сайты в сети интернет (сайты третьих лиц). Указанные третьи лица и их контент не проверяются администратором на соответствие тем или иным требованиям (достоверности, полноты, законности и т.п.). Администратор не несет ответственности за любую информацию, материалы, размещенные на сайтах третьих лиц, к которым пользователь получает доступ в связи с использованием сайта, в том числе: за любые мнения или утверждения, выраженные на сайтах третьих лиц, рекламу и т.п., а также за доступность таких сайтов или контента и последствия их использования пользователем.",
+          "4.2. Администратор не гарантирует, что сайт соответствует требованиям пользователя, что доступ к сайту будет предоставляться непрерывно, быстро, надежно и без ошибок. Программно-аппаратные ошибки, как на стороне администратора, так и на стороне пользователя, приведшие к невозможности получения пользователем доступа к сайту и/или личному аккаунту пользователя на сайте, являются обстоятельствами непреодолимой силы и основанием освобождения от ответственности за неисполнение обязательств администратором по соглашению.",
+          "4.2. Пользователь посредством кейса имеет возможность получить один из предоставленных на странице, содержащей кейс, инвентарей. Инвентарь для получения пользователем определяется автоматически посредством использования кейса.",
+          "4.3. Администратор вправе уступать права и переводить долги по всем обязательствам, возникшим из соглашения. Настоящим пользователь дает свое согласие на уступку прав и перевод долга любым третьим лицам. О состоявшейся уступке прав и/или переводе долга администратор информирует пользователя, размещая соответствующую информацию на сайте и такое уведомление стороны признают достаточным.",
+          "4.3. Администратор вправе отказать любому пользователю в обслуживании на сайте без объяснения причин.",
+          "4.3. Пользователь посредством Личного кабинета имеет возможность:",
+          "4.3.1. принять Инвентарь в аккаунт Standoff 2;",
+          "4.4. В некоторых случаях использования сайта (в том числе, но, не ограничиваясь: в случае возникновения спора между сторонами, в случае предоставления пользователю каких-либо эксклюзивных опций на сайте и в иных случаях, перечень не закрытый) Администратором может быть предложено пользователю сообщить администратору персональные данные пользователя. В этом случае, предоставляя свои персональные данные, пользователь тем самым соглашается (без совершения на то каких бы то ни было дополнительных формальных процедур кроме акцепта настоящего соглашения) на то, что администратор вправе обрабатывать персональные данные, предоставленные Пользователем, т.е. совершать любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных, предоставленных пользователем"
+        ]
+      },
+      "article5": {
+        "title": ">5. Персональные данные",
+        "lines": [
+          "5.1. Пользователь дает свое согласие администратору на обработку информации, в том числе, персональных данных пользователя, предоставленных при использовании сайта, а именно данных, указанных в аккаунте пользователя в VK и Standoff 2.",
+          "5.1. Обработка персональных данных означает запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), в том числе трансграничную, обезличивание, блокирование, удаление, уничтожение персональных данных, не подпадающих под специальные категории, на обработку которых, согласно действующему законодательству Российской Федерации, требуется письменное согласие пользователя.",
+          "5.1. Обработка персональных данных производится в целях исполнения Сторонами обязательств по соглашению, регистрации пользователя на сайте, приобретения лицензии на использование кейса, получения инвентаря, направления на адрес электронной почты пользователя сообщений информационного и иного характера.",
+          "5.1. Пользователь может в любое время отозвать согласие на обработку персональных данных, направив администратору соответствующее письменное уведомление на адрес yes@standoffcasesupport.ru заказным письмом с уведомлением о вручении. При этом пользователь понимает, что такой отзыв означает прекращение действия соглашения. Администратор вправе продолжить обработку персональных данных пользователя в предусмотренных законом случаях.",
+          "5.1. Дополнительные или иные положения в отношении обработки персональных данных могут содержаться в соответствующем документе, размещенном или размещаемом на Сайте. В случае, противоречия положений такого документа положениям настоящего раздела применяются положения документа.",
+          "5.1. Пользователь дает согласие на получение рекламных материалов от администратора, его аффилированных лиц либо от иных лиц по поручению администратора на адрес электронной почты, указанный пользователем при регистрации в аккаунте VK, YouTube, Twitch, Facebook. Согласие на получение рекламных материалов может быть отозвано пользователем в любое время путем направления администратору соответствующего письменного уведомления на адрес yes@standoffcasesupport.ru, либо путем совершения действий, указанных в сообщениях (электронных письмах), содержащих такие материалы."
+        ]
+      },
+      "article6": {
+        "title": "6. Порядок разрешения споров",
+        "lines": [
+          "6.1. Все споры, разногласия и претензии, которые могут возникнуть в связи с исполнением, расторжением или признанием недействительным соглашения, стороны будут стремиться решить путем переговоров. Сторона, у которой возникли претензии и/или разногласия, направляет другой стороне сообщение с указанием возникших претензий и/или разногласий в соответствии с пунктом ",
+          "6.2. В случае если ответ на сообщение не будет получен направившей сообщение стороной в течение 30 (тридцати) рабочих дней с даты направления соответствующего сообщения, либо если стороны не придут к соглашению по возникшим претензиям и/или разногласиям, спор подлежит разрешению в судебном порядке по месту нахождения администратора."
+        ]
+      },
+      "article7": {
+        "title": "7. Заключительные положения",
+        "lines": [
+          "7.1. Настоящим Стороны подтверждают, что при исполнении (изменении, дополнении, прекращении) соглашения, а также при ведении переписки по указанным вопросам, допускается использование аналогов собственноручной подписи сторон. Стороны подтверждают, что все уведомления, сообщения, соглашения и документы в рамках исполнения сторонами обязательств, возникших из соглашения, подписанные аналогами собственноручной подписи сторон, имеют юридическую силу и обязательны для исполнения сторонами. Под аналогами собственноручной подписи понимаются уполномоченные адреса электронной почты и учетные данные к личному кабинету.",
+          "7.2. Стороны признают, что все уведомления, сообщения, соглашения, документы и письма, направленные с использованием уполномоченных адресов электронной почты и личного кабинета, считаются направленными и подписанными сторонами, кроме случаев, когда в таких письмах прямо не указано обратное.",
+          "7.3. Уполномоченными адресами электронной почты Сторон признаются:",
+          "7.3.1 для администратора: yes@standoffcasesupport.ru",
+          "7.3.2 для пользователя: адрес электронной почты, указанный при регистрации аккаунта в VK, Twitch, YouTube, Facebook",
+          "7.4. Стороны обязуются обеспечивать конфиденциальность сведений и информации, необходимых для доступа к уполномоченным адресам электронной почты и личному кабинету, не допускать разглашение такой информации и передачу третьим лицам. Стороны самостоятельно определяют порядок ограничения доступа к такой информации.",
+          "7.5. При использовании уполномоченных адресов электронной почты, до момента получения от второй стороны информации о нарушении режима конфиденциальности, все действия и документы, совершенные и направленные с помощью уполномоченного адреса электронной почты второй стороны, даже если такие действия и документы были совершены и направлены иными лицами, считаются совершенными и направленными такой второй стороной. В этом случае права и обязанности, а также ответственность наступают у такой второй стороны.",
+          "7.6. При использовании личного кабинета, до момента получения от пользователя информации о нарушении режима конфиденциальности, все действия и документы, совершенные и направленные с помощью личного кабинета, даже если такие действия и документы были совершены и направлены иными лицами, считаются совершенными и направленными пользователем. В этом случае права и обязанности, а также ответственность наступают у пользователя."
+        ]
+      },
+      "article8": {
+        "title": "8. Функции Сайта",
+        "lines": [
+          "8.1. Администратор вправе в одностороннем порядке изменять условия соглашения, при этом такие изменения вступают в силу в момент опубликования новой версии соглашения в сети интернет по адресу https://standoffcase.net/agreement",
+          "8.2. Продолжение использования функций сайта будет означать согласие пользователя с условиями новой версии соглашения. Если пользователь не согласен с условиями новой версии соглашения, он прекращает пользоваться сайтом.",
+          "8.3. Во всем остальном, что не урегулировано соглашением, стороны руководствуются действующим законодательством Российской Федерации без учета его коллизионных норм."
         ]
       }
     }
@@ -716,7 +838,7 @@
     },
     "125": {
       "title": "Free every 24 hours",
-      "desc": "Free every 24 hours, you need to subscribe \n to the StandoffCase community on VKontakte and allow messages!"
+      "desc": "Free every 24 hours, you need to subscribe \n to the standoffcase.netmunity on VKontakte and allow messages!"
     },
     "126": {
       "title": "Free every hour",
@@ -1511,7 +1633,7 @@
         "questions": [
           {
             "question": "Where can I ask my question?",
-            "answer": "If you are completely familiar with the FAQ, namely every question-answer on our website, then you can ask a question to the developers, to do this, go to support, create your appeal and wait for an answer within 24 hours, please do not spam, because all players of our site will get answers! Our E-Mail: admin@standoffcase.com"
+            "answer": "If you are completely familiar with the FAQ, namely every question-answer on our website, then you can ask a question to the developers, to do this, go to support, create your appeal and wait for an answer within 24 hours, please do not spam, because all players of our site will get answers! Our E-Mail: admin@standoffcase.net"
           }
         ]
       },
@@ -1670,7 +1792,7 @@
       "title": "Win 1 000 rubles to your balance",
       "tillEnd": "Till the end",
       "participateText": "To participate",
-      "desc": "To participate in the contest for 1000 rubles, you need to add <em>\"standoffcase.com\"</em> in your game nickname and specify your ID, then we will check if you really added our site in your game nickname.",
+      "desc": "To participate in the contest for 1000 rubles, you need to add <em>\"standoffcase.net\"</em> in your game nickname and specify your ID, then we will check if you really added our site in your game nickname.",
       "participateButton": "Participate",
       "notifyTitle": "Congratulations! You are a member!",
       "notifyDesc": "Your member status",
@@ -1699,48 +1821,57 @@
       "desc2": "Already appeared in a random place. The first 100 players will have time to open it!"
     },
     "bonusSingle": {
-      "article": {
-        "title": "Разовый бонус",
-        "desc": "Выполните задания ниже и получите дополнительный баланс"
+    "article": {
+      "title": "One-Time Bonus",
+      "desc": "Complete the tasks below and get an extra balance"
+    },
+    "tasks": {
+      "completeText": "Job complete",
+      "vkSub": {
+        "title": "Subscribe to <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">VKontakte Community</a>",
+        "buttonName": "I signed up.",
+        "fallback": "To complete this task \n You need to be logged in via VKontakte."
       },
-      "tasks": {
-        "completeText": "Задание выполнено",
-        "vkSub": {
-          "title": "Идентифицировать профиль через ВКонтакте",
-          "buttonName": "Войти"
-        },
-        "vkSms": {
-          "title": "Подписаться на нашу страницу VK",
-          "buttonName": "Подписаться",
-          "fallback": "Для выполнения этого задания \n необходимо войти через ВКонтакте."
-        },
-        "push": {
-          "title": "Подписаться на PUSH рассылку",
-          "buttonName": "Подписаться"
-        },
-        "telegram": {
-          "title": "Подписаться на Telegram канал",
-          "buttonName": "Подписаться"
-        },
-        "youtube": {
-          "title": "Подписаться на YouTube канал",
-          "buttonName": "Подписаться"
-        },
-        "instagram": {
-          "title": "Подписаться на Instagram канал",
-          "buttonName": "Подписаться"
-        },
-        "market": {
-          "title": "market",
-          "buttonName": "market"
-        },
-        "new1": {
-          "title": "market",
-          "buttonName": "market"
-        },
-        "new2": {
-          "title": "market",
-          "buttonName": "market"
+      "vkSms": {
+        "title": "Allow messages from <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">the community VKontakte</a>",
+        "buttonName": "I Allowed",
+        "fallback": "To perform this task \n You must be signed in via VKontakte."
+      },
+      "push": {
+        "title": "Subscribe to the PUSH mailing list",
+        "buttonName": "Subscribe"
+      },
+      "telegram": {
+        "title": "Subscribe to your <a href=\"https://t.me/standoffcaseru\" target=\"_blank\">Telegram feed</a>",
+        "buttonName": "Go to it and subscribe"
+      },
+      "youtube": {
+        "title": "Subscribe to <a href=\"https://www.youtube.com/channel/UCpPYX9suGwFC921OMwqqDbQ\" target=\"_blank\">YouTube channel</a>",
+        "buttonName": "Go to and subscribe"
+      },
+      "instagram": {
+        "title": "Subscribe to <a href=\"https://www.instagram.com/standoffcase\" target=\"_blank\">Instagram</a>feed",
+        "buttonName": "Go to subscribe"
+      },
+      "market": {
+        "title": "Sell or buy any skin on <a href=\"https://standoffmarket.ru\" target=\"_blank\">StandoffMarket.ru</a>",
+        "buttonName": "I bought or sold"
+      },
+      "case": {
+        "title": "Reveal any <link to=\"/\" children=\"pay case\" />",
+        "buttonName": "I've unlocked"
+      },
+      "contract": {
+        "title": "Create any <link to=\"/contract\" children=\"contract\" />",
+        "buttonName": "I created(s)"
+      },
+      "upgrade": {
+        "title": "Create Any <link to=\"/upgrade\" children=\"upgrade\" />",
+        "buttonName": "I have created(s)"
+      },
+      "battle": {
+        "title": "Take part in the <link to=\"/battles\" children=\"battle\" />",
+        "buttonName": "I have participated"
         }
       }
     },
@@ -1751,7 +1882,7 @@
       },
       "contestArticle": {
         "title": "What do I need to do?",
-        "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"StandoffCase.com\"</em> \n and specify your account ID"
+        "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"standoffcase.net\"</em> \n and specify your account ID"
       },
       "other": {
         "submit": "Change your nickname and participate",

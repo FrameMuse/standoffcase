@@ -21,6 +21,14 @@
 .mini-user__name {
   @include font(1.75em, 700, 1.25) {
     white-space: break-spaces;
+
+  }
+
+  sup,
+  sub {
+    @include font(0.75em) {
+      color: color(Blue-2);
+    }
   }
 }
 

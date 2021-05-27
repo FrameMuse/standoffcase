@@ -48,25 +48,24 @@ namespace Game {
   }
 
   export function Final(props: FinalProps) {
-    const final = useTranslation(trans => trans.game.final)
+    const modes = useSelector(state => state.modes)
+    const trans = useTranslation(trans => trans.game.final)
     const totalPrice = props.drops.reduce((result, drop) => result + drop.item.price, 0)
-    function sellAllDrops() {
-      Standoff
-        .sell(...props.drops)
-        .then(() => props.onExit())
+    async function sellAllDrops() {
+      if (!modes.demo) {
+        await Standoff.sell(...props.drops)
+      }
+      props.onExit()
     }
     return (
       <div className={classAssign(["game-final", props.className])}>
-        {/* <Article title={final.article?.title} type="center">
-          {final.article?.desc}
-        </Article> */}
         <FinalDropsContainer {...props} />
         <div className="game-final__bottom">
           <FinalInfo />
           <div className="game-final-info__buttons">
-            <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{final.buttons?.again}</ButtonTool>
+            <ButtonTool padding="1.5em 3.5em" keyPress={["а", "f", "Enter"]} onClick={props.onExit}>{trans.buttons?.again}</ButtonTool>
             {props.drops.length > 1 && (
-              <Button padding="1.5em 3.5em" color="yellow" onClick={sellAllDrops}>{final.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
+              <Button padding="1.5em 3.5em" color="yellow" lazyClick={sellAllDrops}>{trans.buttons?.sellAllFor} {totalPrice.toPrice()}</Button>
             )}
           </div>
         </div>
@@ -75,13 +74,19 @@ namespace Game {
   }
 
   export function FinalInfo() {
-    const final = useTranslation(trans => trans.game.final)
+    const modes = useSelector(state => state.modes)
+    const trans = useTranslation(trans => trans.game.final)
     return (
       <div className="game-final-info">
         <div className="game-final-info__circle">
           <div className="game-final-info__icon">!</div>
         </div>
-        <div className="game-final-info__text">{final.text} <Link to="/profile">{final.link}</Link></div>
+        {modes.demo && (
+          <div className="game-final-info__text">{trans.textDemo}</div>
+        )}
+        {!modes.demo && (
+          <div className="game-final-info__text">{trans.text} <Link to="/profile">{trans.link}</Link></div>
+        )}
       </div>
     )
   }
@@ -144,14 +149,14 @@ namespace Game {
       onSellDrop(activeDrop.id)
     }
 
-    useEffect(() => {
-      if (!playSound) return
+    // useEffect(() => {
+    //   if (!playSound) return
 
-      SoundController.play(playSound)
-      return () => {
-        SoundController.pause(playSound)
-      }
-    }, [playSound])
+    //   SoundController.play(playSound)
+    //   return () => {
+    //     SoundController.pause(playSound)
+    //   }
+    // }, [playSound])
 
     useEffect(() => {
       setActiveDrop(getInitDrop())

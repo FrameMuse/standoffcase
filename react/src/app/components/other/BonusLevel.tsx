@@ -7,7 +7,7 @@
 import { useState } from "react"
 import { useSelector } from "react-redux"
 import { User } from "resources/interfaces/user"
-import "../../../assets/scss/components/bonus-level.scss"
+import "../../../assets/css/components/bonus-level.css"
 // STAFF
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 import { classWithModifiers } from "../../../resources/utils"
@@ -32,6 +32,7 @@ export class LevelProgress {
 
 export default function BonusLevel(props: { type: keyof User["exps"] }) {
   const user = useSelector(state => state.user)
+  const modes = useSelector(state => state.modes)
   const level = new LevelProgress(user.lvl, user.exp)
 
   const [display, setDisplay] = useState(true)
@@ -40,6 +41,7 @@ export default function BonusLevel(props: { type: keyof User["exps"] }) {
   if (!display) {
     modifiers.push("active")
   }
+  if (modes.demo) return null
 
   const EXP_GAIN = user.exps[props.type]
   return (

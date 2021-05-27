@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/logo.scss'
+import '../../../assets/css/components/logo.css'
 // IMAGES
 import StandoffLogoCase from "assets/images/logo/case.png";
 import StandoffLogoText from "assets/images/logo/text.png";

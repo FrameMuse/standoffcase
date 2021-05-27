@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/scss/popups/popup-notificaiton.scss"
+import "assets/css/popups/popup-notificaiton.css"
 import { useEffect, useState } from "react";
 // STAFF
 import Button from "../UI/Button";

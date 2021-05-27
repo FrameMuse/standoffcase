@@ -3,9 +3,17 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "./assets/css/base.css";
+import "./assets/css/svg.css";
+import "./assets/css/icons.css";
+import "./assets/css/components/button.css";
+import "./assets/css/components/weapon.css";
+import "./assets/css/views/cases-lists.css";
+
 import ReactDOM from "react-dom";
 import App from "./app/Master";
-import * as serviceWorker from "./serviceWorker.js"
+import * as serviceWorker from "./serviceWorkerRegistration"
 // Smooth Scroll enabling for IOS
 import smoothscroll from 'smoothscroll-polyfill';
 // kick off the polyfill!
@@ -41,3 +49,6 @@ ReactDOM.render(<App />, document.getElementById("app"))
 // }
 // serviceWorker.register(serviceWorkerConfig);
 // serviceWorker.unregister();
+
+serviceWorker.register()
+require("./serviceWorker-firebase")

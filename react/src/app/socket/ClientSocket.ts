@@ -29,13 +29,14 @@ export interface SocketActions {
     status: number
     drop_id: number
   }
-  BATTLES_JOIN: BattleJoin
   WITHDRAW_NOTIFY: WidthdrawNotifyList[0]
+  BATTLES_JOIN: BattleJoin
   BATTLES_CREATE: {
     user_id: number
     case_id: number
     battle_id: number
   }
+  BATTLES_CANCEL: SocketActions["BATTLES_CREATE"]
   TICKET_CLOSE: { id: number }
   TICKET_MSG: {
     msg: TicketChatMessage

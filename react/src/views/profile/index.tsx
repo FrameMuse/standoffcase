@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/profile/profile.scss"
+import "../../assets/css/views/profile/profile.css"
 // STAFF
 import MiniUser from "../../app/components/other/MiniUser"
 import Level from "./level"
@@ -15,6 +15,9 @@ import { useSelector } from "react-redux"
 import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { QueryProvider } from "app/components/other/MutuableQuery"
+import { useEffect } from "react"
+import WebStore from "resources/stores/store"
+import { switchMode } from "resources/reducers/modes"
 
 export default () => {
   return (
@@ -29,6 +32,12 @@ export default () => {
 
 function Profile() {
   const user = useSelector(state => state.user)
+  const modes = useSelector(state => state.modes)
+  useEffect(() => {
+    if (modes.demo) {
+      WebStore.store.dispatch(switchMode("demo", false))
+    }
+  }, [modes])
   return (
     <QueryProvider unsuspend action={getUserStats(user.id)}>
       <section className="section section--emphasize">

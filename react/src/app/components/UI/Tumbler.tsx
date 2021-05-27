@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react"
 import { classWithModifiers } from "../../../resources/utils"
 // SCSS
-import "../../../assets/scss/components/tumbler.scss"
+import "../../../assets/css/components/tumbler.css"
 
 interface TumblerProps {
   first?: string
@@ -27,10 +27,12 @@ export default function Tumbler(props: TumblerProps) {
       }
     }
 
-    _setState(value)
+    if (props.value == null) {
+      _setState(value)
+    }
   }
   useEffect(() => {
-    if (props.value) {
+    if (props.value != null) {
       _setState(props.value)
     }
   }, [props.value])

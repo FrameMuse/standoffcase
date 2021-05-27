@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/footer.scss"
+import "../../assets/css/views/footer.css"
 // IMAGES
 import visaImage from "../../assets/images/pay_systems/visa.png"
 import mastercardImage from "../../assets/images/pay_systems/mastercard.png"

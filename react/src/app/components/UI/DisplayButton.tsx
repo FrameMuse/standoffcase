@@ -9,8 +9,8 @@ import { classWithModifiers } from "../../../resources/utils";
 // SVG
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 
-export default function DisplayButton({ children, onChange }: { children?: any, onChange?(state: boolean): void }) {
-  const [state, setState] = useState<boolean | null>(null)
+export default function DisplayButton({ children, onChange, defaultValue = false }: { defaultValue?: boolean; children?: any, onChange?(state: boolean): void }) {
+  const [state, setState] = useState(defaultValue)
   const modifiers: Array<string | undefined> = []
 
   if (state) {
@@ -21,9 +21,7 @@ export default function DisplayButton({ children, onChange }: { children?: any, 
     modifiers.push("down")
   }
 
-  useEffect(() => {
-    onChange && state && onChange(state)
-  }, [onChange, state])
+  useEffect(() => onChange && onChange(state), [onChange, state])
 
   return (
     <ButtonTool

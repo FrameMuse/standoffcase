@@ -255,6 +255,8 @@ $slotHeight: Min(12em, 13em);
 }
 
 .contract-sign-weapon__image {
+  max-width: 35em;
+  margin: auto;
 
   .weapon-image__triangle {
     width: 50%;
@@ -262,7 +264,8 @@ $slotHeight: Min(12em, 13em);
 }
 
 .contract-sign-weapon__status {
-  @include font(1.25em, 650);
+  @include font(1.25rem, 650);
+  margin-bottom: 1.5rem;
 }
 
 .contract-sign__bottom {

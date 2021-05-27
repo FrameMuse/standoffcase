@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/battle.scss"
+import "../../assets/css/views/battle.css"
 // IMAGES
 import VSLogo from "../../assets/images/vs1.png"
 // STAFF
@@ -52,12 +52,15 @@ interface BattleProps {
   user: User
   battle: BattleResponse
   items: Array<WeaponItemProps>
+  referred?: boolean
 }
 export interface BattleState extends Pick<BattleJoin, "ownerDrop" | "opponentDrop" | "opponent"> {
   error?: ErrorObject
   status: BattleStatus
   winner: BattleWinner | null
+  garant: number
 
+  referred?: boolean
   soldHost?: boolean
   soldOpponent?: boolean
   soldAll?: boolean
@@ -68,6 +71,18 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     ...this.props.battle,
     status: "searching",
     winner: null,
+    garant: 0,
+    referred: this.props.referred
+  }
+
+  deleteReferrer() {
+    BrowserHistory.replace({
+      ...BrowserHistory.location,
+      state: {
+        ...BrowserHistory.location.state as any,
+        referred: false
+      }
+    })
   }
 
   handleJoinEvent = (payload: BattleJoin) => {
@@ -80,9 +95,13 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     } else {
       ClientSocket.add("BATTLES_JOIN", this.handleJoinEvent)
     }
+    // No referrer on page update
+    this.deleteReferrer()
   }
   componentWillUnmount() {
     ClientSocket.delete("BATTLES_JOIN", this.handleJoinEvent)
+
+    SoundController.pause("rouletteBattle")
     SoundController.pause("getItemBattle")
   }
 
@@ -100,21 +119,19 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     }
   }
 
-  handleJoin(payload: BattleJoin) {
+  async handleJoin(payload: BattleJoin) {
     const { battle } = this.props
 
     if (battle.id === payload.id) {
-      SoundController
-        .play("rouletteBattle")
-        ?.then(() => {
-          this.setState({
-            ...payload,
-            status: "running",
-            winner: this.getWinner(payload.status),
-            soldHost: payload.ownerDrop.status !== 1,
-            soldOpponent: payload.opponentDrop?.status !== 1,
-          })
-        })
+      await SoundController.play("rouletteBattle")
+
+      this.setState({
+        ...payload,
+        status: "running",
+        winner: this.getWinner(payload.status),
+        soldHost: payload.ownerDrop.status !== 1,
+        soldOpponent: payload.opponentDrop?.status !== 1,
+      })
     }
   }
 
@@ -349,7 +366,7 @@ class Battle extends PureComponent<BattleProps, BattleState> {
     )
   }
 
-  finish() {
+  async finish() {
     // alert("end")
     this.setState({
       status: "finish",
@@ -359,15 +376,16 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
     SoundController.play("getItemBattle")
 
-    if (this.props.battle.garant) {
+
+    if (!this.didIWin && this.state.referred && this.state.garant) {
       WebStore.store.dispatch({
         type: "USER_INFO_UPDATE",
         payload: {
-          balance: this.props.user.balance + this.props.battle.garant
+          balance: this.props.user.balance + this.state.garant
         }
       })
 
-      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.props.battle.garant.toPrice()))
+      WebStore.store.dispatch(addNotify("youGotPrize", undefined, this.state.garant.toPrice()))
     }
 
 

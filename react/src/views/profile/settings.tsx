@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/components/setup-avatar.scss"
+import "../../assets/css/components/setup-avatar.css"
 // SVG
 import UnkwonUserImage from "../../assets/svg/unknown.svg"
 // STAFF

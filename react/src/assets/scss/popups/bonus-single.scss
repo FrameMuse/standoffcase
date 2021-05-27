@@ -52,6 +52,7 @@
 .bonus-task__title {
   @include font(1.25rem, null, 1.2);
 
+  a,
   em {
     color: color(Blue-1);
     text-decoration: underline;

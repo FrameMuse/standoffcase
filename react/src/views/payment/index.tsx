@@ -4,6 +4,8 @@
 */
 
 // STAFF
+import { fetchPaymentBonuses } from "app/api/actions"
+import { QueryProvider } from "app/components/other/MutuableQuery"
 import useRestrictedArea from "resources/hooks/useRestrictedArea"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { Article } from "../../app/components/formatting/article"
@@ -17,7 +19,9 @@ export default () => {
       <Article title={payment.title}>
         {payment.desc}
       </Article>
-      <Payment />
+      <QueryProvider action={fetchPaymentBonuses}>
+        <Payment />
+      </QueryProvider>
       <FrequentQuestions defaultQuestion="topUp" />
     </div>
   )

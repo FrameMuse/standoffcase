@@ -3,7 +3,6 @@
 ** Full License is in the root directory
 */
 
-import useRestrictedArea from "resources/hooks/useRestrictedArea"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { fetchBattleInfo } from "../../app/api/actions"
 import { Article } from "../../app/components/formatting/article"
@@ -11,14 +10,11 @@ import BonusLevel from "../../app/components/other/BonusLevel"
 import MutuableQuery from "../../app/components/other/MutuableQuery"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import useTranslation from "../../resources/hooks/useTranslation"
-import { RegularObject } from "../../resources/interfaces/Object"
 import { ViewProps } from "../../resources/interfaces/router"
 import Battle from "./battle"
 
 export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
-  const state: { battle_id: number } | undefined = location.state as any
-
-
+  const state: { battle_id: number, referred: boolean } | undefined = location.state as any
 
   const battle = useTranslation(trans => trans.views.battle)
   const cases = useTranslation(trans => trans.cases)
@@ -38,7 +34,7 @@ export default ({ location, history }: ViewProps<{ battleId?: number }>) => {
               <Article type="center" title={battle.article?.pageTitle}>
                 {caseTranslation?.title || "Not translated"}
               </Article>
-              <Battle {...payload} />
+              <Battle {...state} {...payload} />
               <BonusLevel type="battle" />
               <div className="battle-inventory">
                 <Article type="center" title={battle.article?.inventoryTitle} />

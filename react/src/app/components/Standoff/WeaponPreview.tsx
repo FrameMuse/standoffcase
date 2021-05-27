@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/weapon-preview.scss'
+import '../../../assets/css/components/weapon-preview.css'
 // STAFF
 import { WeaponPreviewProps } from '../../../resources/interfaces/weapon'
 import { classWithModifiers } from '../../../resources/utils'

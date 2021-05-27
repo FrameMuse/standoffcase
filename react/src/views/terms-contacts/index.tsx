@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/views/terms-contacts.scss"
+import "../../assets/css/views/terms-contacts.css"
 // STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import useTranslation from "resources/hooks/useTranslation"
@@ -32,7 +32,7 @@ export default function TermsAndContacts() {
             <br />
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.domainName}</span>
-              <span className="entries-block__value">standoffmarket.ru</span>
+              <span className="entries-block__value">standoffcase.net</span>
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.vkGroup}</span>
@@ -40,7 +40,7 @@ export default function TermsAndContacts() {
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.support}</span>
-              <span className="entries-block__value"><a href="mailto:support@standoffcase.ru">support@standoffcase.ru</a></span>
+              <span className="entries-block__value"><a href="mailto:yes@standoffcasesupport.ru">support@standoffcase.ru</a></span>
             </div>
           </div>
         </BranchContainer>

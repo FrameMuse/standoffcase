@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/scss/popups/bonus-3k.scss"
+import "assets/css/popups/bonus-3k.css"
 // IMAGES
 import { ReactComponent as SVGStar } from "assets/svg/star.svg"
 // STAFF

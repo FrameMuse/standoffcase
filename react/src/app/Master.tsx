@@ -2,11 +2,6 @@
 ** StandoffCase  Copyright (C) 2020  sunaiclub
 ** Full License is in the root directory
 */
-
-// SCSS
-import "../assets/scss/base.scss";
-import "../assets/scss/svg.scss";
-import "../assets/scss/icons.scss";
 // STAFF
 import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";
@@ -23,7 +18,7 @@ import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
 import useTranslation from "resources/hooks/useTranslation";
-import * as serviceWorker from "serviceWorker"
+// import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
 const Router = React.lazy(() => import("./Router"))
@@ -34,7 +29,7 @@ const PopupProvider = React.lazy(() => import("./components/popup/PopupProvider"
 function unlockAudio() {
   const sound1 = new Audio();
 
-  sound1.play();
+  sound1.play().catch(() => { });
   sound1.pause();
   sound1.currentTime = 0;
 
@@ -102,6 +97,3 @@ function UpdateMetaTags() {
   }, [head])
   return null
 }
-
-require("../serviceWorker-firebase")
-serviceWorker.register()

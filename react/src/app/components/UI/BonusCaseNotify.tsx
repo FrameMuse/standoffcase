@@ -5,7 +5,7 @@
 
 // SCSS
 import Popup from "app/controllers/Popup";
-import "assets/scss/components/bonus-case-notify.scss"
+import "assets/css/components/bonus-case-notify.css"
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -77,9 +77,9 @@ export default function BonusCaseNotify() {
         <div className="bonus-case-notify-mark" onClick={() => Popup.open(BonusCasePopup, { id: 1, time: "" })}>
           <span className="bonus-case-notify-mark__mark">?</span>
         </div>
-        <div className="bonus-case-notify-mark">
+        {/* <div className="bonus-case-notify-mark">
           <span className="bonus-case-notify-mark__mark">&#10006;</span>
-        </div>
+        </div> */}
       </div>
     </div >
   )

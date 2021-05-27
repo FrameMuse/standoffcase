@@ -5,7 +5,7 @@
 
 // SCSS
 import Button from "app/components/UI/Button"
-import "assets/scss/views/paleta.scss"
+import "assets/css/views/paleta.css"
 
 namespace Paleta {
   export interface Color {

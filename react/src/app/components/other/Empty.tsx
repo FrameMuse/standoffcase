@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/error.scss"
+import "../../../assets/css/components/error.css"
 // STAFF
 import useTranslation from "resources/hooks/useTranslation";
 import Button from "../UI/Button";

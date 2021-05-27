@@ -5,7 +5,7 @@
 
 import { classWithModifiers } from "../../../resources/utils"
 // SCSS
-import "../../../assets/scss/components/circle-status.scss"
+import "../../../assets/css/components/circle-status.css"
 
 function Status({ active = false }) {
   return <span className={classWithModifiers("circle-status", active ? ["active"] : [])} />

@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/scss/views/profile/rewards.scss"
+import "assets/css/views/profile/rewards.css"
 // IMAGES
 import BattlePNG from "assets/images/stats/battle.png"
 import CasesPNG from "assets/images/stats/cases.png"

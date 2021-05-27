@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/mini-wheel.scss"
+import "../../../assets/css/components/mini-wheel.css"
 // IMAGES
 import WheelImage from "../../../assets/images/mini-wheel.png"
 import { ReactComponent as SVGBonusHeading } from "../../../assets/svg/bonus-heading.svg"
@@ -16,7 +16,7 @@ import useTranslation from "resources/hooks/useTranslation"
 export default function MiniWheel() {
   const user = useSelector(state => state.user)
   const { demo } = useSelector(state => state.modes)
-  const miniWheel = useTranslation(trans => trans.popup.miniWheel)
+  const trans = useTranslation(trans => trans.popup.miniWheel)
 
   if (demo) {
     return null
@@ -29,7 +29,7 @@ export default function MiniWheel() {
         {user.authed && (
           <>
             <span className="mini-wheel__count">{user.wheelCount || 0}</span>
-            <p className="mini-wheel__desc">{miniWheel.desc}</p>
+            <p className="mini-wheel__desc">{trans.desc}</p>
           </>
         )}
         {!user.authed && (

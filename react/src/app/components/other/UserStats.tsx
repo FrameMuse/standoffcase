@@ -5,7 +5,7 @@
 
 // SCSS
 import { useHistory } from "react-router-dom"
-import "../../../assets/scss/components/user-stats.scss"
+import "../../../assets/css/components/user-stats.css"
 // STAFF
 import Box from '../UI/Box'
 import Button from '../UI/Button'

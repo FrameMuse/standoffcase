@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/scss/components/newsboard.scss"
+import "../../assets/css/components/newsboard.css"
 
 import { Link, useHistory } from "react-router-dom"
 import Button from "../../app/components/UI/Button"
@@ -120,7 +120,7 @@ function NewsboardElement({
     title: string
     link: string
   } | undefined = button && JSON.parse(button.toString())
-  console.log(12, ParseContent(content));
+  // console.log(12, ParseContent(content));
 
   return (
     <div className="news-board__element">

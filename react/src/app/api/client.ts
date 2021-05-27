@@ -27,7 +27,7 @@ const requestHostInterceptor = (host: string) => (_client: Client) => async (act
 }
 
 const responseInterceptor = () => async (_action: Action, response: QueryResponse<{ error?: ErrorObject }>) => {
-  console.log(response);
+  // console.log(response);
 
   if (process.env.NODE_ENV === "development") {
     if (response.error) {
@@ -35,9 +35,9 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
     }
 
     const error = response.payload as any
-    console.log(error);
+    // console.log(error);
     if (error.trace) {
-      console.log(error);
+      // console.log(error);
 
       WebStore.store.dispatch(addNotify(`
         In file "${error.file}" at ${error.line} line was thrown exception "${error.exception}": "${error.message}"
@@ -63,7 +63,7 @@ const responseInterceptor = () => async (_action: Action, response: QueryRespons
 
 export const ClientAPI = createClient({
   // None of the options is required
-  requestInterceptors: [requestHostInterceptor('https://api.standoffpay.ru/api')],
+  requestInterceptors: [requestHostInterceptor(process.env.REACT_APP_SITE_API_URL!)],
   responseInterceptors: [responseInterceptor],
   cacheProvider: СacheProvider,
   // fetch() {

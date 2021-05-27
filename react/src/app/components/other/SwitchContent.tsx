@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/scss/components/switch-content.scss"
+import "../../../assets/css/components/switch-content.css"
 // STAFF
 import { Fragment, ReactElement, useEffect, useMemo, useState } from "react";
 import { classWithModifiers } from "../../../resources/utils";
@@ -19,7 +19,7 @@ interface SwitchContentProps {
 }
 
 interface SwitchContentRouteProps {
-  path: string
+  path?: string
   hint?: any
   children: any
 }

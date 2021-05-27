@@ -39,34 +39,38 @@ try {
 }
 
 export function NotificationSubscribe() {
-  messaging.getToken({ vapidKey })
-    .then(function (currentToken) {
-      console.log(currentToken);
+  try {
+    messaging?.getToken({ vapidKey })
+      .then(function (currentToken) {
+        // console.log(currentToken);
 
-      if (currentToken) {
-        sendTokenToServer(currentToken);
-      } else {
-        console.warn('Не удалось получить токен.');
+        if (currentToken) {
+          sendTokenToServer(currentToken);
+        } else {
+          // console.warn('Не удалось получить токен.');
+          setTokenSentToServer(false);
+        }
+      })
+      .catch(function (err) {
+        // console.warn('При получении токена произошла ошибка.', err);
         setTokenSentToServer(false);
-      }
-    })
-    .catch(function (err) {
-      console.warn('При получении токена произошла ошибка.', err);
-      setTokenSentToServer(false);
-    });
+      });
+  } catch (error) {
+
+  }
 }
 
 // отправка ID на сервер
 function sendTokenToServer(currentToken) {
   if (!isTokenSentToServer(currentToken)) {
-    console.log('Отправка токена на сервер...');
+    // console.log('Отправка токена на сервер...');
 
     // var url = ""; // адрес скрипта на сервере который сохраняет ID устройства
 
 
     setTokenSentToServer(currentToken);
   } else {
-    console.log('Токен уже отправлен на сервер.');
+    // console.log('Токен уже отправлен на сервер.');
   }
 }
 

@@ -14,6 +14,8 @@ $case-open-gap: 1.5em;
 .case-page {
   display: flex;
   justify-content: center;
+  padding-top: 2.5em;
+  border-top: 1px solid color(hr);
   // min-height: 56em;
 }
 
@@ -573,8 +575,6 @@ $animationSpeed: var(--animation-speed, 800ms);
 .case-benefits__container {
   display: flex;
   justify-content: center;
-  padding-bottom: 2.5em;
-  border-bottom: 1px solid color(hr);
 }
 
 .case-benefits__benefit {

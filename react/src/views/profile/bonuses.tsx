@@ -45,13 +45,13 @@ export interface BonusProps {
   }
 }
 
-export function BonusesContainer() {
+export function BonusesContainer({ noEvent }: { noEvent?: boolean }) {
   const trans = useTranslation(trans => trans.general.emptyBlock)
-  const { loading, payload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
+  const { loading, payload, modifyPayload } = useContextQuery<ReturnType<typeof fetchUserBonuses>>()
   const bonusesCount: Record<number, number> = {}
   const bonuses = payload.filter(bonus => {
-    const prevCount = bonusesCount[bonus.item_id]
-    const currCount = bonusesCount[bonus.item_id] = (prevCount || 0) + 1
+    const prevCount = bonusesCount[bonus.item_id] || 0
+    const currCount = bonusesCount[bonus.item_id] = prevCount + 1
 
     if (currCount >= 2) {
       return false
@@ -59,6 +59,21 @@ export function BonusesContainer() {
 
     return true
   })
+  const bonusesSorted = bonuses.sort((bonusA, bonusB) => bonusB.item_id - bonusA.item_id)
+
+  function activateBonus(bonus: BonusProps) {
+    Standoff
+      .activateBonus(bonus)
+      .then((response) => {
+        if (response?.error) return
+
+        const newPayload = [...payload]
+        const bonusIndex = payload.indexOf(bonus)
+
+        newPayload.splice(bonusIndex, 1)
+        modifyPayload(newPayload)
+      })
+  }
 
   if (!loading && payload.length <= 0) {
     return <Empty link="/wheel/free">{trans.toBonuses}</Empty>
@@ -66,8 +81,13 @@ export function BonusesContainer() {
 
   return (
     <div className="bonuses-container">
-      {bonuses.map((bonus, index) => (
-        <DetailBonusBox {...bonus} id={bonus.item_id} count={bonusesCount[bonus.item_id]} onClick={() => Standoff.activateBonus(bonus)} key={"bonus_box_" + index} />
+      {bonusesSorted.map((bonus, index) => (
+        <DetailBonusBox
+          id={bonus.item_id}
+          count={bonusesCount[bonus.item_id]}
+          onClick={noEvent ? undefined : (() => activateBonus(bonus))}
+          key={"bonus_box_" + index}
+        />
       ))}
     </div>
   )
