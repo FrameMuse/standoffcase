@@ -3,6 +3,14 @@
 ** Full License is in the root directory
 */
 
+// SCSS
+import "./assets/css/base.css";
+import "./assets/css/svg.css";
+import "./assets/css/icons.css";
+import "./assets/css/components/button.css";
+import "./assets/css/components/weapon.css";
+import "./assets/css/views/cases-lists.css";
+
 import ReactDOM from "react-dom";
 import App from "./app/Master";
 import * as serviceWorker from "./serviceWorkerRegistration"
