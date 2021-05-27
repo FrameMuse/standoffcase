@@ -4,9 +4,9 @@
 */
 
 // SCSS
-import "../assets/css/base.css";
-import "../assets/css/svg.css";
-import "../assets/css/icons.css";
+import "../assets/scss/base.scss";
+import "../assets/scss/svg.scss";
+import "../assets/scss/icons.scss";
 // STAFF
 import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";

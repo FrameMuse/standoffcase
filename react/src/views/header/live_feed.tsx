@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../assets/css/views/live-feed.css'
+import '../../assets/scss/views/live-feed.scss'
 // IMAGES
 import BattlePNG from "assets/images/stats/battle.png"
 import CasesPNG from "assets/images/stats/cases.png"

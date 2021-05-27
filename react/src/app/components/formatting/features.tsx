@@ -5,7 +5,7 @@
 
 // SCSS
 import { Component, ReactElement } from "react"
-import "../../../assets/css/components/features.css"
+import "../../../assets/scss/components/features.scss"
 
 interface FeatureProps {
   title: string
@@ -19,21 +19,21 @@ interface FeaturesProps {
 export class features extends Component<FeaturesProps> {
   render() {
     return (
-      <div className="features">
-        <div className="features__container">
-          {this.props.children.map(({ props: feature }, index) => (
-            <div className="features__feature" key={"feature_id_" + index}>
-              <div className="features__circle">
-                <div className="features__icon">{feature.icon}</div>
-              </div>
-              <span className="features__text">{feature.title}</span>
+    <div className="features">
+      <div className="features__container">
+        {this.props.children.map(({ props: feature }, index) => (
+          <div className="features__feature" key={"feature_id_" + index}>
+            <div className="features__circle">
+              <div className="features__icon">{feature.icon}</div>
             </div>
-          ))}
-        </div>
+            <span className="features__text">{feature.title}</span>
+          </div>
+        ))}
       </div>
-    )
+    </div>
+  )
   }
-
+  
   static Feature(props: FeatureProps) {
     return null
   }

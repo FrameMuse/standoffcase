@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/components/switch-content.css"
+import "../../../assets/scss/components/switch-content.scss"
 // STAFF
 import { Fragment, ReactElement, useEffect, useMemo, useState } from "react";
 import { classWithModifiers } from "../../../resources/utils";

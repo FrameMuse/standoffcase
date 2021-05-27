@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/profile/profile.css"
+import "../../assets/scss/views/profile/profile.scss"
 // STAFF
 import MiniUser from "../../app/components/other/MiniUser"
 import Level from "./level"

@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../../assets/css/popups/bonus-contest.css"
+import "../../../../assets/scss/popups/bonus-contest.scss"
 // STAFF
 import { useSelector } from "react-redux";
 import { MiniUserTemplate } from "../../other/MiniUser";

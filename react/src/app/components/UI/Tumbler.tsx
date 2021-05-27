@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react"
 import { classWithModifiers } from "../../../resources/utils"
 // SCSS
-import "../../../assets/css/components/tumbler.css"
+import "../../../assets/scss/components/tumbler.scss"
 
 interface TumblerProps {
   first?: string

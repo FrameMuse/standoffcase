@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/css/popups/level-desc.css"
+import "assets/scss/popups/level-desc.scss"
 // IMAGES
 import { ReactComponent as ShieldSVG } from "assets/svg/shield.svg"
 import { ReactComponent as ChevronsUpSVG } from "assets/svg/chevrons-up.svg"

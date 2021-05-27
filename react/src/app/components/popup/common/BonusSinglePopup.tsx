@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/css/popups/bonus-single.css"
+import "assets/scss/popups/bonus-single.scss"
 // IMAGES
 import { ReactComponent as SVGCrossMark } from "assets/svg/crossmark.svg"
 import { ReactComponent as SVGCheckMark } from "assets/svg/checkmark.svg"

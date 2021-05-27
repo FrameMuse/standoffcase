@@ -4,7 +4,7 @@
 */
 
 import Icon from "../../app/components/UI/Icon";
-import "../../assets/css/components/social-nets.css"
+import "../../assets/scss/components/social-nets.scss"
 
 export default function SocialNets() {
   return (

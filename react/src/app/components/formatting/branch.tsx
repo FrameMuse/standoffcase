@@ -7,7 +7,7 @@ import { Attributes, HtmlHTMLAttributes, useMemo } from 'react'
 import { NavLink } from 'react-router-dom'
 
 // SCSS
-import "../../../assets/css/components/branch.css"
+import "../../../assets/scss/components/branch.scss"
 import { classAssign, classWithModifiers } from '../../../resources/utils'
 import { Article } from './article'
 

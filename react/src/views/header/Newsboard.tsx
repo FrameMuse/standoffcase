@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/components/newsboard.css"
+import "../../assets/scss/components/newsboard.scss"
 
 import { Link, useHistory } from "react-router-dom"
 import Button from "../../app/components/UI/Button"

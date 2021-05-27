@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/case.css"
+import "../../assets/scss/views/case.scss"
 // STAFF
 import { Article } from "../../app/components/formatting/article"
 import { ViewProps } from "../../resources/interfaces/router"

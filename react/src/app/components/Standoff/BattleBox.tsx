@@ -6,7 +6,7 @@
 // IMAGES
 import TriangleSVG from "assets/svg/triangle"
 // SCSS
-import "../../../assets/css/components/battle-box.css"
+import "../../../assets/scss/components/battle-box.scss"
 // STAFF
 import { Person } from "../../../resources/interfaces/user";
 import BrowserHistory from "../../../resources/stores/BrowserHistory";

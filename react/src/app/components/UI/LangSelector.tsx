@@ -4,7 +4,7 @@
 */
 
 // SCCS
-import '../../../assets/css/components/lang-selector.css'
+import '../../../assets/scss/components/lang-selector.scss'
 // STAFF
 import { useDispatch } from 'react-redux'
 import Translation from '../../controllers/Translation'

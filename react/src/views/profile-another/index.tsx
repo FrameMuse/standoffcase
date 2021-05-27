@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/profile/profile.css"
+import "../../assets/scss/views/profile/profile.scss"
 // STAFF
 import { fetchUserProfile, getUserStats } from "../../app/api/actions"
 import MutuableQuery, { QueryProvider } from "../../app/components/other/MutuableQuery"

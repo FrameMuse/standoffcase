@@ -5,7 +5,7 @@
 
 import { classAssign, classWithModifiers, stopBubbling } from "../../../resources/utils"
 // SCSS
-import "../../../assets/css/components/button.css"
+import "../../../assets/scss/components/button.scss"
 import { memo, useEffect, useRef, useState } from "react"
 
 interface ButtonProps {

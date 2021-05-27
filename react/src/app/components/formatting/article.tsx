@@ -5,7 +5,7 @@
 
 import { classWithModifiers } from "../../../resources/utils"
 
-import "../../../assets/css/components/article.css"
+import "../../../assets/scss/components/article.scss"
 
 export interface ArticleProps {
   title: any

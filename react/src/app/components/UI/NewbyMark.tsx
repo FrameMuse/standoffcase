@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import "../../../assets/css/components/newby-mark.css"
+import "../../../assets/scss/components/newby-mark.scss"
 
 export default function NewbyMark() {
   return <span className="newby-mark">NEW</span>

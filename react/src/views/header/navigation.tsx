@@ -8,7 +8,7 @@ import NewbyMark from '../../app/components/UI/NewbyMark'
 import useTranslation from '../../resources/hooks/useTranslation'
 import Icon from '../../app/components/UI/Icon'
 // SCSS
-import '../../assets/css/views/navigation.css'
+import '../../assets/scss/views/navigation.scss'
 import { classWithModifiers } from 'resources/utils'
 import { useSelector } from 'react-redux'
 

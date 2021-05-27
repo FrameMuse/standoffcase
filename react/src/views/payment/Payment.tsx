@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/payment.css"
+import "../../assets/scss/views/payment.scss"
 // STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import { Component, Fragment, useState } from "react"

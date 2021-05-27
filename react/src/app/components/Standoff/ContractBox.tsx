@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/components/contract-box.css"
+import "../../../assets/scss/components/contract-box.scss"
 // STAFF
 import { WeaponItemProps } from "../../../resources/interfaces/weapon"
 import { classWithModifiers, getWeaponImage } from "resources/utils"

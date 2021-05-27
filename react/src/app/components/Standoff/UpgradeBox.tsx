@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/css/components/upgrade-box.css"
+import "assets/scss/components/upgrade-box.scss"
 // IMAGES
 import { ReactComponent as PlusSVG } from "assets/svg/plus.svg"
 import { ReactComponent as ChevronsUpSVG } from "assets/svg/chevrons-up.svg"

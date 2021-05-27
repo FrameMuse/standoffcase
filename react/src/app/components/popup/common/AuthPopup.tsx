@@ -6,7 +6,7 @@
 // IMAGES
 import renderedDudePNG from "assets/images/rendered-dude.png"
 // STAFF
-import "assets/css/popups/auth.css"
+import "assets/scss/popups/auth.scss"
 import Button from "app/components/UI/Button";
 import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
 import { classWithModifiers } from "resources/utils";
