@@ -54,7 +54,7 @@ export default function ProfileBranch() {
                 <BranchLink to="/profile/referal">{trans.menu?.referalSystem}</BranchLink>
               </BranchNav>
               <BranchNav>
-                <BranchLink to="/profile/exit" onClick={() => window.location = "https://api.standoffpay.ru/auth/logout" as any}>{trans.menu?.exit}</BranchLink>
+                <BranchLink to="/profile/exit" onClick={() => window.location = process.env.REACT_APP_SITE_AUTH_URL + "/logout" as any}>{trans.menu?.exit}</BranchLink>
               </BranchNav>
             </BranchContainer>
           )}
