@@ -5,7 +5,7 @@
 
 // SCSS
 import Popup from "app/controllers/Popup";
-import "assets/css/components/bonus-case-notify.css"
+import "assets/scss/components/bonus-case-notify.scss"
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";

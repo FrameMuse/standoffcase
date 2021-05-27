@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/support.css"
+import "../../assets/scss/views/support.scss"
 // STAFF
 import { Article } from '../../app/components/formatting/article'
 import { FAQ, FAQClause } from '../../app/components/other/FAQ'

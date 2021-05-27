@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/components/go-up.css"
+import "../../assets/scss/components/go-up.scss"
 // SVG
 import { ReactComponent as SVGArrow } from "../../assets/svg/arrow.svg"
 

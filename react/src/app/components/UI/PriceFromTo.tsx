@@ -5,7 +5,7 @@
 
 import Input from "./Input";
 // SCSS
-import "../../../assets/css/components/price-from-to.css"
+import "../../../assets/scss/components/price-from-to.scss"
 import { useEffect, useState } from "react";
 import useTranslation from "resources/hooks/useTranslation";
 

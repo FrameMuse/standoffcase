@@ -6,7 +6,7 @@
 // SCSS
 import { useLayoutEffect, useState } from "react"
 // STAFF
-import "../../../assets/css/components/hint.css"
+import "../../../assets/scss/components/hint.scss"
 import { classWithModifiers } from "../../../resources/utils"
 
 interface HintProps {

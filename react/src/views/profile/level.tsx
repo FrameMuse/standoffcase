@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/profile/level.css"
+import "../../assets/scss/views/profile/level.scss"
 // STAFF
 import { useSelector } from "react-redux"
 import { LevelInfo, Person } from "../../resources/interfaces/user"

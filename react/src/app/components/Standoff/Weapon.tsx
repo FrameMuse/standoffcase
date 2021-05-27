@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/css/components/weapon.css'
+import '../../../assets/scss/components/weapon.scss'
 // STAFF
 import Button from '../UI/Button'
 import { memo, PureComponent } from 'react'

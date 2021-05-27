@@ -9,7 +9,7 @@ import { classWithModifiers, inter } from "../../resources/utils"
 import ButtonTool from "../../app/components/UI/ButtonTool"
 import Tumbler from "../../app/components/UI/Tumbler"
 // SCSS
-import "../../assets/css/views/upgrade-master.css"
+import "../../assets/scss/views/upgrade-master.scss"
 // Images
 import PNGPodium from "../../assets/images/podium.png"
 import { ClientAPI } from "../../app/api/client"

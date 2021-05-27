@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/views/terms-contacts.css"
+import "../../assets/scss/views/terms-contacts.scss"
 // STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
 import useTranslation from "resources/hooks/useTranslation"

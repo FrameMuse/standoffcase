@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/components/statistics.css"
+import "../../assets/scss/components/statistics.scss"
 // STAFF
 import { useSelector } from "react-redux"
 import Icon from "../../app/components/UI/Icon"

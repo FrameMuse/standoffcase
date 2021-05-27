@@ -7,7 +7,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import useTranslation from '../../resources/hooks/useTranslation'
 // SCSS
-import '../../assets/css/views/banners.css'
+import '../../assets/scss/views/banners.scss'
 
 function Banners() {
   return (

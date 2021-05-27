@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/components/mini-account.css"
+import "../../../assets/scss/components/mini-account.scss"
 // STAFF
 import { useSelector } from "react-redux"
 import { useHistory } from "react-router-dom"

@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/components/chat.css"
+import "../../../assets/scss/components/chat.scss"
 // STAFF
 import ChatSendForm from "./ChatSendForm"
 import ChatMessage, { ChatMessageProps } from "./ChatMessage"

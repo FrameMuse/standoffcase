@@ -2,6 +2,11 @@
 ** StandoffCase  Copyright (C) 2020  sunaiclub
 ** Full License is in the root directory
 */
+
+// SCSS
+import "../assets/scss/base.scss";
+import "../assets/scss/svg.scss";
+import "../assets/scss/icons.scss";
 // STAFF
 import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";

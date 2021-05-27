@@ -4,7 +4,7 @@
 */
 
 // SCCS
-import "../../assets/css/views/profile/referal.css"
+import "../../assets/scss/views/profile/referal.scss"
 // IMAGES
 import CopyImage from "../../assets/images/icons/copy.png"
 // STAFF

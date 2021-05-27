@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/components/mini-profile.css"
+import "../../assets/scss/components/mini-profile.scss"
 // SVG
 import { ReactComponent as BellSVG } from "../../assets/svg/bell.svg"
 import { ReactComponent as ExitSVG } from "../../assets/svg/exit.svg"

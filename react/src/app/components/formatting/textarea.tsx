@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/css/components/textarea.css'
+import '../../../assets/scss/components/textarea.scss'
 
 export interface TextareaProps {
   name?: string

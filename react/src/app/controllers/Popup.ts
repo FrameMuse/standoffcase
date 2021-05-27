@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../assets/css/popup.css'
+import '../../assets/scss/popup.scss'
 // STAFF
 import { FunctionComponent } from 'react'
 import { PopupProviderState } from '../components/popup/PopupProvider'

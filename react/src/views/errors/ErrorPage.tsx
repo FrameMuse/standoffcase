@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "assets/css/components/error-page.css"
+import "assets/scss/components/error-page.scss"
 // STAFF
 import Button from "app/components/UI/Button";
 import { useHistory } from "react-router";

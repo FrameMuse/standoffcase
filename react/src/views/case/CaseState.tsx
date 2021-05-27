@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../assets/css/components/case-state.css"
+import "../../assets/scss/components/case-state.scss"
 // STAFF
 import { Fragment, memo, useEffect, useState } from "react"
 import { classAssign, classWithModifiers, inter, scrollIntoView } from "../../resources/utils"

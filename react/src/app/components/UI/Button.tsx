@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/components/button.css"
+import "../../../assets/scss/components/button.scss"
 // STAFF
 import { ButtonHTMLAttributes, memo, useState } from "react"
 import { classAssign, classWithModifiers } from "../../../resources/utils"

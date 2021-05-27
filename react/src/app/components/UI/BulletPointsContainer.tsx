@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import "../../../assets/css/popups/withdraw.css"
+import "../../../assets/scss/popups/withdraw.scss"
 // STAFF
 import { ReactElement } from "react";
 

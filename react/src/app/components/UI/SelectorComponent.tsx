@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/css/components/selector.css'
+import '../../../assets/scss/components/selector.scss'
 // STAFF
 import { Component, Fragment } from 'react'
 

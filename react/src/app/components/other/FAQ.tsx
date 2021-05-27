@@ -6,7 +6,7 @@
 import { Component, useEffect, useRef, useState } from "react";
 import { classWithModifiers } from "../../../resources/utils";
 // SCSS
-import "../../../assets/css/components/faq.css"
+import "../../../assets/scss/components/faq.scss"
 
 interface FAQClauseProps {
   summary: string
@@ -24,7 +24,7 @@ export class FAQ extends Component {
 export function FAQClause({ summary, children }: FAQClauseProps) {
   const [deployed, setDeployed] = useState<boolean>(false)
   const [height, setHeight] = useState<number | undefined>()
-
+  
   const modifiers: string[] = []
 
   if (deployed) {
