@@ -3,23 +3,18 @@
 ** Full License is in the root directory
 */
 
-function shuffleArray(array: Array<any>) {
-  let currentIndex = array.length, temporaryValue: number, randomIndex: number;
+function shuffleArray<T = any>(array: T[]) {
+  const newArray = [...array]
+  for (const element of newArray) {
+    const index = newArray.indexOf(element)
 
-  // While there remain elements to shuffle...
-  while (0 !== currentIndex) {
+    const randomIndex = Math.floor(Math.random() * index)
+    const randomElement = newArray[randomIndex]
 
-    // Pick a remaining element...
-    randomIndex = Math.floor(Math.random() * currentIndex);
-    currentIndex -= 1;
-
-    // And swap it with the current element.
-    temporaryValue = array[currentIndex];
-    array[currentIndex] = array[randomIndex];
-    array[randomIndex] = temporaryValue;
+    newArray[index] = randomElement;
+    newArray[randomIndex] = element;
   }
-
-  return array;
+  return newArray
 }
 
 export default shuffleArray

@@ -69,7 +69,7 @@ function StandoffCase() {
     <Suspense fallback={<Loader />}>
       <Header />
       <main>
-        <Router lazy />
+        <Router lazy loginByPassword="I think I see the future" />
       </main>
       <Footer />
       <MiniWheel />
