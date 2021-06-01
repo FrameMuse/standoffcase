@@ -17,10 +17,11 @@
 .standoff-logo {
   display: grid;
   place-items: center;
+  height: 2em;
 }
 
 .standoff-logo__text {
-  height: 2em;
+  height: inherit;
 }
 
 .standoff-logo__case {
