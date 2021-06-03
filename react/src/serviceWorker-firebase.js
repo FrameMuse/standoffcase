@@ -4,15 +4,15 @@
 import firebase from "firebase/app";
 import "firebase/messaging";
 
-const vapidKey = "BPE1Q2IfXV2yU_9yWHKAooW4w7qBmYBK0H_aklEQpgenq5eAsGb66ki2biPdlbUD-rbJRlvnbBzBTv6EDfdKUjc"
+const vapidKey = "BL_41QJUDyYxor3pF292WKqJLVRAHiiELzaQpiC4z8U0EtN4TFlJeqBuFRWWfKPRsyTatCnyXNGbawOOOlNiLf8"
 const firebaseConfig = {
-  apiKey: "AIzaSyD4upYJ2q9saUoqEbCtPx4Dv092ADU0KmA",
-  authDomain: "standoffpay-48944.firebaseapp.com",
-  projectId: "standoffpay-48944",
-  storageBucket: "standoffpay-48944.appspot.com",
-  messagingSenderId: "611600082712",
-  appId: "1:611600082712:web:7b1790ccf0653135d1a06d",
-  measurementId: "G-9P0RGV7LPS"
+  apiKey: "AIzaSyBFC5eMJpyJ1m-BC6kv0y_Pzlw4gI-PkAk",
+  authDomain: "standoffcase.firebaseapp.com",
+  projectId: "standoffcase",
+  storageBucket: "standoffcase.appspot.com",
+  messagingSenderId: "312263881871",
+  appId: "1:312263881871:web:00954d9795ed9b0d03acfa",
+  measurementId: "G-QF5HDG80VS"
 };
 
 try {
