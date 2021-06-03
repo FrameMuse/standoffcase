@@ -12,6 +12,10 @@
 
   @include indent;
   // border-bottom: 1px solid color(hr);
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 .bonuses__bonus {
@@ -25,6 +29,7 @@
   @include row-gap(2em);
   background: color(Dark) no-repeat center bottom/contain;
   border-radius: 0.75em;
+  overflow: hidden;
   cursor: pointer;
 
   &:nth-child(1) {

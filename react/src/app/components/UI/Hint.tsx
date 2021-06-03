@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import { useLayoutEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 // STAFF
 import "../../../assets/scss/components/hint.scss"
 import { classWithModifiers } from "../../../resources/utils"
@@ -18,10 +18,10 @@ interface HintProps {
 }
 
 function useWindowSize() {
-  const [size, setSize] = useState([0, 0]);
+  const [size, setSize] = useState([window.innerWidth, window.innerHeight]);
   useLayoutEffect(() => {
     function updateSize() {
-      setSize([window.innerWidth, window.innerHeight]);
+      setSize([window.innerWidth || window.outerWidth, window.innerHeight]);
     }
     window.addEventListener('resize', updateSize);
     updateSize();
@@ -33,31 +33,32 @@ function useWindowSize() {
 export default function Hint({ x, y, right, bottom, children }: HintProps) {
   const [position, setPosition] = useState<{ left?: number }>({})
   const [hintRef, setHintRef] = useState<HTMLDivElement | null>(null)
-  const state = useWindowSize()
+  const [windowWidth] = useWindowSize()
   const style = {
     ...position,
     "--hint-x": x,
     "--hint-y": y,
     "--hint-bottom": bottom ? -1 : 1,
   }
-  useLayoutEffect(() => {
-    function getNewPostion() {
-      if (hintRef) {
-        const rects = hintRef.getBoundingClientRect()
-        const offset = rects.right - (position.left || 0) + 36 // 36 for scrollbar
-
-        if (offset > window.innerWidth) {
-          setPosition({
-            left: window.innerWidth - offset
-          })
-        } else {
-          setPosition({})
-        }
+  // Expensive
+  function getNewPostion() {
+    if (hintRef) {
+      const rects = hintRef.getBoundingClientRect()
+      // const offset = rects.right - (position.left || 0) + 36 // 36 for scrollbar
+      const offset = rects.right + 36 + (position.left || 0)
+      // alert(offset + " asd " + windowWidth)
+      if (offset > windowWidth) {
+        setPosition({
+          left: (windowWidth - offset)
+        })
+      } else {
+        setPosition({})
       }
     }
-
+  }
+  useEffect(() => {
     getNewPostion()
-  }, [hintRef, state])
+  }, [hintRef, windowWidth])
   return (
     <div className={classWithModifiers("hint", [right && "right"])} style={style} ref={setHintRef}>
       <div className="hint__field">

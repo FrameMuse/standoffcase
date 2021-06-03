@@ -17,6 +17,10 @@ $case-open-gap: 1.5em;
   padding-top: 2.5em;
   border-top: 1px solid color(hr);
   // min-height: 56em;
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 .case-page-article {
@@ -43,6 +47,11 @@ $case-open-gap: 1.5em;
 
   width: 20em;
 
+  @include Mobile {
+    width: auto;
+    margin: auto;
+  }
+
   &--left {
     margin-left: auto;
   }
@@ -58,6 +67,10 @@ $case-open-gap: 1.5em;
   width: 60em;
   background: url("../../svg/pieces.svg") no-repeat top/contain;
   background-position-y: 3em;
+
+  @include Mobile {
+    width: auto;
+  }
 }
 
 .case-page-preview__preview {
@@ -69,6 +82,10 @@ $case-open-gap: 1.5em;
 
 .case-page-preview__image {
   width: 25em;
+
+  @include Mobile {
+    width: 20em;
+  }
 
   &--locked {
     @include DarkFilter;
@@ -265,6 +282,10 @@ $case-open-gap: 1.5em;
     padding-top: 2.5em;
   }
 
+  @include Mobile {
+    @include grid(1em);
+  }
+
   border-top: 1px solid color(hr);
 }
 
@@ -282,6 +303,7 @@ $case-open-gap: 1.5em;
   height: $size;
   border: 1px solid color(Blue-3);
   border-radius: 100%;
+  flex-shrink: 0;
 }
 
 .game-final-info__icon {
@@ -311,6 +333,14 @@ $case-open-gap: 1.5em;
   > :first-child {
     margin-left: unset;
   }
+
+  @include Mobile {
+    @include grid(1em);
+
+    &>* {
+      margin-left: unset;
+    }
+  }
 }
 
 // Drop
@@ -323,6 +353,11 @@ $case-open-gap: 1.5em;
   place-items: center;
   @include indent(5em);
   background: url("../../images/bg/particles.png") no-repeat center/cover;
+
+  @include Mobile {
+    padding-left: unset;
+    padding-right: unset;
+  }
 }
 
 @mixin FlickeringBody {
@@ -554,6 +589,10 @@ $animationSpeed: var(--animation-speed, 800ms);
     color: color(Dark);
     background: color(Broom);
   }
+
+  @include Mobile {
+    width: 15em;
+  }
 }
 
 .game-final-drop__hint {
@@ -575,6 +614,10 @@ $animationSpeed: var(--animation-speed, 800ms);
 .case-benefits__container {
   display: flex;
   justify-content: center;
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .case-benefits__benefit {
@@ -585,7 +628,9 @@ $animationSpeed: var(--animation-speed, 800ms);
   background: color(Blue-3);
   border-radius: 0.5em;
 
-  @include row-gap(0.5em);
+  @include NotMobile {
+    @include row-gap(0.5em);
+  }
 }
 
 .case-benefits__circle {

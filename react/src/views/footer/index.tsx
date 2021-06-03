@@ -14,7 +14,7 @@ import webmoneyImage from "../../assets/images/pay_systems/webmoney.png"
 // STAFF
 import GoUp from "./GoUp"
 import Statistics from "./Statistics"
-import Logo from "../../app/components/UI/Logo"
+import Logo, { StandoffLogo } from "../../app/components/UI/Logo"
 import SocialNets from "./SocialNets"
 import { Link } from "react-router-dom"
 import useTranslation from "resources/hooks/useTranslation"
@@ -29,7 +29,7 @@ export default function Footer() {
       </section>
       <section>
         <div className="footer__logos">
-          <Logo />
+          <StandoffLogo />
           <div className="logo">
             <img
               src="https://standoffmarket.ru/assets/img/logo.png"

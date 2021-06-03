@@ -8,10 +8,27 @@
 .mini-account {
   display: flex;
   margin-right: 1.5em;
+
+  @include Mobile {
+    .button {
+      display: none;
+    }
+  }
 }
 
 .mini-account__label {
   @include label;
+
+  @include Mobile {
+    padding: 1em;
+
+    &--mobile-deposit {
+      background: color(Green-1);
+      border-radius: 0.5em;
+      cursor: pointer;
+    }
+  }
+
   &:first-child {
     margin-right: 0.5em;
   }

@@ -15,13 +15,11 @@ import { inter } from "resources/utils"
 import { CompactFilters } from "views/profile/inventory"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
-import Error from "../../app/components/other/Error"
 import Loader from "../../app/components/other/Loader"
 import { InventoryContainer } from "../../app/components/Standoff/LocalInventory"
 import { WeaponProps } from "../../app/components/Standoff/Weapon"
 import WeaponList from "../../app/components/Standoff/WeaponList"
 import Skeleton from "../../app/skeletons/skeleton"
-import useMutableQuery from "../../resources/hooks/useCacheQuery"
 import { Filters } from "../../resources/interfaces/game"
 import { WeaponDropProps, WeaponItemProps, WeaponRarity } from "../../resources/interfaces/weapon"
 
@@ -29,7 +27,7 @@ export default (props: { setChance: React.Dispatch<React.SetStateAction<number>>
   const user = useSelector(state => state.user)
   return (
     <Branch>
-      <BranchSidebar style={{ width: "40em" }}>
+      <BranchSidebar className="upgrade-sidebar">
         <AuthRequired>
           <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
             <Inventory />

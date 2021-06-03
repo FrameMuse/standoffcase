@@ -11,12 +11,20 @@
 
 .filters__inner {
   @include display(flex, items, center);
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .filters__filter {
-  margin-left: 2em;
+  @include Mobile {
+    input.input__input {
+      width: 100% !important;
+    }
+  }
 
-  &:first-child {
-    margin-left: unset;
+  @include NotMobile {
+    @include row-gap(2em);
   }
 }

@@ -29,13 +29,24 @@
 
 .auth-buttons {
   display: flex;
+  width: 100%;
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .auth-buttons__button {
   justify-content: center;
   min-width: 20ch;
 
-  @include row-gap(1em);
+  @include Mobile {
+    min-width: auto;
+  }
+
+  @include NotMobile {
+    @include row-gap(1em);
+  }
 
   &--vk {
     background: #5187ff !important;

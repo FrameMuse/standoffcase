@@ -85,7 +85,7 @@ export default abstract class SelectorComponent<T>
   }
 
   abstract render(): JSX.Element
-  renderOption(option: any) {
+  getOption(option: any) {
     if (!option) {
       return this.choice
     }
@@ -94,8 +94,11 @@ export default abstract class SelectorComponent<T>
       return option
     }
 
+    return option?.toString()
+  }
+  renderOption(option: any) {
     return (
-      <div className="selector__text">{option?.toString()}</div>
+      <div className="selector__text">{this.getOption(option)}</div>
     )
   }
 }

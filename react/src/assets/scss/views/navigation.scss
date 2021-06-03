@@ -8,6 +8,10 @@
 .navigation {
   @include indent;
   margin-top: 2.5em;
+
+  @include Mobile {
+    overflow: auto;
+  }
 }
 
 .navigation__inner {

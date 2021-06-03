@@ -9,7 +9,7 @@ import WheelPodium from "../../assets/images/podium.png"
 import { ReactComponent as SVGTriangleTop } from "../../assets/svg/wheel-triangle-top.svg"
 import { ReactComponent as SVGTriangleBottom } from "../../assets/svg/wheel-triangle-bottom.svg"
 // STAFF
-import { PureComponent } from "react"
+import { PureComponent, useEffect, useState } from "react"
 import { classWithModifiers, delay, getBonusImage, inter } from "../../resources/utils"
 import { WheelContext } from "./WheelContext"
 import { ClientAPI } from "../../app/api/client"
@@ -27,6 +27,7 @@ import { QueryResponse } from "react-fetching-library"
 import AuthRequired from "app/components/other/AuthRequired"
 import { connect } from "react-redux"
 import { User } from "resources/interfaces/user"
+import { debounce } from "resources/utils/snippets"
 
 export type WheelPageStatus = "waiting" | "running" | "finished"
 
@@ -141,11 +142,12 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
       </div>
     )
   }
+
   renderBonuses() {
     return (
       <div className="wheel-bonuses">
         {this.items.map((bonusId, index) => (
-          <img src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
+          <OriententionalImg src={getBonusImage(bonusId)} alt="bonus" className="wheel-bonuses__bonus" key={"bonus_" + index} />
         ))}
       </div>
     )
@@ -353,6 +355,28 @@ class WheelPage extends WheelTemplate {
       animate()
     }))
   }
+}
+
+function OriententionalImg(props: React.ComponentProps<"img">) {
+  const [xAxisTurn, setXAxisTurn] = useState(0) // from 0 to 1
+  useEffect(() => {
+    function handleOrientation(event: DeviceOrientationEvent) {
+      if (!event?.alpha) return
+
+      const alpha = event.alpha
+      setXAxisTurn(alpha / 360)
+    }
+    window.addEventListener("deviceorientation", handleOrientation, true);
+  }, [])
+  // console.log(xAxisTurn);
+
+  const style = {
+    ...props.style,
+    transform: `rotate(${xAxisTurn}turn)`
+  }
+  return (
+    <img {...props} style={style} />
+  )
 }
 
 export default connect(state => ({ user: state.user }))(WheelPage)

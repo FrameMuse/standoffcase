@@ -16,15 +16,25 @@ $branchIndent: 2.5em;
 
   // border-top: 1px solid color(hr);
   // border-bottom: 1px solid color(hr);
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 .branch__sidebar {
   padding-top: $branchIndent;
 
-  &:first-child {
-    padding-right: 3em;
-    margin-right: 3em;
-    border-right: 1px solid color(hr);
+  @include Mobile {
+    width: auto !important;
+  }
+
+  @include NotMobile {
+    &:first-child {
+      padding-right: 3em;
+      margin-right: 3em;
+      border-right: 1px solid color(hr);
+    }
   }
 }
 
@@ -34,6 +44,10 @@ $branchIndent: 2.5em;
 }
 
 .branch__container {
+  @include Mobile {
+    display: grid;
+  }
+
   &:not(:first-child) {
     padding-top: $branchIndent;
     margin-top: $branchIndent;
@@ -45,6 +59,10 @@ $branchIndent: 2.5em;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+
+  @include Mobile {
+    // @include grid(2.5em);
+  }
 }
 
 .branch-article {
@@ -60,6 +78,10 @@ $branchIndent: 2.5em;
   row-gap: 1em;
 
   width: 30em;
+
+  @include Mobile {
+    width: 100%;
+  }
 
   padding-bottom: $indent;
   margin-bottom: $indent;

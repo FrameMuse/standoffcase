@@ -75,8 +75,6 @@
     @include font(1.35rem, 500, 1.35);
     color: color(Blue-2);
 
-    white-space: pre-line;
-
     em {
       color: color(Blue-1);
     }
@@ -206,6 +204,20 @@
     &--orange {
       background: color(Orange-2);
     }
+  }
+}
+
+// Devices
+
+@mixin Mobile() {
+  @media screen and (max-width: 600px) {
+    @content;
+  }
+}
+
+@mixin NotMobile() {
+  @media screen and (min-width: 601px) {
+    @content;
   }
 }
 

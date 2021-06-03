@@ -29,6 +29,10 @@ $rewardIndent: 5em;
   opacity: 0;
   transition: opacity 200ms;
 
+  @include Mobile {
+    display: none;
+  }
+
   &--left {
     transform: rotate(90deg);
   }
@@ -53,6 +57,12 @@ $rewardIndent: 5em;
   width: 100%;
   margin: 0 $rewardIndent;
   overflow: hidden;
+
+  @include Mobile {
+    margin: unset;
+    overflow: auto;
+    // @include grid(2.5em 0em, null, repeat(3, 1fr)) {}
+  }
 }
 
 .rewards__reward {

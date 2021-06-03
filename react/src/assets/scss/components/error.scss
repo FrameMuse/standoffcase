@@ -17,6 +17,10 @@
   width: 100%;
 
   @include overlap;
+
+  @include Mobile {
+    padding: 6em;
+  }
 }
 
 .error__title {

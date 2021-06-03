@@ -13,6 +13,10 @@ $WheelIndent: 2em;
   bottom: $WheelIndent;
 
   z-index: 1;
+
+  @include Mobile {
+    display: none;
+  }
 }
 
 .mini-wheel__content {

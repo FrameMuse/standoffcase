@@ -27,6 +27,10 @@
 
   width: 45em;
   padding: 2.5em 3em;
+
+  @include Mobile {
+    width: auto;
+  }
 }
 
 .withdraw__section {
@@ -36,6 +40,10 @@
   em {
     font-weight: 700;
     color: color(Broom);
+  }
+
+  @include Mobile {
+    @include grid;
   }
 }
 
@@ -48,7 +56,8 @@
 }
 
 .withdraw__button {
-  width: 100%;
+  // width: 100%;
+  justify-self: stretch;
   justify-content: center;
   background: gradient(Green);
 }
@@ -70,6 +79,10 @@
 .withdraw-sidebar {
   width: 25em;
   background: url("../../images/withdraw-sidebar.jpg") top/102%;
+
+  @include Mobile {
+    display: none;
+  }
 }
 
 .withdraw-sidebar__snayper {

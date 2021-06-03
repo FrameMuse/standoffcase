@@ -5,20 +5,27 @@
 
 @import "../shared";
 
+$gap: 3.5em;
+
 footer {
-  @include grid(3.5em);
-  @include indent(3.5em);
+  @include grid($gap);
+  @include indent($gap);
   background: #1b2229;
 
   section {
     @include display(flex, items, center) {
       justify-content: space-between;
     }
+
+    @include Mobile {
+      @include grid($gap);
+    }
   }
 }
 
 .footer__logos {
   display: flex;
+  align-items: center;
 
   &>* {
     @include row-gap(2em);
@@ -43,6 +50,7 @@ footer {
 .footer-logos {
   display: flex;
   align-items: center;
+  overflow: auto;
 
   &__logo {
     @include row-gap(3em);

@@ -63,6 +63,10 @@
 .payment-promo {
   display: flex;
   align-items: stretch;
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .payment-promo-bar {
@@ -78,6 +82,10 @@
   border: 1px solid var(--hsl-hr);
   border-radius: 0.75em;
   // overflow: hidden;
+
+  @include Mobile {
+    margin-left: unset;
+  }
 }
 
 .payment-promo-bar__progress {
@@ -192,8 +200,13 @@
 
 .pay-systems {
   display: grid;
+  justify-items: center;
   grid-template-columns: repeat(5, 1fr);
   gap: 1em;
+
+  @include Mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .pay-systems__system {

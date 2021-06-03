@@ -13,6 +13,7 @@ import { Article } from './article'
 
 interface BranchElement {
   children?: any
+  className?: string
   style?: HtmlHTMLAttributes<{}>["style"]
 }
 

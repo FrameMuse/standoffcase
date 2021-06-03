@@ -12,14 +12,26 @@
 .user-stats__container {
   display: flex;
   align-items: center;
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .user-stats__entries {
   display: flex;
 
-  padding-right: 2em;
-  margin-right: 2em;
-  border-right: 1px solid color(hr);
+  @include Mobile {
+    justify-content: space-around;
+    padding-bottom: 1em;
+    border-bottom: 1px solid color(hr);
+  }
+
+  @include NotMobile {
+    padding-right: 2em;
+    margin-right: 2em;
+    border-right: 1px solid color(hr);
+  }
 }
 
 .user-stats__entry {
@@ -37,6 +49,7 @@
 .user-stats__value {
   @include font(1.5em, 700);
 }
+
 .user-stats__key {
   @include Paragraph;
 }

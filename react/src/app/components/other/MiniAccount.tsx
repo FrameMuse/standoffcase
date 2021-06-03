@@ -32,13 +32,13 @@ function MiniAccount(user: User) {
   const modes = useSelector(state => state.modes)
   const history = useHistory()
   const topbar = useTranslation(trans => trans.header.topbar)
-
+  const depositEvent = () => modes.demo ? getDemo() : history.push("/payment")
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
         <div className="mini-account__text"><span>{user.bonus_balance.toLocaleString()}</span> <Icon name="b" /></div>
       </div>
-      <div className="mini-account__label mini-account__label--right-coll">
+      <div className="mini-account__label mini-account__label--mobile-deposit mini-account__label--right-coll" onClick={depositEvent}>
         <span className="mini-account__text">{(modes.demo ? user.demo_balance : user.balance).toPrice()}</span>
       </div>
       <Button
@@ -46,7 +46,7 @@ function MiniAccount(user: User) {
         modify="left-coll"
         color={modes.demo ? "orange" : "green"}
         padding="1.25em"
-        onClick={() => modes.demo ? getDemo() : history.push("/payment")}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
+        onClick={depositEvent}>{modes.demo ? topbar.buttons?.getDemo : topbar.buttons?.topUp}</Button>
     </div>
   )
 }

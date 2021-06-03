@@ -11,6 +11,11 @@
   left: 3.5vw;
   // left: calc(50% - 20em);
   z-index: 20;
+
+  @include Mobile {
+    top: unset;
+    bottom: 2.5em;
+  }
 }
 
 .errors-stack__inner {
@@ -20,6 +25,10 @@
 
   max-height: 75vh;
   overflow: auto;
+
+  @include Mobile {
+    max-height: 12.5em;
+  }
 }
 
 .errors-stack__error {
@@ -29,6 +38,10 @@
   border-radius: 0.5em 0.5em 0.25em 0.25em;
   overflow: hidden;
   cursor: pointer;
+
+  @include Mobile {
+    width: 100%;
+  }
 
   &--success {
     background: color(Green-2);

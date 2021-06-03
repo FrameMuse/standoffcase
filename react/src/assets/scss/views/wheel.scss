@@ -21,6 +21,10 @@
   }
 
   @include indent;
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 .wheel-page-article {
@@ -86,6 +90,11 @@
   @include grid(1em);
   width: 25em;
   margin-left: auto;
+
+  @include Mobile {
+    width: 100%;
+    margin-left: unset;
+  }
 }
 
 .wheel-promocode__text {
@@ -105,6 +114,14 @@
   &>* {
     @include row-gap(5em);
   }
+
+  @include Mobile {
+    @include grid(2.5em);
+
+    &>* {
+      @include row-gap(unset);
+    }
+  }
 }
 
 /* Your bonuses */
@@ -112,13 +129,22 @@
 .wheel-your-bonuses {
   display: flex;
   align-items: flex-start;
+
+  @include Mobile {
+    display: unset;
+  }
 }
 
 .wheel-your-bonuses__counter {
-  display: flex;
+  display: inline-flex;
   align-items: flex-start;
   justify-content: center;
   margin-right: 1em;
+
+  @include Mobile {
+    // justify-content: unset;
+    margin-right: unset;
+  }
 }
 
 .wheel-your-bonuses__image {
@@ -144,6 +170,10 @@
 .wheel-your-bonuses__text {
   @include Paragraph;
   width: 27.5em;
+
+  @include Mobile {
+    width: auto;
+  }
 }
 
 /* Wheel last bonus */
@@ -156,13 +186,16 @@
   @include font(1.5em, 600);
 }
 
-.wheel-last-bonus__content {
-  width: 20em;
+@include NotMobile {
+  .wheel-last-bonus__content {
+    width: 20em;
+  }
+
+  .wheel-last-bonus__bonus {
+    width: 25em;
+  }
 }
 
-.wheel-last-bonus__bonus {
-  width: 25em;
-}
 
 /* Container */
 
@@ -200,11 +233,15 @@
 
 /* Wheel site */
 
-$wheelSiteSize: 75em;
+$wheelSiteSize: var(--wheel-site-size, 75em);
 
 .wheel-site {
   margin: 5em auto 0;
   width: $wheelSiteSize;
+
+  @include Mobile {
+    --wheel-site-size: 100%;
+  }
 
   &::after {
     $size: 50%;
@@ -316,40 +353,56 @@ $wheelSiteSize: 75em;
 }
 
 .wheel-bonuses__bonus {
+  $width: var(--bonus-width, 12em);
+  $height: var(--bonus-height, 7em);
+
   position: absolute;
 
-  width: 12em;
-  height: 7em;
+  width: $width;
+  height: $height;
   object-fit: contain;
 
+  @include Mobile {
+    --bonus-width: 20vw;
+    --bonus-height: 12.5vw;
+  }
+
+  @function getOffsetX($offset: 0%, $extra: 0px) {
+    @return calc(#{$offset} - #{$width / 2} + #{$extra});
+  }
+
+  @function getOffsetY($offset: 0%, $extra: 0px) {
+    @return calc(#{$offset} - #{$height / 2} + #{$extra});
+  }
+
   &:nth-child(1) {
-    top: 12%;
+    top: getOffsetY(25%);
     left: 20%;
   }
 
   &:nth-child(2) {
-    top: 8%;
-    left: 42%;
+    top: getOffsetY(25%, -1em);
+    left: getOffsetX(50%);
   }
 
   &:nth-child(3) {
-    top: 12%;
+    top: getOffsetY(25%);
     right: 20%;
   }
 
   &:nth-child(4) {
+    top: getOffsetY(50%);
     right: 20%;
-    bottom: 34%;
   }
 
   &:nth-child(5) {
-    right: 41.5%;
-    bottom: 30%;
+    top: getOffsetY(50%, 1em);
+    right: getOffsetX(50%);
   }
 
   &:nth-child(6) {
+    top: getOffsetY(50%);
     left: 20%;
-    bottom: 34%;
   }
 }
 
@@ -359,10 +412,20 @@ $wheelSiteSize: 75em;
   display: flex;
   justify-content: space-between;
   width: 100%;
+
+  @include Mobile {
+    @include grid(2.5em) {
+      justify-content: stretch;
+    }
+  }
 }
 
 .wheel-finish__sidebar {
   width: clamp(20em, 25%, 40em);
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .wheel-finish__content {
@@ -377,6 +440,10 @@ $wheelSiteSize: 75em;
   }
 
   width: 25em;
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .wheel-finish-bonus__image {
@@ -391,20 +458,37 @@ $wheelSiteSize: 75em;
 
 .wheel-finish__buttons {
   display: flex;
+  width: 100%;
 
   &>* {
-    width: calc(7.5em + 15ch);
-    @include row-gap(0.5em);
+    @include NotMobile {
+      width: calc(7.5em + 15ch);
+      @include row-gap(0.5em);
+    }
+  }
+
+  @include Mobile {
+    @include grid(1em);
   }
 }
 
 .wheel-finish__terms {
   @include grid(2.5em);
+
+  @include Mobile {
+    .detail-bonus-terms__list {
+      width: 100%;
+    }
+  }
 }
 
 .wheel-finish__warnings {
   @include grid(1em);
   width: 25em;
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 /// Warning Box 
