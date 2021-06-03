@@ -96,7 +96,7 @@ export default function Inventory() {
             <span>{trans.sellAllDrops} </span>
             <span className="green-color">{payload?.sum?.toPrice()}</span>
           </Button>
-          <DisplayButton onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
+          <DisplayButton defaultValue={displayFilters} onChange={setDisplayFilters}>{displayFilters ? trans.hide : trans.show} {trans.filters}</DisplayButton>
         </Row>
       </BranchHeader>
     )
@@ -106,7 +106,7 @@ export default function Inventory() {
     <BranchSection>
       <QueryProvider unsuspend action={getUserInventory(user.id, "history", filters)}>
         <InventoryHeader />
-        <CompactFilters onChange={setFilters} display={displayFilters} />
+        <CompactFilters filters={filters} onChange={setFilters} display={displayFilters} />
         <InventoryContainer differItemsCount={differItemsCount} />
         <FiltersMutation filters={filters} />
         <NotifyPopupUpdater />
@@ -130,7 +130,7 @@ function InventoryContainer({ differItemsCount }: { differItemsCount: (items: nu
 
   useEffect(() => {
     return ClientSocket.subscribe("WITHDRAW_UPDATE_STATUS", socketPayload => {
-      updateDropStatus(socketPayload.status, socketPayload.drop_id)
+      updateDrop(socketPayload, socketPayload.drop_id)
       if (socketPayload.status === 7) {
         differItemsCount(-1)
       }
@@ -152,26 +152,22 @@ function InventoryContainer({ differItemsCount }: { differItemsCount: (items: nu
     )
   }
 
-  function editDropStatusInArray(status: number, dropId: number, drops: WeaponDropProps[]) {
+  function replaceDropWith(newDropData: Partial<WeaponDropProps>, dropId: number, ...drops: WeaponDropProps[]) {
     const drop = drops.find(drop => drop.id === dropId)
     if (drop) {
       const dropIndex = drops.indexOf(drop)
-
-      // console.log(drops, drops[dropIndex], "pikachu")
-
-      drops.splice(dropIndex, 1, { ...drop, status })
-      // console.log(drops[dropIndex], "pikachu")
+      drops.splice(dropIndex, 1, { ...drop, ...newDropData })
     }
-    return drops
+    return [...drops]
   }
 
-  function updateDropStatus(status: number, dropId: number) {
+  function updateDrop(newDropData: Partial<WeaponDropProps>, dropId: number) {
     // console.log(arguments, "pikachu");
     modifyPayload(payload => payload && ({
       ...payload,
       items: {
         ...payload.items,
-        data: editDropStatusInArray(status, dropId, [...payload.items.data])
+        data: replaceDropWith(newDropData, dropId, ...payload.items.data)
       }
     }))
   }
@@ -189,10 +185,10 @@ function InventoryContainer({ differItemsCount }: { differItemsCount: (items: nu
       case "sold":
         differItemsSum(-drop.item.price)
         differItemsCount(-1)
-        updateDropStatus(2, drop.id);
+        updateDrop({ status: 2 }, drop.id);
         break;
       case "withdrew":
-        updateDropStatus(6, drop.id);
+        updateDrop({ status: 6 }, drop.id);
         break;
 
       default:

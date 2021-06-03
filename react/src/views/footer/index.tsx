@@ -30,7 +30,14 @@ export default function Footer() {
       <section>
         <div className="footer__logos">
           <Logo />
-          <Logo url="https://standoffmarket.ru/assets/img/logo.png" link="https://standoffmarket.ru/" />
+          <div className="logo">
+            <img
+              src="https://standoffmarket.ru/assets/img/logo.png"
+              alt="logo"
+              className="logo__image"
+            />
+            <a className="ghost" href="https://standoffmarket.ru/" rel="noopener noreferrer" />
+          </div>
         </div>
         <SocialNets />
       </section>
@@ -53,7 +60,7 @@ export default function Footer() {
       </section>
       <section>
         <p className="footer__desc">
-          Copyright © 2019 - 2020 StandoffCase.ru
+          Copyright © 2019 - 2021 StandoffCase.net
         </p>
       </section>
     </footer>

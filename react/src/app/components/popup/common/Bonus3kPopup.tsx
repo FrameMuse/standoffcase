@@ -113,7 +113,11 @@ function PlayerList(props: PlayerListProps) {
       <h3>{props.title}</h3>
       <div className="player-list__container">
         {[...props.list, ...Array(DISPLAYED_PLAYERS)].slice(0, DISPLAYED_PLAYERS).map(player => (
-          <img className="player-list__player" src={player?.user?.photo} />
+          player?.user?.photo ? (
+            <img className="player-list__player" src={player.user.photo} />
+          ) : (
+            <div className="player-list__player" />
+          )
         ))}
         {/* <div className="player-list__player" /> */}
 

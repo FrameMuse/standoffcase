@@ -42,5 +42,5 @@ ReactDOM.render(<App />, document.getElementById("app"))
 // serviceWorker.register(serviceWorkerConfig);
 // serviceWorker.unregister();
 
-serviceWorker.register()
+serviceWorker.unregister()
 require("./serviceWorker-firebase")

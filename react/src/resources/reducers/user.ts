@@ -36,7 +36,7 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   standoff_photo: null,
 
   getStandoffPhoto() {
-    return this.standoff_photo || "/assets/images/avatars/" + this.id + ".png"
+    return this.standoff_photo || "https://api.standoffcase.net/avatars/" + this.id + ".png"
   },
 
   getFullName() {
@@ -48,13 +48,13 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   },
 }
 
-export const CachedUserInfo = {
-  ...initState,
-  ...JSON.parse(localStorage.getItem("UserInfoCache") || "null"),
-  standoff_photo: null
-}
+// export const CachedUserInfo = {
+//   ...initState,
+//   ...JSON.parse(localStorage.getItem("UserInfoCache") || "null"),
+//   standoff_photo: null
+// }
 
-export default (state: User & UserEnhancments & { loaded: boolean } = CachedUserInfo, { type, payload }: Action) => {
+export default (state: User & UserEnhancments & { loaded: boolean } = initState, { type, payload }: Action) => {
   switch (type) {
 
     case "USER_INFO_UPDATE": {

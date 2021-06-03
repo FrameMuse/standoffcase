@@ -31,7 +31,7 @@ export class Skin {
     this.item = weapon
   }
   toString() {
-    return [this.item.StatTrack && "StatTrack ", this.item.name, " ", this.item.subname]
+    return [Boolean(this.item.StatTrack) && "StatTrack ", this.item.name, " ", this.item.subname]
   }
 }
 
@@ -45,13 +45,17 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
   const addNotify = useAddNotify()
   const history = useHistory()
   const { Resolve } = usePopupContext()
-  const [randomPrice] = useState(getMockRandom(props.weaponDrop.id))
+  const dropDate = new Date(props.weaponDrop.updated_at || 2313123)
+  const [randomPrice] = useState(getMockRandom(dropDate.getTime()))
   const [skin, setSkin] = useState<Skin>()
 
-  function submit() {
+  const itemPrice = props.weaponDrop.item.price
+  const GOLD_PRICE = (itemPrice * 1.25) + randomPrice
+
+  async function submit() {
     if (!props.weaponDrop || !skin) return
 
-    ClientAPI
+    return ClientAPI
       .query(fetchWithdrawCreate(props.weaponDrop.id, skin.item.id, randomPrice))
       .then(({ error }) => {
         if (error) {
@@ -96,8 +100,11 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
               </p>
               <p title={trans.bulletPoints?.[1].title}>
                 {inter(trans.bulletPoints?.[1].desc, {
-                  price: (props.weaponDrop.item.price + randomPrice).toPrice()
+                  price: GOLD_PRICE.toFixed(2)
                 })}
+              </p>
+              <p title={trans.bulletPoints?.[2].title}>
+                {trans.bulletPoints?.[2].desc}
               </p>
             </BulletPointsContainer>
           </div>
@@ -115,7 +122,7 @@ export default function WithdrawPopup(props: { weaponDrop: WeaponDropProps, onWi
             </div>
           </div>
           <div className="withdraw__section">
-            <Button className="withdraw__button" onClick={submit}>{trans.submit}</Button>
+            <Button className="withdraw__button" lazyClick={submit}>{trans.submit}</Button>
           </div>
         </div>
       </div>

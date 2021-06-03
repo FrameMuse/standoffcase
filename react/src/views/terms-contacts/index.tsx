@@ -19,15 +19,15 @@ export default function TermsAndContacts() {
           <div className="entries-block">
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.beneficiary}</span>
-              <span className="entries-block__value">INTERNATIONAL BUSINESS SYSTEMS S.R.L.</span>
+              <span className="entries-block__value">CRYSTAL FUTURE OU</span>
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.regNumber}</span>
-              <span className="entries-block__value">3-102-693823</span>
+              <span className="entries-block__value">14198230</span>
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.beneficiaryAddress}</span>
-              <span className="entries-block__value">SAN JOSE-SANTA ANA,THREE HUNDRED AND FIFTY METERS OF THE RESTAURANT CEVICHE DEL REY, COSTA-RICA</span>
+              <span className="entries-block__value">HARJU MAAKOND, TALLINN, KESKLINNA LINNAOSA, PIKK TN 7-5, 10123</span>
             </div>
             <br />
             <div className="entries-block__entry">
@@ -40,7 +40,7 @@ export default function TermsAndContacts() {
             </div>
             <div className="entries-block__entry">
               <span className="entries-block__key">{trans.entries?.support}</span>
-              <span className="entries-block__value"><a href="mailto:yes@standoffcasesupport.ru">support@standoffcase.ru</a></span>
+              <span className="entries-block__value"><a href="mailto:yes@standoffcasesupport.ru">yes@standoffcasesupport.ru</a></span>
             </div>
           </div>
         </BranchContainer>

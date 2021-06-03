@@ -32,6 +32,11 @@
 .withdraw__section {
   padding-top: 2.5em;
   border-top: 1px solid color(hr);
+
+  em {
+    font-weight: 700;
+    color: color(Broom);
+  }
 }
 
 .withdraw-selector {

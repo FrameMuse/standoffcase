@@ -28,6 +28,7 @@ export interface SocketActions {
   WITHDRAW_UPDATE_STATUS: {
     status: number
     drop_id: number
+    updated_at: string // ISO Date
   }
   WITHDRAW_NOTIFY: WidthdrawNotifyList[0]
   BATTLES_JOIN: BattleJoin

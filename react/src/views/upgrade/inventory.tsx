@@ -10,6 +10,7 @@ import DisplayButton from "app/components/UI/DisplayButton"
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import useTranslation from "resources/hooks/useTranslation"
+import { addNotify } from "resources/reducers/errors-stack"
 import { inter } from "resources/utils"
 import { CompactFilters } from "views/profile/inventory"
 import { getUserInventory, fetchUpgradesList } from "../../app/api/actions"
@@ -29,11 +30,11 @@ export default (props: { setChance: React.Dispatch<React.SetStateAction<number>>
   return (
     <Branch>
       <BranchSidebar style={{ width: "40em" }}>
-        <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
-          <AuthRequired>
+        <AuthRequired>
+          <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
             <Inventory />
-          </AuthRequired>
-        </QueryProvider>
+          </QueryProvider>
+        </AuthRequired>
       </BranchSidebar>
       <QueryProvider unsuspend action={fetchUpgradesList({})}>
         <Upgrades  {...props} />
@@ -50,6 +51,11 @@ function Inventory() {
   const upgrade = useTranslation(trans => trans.views.upgrade)
 
   function setInventoryDrop(drop: WeaponDropProps) {
+    if (drop.item.price < 10) {
+      dispatch(addNotify("minPrice", "error", (10).toPrice()))
+      return
+    }
+
     setDrop(drop)
     dispatch({
       type: "UPDATE/SET",

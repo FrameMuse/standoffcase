@@ -53,8 +53,8 @@ export default function SupportForm() {
         {support.help?.desc}
       </Article>
       <form className="support-form__container" onSubmit={event => event.preventDefault()}>
-        <Input autoComplete="false" autoCorrect="false" name="title" width="100%" placeholder={support.help?.subject} />
-        <Textarea name="msg" maxLength={512} placeholder={support.help?.message} />
+        <Input autoComplete="off" maxLength={70} spellCheck="false" autoCorrect="off" name="title" width="100%" placeholder={support.help?.subject} />
+        <Textarea name="msg" maxLength={300} spellCheck="false" autoCorrect="off" placeholder={support.help?.message} />
         <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">{support.help?.submit}</ButtonTool>
       </form>
     </div>
