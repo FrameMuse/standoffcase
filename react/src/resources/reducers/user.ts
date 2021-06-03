@@ -36,7 +36,7 @@ const initState: User & UserEnhancments & { loaded: boolean } = {
   standoff_photo: null,
 
   getStandoffPhoto() {
-    return this.standoff_photo || "https://api.standoffcase.net/avatars/" + this.id + ".png"
+    return this.standoff_photo || `https://api.${process.env.REACT_APP_SITE_URL}/avatars/` + this.id + ".png" + "?v=" + Date.now()
   },
 
   getFullName() {
