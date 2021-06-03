@@ -3,22 +3,18 @@
 ** Full License is in the root directory
 */
 
-function shuffleArray(array: Array<any>) {
+function shuffleArray<T = any>(array: T[]) {
   const newArray = [...array]
-  let currentIndex = newArray.length,
-    temporaryValue: number,
-    randomIndex: number;
+  for (const element of newArray) {
+    const index = newArray.indexOf(element)
 
-  while (0 !== currentIndex) {
-    randomIndex = Math.floor(Math.random() * currentIndex);
-    currentIndex -= 1;
+    const randomIndex = Math.floor(Math.random() * index)
+    const randomElement = newArray[randomIndex]
 
-    temporaryValue = newArray[currentIndex];
-    newArray[currentIndex] = newArray[randomIndex];
-    newArray[randomIndex] = temporaryValue;
+    newArray[index] = randomElement;
+    newArray[randomIndex] = element;
   }
-
-  return newArray;
+  return newArray
 }
 
 export default shuffleArray

@@ -1879,28 +1879,81 @@
         },
         "battle": {
           "title": "Take part in the <link to=\"/battles\" children=\"battle\" />",
-          "buttonName": "I have participated"
+          "buttonName": "I have participated",
+          "article": {
+            "title": "One-Time Bonus",
+            "desc": "Complete the tasks below and get an extra balance"
+          },
+          "tasks": {
+            "completeText": "Job complete",
+            "vkSub": {
+              "title": "Subscribe to <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">VKontakte Community</a>",
+              "buttonName": "I signed up.",
+              "fallback": "To complete this task \n You need to be logged in via VKontakte."
+            },
+            "vkSms": {
+              "title": "Allow messages from <a href=\"https://vk.com/standoffmarketru\" target=\"_blank\">the community VKontakte</a>",
+              "buttonName": "I Allowed",
+              "fallback": "To perform this task \n You must be signed in via VKontakte."
+            },
+            "push": {
+              "title": "Subscribe to the PUSH mailing list",
+              "buttonName": "Subscribe"
+            },
+            "telegram": {
+              "title": "Subscribe to your <a href=\"https://t.me/standoffcaseso2\" target=\"_blank\">Telegram feed</a>",
+              "buttonName": "Go to it and subscribe"
+            },
+            "youtube": {
+              "title": "Subscribe to <a href=\"https://www.youtube.com/channel/UCpPYX9suGwFC921OMwqqDbQ\" target=\"_blank\">YouTube channel</a>",
+              "buttonName": "Go to and subscribe"
+            },
+            "instagram": {
+              "title": "Subscribe to <a href=\"https://www.instagram.com/standoffcase\" target=\"_blank\">Instagram</a>feed",
+              "buttonName": "Go to subscribe"
+            },
+            "market": {
+              "title": "Sell or buy any skin on <a href=\"https://standoffmarket.ru\" target=\"_blank\">StandoffMarket.ru</a>",
+              "buttonName": "I bought or sold"
+            },
+            "case": {
+              "title": "Reveal any <link to=\"/\" children=\"pay case\" />",
+              "buttonName": "I've unlocked"
+            },
+            "contract": {
+              "title": "Create any <link to=\"/contract\" children=\"contract\" />",
+              "buttonName": "I created(s)"
+            },
+            "upgrade": {
+              "title": "Create Any <link to=\"/upgrade\" children=\"upgrade\" />",
+              "buttonName": "I have created(s)"
+            },
+            "battle": {
+              "title": "Take part in the <link to=\"/battles\" children=\"battle\" />",
+              "buttonName": "I have participated"
+            }
+          }
+        },
+        "bonus3k": {
+          "article": {
+            "title": "Get 3,000 ₽ credit",
+            "desc": "Every 7 days at 11:59 PM Moscow time \n 100 random participants will be \n Get 30 ₽ every 7 days!"
+          },
+          "contestArticle": {
+            "title": "What do I need to do?",
+            "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"standoffcase.net\"</em> \n and specify your account ID"
+          },
+          "other": {
+            "submit": "Change your nickname and participate",
+            "nothing": "Pending verification!",
+            "moderation": "You are moderated!",
+            "confirmed": "You are a member!",
+            "activePlayers": "Active members",
+            "lastWinners": "Recent winners",
+            "participants": "The draw includes",
+            "yourStandoffId": "Your Standoff 2 ID"
+          }
         }
-      }
-    },
-    "bonus3k": {
-      "article": {
-        "title": "Get 3,000 ₽ credit",
-        "desc": "Every 7 days at 11:59 PM Moscow time \n 100 random participants will be \n Get 30 ₽ every 7 days!"
-      },
-      "contestArticle": {
-        "title": "What do I need to do?",
-        "desc": "To join, you must add \n in your in-game nickname the name of our \n site <em>\"standoffcase.net\"</em> \n and specify your account ID"
-      },
-      "other": {
-        "submit": "Change your nickname and participate",
-        "nothing": "Pending verification!",
-        "moderation": "You are moderated!",
-        "confirmed": "You are a member!",
-        "activePlayers": "Active members",
-        "lastWinners": "Recent winners",
-        "participants": "The draw includes",
-        "yourStandoffId": "Your Standoff 2 ID"
       }
     }
   },
@@ -1981,7 +2034,7 @@
     "716": "Bonus not found!",
     "718": "You have not met the bonus condition!",
     "719": "This payment method is currently unavailable, please choose another one!",
-	"720": "Чтобы выводить предметы нужно пополнить баланс сайта на 30 руб!",
+    "720": "Чтобы выводить предметы нужно пополнить баланс сайта на 30 руб!",
     "error": "There was an error:",
     "success": "Successful:",
     "weaponSold": "Sold item data",

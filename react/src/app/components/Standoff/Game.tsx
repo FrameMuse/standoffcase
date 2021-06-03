@@ -7,7 +7,7 @@
 import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg";
 import TriangleSVG from '../../../assets/svg/triangle'
 // STAFF
-import { Component as ReactComponent, useEffect, useState } from 'react'
+import { PureComponent as ReactComponent, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { WeaponDropProps } from 'resources/interfaces/weapon'

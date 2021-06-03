@@ -323,9 +323,9 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return false
   }
 
-  renderPreview() {
-    const setMultiplier = (multiplier: number) => this.setState({ multiplier })
+  setMultiplier = (multiplier: number) => this.setState({ multiplier })
 
+  renderPreview() {
     const { user } = this.props
     const Case = this.payload.case
     const { loading } = this.state
@@ -366,7 +366,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
             <em>{this.trans.multipleText}</em>
             <SelectorPoints
               options={this.multiplierOptions}
-              onSelect={option => setMultiplier(option || 1)}
+              onSelect={this.setMultiplier}
             />
           </div>
         )}
