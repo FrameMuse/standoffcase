@@ -6,7 +6,7 @@
 // SCSS
 import '../../../assets/scss/components/textarea.scss'
 
-export interface TextareaProps {
+export interface TextareaProps extends React.HTMLAttributes<HTMLTextAreaElement> {
   name?: string
   width?: string
   hegiht?: string
