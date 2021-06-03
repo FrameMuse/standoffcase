@@ -71,15 +71,6 @@
     --scrollbar-size: 0.25rem;
 }
 
-html {
-    font: 0.75em/1 Manrope, Arial, serif;
-}
-
-body {
-    margin: unset;
-    color: white;
-}
-
 ::-webkit-scrollbar {
     width: var(--scrollbar-size);
     height: var(--scrollbar-size);
@@ -112,15 +103,15 @@ textarea {
 }
 
 button, input {
+    all: unset;
+    
+    position: relative;
+    box-sizing: border-box;
+
     font: inherit;
     color: inherit;
     cursor: pointer;
-    line-height: 1;
-    padding: unset;
-    background: unset;
-    border: unset;
-    outline: unset;
-    appearance: unset;
+    line-height: inherit;
     text-align: inherit;
 }
 
