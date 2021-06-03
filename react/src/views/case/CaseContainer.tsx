@@ -137,7 +137,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
       demo_balance
     }))
 
-    WebStore.store.dispatch(addNotify("demoRecieved", "success", price.toPrice()))
+    WebStore.store.dispatch(addNotify("demoRecieved", "success", price + " D"))
   }
 
   increaseBalanceIfDemo() {
@@ -186,7 +186,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   open(fast?: boolean) {
     // If request isn't done less then a second, display loading bar
     const loadingTimeout = setTimeout(() => {
-      this.setState({ loading: true, error: undefined })
+      this.setState(state => state.loading ? state : ({ ...state, loading: true, error: undefined }))
     }, 1000)
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
@@ -195,7 +195,8 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error })
-          return clearLoadingTimer()
+          clearLoadingTimer()
+          return
         }
 
         this.setState({
@@ -204,11 +205,9 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
           // currentDropIndex: (scrollWeapons.length / 2) + 1,
         })
 
-        if (fast) {
-          this.finish(clearLoadingTimer)
-        } else {
-          this.run(() => clearLoadingTimer())
-        }
+        clearLoadingTimer()
+
+        fast ? this.finish() : this.run()
       })
   }
 
@@ -283,7 +282,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     const { payForBonus } = this.payload.case
 
     if (demo) {
-      return user.bonus_balance
+      return user.demo_balance
     }
 
     if (payForBonus) {

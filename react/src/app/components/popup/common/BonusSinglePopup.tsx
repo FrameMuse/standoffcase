@@ -10,7 +10,7 @@ import { ReactComponent as SVGCrossMark } from "assets/svg/crossmark.svg"
 import { ReactComponent as SVGCheckMark } from "assets/svg/checkmark.svg"
 // STAFF
 import { PopupDefaultLayout } from "../PopupProvider"
-import { classAssign, classWithModifiers, inter } from "resources/utils"
+import { classWithModifiers, inter } from "resources/utils"
 import Button from "app/components/UI/Button"
 import useTranslation from "resources/hooks/useTranslation"
 import AuthPopup from "./AuthPopup"
@@ -18,8 +18,6 @@ import { useSelector } from "react-redux"
 import MutuableQuery, { useContextQuery } from "app/components/other/MutuableQuery"
 import { fetchOnetimeBonus, fetchOnetimeBonusActivation } from "app/api/actions"
 import { NotificationSubscribe } from "serviceWorker-firebase"
-import { Link } from "react-router-dom"
-import Popup from "app/controllers/Popup"
 import { ClientAPI } from "app/api/client"
 import useAddNotify from "resources/hooks/useAddNotify"
 import OuterLink from "app/components/other/OuterLink"
@@ -156,33 +154,44 @@ function BonusTask(props: BonusTaskProps) {
     modifiers.push("done")
   }
 
+  function getBonus() {
+    ClientAPI
+      .query(fetchOnetimeBonusActivation(props.id))
+      .then(({ error, payload }) => {
+        if (error || !payload) return
+
+        addNotify("singleBonusActivated", "success")
+        modifyPayload(state => {
+          if (!state) return state
+
+          const list = [...state.list]
+          const task = list.find(task => task.id === props.id)
+          if (!task) return state
+          const taskIndex = list.indexOf(task)
+          list.splice(taskIndex, 1, {
+            ...props,
+            done: true
+          })
+          return { ...state, list }
+        })
+      })
+  }
+
   function submit() {
     switch (props.name) {
       case "push":
-        NotificationSubscribe()
+        if ('Notification' in window) {
+          Notification
+            .requestPermission()
+            .then(() => {
+              NotificationSubscribe()
+              getBonus()
+            })
+        }
         break;
 
       default:
-        ClientAPI
-          .query(fetchOnetimeBonusActivation(props.id))
-          .then(({ error, payload }) => {
-            if (error || !payload) return
-
-            addNotify("singleBonusActivated", "success")
-            modifyPayload(state => {
-              if (!state) return state
-
-              const list = [...state.list]
-              const task = list.find(task => task.id === props.id)
-              if (!task) return state
-              const taskIndex = list.indexOf(task)
-              list.splice(taskIndex, 1, {
-                ...props,
-                done: true
-              })
-              return { ...state, list }
-            })
-          })
+        getBonus()
         break;
     }
   }

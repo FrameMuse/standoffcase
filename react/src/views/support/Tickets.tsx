@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
 import useTranslation from 'resources/hooks/useTranslation'
 import { getTicketsList } from '../../app/api/actions'
 import { Article } from '../../app/components/formatting/article'
-import { QueryCunsumer, QueryProvider, useContextQuery } from '../../app/components/other/MutuableQuery'
+import { useContextQuery } from '../../app/components/other/MutuableQuery'
 import { TicketFactory } from './TicketFactory'
 
 export interface TicketChatMessage {
@@ -31,7 +31,7 @@ export interface TicketProps {
 
 export default function Tickets() {
   const { payload, modifyPayload } = useContextQuery<typeof getTicketsList>()
-  const ticketsTrans = useTranslation(trans => trans.views.support.tickets)
+  const trans = useTranslation(trans => trans.views.support.tickets)
   const [excepts, setExcepts] = useState<number[]>([])
 
   useEffect(() => {
@@ -69,8 +69,11 @@ export default function Tickets() {
 
   return (
     <div className="support-tickets">
-      <Article className="support-article" title={ticketsTrans.title} />
+      <Article className="support-article" title={trans.title} />
       <div className="support-tickets__container">
+        {payload.data.length <= 0 && (
+          <div className="support-tickets__empty">Ничего нету</div>
+        )}
         {payload.data.filter(ticket => !excepts.includes(ticket.id)).map(ticket => (
           <TicketFactory key={"ticket_" + ticket.id} {...ticket} />
         ))}

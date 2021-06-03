@@ -173,7 +173,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
 
   rangeInput(event: any) {
     let price = +event.target.value
-    if (price < 0.2) price = 0.2
+    if (price < 10) price = 10
 
     let chance = this.getChance(price, (this.props.weapon?.price || 0))
     if (chance > 75) return
@@ -229,7 +229,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
         <div>
           <UpgradeWeapon
             title={this.trans.youGive || ""}
-            filler={this.state.upgradeBy === "amount" ? (this.trans.maxPrice + " ") + ((this.props.weapon?.price || 0) * 0.75).toPrice() : this.trans.empty}
+            filler={this.state.upgradeBy === "amount" ? ((this.trans.maxPrice + " ") + (10).toPrice()) : this.trans.empty}
             error={this.weaponError}
           />
           <div className="balance-range">

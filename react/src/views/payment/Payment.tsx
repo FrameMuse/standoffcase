@@ -78,7 +78,7 @@ class Payment extends Component<{}, PaymentState> {
       image: "apple_pay",
       send: {
         type: "UNITPAY",
-        method: "yandex"
+        method: "applepay"
       }
     },
 
@@ -202,19 +202,20 @@ class Payment extends Component<{}, PaymentState> {
             {this.state.page === "bonus" && this.renderBonus()}
             {this.state.page === "promocode" && this.renderPromocode()}
 
-            <div className="payment-bottom">
+            {/* <div className="payment-bottom">
               {this.state.page === "method" && !this.state.method && (
                 <Button className="payment-bottom__button" disabled>{this.trans.buttons?.chooseMethod}</Button>
               )}
-
+              {this.state.page === "method" && this.state.method && (
+                <Button className="payment-bottom__button" onClick={this.setPage("bonus")}>{this.trans.buttons?.submit}</Button>
+              )}
               {this.state.page === "bonus" && !this.state.bonusId && (
                 <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.usePromocode}</Button>
               )}
-
               {this.state.page === "promocode" && !this.state.promocode && (
                 <Button className="payment-bottom__button" onClick={() => this.submit()}>{this.trans.buttons?.submit} {this.trans.buttons?.noPromocode}</Button>
               )}
-            </div>
+            </div> */}
           </BranchContainer>
         </BranchSection>
       </Branch>
@@ -264,7 +265,7 @@ class Payment extends Component<{}, PaymentState> {
       return true
     }
 
-    if (this.context.payload.filter(bonus => bonus.item.condition < this.state.sum).length <= 0) {
+    if (this.context.payload.filter(bonus => bonus.item.condition <= this.state.sum).length <= 0) {
       return true
     }
 
@@ -382,14 +383,14 @@ class Payment extends Component<{}, PaymentState> {
   }
 }
 
-function Promocode({ onChange }: { onChange: (value: number) => void }) {
+function Promocode({ onChange }: { onChange: (value: string | number) => void }) {
   const [percent, setPercent] = useState(0)
   const payment = useTranslation(trans => trans.views.payment)
   function getPromocodePercent(promocode: string | number) {
     ClientAPI
       .query(fetchPaymentPromocode(promocode))
       .then(({ payload }) => {
-        onChange(payload?.percent || 0)
+        onChange(promocode)
         setPercent(payload?.percent || 0)
       })
   }

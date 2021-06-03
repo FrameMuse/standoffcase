@@ -64,7 +64,10 @@ export const fetchUpgrades = (userId: number) => ({
 
 export const fetchUpgradesList = (filters?: Partial<Filters>) => ({
   method: "GET",
-  endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery(filters)) : ""),
+  endpoint: "/upgrade/items" + (filters ? ("?" + CreateQuery({
+    ...filters,
+    minPrice: filters.minPrice! < 14 ? 14 : filters.minPrice
+  })) : ""),
 }) as Action<{
   bonus_chance: number
   count: number

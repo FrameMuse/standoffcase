@@ -28,4 +28,5 @@ export interface WeaponDropProps {
   status: number
   item: WeaponItemProps
   case_id?: number
+  updated_at?: string // ISO Date
 }

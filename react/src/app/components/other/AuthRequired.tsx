@@ -11,10 +11,10 @@ import Button from '../UI/Button'
 
 export default function AuthRequired(props: { padding?: string; children?: any; onlyButton?: boolean }) {
   const trans = useTranslation(trans => trans.authRequired)
-  const userAuthed = useSelector(state => state.user.authed)
+  const user = useSelector(state => state.user)
   const auth = () => Popup.open(AuthPopup)
 
-  if (userAuthed) {
+  if (user.authed) {
     return props.children || null
   }
 

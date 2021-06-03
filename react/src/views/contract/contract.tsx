@@ -78,11 +78,11 @@ function Contract() {
   return (
     <Branch className="contract">
       <BranchSidebar style={{ width: "40em" }}>
-        <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
-          <AuthRequired>
+        <AuthRequired>
+          <QueryProvider unsuspend action={getUserInventory(user.id, "active")}>
             <ContractSidebar />
-          </AuthRequired>
-        </QueryProvider>
+          </QueryProvider>
+        </AuthRequired>
       </BranchSidebar>
       <BranchSection>
         <div className="branch__header">

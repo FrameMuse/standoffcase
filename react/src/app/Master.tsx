@@ -7,6 +7,18 @@
 import "../assets/scss/base.scss";
 import "../assets/scss/svg.scss";
 import "../assets/scss/icons.scss";
+import "../assets/scss/icons.scss";
+import "../assets/scss/components/button.scss";
+import "../assets/scss/components/weapon.scss";
+import "../assets/scss/components/case-state.scss";
+import "../assets/scss/components/user-stats.scss";
+import "../assets/scss/components/bonus-box.scss";
+import "../assets/scss/popups/auth.scss";
+import "../assets/scss/popups/bonus-single.scss";
+import "../assets/scss/popups/withdraw.scss";
+import "../assets/scss/views/cases-lists.scss";
+import "../assets/scss/views/case.scss";
+import "../assets/scss/views/payment.scss";
 // STAFF
 import React, { StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";
