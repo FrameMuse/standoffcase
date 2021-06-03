@@ -1970,6 +1970,7 @@
       "714": "You are already part of the lottery!",
       "715": "Point your standoff2 ID!",
       "716": "Bonus not found!",
+	  "718": "Чтобы выводить предметы нужно пополнить баланс сайта на 30 руб!",
       "error": "There was an error:",
       "success": "Successful:",
       "weaponSold": "Sold item data",
