@@ -14,6 +14,12 @@
 
   max-height: calc(100vh - 20vh - 20em);
   overflow: auto;
+
+  @include Mobile {
+    grid-template-columns: auto;
+    max-height: unset;
+    overflow: unset;
+  }
 }
 
 .bonus-task {
@@ -21,6 +27,10 @@
   padding: 2em;
   background: color(Blue-4);
   border-radius: 0.5em;
+
+  @include Mobile {
+    max-width: 100%;
+  }
 }
 
 .bonus-task__top {

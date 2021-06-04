@@ -61,7 +61,7 @@ $branchIndent: 2.5em;
   justify-content: space-between;
 
   @include Mobile {
-    // @include grid(2.5em);
+    @include grid(2.5em);
   }
 }
 

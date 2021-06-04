@@ -11,8 +11,14 @@
   justify-content: space-between;
   width: 100%;
 
-  &>* {
-    max-width: 26em;
+  @include NotMobile {
+    &>* {
+      max-width: 26em;
+    }
+  }
+
+  @include Mobile {
+    @include grid(2.5em);
   }
 }
 
@@ -73,6 +79,7 @@ $entryIndent: 0.35rem;
 
 .bonus-progress {
   margin-top: 1.5em;
+  width: 100%;
 }
 
 .bonus-progress__text {
@@ -85,11 +92,18 @@ $entryIndent: 0.35rem;
 
 .bonus-progress-lane {
   display: flex;
+
+  @include Mobile {
+    display: grid;
+  }
 }
 
 .bonus-progress-lane__entries {
   display: flex;
 
+  @include Mobile {
+    overflow: auto;
+  }
 }
 
 .bonus-progress-lane__progress {
@@ -112,6 +126,7 @@ $entryIndent: 0.35rem;
   width: $entryWidth;
   height: $entryHeight;
   border: 1.5px solid $entryColor;
+  flex-shrink: 0;
 
   &__text {
     @include font(1.25rem, 700) {

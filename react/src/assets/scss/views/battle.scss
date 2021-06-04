@@ -20,10 +20,21 @@
   justify-content: space-between;
 
   border-bottom: 1px solid color(hr);
+
+  @include Mobile {
+    @include portrait {
+      @include grid(1em, 1fr 1fr, 1fr 1fr);
+    }
+  }
 }
 
 .battle-top__logo {
   @include display(grid, items, center, center);
+
+  @include Mobile {
+    grid-row: 1;
+    grid-column: 1 / span 2;
+  }
 }
 
 .battle-top__pieces {
@@ -33,6 +44,10 @@
   height: 100%;
 
   background: url("../../svg/pieces.svg") no-repeat center/contain;
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .battle-top__vs-logo {
@@ -66,6 +81,12 @@
 .battle-top__left,
 .battle-top__right {
   width: 25em;
+
+  @include Mobile {
+    width: auto;
+    grid-row: 2;
+    grid-column: 1 / span 2;
+  }
 }
 
 .battle-top__right {
@@ -74,6 +95,11 @@
   .battle-user__circle {
     left: unset;
     right: -2em;
+  }
+
+  @include Mobile {
+    grid-row: 2;
+    grid-column: 2 / span 2;
   }
 }
 
@@ -84,24 +110,52 @@
   justify-content: space-between;
   // border-top: 1px solid color(hr);
   // overflow: hidden;
+
+  @include Mobile {
+    @include portrait {
+      @include grid {
+        justify-content: stretch;
+      }
+    }
+  }
 }
 
 .battle-content__scrolling {
   width: 50%;
 
-  &:first-child {
-    padding-right: 1%;
-    margin-right: 1%;
-    border-right: 1px solid color(hr);
+  @include Mobile {
+    @include portrait {
+      width: 100%;
+      overflow: hidden;
+    }
+  }
+
+  @include NotMobile {
+    @include portrait {
+      &:first-child {
+        padding-right: 1%;
+        margin-right: 1%;
+        border-right: 1px solid color(hr);
+      }
+    }
   }
 }
 
-// .battle-content__splitter {
-//   width: 1px;
-//   height: 19em;
-//   margin: 0 1%;
-//   background: color(hr);
-// }
+.battle-content__splitter {
+  @include Mobile {
+    @include portrait {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 1px);
+      bottom: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--hsl-Broom);
+      box-shadow: 0 0 1em 0.1em var(--hsl-Broom);
+      z-index: 1
+    }
+  }
+}
 
 /* Drop */
 
@@ -141,6 +195,10 @@
   justify-content: space-between;
   padding-top: 2.5em;
   border-top: 1px solid color(hr);
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 .battle-bottom-info {
@@ -166,11 +224,20 @@
   &:first-child {
     margin-left: unset;
   }
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .battle-bottom__button {
   width: 20em;
   justify-content: center;
+
+  @include Mobile {
+    width: 100%;
+    margin-left: unset;
+  }
 }
 
 .battle-bottom__info {
