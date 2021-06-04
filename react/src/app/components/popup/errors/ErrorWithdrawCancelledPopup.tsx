@@ -19,10 +19,10 @@ export default function ErrorWithdrawCancelledPopup(props: {
 }) {
   const trans = useTranslation(trans => trans.popup.ErrorWithdrawCancelled)
   const { Resolve } = usePopupContext()
-  function markAsRead() {
-    ClientAPI
-      .query(fetchWithdrawMarkAsRead(props.drop.drop_id))
-      .then(Resolve)
+  async function markAsRead() {
+    await ClientAPI.query(fetchWithdrawMarkAsRead(props.drop.drop_id))
+
+    Resolve()
   }
   return (
     <PopupDefaultLayout width="58em" {...trans} desc={inter(trans.desc, { dropName: props.drop.name })}>
@@ -36,7 +36,7 @@ export default function ErrorWithdrawCancelledPopup(props: {
       <br />
       <br />
       <br />
-      <Button color="yellow" onClick={() => (markAsRead(), Resolve())}>{trans.button}</Button>
+      <Button color="yellow" lazyClick={markAsRead}>{trans.button}</Button>
     </PopupDefaultLayout>
   )
 }
