@@ -53,18 +53,18 @@ export default function Referal() {
             </BranchContainer>
             <BranchContainer>
               <BranchHeader {...trans.yourReferals} />
-              <div className="referal__referals">
-                <Table thead={trans.yourReferals?.menu || ""}>
-                  {payload.list.map((user, index) => (
-                    <tr key={"user_" + index}>
-                      <td>#{index + 1}</td>
-                      <TableUser {...user}></TableUser>
-                      <td>{user.allbalance.toPrice()}</td>
-                      <td>{user.referal_balance.toPrice()}</td>
-                    </tr>
-                  ))}
-                </Table>
-              </div>
+              {/* <div className="referal__referals"> */}
+              <Table thead={trans.yourReferals?.menu || ""}>
+                {payload.list.map((user, index) => (
+                  <tr key={"user_" + index}>
+                    <td>#{index + 1}</td>
+                    <TableUser {...user}></TableUser>
+                    <td>{user.allbalance.toPrice()}</td>
+                    <td>{user.referal_balance.toPrice()}</td>
+                  </tr>
+                ))}
+              </Table>
+              {/* </div> */}
             </BranchContainer>
           </BranchSection>
         )

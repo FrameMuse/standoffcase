@@ -18,6 +18,10 @@
   display: grid;
   place-items: center;
   height: 2em;
+
+  @include Mobile {
+    height: 1.5em;
+  }
 }
 
 .standoff-logo__text {

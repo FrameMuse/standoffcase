@@ -5,20 +5,25 @@
 
 @import "../shared";
 
-$list-indent: 2.5em;
-$case-width: 25em;
+$indent: 2.5em;
+$case-width: var(--case-width, 25em);
+$case-image-height: var(--case-image-height, 25em);
 
 .cases-lists {
-  @include grid($list-indent 0);
+  @include grid($indent 0);
 
-  padding-top: $list-indent;
+  padding-top: $indent;
   border-top: 1px solid color(hr);
-
 }
 
 .cases-list {
   &--bonus {
     background: url("../../images/bg/smoke.png") no-repeat center/cover;
+  }
+
+  @include Mobile {
+    --case-width: auto;
+    --case-image-height: 17.5em;
   }
 }
 
@@ -38,8 +43,14 @@ $case-width: 25em;
 }
 
 .cases-list__container {
-  @include grid(1em, null, repeat(auto-fill, minmax($case-width, 1fr)));
+  --case-grid-template: repeat(auto-fill, minmax(#{$case-width}, 1fr));
+  $gridTemplate: var(--case-grid-template);
+  @include grid(1em, null, $gridTemplate);
   @include indent;
+
+  @include Mobile {
+    --case-grid-template: repeat(2, 1fr);
+  }
 }
 
 .case-preview {
@@ -82,7 +93,7 @@ $case-width: 25em;
 .case-preview__image-section {
   display: grid;
   justify-items: center;
-  height: 25em;
+  height: $case-image-height;
   margin-bottom: 1.75em;
 }
 
@@ -99,6 +110,7 @@ $case-width: 25em;
 .case-preview__title {
   @include font(1.25em, 600) {
     color: color(Blue-1);
+    text-align: center;
   }
 }
 

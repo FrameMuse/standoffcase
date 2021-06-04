@@ -31,7 +31,7 @@ export default function ProfileBranch() {
     <Branch id="branch" className="profile-branch">
       {/* <Router history={ProfileHistory}> */}
       <BranchSidebar>
-        <div className="branch__header">
+        <div className="branch__header profile-branch__header">
           <div className="branch-article">
             <p className="branch-article__text">{trans.title}</p>
             <h2 className="branch-article__title">{user.balance != null ? user.balance.toPrice() : <Skeleton />}</h2>

@@ -3,7 +3,14 @@
 ** Full License is in the root directory
 */
 
-@import "../utils";
+@import "../shared";
+
+.usual-table-wrapper {
+  @include Mobile {
+    width: 100%;
+    overflow: auto;
+  }
+}
 
 .usual-table {
   border-spacing: 0 0.5em;

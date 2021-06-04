@@ -7,7 +7,25 @@
 
 /* Default */
 
+html,
 body {
+  @include Mobile {
+    width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+html {
+  font: 0.75em/1 Manrope, Arial, serif;
+
+  @include Mobile {
+    font-size: 2.75vw;
+  }
+}
+
+body {
+  margin: unset;
+  color: white;
   // background: #12161a;
   background: #12161a url("../images/bg/bg666.png") no-repeat top/100%;
   background-blend-mode: luminosity;
@@ -60,7 +78,9 @@ section.section {
 // Text
 
 p {
-  white-space: pre-line;
+  @include NotMobile() {
+    white-space: pre-line;
+  }
 }
 
 em {
@@ -128,6 +148,11 @@ h4 {
   &>*:first-child {
     margin-left: unset;
   }
+
+  @include Mobile {
+    --row-margin-left: 0;
+    @include grid(1em);
+  }
 }
 
 // Container
@@ -135,6 +160,10 @@ h4 {
 @mixin DropContainer($min-width) {
   @include grid(2em, null, repeat(auto-fill, minmax(var(--container-min-width, $min-width), 1fr))) {
     @content;
+  }
+
+  @include Mobile {
+    // --container-min-width: $min-width * 0.9;
   }
 }
 
@@ -149,6 +178,11 @@ h4 {
     background: color(Dark) url("../images/shape-bg.png") no-repeat center/300%;
     border-radius: 0.5em;
   }
+
+  @include Mobile {
+    min-width: auto;
+    height: auto !important;
+  }
 }
 
 
@@ -157,6 +191,10 @@ h4 {
   // max-width: 5em;
   max-height: 20em;
   overflow: auto;
+
+  @include Mobile {
+    grid-template-columns: repeat(5, 1fr)
+  }
 }
 
 .player-lest__player {
@@ -168,10 +206,18 @@ h4 {
 
 .contract-container {
   @include DropContainer(35em);
+
+  @include Mobile {
+    --container-min-width: 33em;
+  }
 }
 
 .upgrades-container {
   @include DropContainer(38em);
+
+  @include Mobile {
+    --container-min-width: 33em;
+  }
 }
 
 .battles-container {

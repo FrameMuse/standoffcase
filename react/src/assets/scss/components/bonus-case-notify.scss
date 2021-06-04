@@ -15,6 +15,10 @@
   align-items: flex-start;
   @include Box;
   background-image: radial-gradient(circle at top left, #9a0abf -10%, transparent 30%);
+
+  @include Mobile() {
+    display: none;
+  }
 }
 
 .bonus-case-notify__case {

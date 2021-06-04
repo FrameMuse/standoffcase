@@ -18,6 +18,12 @@
   align-items: center;
   justify-content: space-between;
   @include indent;
+
+  @include Mobile {
+    @include grid(2.5em) {
+      justify-items: center;
+    }
+  }
 }
 
 /* Upgrade Balance Range */
@@ -164,10 +170,18 @@
 }
 
 .upgrade-weapon__podium {
-  width: 35em;
-  height: 18em;
+  $width: 35em;
+  $height: 18em;
+
+  width: $width;
+  height: $height;
   object-fit: contain;
   object-position: bottom;
+
+  @include Mobile {
+    width: 100%;
+    // height: 15em;
+  }
 }
 
 .upgrade-weapon__rarity {
@@ -396,3 +410,9 @@
 //     transform: rotate(2290deg);
 //   }
 // }
+
+.upgrade-sidebar {
+  @include NotMobile {
+    width: 40em;
+  }
+}

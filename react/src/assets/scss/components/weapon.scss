@@ -64,6 +64,10 @@
       color: color(Dark);
     }
   }
+
+  @include Mobile {
+    padding: 1em 0;
+  }
 }
 
 /* Weapon top */

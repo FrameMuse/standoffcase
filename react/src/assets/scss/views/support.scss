@@ -26,21 +26,32 @@
   display: flex;
   @include indent;
   border-top: 1px solid color(hr);
+
+  @include Mobile {
+    @include grid;
+  }
 }
 
 .support-sections__sidebar {
   padding: 2.5em 0;
-  padding-right: 3.5em;
 
-  width: 100%;
-  max-width: 60em;
-  border-right: 1px solid color(hr);
+  @include NotMobile {
+    padding-right: 3.5em;
+
+    width: 100%;
+    max-width: 60em;
+    border-right: 1px solid color(hr);
+  }
 }
 
 .support-sections__main {
   padding: 2.5em 0;
   padding-left: 3.5em;
   width: 100%;
+
+  @include Mobile {
+    padding-left: unset;
+  }
 }
 
 /* Form */
@@ -55,6 +66,10 @@
 
 .support-form__submit {
   justify-self: end;
+
+  @include Mobile {
+    justify-self: stretch;
+  }
 }
 
 /* Tickets */

@@ -15,6 +15,10 @@
   padding-bottom: 2.5em;
   margin-bottom: 2.5em;
   border-bottom: 1px solid color(hr);
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .bonus-3k__contest {
@@ -37,6 +41,10 @@
   display: flex;
   justify-content: space-between;
   margin-top: 5em;
+
+  @include Mobile {
+    @include grid(2.5em);
+  }
 }
 
 /* Overlap */

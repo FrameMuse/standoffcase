@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-@import "../utils";
+@import "../shared";
 
 .news-board {
   position: absolute;
@@ -24,6 +24,10 @@
 
   max-height: 50vh;
   overflow: auto;
+
+  @include Mobile {
+    max-height: unset;
+  }
 }
 
 .news-board__element {

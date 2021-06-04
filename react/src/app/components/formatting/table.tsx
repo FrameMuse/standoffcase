@@ -19,24 +19,26 @@ interface TableProps {
 function Table({ thead: rawThead, theadExtra, children }: TableProps) {
   const thead = typeof rawThead === "string" ? rawThead.split(", ") : rawThead
   return (
-    <table className="usual-table">
-      <thead>
-        <tr>
-          {thead.map((th, key) => (
-            <th key={"usual_table_thead_td_id_" + key}>{th}</th>
-          ))}
-        </tr>
-        {theadExtra}
-      </thead>
-      <tbody>
-        {children?.length ? children : (
+    <div className="usual-table-wrapper">
+      <table className="usual-table">
+        <thead>
           <tr>
-            <td className="usual-table__empty">Ничего нету</td>
-            <td className="usual-table__empty">Ничего нету</td>
+            {thead.map((th, key) => (
+              <th key={"usual_table_thead_td_id_" + key}>{th}</th>
+            ))}
           </tr>
-        )}
-      </tbody>
-    </table>
+          {theadExtra}
+        </thead>
+        <tbody>
+          {children?.length ? children : (
+            <tr>
+              <td className="usual-table__empty">Ничего нету</td>
+              <td className="usual-table__empty">Ничего нету</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

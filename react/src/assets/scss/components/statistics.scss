@@ -8,6 +8,10 @@
 .statistics {
   display: flex;
   flex-wrap: wrap;
+
+  @include Mobile {
+    @include grid(0em, null, repeat(2, 1fr));
+  }
 }
 
 .statistics__element {

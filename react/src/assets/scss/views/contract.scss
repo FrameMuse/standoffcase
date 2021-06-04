@@ -10,6 +10,10 @@ $slotHeight: Min(12em, 13em);
 
 .contract {
   background: hsla(0, 0, 0, 0.2);
+
+  .branch__section {
+    grid-row: 1;
+  }
 }
 
 .contract-slots {
@@ -17,6 +21,11 @@ $slotHeight: Min(12em, 13em);
 
   @include grid($indent, null, repeat(auto-fill, $slotWidth)) {
     justify-content: center;
+  }
+
+  @include Mobile {
+    $slotWidth: 0;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -70,6 +79,10 @@ $slotHeight: Min(12em, 13em);
 .contract-create__button {
   width: 20em;
   margin-left: auto;
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .contract-create-circle {
@@ -80,6 +93,11 @@ $slotHeight: Min(12em, 13em);
   color: color(Blue-2);
   border: 2px solid currentColor;
   border-radius: 100%;
+
+  @include Mobile {
+    margin: 0 2em;
+    font-size: 75%;
+  }
 
   &>svg {
     color: currentColor;
@@ -152,15 +170,29 @@ $slotHeight: Min(12em, 13em);
   display: flex;
   padding: 1.5em;
   padding-bottom: unset;
+
+  @include Mobile {
+    @include grid;
+    border: 2px solid color(Blue-3);
+    border-radius: 0 0 1em 1em;
+  }
 }
 
 .contract-sign__left {
   width: Max(20em, 70ch);
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .contract-sign__right {
   flex: 1;
   border-left: 1px solid color(hr);
+
+  @include Mobile {
+    border-left: unset;
+  }
 }
 
 .contract-sign__content {}
@@ -214,6 +246,10 @@ $slotHeight: Min(12em, 13em);
 
   margin-top: 1.5em;
   border-top: 1px solid color(hr);
+
+  @include Mobile {
+    grid-template-columns: repeat(2, 15em);
+  }
 }
 
 .contract-sign-items__item {
@@ -247,6 +283,10 @@ $slotHeight: Min(12em, 13em);
   left: 0;
   width: 100%;
   height: 100%;
+
+  @include Mobile {
+    display: none;
+  }
 }
 
 .contract-sign-weapon {
@@ -287,17 +327,20 @@ $slotHeight: Min(12em, 13em);
   --rarity-color: #{color(White)};
   @include Rarity("--rarity-color");
 
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  background: radial-gradient(circle at center -300%, var(--rarity-color) -75%, transparent 75%), url("../../images/bg/max-contract-drop.png") no-repeat center/contain;
-  padding: 1.5em 0;
+  @include grid(null, null, 1fr 1fr 1fr) {
+    align-items: flex-start;
+  }
+
+  @include Mobile {
+    grid-template-columns: auto;
+    grid-template-rows: 1fr 1fr 1fr;
+  }
+
+  background: radial-gradient(circle at center -300%, var(--rarity-color) -75%, transparent 75%),
+  url("../../images/bg/max-contract-drop.png") no-repeat center/contain;
+  padding-top: 1.5em;
   margin-top: 2.5em;
   border-top: 1px solid color(hr);
-
-  &>* {
-    width: 33.333%;
-  }
 }
 
 .contract-max-drop__title {
@@ -334,6 +377,15 @@ $slotHeight: Min(12em, 13em);
   margin-left: auto;
   margin-right: 1em;
   @include font(1.35rem, 600);
+
+  @include Mobile {
+    margin: unset;
+    margin-right: auto;
+
+    br {
+      display: none;
+    }
+  }
 }
 
 .contract-max-drop__price {

@@ -104,7 +104,7 @@
 
 .bonus-level-bar {
   width: 0%;
-  
+
 
   @include grid(1em, 1fr auto 1fr) {
     &:not(:last-child) {
@@ -152,5 +152,6 @@
 .bonus-level-bar__text {
   @include font(1.25em, 600) {
     color: color(Blue-2);
+    white-space: nowrap;
   }
 }

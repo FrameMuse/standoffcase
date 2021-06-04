@@ -75,8 +75,6 @@
     @include font(1.35rem, 500, 1.35);
     color: color(Blue-2);
 
-    white-space: pre-line;
-
     em {
       color: color(Blue-1);
     }
@@ -89,11 +87,11 @@
 }
 
 @mixin Paragraph {
-  @include font(1.35rem, 600, 1.25);
+  @include font(1.35em, 600, 1.25);
   color: color(Blue-2);
 
   em {
-    @include font(16px, 600);
+    @include font(1em, 600);
     color: color(White);
   }
 
@@ -206,6 +204,32 @@
     &--orange {
       background: color(Orange-2);
     }
+  }
+}
+
+// Devices
+
+@mixin Mobile() {
+  @media screen and (max-width: 600px) {
+    @content;
+  }
+}
+
+@mixin NotMobile() {
+  @media screen and (min-width: 601px) {
+    @content;
+  }
+}
+
+@mixin landscape {
+  @media (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin portrait {
+  @media (orientation: portrait) {
+    @content;
   }
 }
 

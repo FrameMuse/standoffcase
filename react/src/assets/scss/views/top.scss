@@ -59,6 +59,10 @@
   padding: 3.5em 0;
   overflow: hidden;
 
+  @include Mobile {
+    @include grid;
+  }
+
   &::before {
     $size: 1em;
     content: "";
@@ -138,12 +142,20 @@
   margin-top: 2em;
   background: #1b2329;
   border-radius: 0.5em;
+
+  @include Mobile {
+    @include grid(1em);
+  }
 }
 
 .top-place-entries__entry {
   @include grid(0.5em);
   margin-left: 3em;
   text-align: center;
+
+  @include Mobile {
+    margin-left: unset;
+  }
 
   &:first-child {
     margin-left: unset;

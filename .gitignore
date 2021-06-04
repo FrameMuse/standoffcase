@@ -38,3 +38,9 @@ react/core*
 *.swp
 react/src/assets/css
 *.ln
+react/public/assets/sounds
+react/public/assets/images/avatars
+react/public/assets/images/case
+react/public/assets/images/weapon
+react/public/assets/images/wheel
+react/create-links.sh

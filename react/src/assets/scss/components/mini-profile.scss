@@ -3,11 +3,10 @@
 ** Full License is in the root directory
 */
 
-@import "../utils";
+@import "../shared";
 
 .mini-profile {
   @include display(flex, items, center);
-
 }
 
 .mini-profile__image {

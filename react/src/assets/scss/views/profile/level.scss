@@ -22,6 +22,10 @@
   display: grid;
   row-gap: 1em;
   width: 80ch;
+
+  @include Mobile {
+    width: 100%;
+  }
 }
 
 .profile-level-line__progress {

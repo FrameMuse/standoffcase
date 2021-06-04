@@ -15,11 +15,14 @@
   display: flex;
   align-items: baseline;
   margin-bottom: 5em;
+
+  @include grid(2.5em);
 }
 
 .referal-main__container {
-  // display: grid;
-  margin-left: 3.5em;
+  @include NotMobile {
+    margin-left: 3.5em;
+  }
 }
 
 /* Flag */
@@ -32,6 +35,11 @@
   padding: 2.5em 0;
   background: color(Dark);
   border-radius: 0.5em;
+
+  @include Mobile {
+    width: 50%;
+    margin: auto;
+  }
 }
 
 .referal-flag__title {
@@ -42,6 +50,10 @@
 
 .referal-flag__image {
   width: 17.5em;
+
+  @include Mobile {
+    width: 75%;
+  }
 }
 
 .referal-flag__completion {
@@ -62,6 +74,12 @@
   padding: 2.5em;
   margin-bottom: 2.5em;
   border-bottom: 1px solid color(hr);
+
+  @include Mobile {
+    padding-left: unset;
+    padding-right: unset;
+    @include grid(2.5em);
+  }
 }
 
 .referal-stats__entry {
@@ -71,6 +89,10 @@
   }
 
   width: 11.5em;
+
+  @include Mobile {
+    width: auto;
+  }
 }
 
 .referal-stats__key {
@@ -147,16 +169,22 @@
   flex-wrap: wrap;
   align-content: baseline;
   margin: 5em 0;
+
+  @include Mobile {
+    @include grid(2.5em, null, repeat(2, 1fr));
+  }
 }
 
 .referal-levels__level {
   display: grid;
   justify-items: center;
 
-  width: 12em;
+  @include NotMobile {
+    width: 12em;
 
-  &:not(:first-child) {
-    margin-left: 3.5vw;
+    &:not(:first-child) {
+      margin-left: 3.5vw;
+    }
   }
 }
 

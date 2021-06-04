@@ -14,8 +14,29 @@
 }
 
 .profile__user-and-level {
-  @include display(flex, items, center);
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+
+  @include Mobile {
+    @include grid(2.5em) {
+      justify-content: stretch;
+    }
+  }
+}
+
+.profile-branch {
+  @include Mobile {
+    @include grid(1em);
+  }
+}
+
+.profile-branch__top-up {
+  // width: 10em;
+}
+
+.profile-branch__header {
+  display: flex;
 }
 
 .profile-settings {

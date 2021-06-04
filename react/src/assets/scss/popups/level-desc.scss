@@ -21,6 +21,10 @@ $levelIndent: 6em;
 
 .level-desc__content {
   padding: 2.5em;
+
+  @include Mobile {
+    padding: unset;
+  }
 }
 
 .level-desc__ways {
