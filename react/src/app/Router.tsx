@@ -37,7 +37,7 @@ function Router(props: RouterProps) {
 }
 
 function ResolveRouterProps(props: RouterProps): boolean {
-  if (props.loginByPassword) {
+  if (props.loginByPassword && process.env.NODE_ENV === "development") {
     const access = localStorage.getItem('Access')
 
     if (props.loginByPassword !== access) {
@@ -53,7 +53,7 @@ function ResolveRouterProps(props: RouterProps): boolean {
 
   Route.lazy = props.lazy
 
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     console.log("Router promises resolved!");
   }
 
