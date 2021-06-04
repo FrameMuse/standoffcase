@@ -33,6 +33,11 @@
   display: flex;
   flex-wrap: wrap;
 
+  @include Mobile {
+    overflow: auto;
+    flex-wrap: nowrap;
+  }
+
   &::before {
     content: "";
     position: absolute;
@@ -65,10 +70,10 @@
   cursor: pointer;
   transition: 200ms border-color, 200ms color;
 
-  @include Mobile {
-    flex-grow: 1;
-    text-align: center;
-  }
+  // @include Mobile {
+  //   flex-grow: 1;
+  //   text-align: center;
+  // }
 
   &--active {
     color: color(White);

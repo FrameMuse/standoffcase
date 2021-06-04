@@ -122,6 +122,10 @@
 
 .payment-bonuses {
   @include grid(0.5em, $columns: repeat(2, 1fr));
+
+  @include Mobile {
+    @include grid(2.5em, $columns: auto);
+  }
 }
 
 .payment-bonuses__bonus {
@@ -133,6 +137,10 @@
   background: color(Dark);
   border-radius: 0.5em;
   cursor: pointer;
+
+  @include Mobile {
+    width: 100%;
+  }
 
   &--active {
     background: color(Blue-3);

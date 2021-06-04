@@ -15,7 +15,7 @@ $WheelIndent: 2em;
   z-index: 1;
 
   @include Mobile {
-    display: none;
+    font-size: 75%;
   }
 }
 

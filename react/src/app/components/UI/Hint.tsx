@@ -40,25 +40,44 @@ export default function Hint({ x, y, right, bottom, children }: HintProps) {
     "--hint-y": y,
     "--hint-bottom": bottom ? -1 : 1,
   }
-  // Expensive
-  function getNewPostion() {
-    if (hintRef) {
-      const rects = hintRef.getBoundingClientRect()
-      // const offset = rects.right - (position.left || 0) + 36 // 36 for scrollbar
-      const offset = rects.right + 36 + (position.left || 0)
-      // alert(offset + " asd " + windowWidth)
-      if (offset > windowWidth) {
-        setPosition({
-          left: (windowWidth - offset)
-        })
-      } else {
-        setPosition({})
+  useEffect(() => {
+    const rects = getHintRefRects()
+    function getHintRefRects() {
+      if (hintRef) {
+        const rects = hintRef.getBoundingClientRect()
+
+        if (rects.width === 0) {
+          return null
+        }
+        return rects
+      }
+      return null
+    }
+    // Expensive
+    function getNewPostion() {
+      if (hintRef && rects) {
+        // const offset = rects.right - (position.left || 0) + 36 // 36 for scrollbar
+        const offset = rects.right + 36
+        // alert(offset + " asd " + windowWidth)
+        if (offset > windowWidth) {
+          setPosition({
+            left: (windowWidth - offset)
+          })
+        } else {
+          setPosition({})
+        }
       }
     }
-  }
-  useEffect(() => {
     getNewPostion()
-  }, [hintRef, windowWidth])
+
+    const interval = setInterval(getNewPostion, 50)
+    if (rects) {
+      clearInterval(interval)
+    }
+    return () => {
+      clearInterval(interval)
+    }
+  }, [hintRef])
   return (
     <div className={classWithModifiers("hint", [right && "right"])} style={style} ref={setHintRef}>
       <div className="hint__field">

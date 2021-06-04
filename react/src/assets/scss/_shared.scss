@@ -87,11 +87,11 @@
 }
 
 @mixin Paragraph {
-  @include font(1.35rem, 600, 1.25);
+  @include font(1.35em, 600, 1.25);
   color: color(Blue-2);
 
   em {
-    @include font(16px, 600);
+    @include font(1em, 600);
     color: color(White);
   }
 
