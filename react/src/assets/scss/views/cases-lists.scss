@@ -78,7 +78,7 @@ $case-image-height: var(--case-image-height, 25em);
       box-shadow: 0 0 12px -2px color(Broom);
 
       &--orange {
-        color: color(White);
+        color: White;
         background: color(Orange-1);
         box-shadow: 0 0 12px -2px color(Orange-1);
       }

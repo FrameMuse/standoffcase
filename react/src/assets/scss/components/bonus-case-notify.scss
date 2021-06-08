@@ -17,7 +17,8 @@
   background-image: radial-gradient(circle at top left, #9a0abf -10%, transparent 30%);
 
   @include Mobile() {
-    display: none;
+    right: 2em;
+    font-size: 50%;
   }
 }
 
@@ -35,11 +36,11 @@
 }
 
 .bonus-case-notify__title {
-  @include font(1.25rem, 600);
+  @include font(1.25em, 600);
 }
 
 .bonus-case-notify__desc {
-  @include font(1.25rem, 500, 1.25) {
+  @include font(1.25em, 500, 1.25) {
     color: color(Blue-1);
   }
 }

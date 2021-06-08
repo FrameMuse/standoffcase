@@ -92,7 +92,7 @@
 
   em {
     @include font(1em, 600);
-    color: color(White);
+    color: White;
   }
 
   @content;
