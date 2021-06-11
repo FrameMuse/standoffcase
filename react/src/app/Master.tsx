@@ -19,7 +19,7 @@ import "assets/scss/views/cases-lists.scss";
 import "assets/scss/views/case.scss";
 import "assets/scss/views/payment.scss";
 // STAFF
-import React, { StrictMode, Suspense, useEffect } from "react";
+import React, { Component, StrictMode, Suspense, useEffect } from "react";
 import { Provider } from "react-redux";
 import { Router as BrowserRouter } from "react-router-dom"
 import WebStore from "../resources/stores/store";
@@ -34,7 +34,8 @@ import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
 import useTranslation from "resources/hooks/useTranslation";
-import ErrorsReveal from "FrameMuse/production/errors-reveal";
+import { errorReports } from "index";
+import { updateUserInfo } from "resources/reducers/user";
 // import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
@@ -59,21 +60,33 @@ document.body.addEventListener('keydown', unlockAudio);
 document.body.addEventListener('mousedown', unlockAudio);
 document.body.addEventListener('touchstart', unlockAudio);
 // ------ Safari audio fix
-export default function App() {
-  return (
-    <StrictMode>
-      <ClientContextProvider client={ClientAPI}>
-        <Preload>
-          <Provider store={WebStore.store}>
-            <BrowserRouter history={BrowserHistory}>
-              <Enhancments />
-              <StandoffCase />
-            </BrowserRouter>
-          </Provider>
-        </Preload>
-      </ClientContextProvider>
-    </StrictMode>
-  )
+export default class App extends Component {
+  componentDidCatch(error: any, errorInfo: any) {
+    errorReports.push({
+      error: {
+        message: `React Component Info [${error.message}]`,
+        stack: errorInfo.componentStack
+      }
+    } as any)
+    // Reveal errors updating 'user'
+    WebStore.store.dispatch(updateUserInfo({ balance: Date.now() }))
+  }
+  render() {
+    return (
+      <StrictMode>
+        <ClientContextProvider client={ClientAPI}>
+          <Preload>
+            <Provider store={WebStore.store}>
+              <BrowserRouter history={BrowserHistory}>
+                <Enhancments />
+                <StandoffCase />
+              </BrowserRouter>
+            </Provider>
+          </Preload>
+        </ClientContextProvider>
+      </StrictMode>
+    )
+  }
 }
 
 function StandoffCase() {
