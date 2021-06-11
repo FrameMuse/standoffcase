@@ -103,6 +103,7 @@ function StandoffCase() {
       <PopupProvider />
       <ErrorsStack />
       <UpdateMetaTags />
+      <ErrorsReveal />
     </Suspense>
   )
 }

@@ -60,7 +60,7 @@ $slotHeight: Min(12em, 13em);
   }
 
   em {
-    color: color(White);
+    color: White;
   }
 }
 
@@ -324,7 +324,7 @@ $slotHeight: Min(12em, 13em);
 /* Max Contract Drop */
 
 .contract-max-drop {
-  --rarity-color: #{color(White)};
+  --rarity-color: White;
   @include Rarity("--rarity-color");
 
   @include grid(null, null, 1fr 1fr 1fr) {
