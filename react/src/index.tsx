@@ -8,9 +8,17 @@ import App from "./app/Master"
 import * as serviceWorker from "./serviceWorkerRegistration"
 // Smooth Scroll enabling for IOS
 import smoothscroll from 'smoothscroll-polyfill'
+import ErrorsReveal from "FrameMuse/production/errors-reveal"
+import WebStore from "resources/stores/store"
+import { updateUserInfo } from "resources/reducers/user"
 // Error report
 export const errorReports: ErrorEvent[] = []
-window.addEventListener("error", event => errorReports.push(event))
+window.addEventListener("error", event => {
+  errorReports.push(event)
+  // Reveal errors updating 'user'
+  WebStore.store.dispatch(updateUserInfo({ balance: Date.now() }))
+})
+ReactDOM.render(<ErrorsReveal />, document.getElementById("reports"))
 // kick off the polyfill!
 smoothscroll.polyfill()
 // Render App

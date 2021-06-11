@@ -6,12 +6,15 @@
 import Button from "app/components/UI/Button";
 import { errorReports } from "index";
 import { useLayoutEffect, useState } from "react";
+import WebStore from "resources/stores/store";
 import { download, getlast } from "resources/utils";
 
 export default function ErrorsReveal() {
-  const [errorEvent, setErrorEvent] = useState(getlast(errorReports))
+  const [, setErrorEvent] = useState(getlast(errorReports))
   useLayoutEffect(() => {
-    window.addEventListener("error", () => setErrorEvent(getlast(errorReports)))
+    const updateEvent = () => setErrorEvent(getlast(errorReports))
+    WebStore.subscribe(updateEvent)
+    window.addEventListener("error", updateEvent)
   }, [])
   function rewriteObject(object: any) {
     const writtenObject = {} as any
@@ -47,12 +50,13 @@ export default function ErrorsReveal() {
 
     download("error-reports", stringifiedErrorReports)
   }
-  if (!errorEvent) return null
+  if (errorReports.length < 1) return null
+
   return (
     <div className="errors-reveal">
       <div className="errors-reveal__header">
         <h2 className="errors-reveal__title">
-          Произошла ошибка - {errorEvent.message}
+          Произошла ошибка
         </h2>
         <h3 className="errors-reveal__desc">
           Вам следует сообщить об ошибке (кликните на текст ниже чтобы выделить):
