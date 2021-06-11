@@ -34,6 +34,7 @@ import BrowserHistory from "../resources/stores/BrowserHistory";
 import BonusCaseNotify from "./components/UI/BonusCaseNotify";
 import PopupNotification from "./components/popup/PopupNotification";
 import useTranslation from "resources/hooks/useTranslation";
+import ErrorsReveal from "FrameMuse/production/errors-reveal";
 // import * as serviceWorker from "serviceWorker"
 
 const Header = React.lazy(() => import("../views/header"))
@@ -89,6 +90,7 @@ function StandoffCase() {
       <PopupProvider />
       <ErrorsStack />
       <UpdateMetaTags />
+      <ErrorsReveal />
     </Suspense>
   )
 }

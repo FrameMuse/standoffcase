@@ -3,13 +3,16 @@
 ** Full License is in the root directory
 */
 
-import ReactDOM from "react-dom";
-import App from "./app/Master";
+import ReactDOM from "react-dom"
+import App from "./app/Master"
 import * as serviceWorker from "./serviceWorkerRegistration"
 // Smooth Scroll enabling for IOS
-import smoothscroll from 'smoothscroll-polyfill';
+import smoothscroll from 'smoothscroll-polyfill'
+// Error report
+export const errorReports: ErrorEvent[] = []
+window.addEventListener("error", event => errorReports.push(event))
 // kick off the polyfill!
-smoothscroll.polyfill();
+smoothscroll.polyfill()
 // Render App
 ReactDOM.render(<App />, document.getElementById("app"))
 // If you want your app to work offline and load faster, you can change
@@ -25,8 +28,8 @@ ReactDOM.render(<App />, document.getElementById("app"))
 //           if (event.target.state === "activated") {
 //             window.location.reload()
 //           }
-//         });
-//         waitingServiceWorker.postMessage({ type: "SKIP_WAITING" });
+//         })
+//         waitingServiceWorker.postMessage({ type: "SKIP_WAITING" })
 //       }
 //     }
 
@@ -39,8 +42,8 @@ ReactDOM.render(<App />, document.getElementById("app"))
 //     this.onUpdate(registration)
 //   }
 // }
-// serviceWorker.register(serviceWorkerConfig);
-// serviceWorker.unregister();
+// serviceWorker.register(serviceWorkerConfig)
+// serviceWorker.unregister()
 
 serviceWorker.unregister()
 require("./serviceWorker-firebase")
