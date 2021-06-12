@@ -99,7 +99,7 @@ export function inter(text?: string, Vars?: Record<string, string | number | und
     if (Vars) {
         for (const Var in Vars) {
             if (Object.prototype.hasOwnProperty.call(Vars, Var)) {
-                text = text.replaceAll(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
+                text = text.replace(new RegExp("\\$" + Var, "g"), String(Vars[Var]))
             }
         }
     }
