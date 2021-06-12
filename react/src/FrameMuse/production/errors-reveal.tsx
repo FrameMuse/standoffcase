@@ -54,7 +54,7 @@ export default function ErrorsReveal() {
   return (
     <div className="errors-reveal">
       <div className="errors-reveal__header">
-        <h2 className="errors-reveal__title"
+        <h2 className="errors-reveal__title">
           Произошла ошибка
         </h2>
         <h3 className="errors-reveal__desc">
