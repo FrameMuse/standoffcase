@@ -8,7 +8,7 @@ import "../../assets/scss/views/payment.scss"
 // STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
 import { Component, Fragment, useState } from "react"
-import { classWithModifiers, getBonusImage } from "../../resources/utils"
+import { classWithModifiers, getBonusImage, scrollIntoView } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
 import { QueryContext, QueryContextResponse, QueryCunsumer } from "../../app/components/other/MutuableQuery"
@@ -172,7 +172,7 @@ class Payment extends Component<{}, PaymentState> {
     this.trans = Translate(trans => trans.views.payment)
 
     return (
-      <Branch className="payment">
+      <Branch id="payment" className="payment">
         <BranchSidebar>
           <div className="payment-nav">
             {(Object.keys(this.menu || {}) as this["state"]["page"][]).map((pageKey: this["state"]["page"], index) => {
@@ -344,7 +344,9 @@ class Payment extends Component<{}, PaymentState> {
 
   setPage(page: PaymentState["page"]) {
     return () => {
-      this.setState({ page })
+      this.setState({ page }, () => {
+        setTimeout(() => scrollIntoView("payment", false), 1)
+      })
     }
   }
 
