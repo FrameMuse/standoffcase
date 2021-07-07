@@ -162,7 +162,7 @@ class Payment extends Component<{}, PaymentState> {
     method: null,
     bonusId: null,
     promocode: null,
-    sum: window.history.state.state?.condition || 100
+    sum: window.history?.state?.state?.condition || 100
   }
 
   static contextType = QueryContext
