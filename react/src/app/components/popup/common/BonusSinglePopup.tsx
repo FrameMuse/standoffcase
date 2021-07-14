@@ -225,6 +225,8 @@ function BonusTask(props: BonusTaskProps) {
             <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_TELEGRAM} className="button bonus-task__button">
               <span className="button__text">{task?.buttonName}</span>
             </OuterLink>
+            <label className="bonus-task__reward">{props.value.toPrice()}</label>
+
           </div>
         )
 
@@ -234,6 +236,8 @@ function BonusTask(props: BonusTaskProps) {
             <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_YOTUBE} className="button bonus-task__button">
               <span className="button__text">{task?.buttonName}</span>
             </OuterLink>
+            <label className="bonus-task__reward">{props.value.toPrice()}</label>
+
           </div>
         )
 
@@ -243,6 +247,8 @@ function BonusTask(props: BonusTaskProps) {
             <OuterLink onClick={submit} href={process.env.REACT_APP_SITE_SOCIAL_INSTAGRAM} className="button bonus-task__button">
               <span className="button__text">{task?.buttonName}</span>
             </OuterLink>
+            <label className="bonus-task__reward">{props.value.toPrice()}</label>
+
           </div>
         )
 
