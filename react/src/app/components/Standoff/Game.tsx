@@ -4,23 +4,23 @@
 */
 
 // Images
-import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg";
-import TriangleSVG from '../../../assets/svg/triangle'
+import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg"
+import TriangleSVG from "../../../assets/svg/triangle"
 // STAFF
-import { PureComponent as ReactComponent, useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
-import { WeaponDropProps } from 'resources/interfaces/weapon'
-import { classAssign, classWithModifiers, getWeaponImage } from 'resources/utils'
-import Button from '../UI/Button'
-import ButtonTool from '../UI/ButtonTool'
-import BrowserHistory from "resources/stores/BrowserHistory";
-import useTranslation from "resources/hooks/useTranslation";
-import Standoff from "app/controllers/Standoff";
-import { trianglesCount } from "./Weapon";
-import SoundController, { SoundName } from "app/controllers/SoundController";
-import WebStore from "resources/stores/store";
-import ClientSocket from "app/socket/ClientSocket";
+import { PureComponent as ReactComponent, useEffect, useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { Link } from "react-router-dom"
+import { WeaponDropProps } from "resources/interfaces/weapon"
+import { classAssign, classWithModifiers, getWeaponImage } from "resources/utils"
+import Button from "../UI/Button"
+import ButtonTool from "../UI/ButtonTool"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import useTranslation from "resources/hooks/useTranslation"
+import Standoff from "app/controllers/Standoff"
+import { trianglesCount } from "./Weapon"
+import SoundController, { SoundName } from "app/controllers/SoundController"
+import WebStore from "resources/stores/store"
+import ClientSocket from "app/socket/ClientSocket"
 
 namespace Game {
   export type status = "waiting" | "running" | "finished"

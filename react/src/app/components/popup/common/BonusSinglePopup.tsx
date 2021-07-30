@@ -180,7 +180,7 @@ function BonusTask(props: BonusTaskProps) {
   function submit() {
     switch (props.name) {
       case "push":
-        if ('Notification' in window) {
+        if ("Notification" in window) {
           Notification
             .requestPermission()
             .then(() => {
@@ -188,11 +188,11 @@ function BonusTask(props: BonusTaskProps) {
               getBonus()
             })
         }
-        break;
+        break
 
       default:
         getBonus()
-        break;
+        break
     }
   }
 
@@ -253,7 +253,7 @@ function BonusTask(props: BonusTaskProps) {
         )
 
       default:
-        break;
+        break
     }
 
     return (

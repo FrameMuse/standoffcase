@@ -35,7 +35,7 @@ export default (props: { setChance: React.Dispatch<React.SetStateAction<number>>
         </AuthRequired>
       </BranchSidebar>
       <QueryProvider unsuspend action={fetchUpgradesList({})}>
-        <Upgrades  {...props} />
+        <Upgrades {...props} />
       </QueryProvider>
     </Branch>
   )

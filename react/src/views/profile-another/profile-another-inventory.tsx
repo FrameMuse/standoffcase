@@ -3,15 +3,15 @@
 ** Full License is in the root directory
 */
 
-import ContractBox from "../../app/components/Standoff/ContractBox";
-import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent";
-import MutuableQuery, { QueryPaggination, QueryProvider } from "../../app/components/other/MutuableQuery";
-import { fetchBattles, fetchUpgrades, fetchUserBonuses, getUserContracts, getUserInventory } from "../../app/api/actions";
-import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
-import BattleBox from "../../app/components/Standoff/BattleBox";
-import ProfileDrop from "views/profile/drop";
-import { BonusesContainer } from "views/profile/bonuses";
-import useTranslation from "resources/hooks/useTranslation";
+import ContractBox from "../../app/components/Standoff/ContractBox"
+import SwitchContent, { SwitchContentRoute } from "../../app/components/other/SwitchContent"
+import MutuableQuery, { QueryPaggination, QueryProvider } from "../../app/components/other/MutuableQuery"
+import { fetchBattles, fetchUpgrades, fetchUserBonuses, getUserContracts, getUserInventory } from "../../app/api/actions"
+import UpgradeBox from "../../app/components/Standoff/UpgradeBox"
+import BattleBox from "../../app/components/Standoff/BattleBox"
+import ProfileDrop from "views/profile/drop"
+import { BonusesContainer } from "views/profile/bonuses"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function ProfileAnotherInventory({ userId }: { userId: number }) {
   const trans = useTranslation(trans => trans.views.profile)

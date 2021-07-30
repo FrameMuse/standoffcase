@@ -4,15 +4,15 @@
 */
 
 // Import
-import { DefaultReducers } from 'react-redux'
-import { createStore, applyMiddleware, compose, combineReducers, Store, ReducersMapObject, Reducer, AnyAction } from 'redux'
-import combinedReducers from "../reducers/master";
-import thunk from 'redux-thunk'
-import { Dispatch } from 'react';
+import { DefaultReducers } from "react-redux"
+import { createStore, applyMiddleware, compose, combineReducers, Store, ReducersMapObject, Reducer, AnyAction } from "redux"
+import combinedReducers from "../reducers/master"
+import thunk from "redux-thunk"
+import { Dispatch } from "react"
 
 declare module "react-redux" {
   type DefaultReducers = ReturnType<typeof combinedReducers>
-  interface DefaultRootState extends DefaultReducers { }
+  type DefaultRootState = DefaultReducers
 }
 
 class WebStore {

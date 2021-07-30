@@ -7,12 +7,12 @@
 import renderedDudePNG from "assets/images/rendered-dude.png"
 // STAFF
 import "assets/scss/popups/auth.scss"
-import Button from "app/components/UI/Button";
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import { classWithModifiers } from "resources/utils";
-import { Link } from "react-router-dom";
-import useTranslation from "resources/hooks/useTranslation";
-import Popup from "app/controllers/Popup";
+import Button from "app/components/UI/Button"
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
+import { classWithModifiers } from "resources/utils"
+import { Link } from "react-router-dom"
+import useTranslation from "resources/hooks/useTranslation"
+import Popup from "app/controllers/Popup"
 
 export default function AuthPopup() {
   const trans = useTranslation(trans => trans.popup.Auth)

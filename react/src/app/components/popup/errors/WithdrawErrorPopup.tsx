@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import usePopupContext from "../../../../resources/hooks/usePopupContext";
-import Button from "../../UI/Button";
-import Flex from "../../UI/Flex";
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
+import usePopupContext from "../../../../resources/hooks/usePopupContext"
+import Button from "../../UI/Button"
+import Flex from "../../UI/Flex"
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
 
 export default function WithdrawErrorPopup(props: { value: number }) {
   const { Resolve } = usePopupContext()

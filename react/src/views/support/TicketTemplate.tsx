@@ -3,21 +3,21 @@
 ** Full License is in the root directory
 */
 
-import { useState } from 'react';
-import { classWithModifiers } from '../../resources/utils';
-import TicketChat from './TicketChat';
-import { TicketProps } from './Tickets';
+import { useState } from "react"
+import { classWithModifiers } from "../../resources/utils"
+import TicketChat from "./TicketChat"
+import { TicketProps } from "./Tickets"
 
 const TicketStatus = ["open", "closed", "deleted"]
 
 export default function TicketTemplate({ id, status, title, created_at }: TicketProps) {
-  const [deployed, setDeployed] = useState<boolean>(false);
-  const [height, setHeight] = useState<number | undefined>();
+  const [deployed, setDeployed] = useState<boolean>(false)
+  const [height, setHeight] = useState<number | undefined>()
 
-  const modifiers: string[] = [];
+  const modifiers: string[] = []
 
   if (deployed) {
-    modifiers.push("deployed");
+    modifiers.push("deployed")
   }
 
   return (
@@ -33,5 +33,5 @@ export default function TicketTemplate({ id, status, title, created_at }: Ticket
         </div>
       </div>
     </div>
-  );
+  )
 }

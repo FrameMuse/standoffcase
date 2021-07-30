@@ -4,8 +4,8 @@
 */
 
 // STAFF
-import { WeaponItemProps } from "../../../resources/interfaces/weapon";
-import Weapon, { WeaponProps } from "./Weapon";
+import { WeaponItemProps } from "../../../resources/interfaces/weapon"
+import Weapon, { WeaponProps } from "./Weapon"
 
 interface WeaponsListProps {
   action?: WeaponProps["action"]

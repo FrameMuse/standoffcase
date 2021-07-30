@@ -4,16 +4,16 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/weapon.scss'
+import "../../../assets/scss/components/weapon.scss"
 // STAFF
-import Button from '../UI/Button'
-import { memo, PureComponent } from 'react'
-import { WeaponDropProps, WeaponItemProps } from '../../../resources/interfaces/weapon'
-import { classWithModifiers } from '../../../resources/utils'
-import TriangleSVG from '../../../assets/svg/triangle'
-import TextOverflow from '../formatting/TextOverflow'
-import WeaponImage from './WeaponImage'
-import { Translate } from 'app/controllers/Translation'
+import Button from "../UI/Button"
+import { memo, PureComponent } from "react"
+import { WeaponDropProps, WeaponItemProps } from "../../../resources/interfaces/weapon"
+import { classWithModifiers } from "../../../resources/utils"
+import TriangleSVG from "../../../assets/svg/triangle"
+import TextOverflow from "../formatting/TextOverflow"
+import WeaponImage from "./WeaponImage"
+import { Translate } from "app/controllers/Translation"
 
 // const SVGTriangle = memo(TriangleSVG)
 
@@ -72,7 +72,7 @@ export class WeaponComponent<P = {}, S = {}, SS = {}> extends PureComponent<Weap
     return (
       <div className="weapon__bottom">
         <div className="weapon__label">
-          <TextOverflow className="weapon__name">{(Boolean(item.StatTrack) ? "StatTrack " : "") + item.name}</TextOverflow>
+          <TextOverflow className="weapon__name">{(item.StatTrack ? "StatTrack " : "") + item.name}</TextOverflow>
           <TextOverflow className="weapon-subname">{item.subname}</TextOverflow>
         </div>
         <div className="weapon__rarity">

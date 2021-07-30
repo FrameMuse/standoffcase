@@ -6,7 +6,7 @@
 // SCSS
 import "../../../assets/scss/popups/withdraw.scss"
 // STAFF
-import { ReactElement } from "react";
+import { ReactElement } from "react"
 
 export function BulletPointsContainer({ children }: { children?: ReactElement<HTMLElement>[]; }) {
   return (
@@ -23,5 +23,5 @@ export function BulletPointsContainer({ children }: { children?: ReactElement<HT
         </div>
       ))}
     </div>
-  );
+  )
 }

@@ -3,24 +3,24 @@
 ** Full License is in the root directory
 */
 
-import { classWithModifiers } from "../../resources/utils";
-import { ReactComponent as SVGBG } from "../../assets/svg/pieces.svg";
-import { TopUserRequest } from "app/api/requests";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import useTranslation from "resources/hooks/useTranslation";
+import { classWithModifiers } from "../../resources/utils"
+import { ReactComponent as SVGBG } from "../../assets/svg/pieces.svg"
+import { TopUserRequest } from "app/api/requests"
+import { Link } from "react-router-dom"
+import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
 
 interface TopPlaceProps {
   user: TopUserRequest
   place?: string;
 }
 
-const colors = ["yellow", "silver", "bronze"];
+const colors = ["yellow", "silver", "bronze"]
 
 function TopPlace({ user, place }: TopPlaceProps) {
   const top = useTranslation(trans => trans.views.top)
   const currentUser = useSelector(state => state.user)
-  const placeColor = place && colors[Number(place) - 1];
+  const placeColor = place && colors[Number(place) - 1]
   return (
     <div className={classWithModifiers("top-place", [placeColor])}>
       <h3 className="top-place__title">{place} место</h3>
@@ -55,7 +55,7 @@ function TopPlace({ user, place }: TopPlaceProps) {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export default TopPlace

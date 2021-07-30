@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { updateMediaQueries } from "../../resources/reducers/viewport";
+import { updateMediaQueries } from "../../resources/reducers/viewport"
 import WebStore from "../../resources/stores/store"
 
 class Viewport {
@@ -12,8 +12,8 @@ class Viewport {
     for (const query in listenQueries) {
       if (listenQueries.hasOwnProperty(query)) {
 
-        const querykey = listenQueries[query];
-        const queryValue = Number(query.match(/: (?<width>[0-9]+)/)?.groups?.width);
+        const querykey = listenQueries[query]
+        const queryValue = Number(query.match(/: (?<width>[0-9]+)/)?.groups?.width)
         const matchMediaQuery = window.matchMedia(query)
 
         if (matchMediaQuery.matches) {

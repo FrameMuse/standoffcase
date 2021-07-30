@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { Component } from 'react'
+import { Component } from "react"
 
 export default class Paginnation extends Component {
   render() {

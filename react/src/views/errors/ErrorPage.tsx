@@ -6,10 +6,10 @@
 // SCSS
 import "assets/scss/components/error-page.scss"
 // STAFF
-import Button from "app/components/UI/Button";
-import { useHistory } from "react-router";
-import { classWithModifiers } from "resources/utils";
-import { useEffect } from "react";
+import Button from "app/components/UI/Button"
+import { useHistory } from "react-router"
+import { classWithModifiers } from "resources/utils"
+import { useEffect } from "react"
 
 export default function ErrorPage(props: { errorCode: string | number; children: any }) {
   const history = useHistory()

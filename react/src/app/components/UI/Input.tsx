@@ -4,10 +4,10 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/input.scss'
+import "../../../assets/scss/components/input.scss"
 // STAFF
-import { InputHTMLAttributes } from 'react'
-import { classWithModifiers } from '../../../resources/utils'
+import { InputHTMLAttributes } from "react"
+import { classWithModifiers } from "../../../resources/utils"
 
 type InputTypes = "text" | "number"
 

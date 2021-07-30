@@ -6,9 +6,9 @@
 // SCSS
 import "../../../assets/scss/components/error.scss"
 // STAFF
-import useTranslation from "resources/hooks/useTranslation";
-import Button from "../UI/Button";
-import { classWithModifiers } from "resources/utils";
+import useTranslation from "resources/hooks/useTranslation"
+import Button from "../UI/Button"
+import { classWithModifiers } from "resources/utils"
 
 export interface ErrorObject {
   code: number
@@ -35,5 +35,5 @@ export default function Error({ message, overlap, code, data, onClick }: ErrorPr
       )}
       <Button color="green" padding="1.25em 2em" onClick={onClick}>Повторить</Button>
     </div>
-  );
+  )
 }

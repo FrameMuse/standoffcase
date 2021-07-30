@@ -38,7 +38,7 @@ function Router(props: RouterProps) {
 
 function ResolveRouterProps(props: RouterProps): boolean {
   if (props.loginByPassword) {
-    const access = localStorage.getItem('Access')
+    const access = localStorage.getItem("Access")
 
     if (props.loginByPassword !== access) {
       const result = window.prompt("Сайт доступен только по паролю. Писать суда @FrameMuse", "Введите пароль:")
@@ -48,13 +48,13 @@ function ResolveRouterProps(props: RouterProps): boolean {
       }
     }
 
-    localStorage.setItem('Access', props.loginByPassword)
+    localStorage.setItem("Access", props.loginByPassword)
   }
 
   Route.lazy = props.lazy
 
-  if (process.env.NODE_ENV === 'development') {
-    console.log("Router promises resolved!");
+  if (process.env.NODE_ENV === "development") {
+    console.log("Router promises resolved!")
   }
 
   return true
@@ -68,7 +68,7 @@ export function view<P = {}>(page: string): View<P> {
       return require("../views/" + page).default
     }
   } catch (error) {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       throw error
       throw new Error("RouterError: View " + page + " не найден")
     } return require("../views/" + page).default
@@ -79,8 +79,8 @@ export class Route {
   public static lazy?: boolean
   public static routes: Routes = {}
   public static path(path: string, view: View, flags: RouteFlag[] = []) {
-    if (!(flags instanceof Array) && process.env.NODE_ENV === 'development') {
-      throw new Error("RouteError: Флаги должны быть массивом");
+    if (!(flags instanceof Array) && process.env.NODE_ENV === "development") {
+      throw new Error("RouteError: Флаги должны быть массивом")
     }
 
     Route.routes[path] = {

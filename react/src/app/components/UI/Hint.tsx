@@ -18,16 +18,16 @@ interface HintProps {
 }
 
 function useWindowSize() {
-  const [size, setSize] = useState([window.innerWidth, window.innerHeight]);
+  const [size, setSize] = useState([window.innerWidth, window.innerHeight])
   useLayoutEffect(() => {
     function updateSize() {
-      setSize([window.innerWidth || window.outerWidth, window.innerHeight]);
+      setSize([window.innerWidth || window.outerWidth, window.innerHeight])
     }
-    window.addEventListener('resize', updateSize);
-    updateSize();
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
-  return size;
+    window.addEventListener("resize", updateSize)
+    updateSize()
+    return () => window.removeEventListener("resize", updateSize)
+  }, [])
+  return size
 }
 
 export default function Hint({ x, y, right, bottom, children }: HintProps) {

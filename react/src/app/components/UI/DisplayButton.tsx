@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import ButtonTool from "./ButtonTool";
-import { useEffect, useState } from "react";
-import { classWithModifiers } from "../../../resources/utils";
+import ButtonTool from "./ButtonTool"
+import { useEffect, useState } from "react"
+import { classWithModifiers } from "../../../resources/utils"
 // SVG
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 

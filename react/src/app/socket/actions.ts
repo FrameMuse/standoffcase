@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import WebStore from "resources/stores/store";
-import { delay } from "resources/utils";
-import { LiveFeedElementProps } from "views/header/live_feed";
-import { TicketContext } from "views/support/TicketFactory";
-import ClientSocket, { SocketActions } from "./ClientSocket";
+import WebStore from "resources/stores/store"
+import { delay } from "resources/utils"
+import { LiveFeedElementProps } from "views/header/live_feed"
+import { TicketContext } from "views/support/TicketFactory"
+import ClientSocket, { SocketActions } from "./ClientSocket"
 
 const { dispatch } = WebStore.store
 

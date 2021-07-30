@@ -3,13 +3,13 @@
 ** Full License is in the root directory
 */
 
-import ClientSocket, { SocketActions } from 'app/socket/ClientSocket'
-import { useEffect, useState } from 'react'
-import useTranslation from 'resources/hooks/useTranslation'
-import { getTicketsList } from '../../app/api/actions'
-import { Article } from '../../app/components/formatting/article'
-import { useContextQuery } from '../../app/components/other/MutuableQuery'
-import { TicketFactory } from './TicketFactory'
+import ClientSocket, { SocketActions } from "app/socket/ClientSocket"
+import { useEffect, useState } from "react"
+import useTranslation from "resources/hooks/useTranslation"
+import { getTicketsList } from "../../app/api/actions"
+import { Article } from "../../app/components/formatting/article"
+import { useContextQuery } from "../../app/components/other/MutuableQuery"
+import { TicketFactory } from "./TicketFactory"
 
 export interface TicketChatMessage {
   created_at: Date | string

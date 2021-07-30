@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { CSSProperties, Fragment, useEffect, useState } from "react";
+import { CSSProperties, Fragment, useEffect, useState } from "react"
 
 // type TimerTemplate = "seconds" | "minutes" | "hours" | "day" | "month" | "year"
 
@@ -56,7 +56,7 @@ export default function Timer(props: TimerProps) {
 export function TimerCountDown({ distance: initDistance, children, simple, onEnd }: { distance: number; onEnd?: () => void; children?: any; simple?: boolean }) {
   const [distance, setDistance] = useState(initDistance * 1000)
 
-  function fixZeros(integer: number, min: number = 2) {
+  function fixZeros(integer: number, min = 2) {
     let string = String(integer)
 
     if (string.length < min) {

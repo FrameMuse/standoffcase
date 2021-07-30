@@ -115,10 +115,10 @@ class SoundController extends AudioTools {
     const soundRef = this.getSoundRef(name, canBeInterupted)
 
     if (!soundRef) {
-      throw new Error("Couldn't create audio element");
+      throw new Error("Couldn't create audio element")
     }
     if (!soundRef.canPlayType("audio/mp3")) {
-      throw new Error("Can't play this audio type");
+      throw new Error("Can't play this audio type")
     }
 
     soundRef.onsecuritypolicyviolation = () => {

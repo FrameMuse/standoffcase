@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { ComponentProps, memo } from 'react'
+import { ComponentProps, memo } from "react"
 
 export function star(props: ComponentProps<"svg">) {
   return (

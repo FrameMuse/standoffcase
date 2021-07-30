@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { useState } from 'react'
+import { useState } from "react"
 
 export default function ToggleText<T = any>({ className, first, last }: { className?: string; first: T; last: T }) {
   const [state, setState] = useState(first)

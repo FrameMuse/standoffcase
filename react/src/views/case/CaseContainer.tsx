@@ -13,15 +13,15 @@ import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/wea
 import shuffleArray from "../../resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "../../resources/utils"
 import { GetCasePageRequest } from "../../app/api/requests"
-import Error, { ErrorObject } from "../../app/components/other/Error";
-import CaseScrolling from "./CaseScrolling";
-import { connect } from "react-redux";
-import { User } from "../../resources/interfaces/user";
-import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState";
-import SelectorPoints from "../../app/components/UI/SelectorPoints";
-import Loader from "../../app/components/other/Loader";
-import Game from "app/components/Standoff/Game";
-import { Translate } from "app/controllers/Translation";
+import Error, { ErrorObject } from "../../app/components/other/Error"
+import CaseScrolling from "./CaseScrolling"
+import { connect } from "react-redux"
+import { User } from "../../resources/interfaces/user"
+import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState"
+import SelectorPoints from "../../app/components/UI/SelectorPoints"
+import Loader from "../../app/components/other/Loader"
+import Game from "app/components/Standoff/Game"
+import { Translate } from "app/controllers/Translation"
 import WebStore from "resources/stores/store"
 import SoundController from "app/controllers/SoundController"
 import BrowserHistory from "resources/stores/BrowserHistory"

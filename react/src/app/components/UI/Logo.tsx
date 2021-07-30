@@ -4,12 +4,12 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/logo.scss'
+import "../../../assets/scss/components/logo.scss"
 // IMAGES
-import StandoffLogoCase from "assets/images/logo/case.png";
-import StandoffLogoText from "assets/images/logo/text.png";
+import StandoffLogoCase from "assets/images/logo/case.png"
+import StandoffLogoText from "assets/images/logo/text.png"
 // STAFF
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom"
 
 export default function Logo({ url = "/assets/images/logos/standoffcase.png", link = "/", unlink = false }) {
   return (

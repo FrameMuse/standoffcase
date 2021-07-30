@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import { ErrorObject } from 'app/components/other/Error';
-import { Action as BaseAction, Client, createClient, QueryResponse } from 'react-fetching-library';
-import { addNotify } from 'resources/reducers/errors-stack';
-import WebStore from '../../resources/stores/store';
-import { СacheProvider } from './cache';
+import { ErrorObject } from "app/components/other/Error"
+import { Action as BaseAction, Client, createClient, QueryResponse } from "react-fetching-library"
+import { addNotify } from "resources/reducers/errors-stack"
+import WebStore from "../../resources/stores/store"
+import { СacheProvider } from "./cache"
 
 export type Action<T = {}> = BaseAction<T & { error?: ErrorObject }>
 
@@ -15,10 +15,10 @@ const requestHostInterceptor = (host: string) => (_client: Client) => async (act
   return {
     ...action,
     headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
+      "Accept": "application/json",
+      "Content-Type": "application/json",
       // 'X-XSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", ""),
-      'X-CSRF-TOKEN': (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", "")
+      "X-CSRF-TOKEN": (document.cookie).split(";").find(cookie => cookie.search(/XSRF-TOKEN/) >= 0)?.replace("XSRF-TOKEN=", "")
     },
     referrer: window.location.hostname,
     credentials: "include",

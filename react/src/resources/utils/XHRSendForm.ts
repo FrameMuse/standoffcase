@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import { RegularObject } from "../interfaces/Object";
-import WebStore from "../stores/store";
+import { RegularObject } from "../interfaces/Object"
+import WebStore from "../stores/store"
 
-export function XHRSendForm<T = any>(xhr = new XMLHttpRequest, path: string, data: FormData | RegularObject) {
+export function XHRSendForm<T = any>(xhr = new XMLHttpRequest(), path: string, data: FormData | RegularObject) {
   const formData = data instanceof FormData ? data : CustomFormData(data)
 
   // function onProgress(event: { loaded: number; total: number; }) {
@@ -29,28 +29,28 @@ export function XHRSendForm<T = any>(xhr = new XMLHttpRequest, path: string, dat
       })
 
       reject("Ошибка в запросе")
-    };
+    }
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         resolve(xhr.response)
       }
     }
-    xhr.send(formData);
+    xhr.send(formData)
   })
 }
 
 export function CustomFormData(data: RegularObject) {
-  const formData = new FormData();
+  const formData = new FormData()
 
   for (const key in data) {
-      const chunk = data[key];
+    const chunk = data[key]
 
-      if (chunk instanceof Array) {
-          chunk.map(piece => formData.append(key + '[]', piece))
-      } else {
-          formData.append(key, chunk);
-      }
+    if (chunk instanceof Array) {
+      chunk.map(piece => formData.append(key + "[]", piece))
+    } else {
+      formData.append(key, chunk)
+    }
   }
 
-  return formData;
+  return formData
 }

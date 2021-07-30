@@ -6,11 +6,11 @@
 // SCSS
 import "../../assets/scss/views/support.scss"
 // STAFF
-import { Article } from '../../app/components/formatting/article'
-import { FAQ, FAQClause } from '../../app/components/other/FAQ'
-import { ViewProps } from '../../resources/interfaces/router'
-import Tickets, { TicketProps } from './Tickets'
-import SupportForm from './SupportForm'
+import { Article } from "../../app/components/formatting/article"
+import { FAQ, FAQClause } from "../../app/components/other/FAQ"
+import { ViewProps } from "../../resources/interfaces/router"
+import Tickets, { TicketProps } from "./Tickets"
+import SupportForm from "./SupportForm"
 import { useState } from "react"
 import AuthRequired from "app/components/other/AuthRequired"
 import FrequentQuestions from "./FrequentQuestions"

@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import { io, Socket } from "socket.io-client";
-import { ValueOf } from "../../resources/interfaces/Object";
-import { SocketCallback as SC } from "../../resources/interfaces/socket";
-import WebStore from "../../resources/stores/store";
-import { SocketActions as SA } from "./ClientSocket";
+import { io, Socket } from "socket.io-client"
+import { ValueOf } from "../../resources/interfaces/Object"
+import { SocketCallback as SC } from "../../resources/interfaces/socket"
+import WebStore from "../../resources/stores/store"
+import { SocketActions as SA } from "./ClientSocket"
 
 export default class SocketIO<
   A extends keyof SA = keyof SA,
@@ -32,14 +32,14 @@ export default class SocketIO<
   public serveSocket() {
     this.serving = true
 
-    this.io = io("https://" + window.location.hostname, this.settings);
+    this.io = io("https://" + window.location.hostname, this.settings)
 
-    this.io.on('standoffcase:App\\Events\\LiveEvent', (action: { type: A, payload: P }) => {
+    this.io.on("standoffcase:App\\Events\\LiveEvent", (action: { type: A, payload: P }) => {
       const { type, payload } = action
       const callbacks = this.getCallbacks(type)
 
       if (process.env.NODE_ENV === "development") {
-        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload);
+        console.log("%c" + type, "font-size: 1.5em; color: #009688;", payload)
       }
 
       if (callbacks.length > 0) {
@@ -59,7 +59,7 @@ export default class SocketIO<
     this.io.emit(type, payload)
     // console.log(this.io);
     if (process.env.NODE_ENV === "development") {
-      console.log("%c" + type, "font-size: 1.5em; color: #8d0096;", payload);
+      console.log("%c" + type, "font-size: 1.5em; color: #8d0096;", payload)
     }
   }
 
@@ -77,11 +77,11 @@ export default class SocketIO<
   }
 
   public add<T extends A = any>(action: T, callback: SC<T>) {
-    this.entries.add([action, callback]);
+    this.entries.add([action, callback])
   }
 
   public delete<T extends A = any>(action: T, callback: SC<T>) {
-    this.entries.delete([action, callback]);
+    this.entries.delete([action, callback])
   }
 
   public subscribe<T extends A = any>(action: T, callback: SC<T>) {

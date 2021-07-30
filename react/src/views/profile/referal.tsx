@@ -103,11 +103,11 @@ function ReferalMain(props: ReferalMainProps) {
             addNotify("coppied")
           }, function () {
             addNotify("cantCopy", "error")
-          });
+          })
         } else {
           addNotify("copyNotAllowed", "error")
         }
-      });
+      })
 
       return
     }

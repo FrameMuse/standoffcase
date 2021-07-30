@@ -3,8 +3,8 @@
 ** Full License is in the root directory
 */
 
-import { PriceString } from '../../resources/interfaces/price'
-import Price from './Price'
+import { PriceString } from "../../resources/interfaces/price"
+import Price from "./Price"
 
 export class PriceRange implements PriceString {
   public from: number

@@ -15,7 +15,7 @@ const rarities = ["common", "uncommon", "rare", "epic", "legendary", "arcane"]
 export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect, choice }: { onSelect: (rarity: T) => void, choice?: number }) {
   const rarityTranslation = useTranslation(trans => trans.general.rarity)
   useEffect(() => {
-    console.log(choice);
+    console.log(choice)
 
   }, [choice])
   return (

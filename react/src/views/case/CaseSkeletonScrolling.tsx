@@ -3,8 +3,8 @@
 ** Full License is in the root directory
 */
 
-import WeaponSkeleton from "../../app/skeletons/weapon";
-import { classWithModifiers } from "../../resources/utils";
+import WeaponSkeleton from "../../app/skeletons/weapon"
+import { classWithModifiers } from "../../resources/utils"
 
 export default function CaseSkeletonScrolling({ multiply, type }: { multiply?: number, type?: "flat" }) {
   return (
@@ -13,7 +13,7 @@ export default function CaseSkeletonScrolling({ multiply, type }: { multiply?: n
         <CaseSection key={"CaseSection_" + index} />
       ))}
     </div>
-  );
+  )
 }
 
 function CaseSection() {

@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { PureComponent } from "react";
+import { PureComponent } from "react"
 
 type GameStatus = "waiting" | "running" | "finished"
 interface GameState {

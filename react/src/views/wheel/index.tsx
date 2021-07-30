@@ -8,21 +8,21 @@ import "../../assets/scss/views/wheel.scss"
 // IMAGES
 import WheelBonusesBg from "../../assets/images/wheel-bonus-bg.png"
 // STAFF
-import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions";
-import { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery";
-import WheelInventory from "./WheelInventory";
-import WheelPage from "./WheelPage";
-import useTranslation from "../../resources/hooks/useTranslation";
-import { Article } from "../../app/components/formatting/article";
-import { useSelector } from "react-redux";
-import Input from "../../app/components/UI/Input";
-import Button from "../../app/components/UI/Button";
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import DetailBonusBox from "./DetailBonusBox";
-import BrowserHistory from "resources/stores/BrowserHistory";
-import { ClientAPI } from "app/api/client";
-import useAddNotify from "resources/hooks/useAddNotify";
+import { fetchWheelItems, fetchWheelPromocode } from "../../app/api/actions"
+import { QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
+import WheelInventory from "./WheelInventory"
+import WheelPage from "./WheelPage"
+import useTranslation from "../../resources/hooks/useTranslation"
+import { Article } from "../../app/components/formatting/article"
+import { useSelector } from "react-redux"
+import Input from "../../app/components/UI/Input"
+import Button from "../../app/components/UI/Button"
+import { Link } from "react-router-dom"
+import { useState } from "react"
+import DetailBonusBox from "./DetailBonusBox"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import { ClientAPI } from "app/api/client"
+import useAddNotify from "resources/hooks/useAddNotify"
 
 export interface WheelRequest {
   list: number[]

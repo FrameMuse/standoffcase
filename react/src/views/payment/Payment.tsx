@@ -64,7 +64,7 @@ class Payment extends QueryContextComponent<{}, PaymentState> {
     },
 
     {
-      title: 'USD',
+      title: "USD",
       image: "usd",
       send: {
         type: "GAMEMONEY",
@@ -72,7 +72,7 @@ class Payment extends QueryContextComponent<{}, PaymentState> {
       }
     },
     {
-      title: 'EUR',
+      title: "EUR",
       image: "eur",
       send: {
         type: "GAMEMONEY",
@@ -362,7 +362,7 @@ class Payment extends QueryContextComponent<{}, PaymentState> {
           }}
         </QueryCunsumer>
         <Bottom>
-          {!Boolean(this.state.bonusId) && (
+          {!this.state.bonusId && (
             <Button className="payment-bottom__button" onClick={this.setPage("promocode")}>{this.trans.buttons?.submit} {this.trans.buttons?.noBonus}</Button>
           )}
           {Boolean(this.state.bonusId) && (
@@ -475,11 +475,11 @@ export function PaySystem({ title, image }: PaySystemProps) {
 const phoneFormats: {
   [country: number]: string
 } = {
-  7: '+7 (###) ### ##-##',
-  8: '8 (###) ### ##-##',
-  375: '+375-## ### ##-##',
-  380: '+380 (##) ### ##-##',
-  998: '+998-## ### ##-##'
+  7: "+7 (###) ### ##-##",
+  8: "8 (###) ### ##-##",
+  375: "+375-## ### ##-##",
+  380: "+380 (##) ### ##-##",
+  998: "+998-## ### ##-##"
 }
 
 function PhoneInput(props: any) {

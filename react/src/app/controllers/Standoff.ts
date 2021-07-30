@@ -103,36 +103,36 @@ class Standoff {
     switch (item_id) {
       case 1:
       case 2:
-      case 3: BrowserHistory.push("/payment", state); break;
+      case 3: BrowserHistory.push("/payment", state); break
 
-      case 8: BrowserHistory.push("/case/125"); break;
-      case 9: BrowserHistory.push("/case/" + case_id); break;
-      case 10: BrowserHistory.push("/case/163"); break;
+      case 8: BrowserHistory.push("/case/125"); break
+      case 9: BrowserHistory.push("/case/" + case_id); break
+      case 10: BrowserHistory.push("/case/163"); break
 
-      case 11: BrowserHistory.push("/upgrade"); break;
-      case 12: BrowserHistory.push("/"); break;
-      case 13: BrowserHistory.push("/profile/"); break;
+      case 11: BrowserHistory.push("/upgrade"); break
+      case 12: BrowserHistory.push("/"); break
+      case 13: BrowserHistory.push("/profile/"); break
 
       case 15:
       case 16:
       case 17:
-      case 18: BrowserHistory.push("/payment", state); break;
+      case 18: BrowserHistory.push("/payment", state); break
 
-      case 19: BrowserHistory.push("/contract"); break;
+      case 19: BrowserHistory.push("/contract"); break
 
       case 20:
       case 21:
       case 22:
-      case 23: BrowserHistory.push("/payment", state); break;
+      case 23: BrowserHistory.push("/payment", state); break
 
-      case 34: BrowserHistory.push("/case/" + case_id); break;
-      case 35: BrowserHistory.push("/contract"); break;
-      case 37: BrowserHistory.push("/case/163"); break;
+      case 34: BrowserHistory.push("/case/" + case_id); break
+      case 35: BrowserHistory.push("/contract"); break
+      case 37: BrowserHistory.push("/case/163"); break
       case 39:
-      case 40: BrowserHistory.push("/battles"); break;
+      case 40: BrowserHistory.push("/battles"); break
 
       default:
-        break;
+        break
     }
 
     return response

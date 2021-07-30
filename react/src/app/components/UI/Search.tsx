@@ -4,9 +4,9 @@
 */
 
 // SVG
-import useTranslation from 'resources/hooks/useTranslation'
-import { ReactComponent as SVGSearch } from '../../../assets/svg/search.svg'
-import Input, { InputProps } from './Input'
+import useTranslation from "resources/hooks/useTranslation"
+import { ReactComponent as SVGSearch } from "../../../assets/svg/search.svg"
+import Input, { InputProps } from "./Input"
 
 interface SearchProps {
   className?: string

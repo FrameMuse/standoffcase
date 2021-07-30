@@ -4,7 +4,7 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/textarea.scss'
+import "../../../assets/scss/components/textarea.scss"
 
 export interface TextareaProps extends React.HTMLAttributes<HTMLTextAreaElement> {
   name?: string

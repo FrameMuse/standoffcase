@@ -8,9 +8,9 @@ import "../../assets/scss/views/battle.scss"
 // IMAGES
 import VSLogo from "../../assets/images/vs1.png"
 // STAFF
-import { PureComponent } from 'react'
-import { User } from '../../resources/interfaces/user'
-import { getCaseImage, inter } from '../../resources/utils'
+import { PureComponent } from "react"
+import { User } from "../../resources/interfaces/user"
+import { getCaseImage, inter } from "../../resources/utils"
 import BattleUser from "./BattleUser"
 import { Translate } from "../../app/controllers/Translation"
 import Button from "../../app/components/UI/Button"
@@ -390,9 +390,9 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
 
     if (process.env.NODE_ENV === "development") {
-      console.log('==================================== penis');
-      console.table([["My Id", "Am Host?", "Am Opponent?", "Did I win?", "Winner", "p"], [this.myId, this.amHost, this.amOpponent, this.didIWin, this.state.winner, "penis"]]);
-      console.log('==================================== penis', this.state);
+      console.log("==================================== penis")
+      console.table([["My Id", "Am Host?", "Am Opponent?", "Did I win?", "Winner", "p"], [this.myId, this.amHost, this.amOpponent, this.didIWin, this.state.winner, "penis"]])
+      console.log("==================================== penis", this.state)
     }
   }
 

@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import Button from "../../UI/Button";
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import usePopupContext from "../../../../resources/hooks/usePopupContext";
-import useTranslation from "resources/hooks/useTranslation";
+import Button from "../../UI/Button"
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
+import usePopupContext from "../../../../resources/hooks/usePopupContext"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function ConfirmPopup({ onSubmit }: { onSubmit: Function }) {
   const trans = useTranslation(trans => trans.popup.Confirm)

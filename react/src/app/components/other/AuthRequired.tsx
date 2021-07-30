@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import Popup from 'app/controllers/Popup'
-import { useSelector } from 'react-redux'
-import useTranslation from 'resources/hooks/useTranslation'
-import AuthPopup from '../popup/common/AuthPopup'
-import Button from '../UI/Button'
+import Popup from "app/controllers/Popup"
+import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
+import AuthPopup from "../popup/common/AuthPopup"
+import Button from "../UI/Button"
 
 export default function AuthRequired(props: { padding?: string; children?: any; onlyButton?: boolean }) {
   const trans = useTranslation(trans => trans.authRequired)

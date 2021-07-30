@@ -93,7 +93,7 @@ abstract class WheelTemplate extends PureComponent<Partial<WheelPageProps>, Whee
         </div>
         <div className="wheel-container__bottom">
           <AuthRequired onlyButton>
-            {Boolean(this.context?.payload?.time) && !Boolean(this.props.user?.wheelCount) ? (
+            {Boolean(this.context?.payload?.time) && !this.props.user?.wheelCount ? (
               <TimerCountDown distance={this.context!.payload!.time} />
             ) : (
               <Button
@@ -366,7 +366,7 @@ function OriententionalImg(props: React.ComponentProps<"img">) {
       const alpha = event.alpha
       setXAxisTurn(alpha / 360)
     }
-    window.addEventListener("deviceorientation", handleOrientation, true);
+    window.addEventListener("deviceorientation", handleOrientation, true)
   }, [])
   // console.log(xAxisTurn);
 

@@ -17,7 +17,7 @@ function auth() {
   const top = outerHeight - innerHeight
   const left = innerWidth - width
   // Execute
-  window.open(url, undefined, `resizable=yes, scrollbars=yes, status=no toolbar=no, menubar=no, location=no, width=${width}, height=350, top=${top} left=${left}`);
+  window.open(url, undefined, `resizable=yes, scrollbars=yes, status=no toolbar=no, menubar=no, location=no, width=${width}, height=350, top=${top} left=${left}`)
 }
 
 function TopbarProfile() {

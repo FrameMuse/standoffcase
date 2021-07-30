@@ -6,13 +6,13 @@
 // SCSS
 import "../../../../assets/scss/popups/bonus-contest.scss"
 // STAFF
-import { useSelector } from "react-redux";
-import { MiniUserTemplate } from "../../other/MiniUser";
-import Button from "../../UI/Button";
-import Input from "../../UI/Input";
-import { PopupDefaultLayout } from "../PopupProvider";
-import AuthPopup from "./AuthPopup";
-import useTranslation from "resources/hooks/useTranslation";
+import { useSelector } from "react-redux"
+import { MiniUserTemplate } from "../../other/MiniUser"
+import Button from "../../UI/Button"
+import Input from "../../UI/Input"
+import { PopupDefaultLayout } from "../PopupProvider"
+import AuthPopup from "./AuthPopup"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function BonusContestPopup() {
   const trans = useTranslation(trans => trans.popup.BonusContest)

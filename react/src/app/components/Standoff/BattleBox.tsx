@@ -8,13 +8,13 @@ import TriangleSVG from "assets/svg/triangle"
 // SCSS
 import "../../../assets/scss/components/battle-box.scss"
 // STAFF
-import { Person } from "../../../resources/interfaces/user";
-import BrowserHistory from "../../../resources/stores/BrowserHistory";
-import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resources/utils";
-import { BattleItem } from "../../../views/profile/battles";
-import { WeaponItemProps } from "resources/interfaces/weapon";
-import Icon from "../UI/Icon";
-import { Link } from "react-router-dom";
+import { Person } from "../../../resources/interfaces/user"
+import BrowserHistory from "../../../resources/stores/BrowserHistory"
+import { classWithModifiers, getCaseImage, getWeaponImage } from "../../../resources/utils"
+import { BattleItem } from "../../../views/profile/battles"
+import { WeaponItemProps } from "resources/interfaces/weapon"
+import Icon from "../UI/Icon"
+import { Link } from "react-router-dom"
 
 function BattleWeapon(props: WeaponItemProps) {
   const modifiers: string[] = []

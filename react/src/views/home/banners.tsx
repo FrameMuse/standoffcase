@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import React from 'react'
-import { Link } from 'react-router-dom'
-import useTranslation from '../../resources/hooks/useTranslation'
+import React from "react"
+import { Link } from "react-router-dom"
+import useTranslation from "../../resources/hooks/useTranslation"
 // SCSS
-import '../../assets/scss/views/banners.scss'
+import "../../assets/scss/views/banners.scss"
 
 function Banners() {
   return (

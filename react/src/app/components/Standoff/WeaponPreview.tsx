@@ -4,11 +4,11 @@
 */
 
 // SCSS
-import '../../../assets/scss/components/weapon-preview.scss'
+import "../../../assets/scss/components/weapon-preview.scss"
 // STAFF
-import { WeaponPreviewProps } from '../../../resources/interfaces/weapon'
-import { classWithModifiers } from '../../../resources/utils'
-import TriangleSVG from '../../../assets/svg/triangle'
+import { WeaponPreviewProps } from "../../../resources/interfaces/weapon"
+import { classWithModifiers } from "../../../resources/utils"
+import TriangleSVG from "../../../assets/svg/triangle"
 
 function WeaponPreview(props: WeaponPreviewProps) {
   return (

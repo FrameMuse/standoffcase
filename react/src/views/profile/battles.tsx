@@ -3,17 +3,17 @@
 ** Full License is in the root directory
 */
 
-import { useSelector } from "react-redux";
-import { useHistory } from "react-router-dom";
-import useTranslation from "resources/hooks/useTranslation";
-import { fetchBattles, getUserStats } from "../../app/api/actions";
-import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import MutuableQuery, { QueryCunsumer, QueryPaggination } from "../../app/components/other/MutuableQuery";
-import BattleBox from "../../app/components/Standoff/BattleBox";
-import Button from "../../app/components/UI/Button";
-import Skeleton from "../../app/skeletons/skeleton";
-import { WeaponItemProps } from "../../resources/interfaces/weapon";
-import BrowserHistory from "../../resources/stores/BrowserHistory";
+import { useSelector } from "react-redux"
+import { useHistory } from "react-router-dom"
+import useTranslation from "resources/hooks/useTranslation"
+import { fetchBattles, getUserStats } from "../../app/api/actions"
+import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
+import MutuableQuery, { QueryCunsumer, QueryPaggination } from "../../app/components/other/MutuableQuery"
+import BattleBox from "../../app/components/Standoff/BattleBox"
+import Button from "../../app/components/UI/Button"
+import Skeleton from "../../app/skeletons/skeleton"
+import { WeaponItemProps } from "../../resources/interfaces/weapon"
+import BrowserHistory from "../../resources/stores/BrowserHistory"
 
 export interface BattleItem {
   id: number

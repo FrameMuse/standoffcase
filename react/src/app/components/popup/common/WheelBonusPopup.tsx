@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import useTranslation from "resources/hooks/useTranslation";
-import { getBonusImage } from "../../../../resources/utils";
-import { PopupDefaultLayout, PopupText } from "../PopupProvider";
+import useTranslation from "resources/hooks/useTranslation"
+import { getBonusImage } from "../../../../resources/utils"
+import { PopupDefaultLayout, PopupText } from "../PopupProvider"
 
 export default function WheelBonusPopup(props: { id: number }) {
   const trans = useTranslation(trans => trans.popup.WheelBonus)

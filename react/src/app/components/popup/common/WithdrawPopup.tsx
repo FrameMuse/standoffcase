@@ -6,24 +6,24 @@
 // IMAGES
 import Snayper from "../../../../assets/images/snayper.png"
 // STAFF
-import { useEffect, useState } from "react";
-import { Article } from "../../formatting/article";
-import Button from "../../UI/Button";
-import { fetchWithdrawCreate, fetchWithdrawItems } from "../../../api/actions";
-import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon";
-import { BulletPointsContainer } from "../../UI/BulletPointsContainer";
-import usePopupContext from "../../../../resources/hooks/usePopupContext";
-import SelectorList from "../../UI/SelectorList";
-import MutuableQuery from "app/components/other/MutuableQuery";
-import { PopupDefaultLayout } from "../PopupProvider";
-import { ClientAPI } from "app/api/client";
-import useAddNotify from "resources/hooks/useAddNotify";
-import { useSelector } from "react-redux";
-import useTranslation from "resources/hooks/useTranslation";
-import { inter } from "resources/utils";
-import BrowserHistory from "resources/stores/BrowserHistory";
-import { Link, useHistory } from "react-router-dom";
-import Popup from "app/controllers/Popup";
+import { useEffect, useState } from "react"
+import { Article } from "../../formatting/article"
+import Button from "../../UI/Button"
+import { fetchWithdrawCreate, fetchWithdrawItems } from "../../../api/actions"
+import { WeaponDropProps, WeaponItemProps } from "../../../../resources/interfaces/weapon"
+import { BulletPointsContainer } from "../../UI/BulletPointsContainer"
+import usePopupContext from "../../../../resources/hooks/usePopupContext"
+import SelectorList from "../../UI/SelectorList"
+import MutuableQuery from "app/components/other/MutuableQuery"
+import { PopupDefaultLayout } from "../PopupProvider"
+import { ClientAPI } from "app/api/client"
+import useAddNotify from "resources/hooks/useAddNotify"
+import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
+import { inter } from "resources/utils"
+import BrowserHistory from "resources/stores/BrowserHistory"
+import { Link, useHistory } from "react-router-dom"
+import Popup from "app/controllers/Popup"
 
 export class Skin {
   item: WeaponItemProps

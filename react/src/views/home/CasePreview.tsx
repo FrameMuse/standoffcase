@@ -48,12 +48,12 @@ export default function CasePreview(props: CasePreviewProps & { hidden?: boolean
         </div>
       )}
       <div className="case-preview__bottom">
-        {!Boolean(props.payForBonus) && Boolean(props.price) && (
+        {!props.payForBonus && Boolean(props.price) && (
           <div className={classWithModifiers("case-preview__price", [modes.demo && "orange"])}>
             <span className="case-preview__text">{props.price.toPrice()}</span>
           </div>
         )}
-        {!Boolean(props.payForBonus) && Boolean(props.oldPrice) && (
+        {!props.payForBonus && Boolean(props.oldPrice) && (
           <div className="case-preview__old-price">
             <span className="case-preview__text case-preview__text--dark">{props.oldPrice.toPrice()}</span>
           </div>

@@ -3,13 +3,13 @@
 ** Full License is in the root directory
 */
 
-import SocketIO from "./master";
-import { Person, User } from "../../resources/interfaces/user";
-import { BattleJoin } from "../../views/battle/battle";
-import { stat } from "../../views/footer/Statistics";
-import { LiveFeedElementProps } from "views/header/live_feed";
-import { TicketChatMessage } from "views/support/Tickets";
-import { getActionT, getUserInventory } from "app/api/actions";
+import SocketIO from "./master"
+import { Person, User } from "../../resources/interfaces/user"
+import { BattleJoin } from "../../views/battle/battle"
+import { stat } from "../../views/footer/Statistics"
+import { LiveFeedElementProps } from "views/header/live_feed"
+import { TicketChatMessage } from "views/support/Tickets"
+import { getActionT, getUserInventory } from "app/api/actions"
 
 type WidthdrawNotifyList = getActionT<ReturnType<typeof getUserInventory>>["withdrawNotify"]
 

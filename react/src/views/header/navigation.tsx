@@ -3,14 +3,14 @@
 ** Full License is in the root directory
 */
 
-import { NavLink as RouteLink } from 'react-router-dom'
-import NewbyMark from '../../app/components/UI/NewbyMark'
-import useTranslation from '../../resources/hooks/useTranslation'
-import Icon from '../../app/components/UI/Icon'
+import { NavLink as RouteLink } from "react-router-dom"
+import NewbyMark from "../../app/components/UI/NewbyMark"
+import useTranslation from "../../resources/hooks/useTranslation"
+import Icon from "../../app/components/UI/Icon"
 // SCSS
-import '../../assets/scss/views/navigation.scss'
-import { classWithModifiers } from 'resources/utils'
-import { useSelector } from 'react-redux'
+import "../../assets/scss/views/navigation.scss"
+import { classWithModifiers } from "resources/utils"
+import { useSelector } from "react-redux"
 
 function Navigation() {
   const navigation = useTranslation(trans => trans.header.topbar.navigation)

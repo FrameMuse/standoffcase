@@ -17,7 +17,7 @@ export interface ArticleProps {
 }
 
 export function Article(props: ArticleProps) {
-  const Heading = props.heading as keyof JSX.IntrinsicElements;
+  const Heading = props.heading as keyof JSX.IntrinsicElements
   return (
     <div className={classWithModifiers(props.className || "", [...props.modifiers || [], props.type || "left"])}>
       <Heading className={props.className + "__title"}>{props.title}</Heading>

@@ -5,7 +5,7 @@
 
 import Translation from "../../app/controllers/Translation"
 
-export const UPDATE_LANG = 'LANG/UPDATE'
+export const UPDATE_LANG = "LANG/UPDATE"
 
 type Action = { type: string, payload: { lang: string } }
 

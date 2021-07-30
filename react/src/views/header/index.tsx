@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import React from 'react'
-import LiveFeed from './live_feed'
-import Navigation from './navigation'
-import Topbar from './topbar'
+import React from "react"
+import LiveFeed from "./live_feed"
+import Navigation from "./navigation"
+import Topbar from "./topbar"
 
 export default function Header() {
   return (

@@ -5,10 +5,9 @@
 
 import { getActionT } from "app/api/actions"
 import { Action, ClientAPI } from "app/api/client"
-import { SocketActions } from "app/socket/ClientSocket"
-import { createContext, lazy, memo, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react"
-import { QueryResponse, useBulkMutation, useMutation, useQuery, UseQueryResponse } from "react-fetching-library"
-import { DefaultReducers, useSelector } from "react-redux"
+import { createContext, useContext, useEffect, useMemo, useState } from "react"
+import { QueryResponse, useMutation, UseQueryResponse } from "react-fetching-library"
+import { DefaultReducers } from "react-redux"
 import { PaginationType } from "resources/interfaces/Object"
 import useMutableQuery, { QueryPayload } from "../../../resources/hooks/useCacheQuery"
 import Button from "../UI/Button"
@@ -144,7 +143,16 @@ export function QueryCunsumer<A extends Action = any, U = never>(props: { childr
   const response = useContextQuery<A>()
   return props.children(response)
 }
-export function QueryPaggination(props: { children: any; use?: string; empty?: string; emptyLink?: string }) {
+
+
+interface QueryPagginationProps {
+  children: any
+  use?: string
+  empty?: string
+  emptyLink?: string
+}
+
+export function QueryPaggination(props: QueryPagginationProps) {
   const [loading, setLoading] = useState(false)
   const { payload, modifyPayload } = useContextQuery<Action<any>>()
   const [paginationData, setPaginationData] = useState<{

@@ -8,16 +8,16 @@ import "assets/scss/popups/level-desc.scss"
 // IMAGES
 import { ReactComponent as ShieldSVG } from "assets/svg/shield.svg"
 import { ReactComponent as ChevronsUpSVG } from "assets/svg/chevrons-up.svg"
-import { ReactComponent as FillTextSVG } from "assets/svg/fill-text.svg";
-import OpenCaseBluePNG from "assets/images/icons/open-case-blue.png";
+import { ReactComponent as FillTextSVG } from "assets/svg/fill-text.svg"
+import OpenCaseBluePNG from "assets/images/icons/open-case-blue.png"
 // STAFF
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import { useSelector } from "react-redux";
-import LevelImage from "app/components/UI/LevelImage";
-import MutuableQuery from "app/components/other/MutuableQuery";
-import { fetchUserLvls } from "app/api/actions";
-import DetailBonusBox from "views/wheel/DetailBonusBox";
-import useTranslation from "resources/hooks/useTranslation";
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
+import { useSelector } from "react-redux"
+import LevelImage from "app/components/UI/LevelImage"
+import MutuableQuery from "app/components/other/MutuableQuery"
+import { fetchUserLvls } from "app/api/actions"
+import DetailBonusBox from "views/wheel/DetailBonusBox"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function LevelDescPopup() {
   const trans = useTranslation(trans => trans.popup.LevelDesc)

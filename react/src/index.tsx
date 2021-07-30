@@ -7,7 +7,7 @@ import ReactDOM from "react-dom"
 import App from "./app/Master"
 import * as serviceWorker from "./serviceWorkerRegistration"
 // Smooth Scroll enabling for IOS
-import smoothscroll from 'smoothscroll-polyfill'
+import smoothscroll from "smoothscroll-polyfill"
 import ErrorsReveal from "FrameMuse/production/errors-reveal"
 import WebStore from "resources/stores/store"
 import { updateUserInfo } from "resources/reducers/user"

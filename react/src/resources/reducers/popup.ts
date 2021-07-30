@@ -18,25 +18,25 @@ const initState = {
 export default (state = initState, { type, payload }: Action) => {
   switch (type) {
 
-  case POPUP_CLEAR:
-    return {
-      ...state,
-      queue: []
-    }
+    case POPUP_CLEAR:
+      return {
+        ...state,
+        queue: []
+      }
 
-  case POPUP_PUSH:
-    return {
-      ...state,
-      queue: [...state.queue, ...payload.queue]
-    }
+    case POPUP_PUSH:
+      return {
+        ...state,
+        queue: [...state.queue, ...payload.queue]
+      }
 
-  case POPUP_POP:
-    return {
-      ...state,
-      queue: state.queue.filter(d => d !== (payload as unknown as PopupQueue))
-    }
+    case POPUP_POP:
+      return {
+        ...state,
+        queue: state.queue.filter(d => d !== (payload as unknown as PopupQueue))
+      }
 
-  default:
-    return state
+    default:
+      return state
   }
 }

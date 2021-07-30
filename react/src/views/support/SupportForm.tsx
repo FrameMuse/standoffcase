@@ -3,17 +3,17 @@
 ** Full License is in the root directory
 */
 
-import { Article } from '../../app/components/formatting/article';
-import Input from '../../app/components/UI/Input';
-import Textarea from '../../app/components/formatting/textarea';
-import ButtonTool from '../../app/components/UI/ButtonTool';
-import { createTicket, getTicketsList } from '../../app/api/actions';
-import { ClientAPI } from '../../app/api/client';
-import { FormCollection } from '../../resources/interfaces/Object';
-import { TicketChatMessage, TicketProps } from './Tickets';
-import WebStore from '../../resources/stores/store';
-import useTranslation from 'resources/hooks/useTranslation';
-import { useContextQuery } from 'app/components/other/MutuableQuery';
+import { Article } from "../../app/components/formatting/article"
+import Input from "../../app/components/UI/Input"
+import Textarea from "../../app/components/formatting/textarea"
+import ButtonTool from "../../app/components/UI/ButtonTool"
+import { createTicket, getTicketsList } from "../../app/api/actions"
+import { ClientAPI } from "../../app/api/client"
+import { FormCollection } from "../../resources/interfaces/Object"
+import { TicketChatMessage, TicketProps } from "./Tickets"
+import WebStore from "../../resources/stores/store"
+import useTranslation from "resources/hooks/useTranslation"
+import { useContextQuery } from "app/components/other/MutuableQuery"
 
 export default function SupportForm() {
   const support = useTranslation(trans => trans.views.support)
@@ -58,5 +58,5 @@ export default function SupportForm() {
         <ButtonTool submit onClick={createTicketEvent} className="support-form__submit" color="green">{support.help?.submit}</ButtonTool>
       </form>
     </div>
-  );
+  )
 }

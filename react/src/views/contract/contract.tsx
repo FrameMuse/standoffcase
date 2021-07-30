@@ -185,7 +185,7 @@ function ContractToSign() {
           <p className="contract-sign-header__date">
             {contractSign.date}
             <br />
-            {(new Date).toLocaleDateString()}
+            {(new Date()).toLocaleDateString()}
           </p>
         </div>
         <div className="contract-sign__container">

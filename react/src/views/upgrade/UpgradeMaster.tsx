@@ -175,7 +175,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
     let price = +event.target.value
     if (price < 10) price = 10
 
-    let chance = this.getChance(price, (this.props.weapon?.price || 0))
+    const chance = this.getChance(price, (this.props.weapon?.price || 0))
     if (chance > 75) return
 
     this.setState({ price, chance })
@@ -204,7 +204,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           />
         </div>
         <div className="upgrade__bottom">
-          <div className="upgrade__bonus-chance" hidden={!Boolean(this.props.chance)}>
+          <div className="upgrade__bonus-chance" hidden={!this.props.chance}>
             {inter(this.trans.bonusChance, { chance: this.props.chance })}
           </div>
           <div className="upgrade__info">
@@ -235,7 +235,7 @@ export class UpgradeMaster extends PureComponent<UpgradeMasterProps, UpgradeMast
           <div className="balance-range">
             <div className="balance-range__title">{price.toPrice()}</div>
             <input type="range" className="balance-range__input" min={0} max={wprice > user.balance ? user.balance : wprice} step="0.01" value={this.state.price} onInput={e => this.rangeInput(e)} />
-            {!Boolean(wprice) && (
+            {!wprice && (
               <Hint y="1.5em">
                 <p>{this.trans.chooseSkin1}</p>
               </Hint>
@@ -308,7 +308,7 @@ function UpgradeWeapon({ title, weapon, error, filler = "Пусто..." }: { tit
       <div className="upgrade-weapon__container">
         <img src={PNGPodium} alt="upgrade podium" className="upgrade-weapon__podium" />
         <div className="upgrade-weapon__image">
-          <WeaponImage {...weapon} disabled={!Boolean(weapon)} />
+          <WeaponImage {...weapon} disabled={!weapon} />
         </div>
         <div className={classWithModifiers("upgrade-weapon__name", [weapon?.name && "filled"])}>{weapon?.name || filler}</div>
       </div>

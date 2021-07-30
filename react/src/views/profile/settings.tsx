@@ -45,9 +45,9 @@ function SetupAvatar() {
     const file: File = event.target.files?.[0] as File
 
     if (file) {
-      const standoff_photo = URL.createObjectURL(file);
+      const standoff_photo = URL.createObjectURL(file)
 
-      XHRSendForm<{ penis: number }>(new XMLHttpRequest, "/user/avatar/upload", { file }).then(() => {
+      XHRSendForm<{ penis: number }>(new XMLHttpRequest(), "/user/avatar/upload", { file }).then(() => {
         (new Image()).src = standoff_photo
 
         dispatch({

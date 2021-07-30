@@ -4,15 +4,15 @@
 */
 
 // SCCS
-import '../../../assets/scss/components/lang-selector.scss'
+import "../../../assets/scss/components/lang-selector.scss"
 // STAFF
-import { useDispatch } from 'react-redux'
-import Translation from '../../controllers/Translation'
-import useTranslation from '../../../resources/hooks/useTranslation'
-import { RegularObject } from '../../../resources/interfaces/Object'
-import { updateLang } from '../../../resources/reducers/translation'
-import { useState } from 'react'
-import { classWithModifiers } from '../../../resources/utils'
+import { useDispatch } from "react-redux"
+import Translation from "../../controllers/Translation"
+import useTranslation from "../../../resources/hooks/useTranslation"
+import { RegularObject } from "../../../resources/interfaces/Object"
+import { updateLang } from "../../../resources/reducers/translation"
+import { useState } from "react"
+import { classWithModifiers } from "../../../resources/utils"
 
 function LangSelector() {
   const dispatch = useDispatch()

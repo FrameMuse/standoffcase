@@ -5,10 +5,10 @@
 
 // SCSS
 import "assets/scss/popups/popup-notificaiton.scss"
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 // STAFF
-import Button from "../UI/Button";
-import { PopupArticle } from "./PopupProvider";
+import Button from "../UI/Button"
+import { PopupArticle } from "./PopupProvider"
 
 export default function PopupNotification() {
   const [display, setDisplay] = useState(Boolean(window.Notification) && Notification.permission === "default")

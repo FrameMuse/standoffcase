@@ -78,7 +78,7 @@ if (process.env.NODE_ENV === "development") {
       // 1 - выпало из кейсы
       // 2 - выпало из контракта
       // 3 - выпал из upgrade
-    `, "font-size: 1.5em");
+    `, "font-size: 1.5em")
 
   }
 }

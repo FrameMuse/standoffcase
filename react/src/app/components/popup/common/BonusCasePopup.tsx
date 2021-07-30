@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import { getCaseImage } from "resources/utils";
-import useTranslation from "resources/hooks/useTranslation";
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
+import { getCaseImage } from "resources/utils"
+import useTranslation from "resources/hooks/useTranslation"
 
 export default function BonusCasePopup(props: { time: string }) {
   const trans = useTranslation(trans => trans.popup.BonusCase)

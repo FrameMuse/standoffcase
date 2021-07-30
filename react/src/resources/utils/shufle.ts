@@ -11,8 +11,8 @@ function shuffleArray<T = any>(array: T[]) {
     const randomIndex = Math.floor(Math.random() * index)
     const randomElement = newArray[randomIndex]
 
-    newArray[index] = randomElement;
-    newArray[randomIndex] = element;
+    newArray[index] = randomElement
+    newArray[randomIndex] = element
   }
   return newArray
 }

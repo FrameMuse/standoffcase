@@ -3,14 +3,14 @@
 ** Full License is in the root directory
 */
 
-import { fetchGiveawayLoadMore } from "app/api/actions";
-import { ClientAPI } from "app/api/client";
-import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
-import Popup from "app/controllers/Popup";
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { PopupDefaultLayout } from "../PopupProvider";
-import { PlayerListProps } from "./Bonus3kPopup";
+import { fetchGiveawayLoadMore } from "app/api/actions"
+import { ClientAPI } from "app/api/client"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import Popup from "app/controllers/Popup"
+import React, { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import { PopupDefaultLayout } from "../PopupProvider"
+import { PlayerListProps } from "./Bonus3kPopup"
 
 export default function PlayersListPopup(props: PlayerListProps) {
   return (

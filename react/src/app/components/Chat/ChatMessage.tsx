@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import { classWithModifiers } from "../../../resources/utils";
+import { classWithModifiers } from "../../../resources/utils"
 
 export interface ChatMessageProps {
   isOwner: boolean
@@ -13,10 +13,10 @@ export interface ChatMessageProps {
 }
 
 export default function ChatMessage({ isOwner, message, authorImage, datetime }: ChatMessageProps) {
-  const modifiers: string[] = [];
+  const modifiers: string[] = []
 
   if (isOwner) {
-    modifiers.push("owner");
+    modifiers.push("owner")
   }
 
   return (
@@ -27,5 +27,5 @@ export default function ChatMessage({ isOwner, message, authorImage, datetime }:
         <span className="chat-message__datetime">{datetime.toLocaleDateTime()}</span>
       </div>
     </div>
-  );
+  )
 }

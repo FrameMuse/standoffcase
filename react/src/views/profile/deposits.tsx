@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { fetchPaymentHistory } from "app/api/actions";
-import MutuableQuery from "app/components/other/MutuableQuery";
-import useTranslation from "resources/hooks/useTranslation";
-import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import Table from "../../app/components/formatting/table";
-import Price from "../../app/helpers/Price";
+import { fetchPaymentHistory } from "app/api/actions"
+import MutuableQuery from "app/components/other/MutuableQuery"
+import useTranslation from "resources/hooks/useTranslation"
+import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
+import Table from "../../app/components/formatting/table"
+import Price from "../../app/helpers/Price"
 
 export default function Deposits() {
   const trans = useTranslation(trans => trans.views.profile.branch.deposits)

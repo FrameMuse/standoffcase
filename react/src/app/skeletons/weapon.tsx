@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import Skeleton from "./skeleton";
+import Skeleton from "./skeleton"
 
 export default function WeaponSkeleton() {
   return (

@@ -3,28 +3,28 @@
 ** Full License is in the root directory
 */
 
-import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import Row from "../../app/components/UI/Row";
-import DisplayButton from "../../app/components/UI/DisplayButton";
-import PriceFromTo from "../../app/components/UI/PriceFromTo";
-import Search from "../../app/components/UI/Search";
-import { useEffect, useState } from "react";
-import RaritySelector from "../../app/components/Standoff/RaritySelector";
-import Skeleton from "../../app/skeletons/skeleton";
-import useTranslation from "../../resources/hooks/useTranslation";
-import { Filters } from "../../resources/interfaces/game";
-import Button from "../../app/components/UI/Button";
-import { useSelector } from "react-redux";
-import { getActionT, getUserInventory, getUserStats } from "../../app/api/actions";
-import { WeaponDropProps } from "../../resources/interfaces/weapon";
-import Standoff from "../../app/controllers/Standoff";
-import ProfileDrop, { ProfileDropCallbackType } from "./drop";
-import Popup from "app/controllers/Popup";
-import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
-import ClientSocket from "app/socket/ClientSocket";
-import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup";
-import { inter } from "resources/utils";
-import ConfirmPopup from "app/components/popup/common/ConfirmPopup";
+import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
+import Row from "../../app/components/UI/Row"
+import DisplayButton from "../../app/components/UI/DisplayButton"
+import PriceFromTo from "../../app/components/UI/PriceFromTo"
+import Search from "../../app/components/UI/Search"
+import { useEffect, useState } from "react"
+import RaritySelector from "../../app/components/Standoff/RaritySelector"
+import Skeleton from "../../app/skeletons/skeleton"
+import useTranslation from "../../resources/hooks/useTranslation"
+import { Filters } from "../../resources/interfaces/game"
+import Button from "../../app/components/UI/Button"
+import { useSelector } from "react-redux"
+import { getActionT, getUserInventory, getUserStats } from "../../app/api/actions"
+import { WeaponDropProps } from "../../resources/interfaces/weapon"
+import Standoff from "../../app/controllers/Standoff"
+import ProfileDrop, { ProfileDropCallbackType } from "./drop"
+import Popup from "app/controllers/Popup"
+import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import ClientSocket from "app/socket/ClientSocket"
+import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup"
+import { inter } from "resources/utils"
+import ConfirmPopup from "app/components/popup/common/ConfirmPopup"
 
 export function CompactFilters({ onChange, display, filters }: { filters?: Partial<Filters>, onChange: (filters: Partial<Filters>) => void, display: boolean }) {
   const trans = useTranslation(trans => trans.general.case)
@@ -185,14 +185,14 @@ function InventoryContainer({ differItemsCount }: { differItemsCount: (items: nu
       case "sold":
         differItemsSum(-drop.item.price)
         differItemsCount(-1)
-        updateDrop({ status: 2 }, drop.id);
-        break;
+        updateDrop({ status: 2 }, drop.id)
+        break
       case "withdrew":
-        updateDrop({ status: 6 }, drop.id);
-        break;
+        updateDrop({ status: 6 }, drop.id)
+        break
 
       default:
-        break;
+        break
     }
   }
   const drops = payload.items.data

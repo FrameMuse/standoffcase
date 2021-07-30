@@ -3,16 +3,16 @@
 ** Full License is in the root directory
 */
 
-import { useSelector } from "react-redux";
-import useTranslation from "resources/hooks/useTranslation";
-import { inter } from "resources/utils";
-import { fetchUpgrades } from "../../app/api/actions";
-import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch";
-import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery";
-import UpgradeBox from "../../app/components/Standoff/UpgradeBox";
-import Button from "../../app/components/UI/Button";
-import Skeleton from "../../app/skeletons/skeleton";
-import BrowserHistory from "../../resources/stores/BrowserHistory";
+import { useSelector } from "react-redux"
+import useTranslation from "resources/hooks/useTranslation"
+import { inter } from "resources/utils"
+import { fetchUpgrades } from "../../app/api/actions"
+import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
+import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery"
+import UpgradeBox from "../../app/components/Standoff/UpgradeBox"
+import Button from "../../app/components/UI/Button"
+import Skeleton from "../../app/skeletons/skeleton"
+import BrowserHistory from "../../resources/stores/BrowserHistory"
 
 export default function Upgrades() {
   const emptyBlock = useTranslation(trans => trans.general.emptyBlock)

@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { ErrorObject } from "app/components/other/Error";
-import { useEffect, useMemo } from "react";
-import { Action, QueryResponse, useQuery, UseQueryResponse } from "react-fetching-library";
-import { DefaultReducers, useDispatch, useSelector, useStore } from "react-redux";
-import { reducers } from "resources/reducers/master";
-import WebStore from "resources/stores/store";
+import { ErrorObject } from "app/components/other/Error"
+import { useEffect, useMemo } from "react"
+import { Action, QueryResponse, useQuery, UseQueryResponse } from "react-fetching-library"
+import { DefaultReducers, useDispatch, useSelector, useStore } from "react-redux"
+import { reducers } from "resources/reducers/master"
+import WebStore from "resources/stores/store"
 
 let lastPromise: Promise<any> | null = null
 let lastEndpoint: Action["endpoint"] | null = null

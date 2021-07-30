@@ -6,9 +6,9 @@
 // SCSS
 import "../../../assets/scss/components/error.scss"
 // STAFF
-import useTranslation from "resources/hooks/useTranslation";
-import Button from "../UI/Button";
-import BrowserHistory from "resources/stores/BrowserHistory";
+import useTranslation from "resources/hooks/useTranslation"
+import Button from "../UI/Button"
+import BrowserHistory from "resources/stores/BrowserHistory"
 
 export default function Empty({ children, onClick, link }: { children?: string; onClick?: () => void; link?: string }) {
   const trans = useTranslation(trans => trans.general.emptyBlock)
@@ -19,5 +19,5 @@ export default function Empty({ children, onClick, link }: { children?: string; 
       {/* {children && <p className="error__desc">{children}</p>} */}
       <Button color="green" padding="1.25em 2em" onClick={() => onClick?.() || BrowserHistory.push(link || "/")}>{children || trans.defaultButton}</Button>
     </div>
-  );
+  )
 }

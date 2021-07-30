@@ -4,7 +4,7 @@
 */
 
 import { PathLike, write } from "fs"
-import { RegularObject } from "../../resources/interfaces/Object";
+import { RegularObject } from "../../resources/interfaces/Object"
 
 class JsonEditor {
   filepath: string

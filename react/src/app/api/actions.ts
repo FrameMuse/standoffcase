@@ -3,26 +3,26 @@
 ** Full License is in the root directory
 */
 
-import { BonusPlayerType, PlayerListProps } from "app/components/popup/common/Bonus3kPopup";
-import { BonusTaskProps } from "app/components/popup/common/BonusSinglePopup";
-import { ContractBoxProps } from "app/components/Standoff/ContractBox";
-import { NewsboardElementProps } from "views/header/Newsboard";
-import { PaySystemProps } from "views/payment/Payment";
-import { BonusProps } from "views/profile/bonuses";
-import { WheelRequest } from "views/wheel";
-import { Filters } from "../../resources/interfaces/game";
-import { PaginationType } from "../../resources/interfaces/Object";
-import { Person, User } from "../../resources/interfaces/user";
-import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon";
-import { CreateQuery } from "../../resources/utils";
-import { BattleResponse } from "../../views/battle/battle";
-import { BattleCase } from "../../views/battles";
-import { TicketProps } from "../../views/support/Tickets";
-import { UserStatsStats } from "../components/other/UserStats";
-import { BattleBoxProps } from "../components/Standoff/BattleBox";
-import { UpgradeProps } from "../components/Standoff/UpgradeBox";
-import { Action } from "./client";
-import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests";
+import { BonusPlayerType, PlayerListProps } from "app/components/popup/common/Bonus3kPopup"
+import { BonusTaskProps } from "app/components/popup/common/BonusSinglePopup"
+import { ContractBoxProps } from "app/components/Standoff/ContractBox"
+import { NewsboardElementProps } from "views/header/Newsboard"
+import { PaySystemProps } from "views/payment/Payment"
+import { BonusProps } from "views/profile/bonuses"
+import { WheelRequest } from "views/wheel"
+import { Filters } from "../../resources/interfaces/game"
+import { PaginationType } from "../../resources/interfaces/Object"
+import { Person, User } from "../../resources/interfaces/user"
+import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
+import { CreateQuery } from "../../resources/utils"
+import { BattleResponse } from "../../views/battle/battle"
+import { BattleCase } from "../../views/battles"
+import { TicketProps } from "../../views/support/Tickets"
+import { UserStatsStats } from "../components/other/UserStats"
+import { BattleBoxProps } from "../components/Standoff/BattleBox"
+import { UpgradeProps } from "../components/Standoff/UpgradeBox"
+import { Action } from "./client"
+import { CreateContractRequest, DefaultPostRequest, GetCasePageRequest, GetCasesRequest, getInventoryRequest, OpenCaseRequest, SellItemRequest, TopUserRequest, UserRewardsRequest } from "./requests"
 
 export const fetchDailyTop: Action<{ users: TopUserRequest[] }> = {
   endpoint: "/top/day",
@@ -365,7 +365,7 @@ export const getUserContracts = (userId: number) => ({
 export const getUserInventory = (id: number, type: "active" | "history", filters?: Partial<Filters>) => ({
   method: "GET",
   endpoint: "/user/" + id + "/inventory/" + type + (filters ? "?" + CreateQuery(filters) : ""),
-} as Action<getInventoryRequest>);
+} as Action<getInventoryRequest>)
 
 export const getUserInventoryFactory = (id: number, type: "active" | "history") => {
   return (filters?: Partial<Filters>) => getUserInventory(id, type, filters)
@@ -522,7 +522,7 @@ export const postSellItem = (ids: number[] | null, type: "all" | "ids") => ({
     ids,
     type
   },
-} as Action<SellItemRequest>);
+} as Action<SellItemRequest>)
 
 
 
@@ -561,4 +561,4 @@ export const fetchCaseOpen = (id: number) => ({
   endpoint: "/case/open/" + id,
 } as Action<{
   ownerAsd: Array<WeaponItemProps>
-}>);
+}>)

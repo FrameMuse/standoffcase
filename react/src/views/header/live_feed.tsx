@@ -4,26 +4,26 @@
 */
 
 // SCSS
-import '../../assets/scss/views/live-feed.scss'
+import "../../assets/scss/views/live-feed.scss"
 // IMAGES
 import BattlePNG from "assets/images/stats/battle.png"
 import CasesPNG from "assets/images/stats/cases.png"
 import ContractPNG from "assets/images/stats/contract.png"
 import UpgradePNG from "assets/images/stats/upgrade.png"
 // STAFF
-import TriangleSVG from '../../assets/svg/triangle'
-import { useSelector } from 'react-redux'
-import { WeaponItemProps } from '../../resources/interfaces/weapon'
-import { classWithModifiers, getCaseImage, getWeaponImage } from '../../resources/utils'
-import TimeAgo from 'timeago-react';
-import useTranslation from '../../resources/hooks/useTranslation'
-import { MiniUserTemplate } from '../../app/components/other/MiniUser'
-import { Person } from '../../resources/interfaces/user'
-import { Link } from 'react-router-dom'
+import TriangleSVG from "../../assets/svg/triangle"
+import { useSelector } from "react-redux"
+import { WeaponItemProps } from "../../resources/interfaces/weapon"
+import { classWithModifiers, getCaseImage, getWeaponImage } from "../../resources/utils"
+import TimeAgo from "timeago-react"
+import useTranslation from "../../resources/hooks/useTranslation"
+import { MiniUserTemplate } from "../../app/components/other/MiniUser"
+import { Person } from "../../resources/interfaces/user"
+import { Link } from "react-router-dom"
 // TimeAgo
-import Ru from 'timeago.js/lib/lang/ru';
-import { register } from 'timeago.js';
-import { useEffect, useState } from 'react'
+import Ru from "timeago.js/lib/lang/ru"
+import { register } from "timeago.js"
+import { useEffect, useState } from "react"
 register("ru", Ru)
 
 function LiveFeed() {

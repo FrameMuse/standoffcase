@@ -3,9 +3,9 @@
 ** Full License is in the root directory
 */
 
-import Icon from "app/components/UI/Icon";
-import useTranslation from "resources/hooks/useTranslation";
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
+import Icon from "app/components/UI/Icon"
+import useTranslation from "resources/hooks/useTranslation"
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
 
 export default function WhatIsBonusPopup() {
   const trans = useTranslation(trans => trans.popup.WhatIsBonus)

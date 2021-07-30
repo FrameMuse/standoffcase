@@ -29,7 +29,7 @@ type Message = Exclude<keyof TranslationJSONRaw["notifies"], type>
 
 export interface ErrorsStackErrorProps {
   id: number
-  message: Message | (String & string) | number
+  message: Message | (string & string) | number
   type?: type
   data?: any
 }

@@ -3,22 +3,22 @@
 ** Full License is in the root directory
 */
 
-import { fetchDailyBonus, fetchDailyBonusRecieve } from "app/api/actions";
-import { ClientAPI } from "app/api/client";
-import { LevelProgress } from "app/components/other/BonusLevel";
-import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery";
-import Button from "app/components/UI/Button";
-import { TimerCountDown } from "app/components/UI/Timer";
-import Skeleton from "app/skeletons/skeleton";
-import ClientSocket from "app/socket/ClientSocket";
+import { fetchDailyBonus, fetchDailyBonusRecieve } from "app/api/actions"
+import { ClientAPI } from "app/api/client"
+import { LevelProgress } from "app/components/other/BonusLevel"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import Button from "app/components/UI/Button"
+import { TimerCountDown } from "app/components/UI/Timer"
+import Skeleton from "app/skeletons/skeleton"
+import ClientSocket from "app/socket/ClientSocket"
 import "assets/scss/popups/bonus-daily.scss"
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import useAddNotify from "resources/hooks/useAddNotify";
-import useTranslation from "resources/hooks/useTranslation";
-import { classWithModifiers } from "resources/utils";
-import { PopupArticle, PopupDefaultLayout } from "../PopupProvider";
-import AuthPopup from "./AuthPopup";
+import { useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import useAddNotify from "resources/hooks/useAddNotify"
+import useTranslation from "resources/hooks/useTranslation"
+import { classWithModifiers } from "resources/utils"
+import { PopupArticle, PopupDefaultLayout } from "../PopupProvider"
+import AuthPopup from "./AuthPopup"
 
 export default function BonusDailyPopup() {
   const trans = useTranslation(trans => trans.popup.BonusDaily)
@@ -112,7 +112,7 @@ function BonusOfYours() {
     <div className="bonus-of-yours">
       <div className="bonus-of-yours-canvas" style={{ backgroundImage: `url("${background}")` }}>
         <span className="bonus-of-yours-canvas__price">
-          {Boolean(payload.bonus.value) ? payload.bonus.value?.toPrice() : <Skeleton />}
+          {payload.bonus.value ? payload.bonus.value?.toPrice() : <Skeleton />}
         </span>
       </div>
       {/* {TIMER_NULL && <Skeleton />} */}

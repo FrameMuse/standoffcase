@@ -1,8 +1,8 @@
 // @ts-ignore
-import { unstable_trace as trace } from "scheduler/tracing";
+import { unstable_trace as trace } from "scheduler/tracing"
 
 export function Ttrace(name, callback) {
   try {
-    trace(name, performance.now(), callback);
+    trace(name, performance.now(), callback)
   } catch (error) {}
 }

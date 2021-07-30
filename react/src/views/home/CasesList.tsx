@@ -3,12 +3,12 @@
 ** Full License is in the root directory
 */
 
-import { memo, useMemo } from "react";
-import { useSelector } from "react-redux";
-import { classWithModifiers } from "resources/utils";
-import useTranslation from "../../resources/hooks/useTranslation";
-import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case";
-import CasePreview from "./CasePreview";
+import { memo, useMemo } from "react"
+import { useSelector } from "react-redux"
+import { classWithModifiers } from "resources/utils"
+import useTranslation from "../../resources/hooks/useTranslation"
+import { CasePreviewProps, CasesListProps } from "../../resources/interfaces/case"
+import CasePreview from "./CasePreview"
 
 export default function CasesList(props: CasesListProps & { hidden?: boolean }) {
   const modes = useSelector(state => state.modes)
@@ -77,5 +77,5 @@ export default function CasesList(props: CasesListProps & { hidden?: boolean }) 
         })}
       </div>
     </div>
-  );
+  )
 }

@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import Button from "app/components/UI/Button";
-import { errorReports } from "index";
-import { useLayoutEffect, useState } from "react";
-import WebStore from "resources/stores/store";
-import { download, getlast } from "resources/utils";
+import Button from "app/components/UI/Button"
+import { errorReports } from "index"
+import { useLayoutEffect, useState } from "react"
+import WebStore from "resources/stores/store"
+import { download, getlast } from "resources/utils"
 
 export default function ErrorsReveal() {
   const [, setErrorEvent] = useState(getlast(errorReports))

@@ -6,8 +6,8 @@
 // SVG
 import { ReactComponent as SVGChevron } from "../../../assets/svg/chevron-left.svg"
 // STAFF
-import SelectorComponent from './SelectorComponent';
-import { classAssign, classWithModifiers } from '../../../resources/utils';
+import SelectorComponent from "./SelectorComponent"
+import { classAssign, classWithModifiers } from "../../../resources/utils"
 
 export default class SelectorList<T = any> extends SelectorComponent<T> {
   render() {

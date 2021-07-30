@@ -125,20 +125,20 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
         // return reject("Button is null")
       }
 
-      const { form, clientWidth } = button;
+      const { form, clientWidth } = button
 
       // Check form validation
       if (form) {
         if (!form.checkValidity()) {
           form.reportValidity()
-          return;
+          return
         }
       }
 
       // Set button width
       // button.style.width = clientWidth + "px";
       // Start loading
-      setLoading(true);
+      setLoading(true)
       // Set resolver
       function finish() {
         // Stop loading
@@ -150,10 +150,10 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
 
           resolve()
           return false
-        });
+        })
       }
       // Run callback
-      await callback.call(event, finish, form);
+      await callback.call(event, finish, form)
     })
   }
 

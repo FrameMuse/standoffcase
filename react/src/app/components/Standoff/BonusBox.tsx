@@ -6,8 +6,8 @@
 // SCSS
 import "../../../assets/scss/components/bonus-box.scss"
 // STAFF
-import Button from "../UI/Button";
-import { getBonusImage } from "../../../resources/utils";
+import Button from "../UI/Button"
+import { getBonusImage } from "../../../resources/utils"
 
 interface BonusBoxProps {
   id: number
@@ -27,5 +27,5 @@ export function BonusBox(props: BonusBoxProps) {
       </div>
       {props.onClick && <Button className="bonus-box__button" onClick={props.onClick}>Использовать</Button>}
     </div>
-  );
+  )
 }

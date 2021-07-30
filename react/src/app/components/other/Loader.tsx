@@ -5,12 +5,12 @@
 
 import "../../../assets/scss/components/loader.scss"
 
-import { useEffect, useState } from "react";
-import Logo from "../UI/Logo";
-import { classWithModifiers, getRandomNumber } from "../../../resources/utils";
+import { useEffect, useState } from "react"
+import Logo from "../UI/Logo"
+import { classWithModifiers, getRandomNumber } from "../../../resources/utils"
 
 export default function Loader(props: { overlap?: boolean }) {
-  const [filled, setFilled] = useState(30);
+  const [filled, setFilled] = useState(30)
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -28,7 +28,7 @@ export default function Loader(props: { overlap?: boolean }) {
     return () => {
       clearInterval(interval)
     }
-  }, []);
+  }, [])
 
   return (
     <div className={classWithModifiers("loader", [props.overlap && "overlap"])}>
@@ -40,5 +40,5 @@ export default function Loader(props: { overlap?: boolean }) {
         <span className="loader__percent">{filled}%</span>
       </div>
     </div>
-  );
+  )
 }

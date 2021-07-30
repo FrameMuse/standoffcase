@@ -3,7 +3,7 @@
 ** Full License is in the root directory
 */
 
-import ErrorPage from "./ErrorPage";
+import ErrorPage from "./ErrorPage"
 
 export default function Error404() {
   return (

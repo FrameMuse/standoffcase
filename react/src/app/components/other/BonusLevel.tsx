@@ -54,7 +54,7 @@ export default function BonusLevel(props: { type: keyof User["exps"] }) {
         </div>
         <Article className="bonus-level-article" modifiers={[!display && "closed"]} title="Уровень">
           Открыв этот кейс ты получешь + <em>{EXP_GAIN}</em> XP
-          </Article>
+        </Article>
         <div className={classWithModifiers("bonus-level__content", [!display && "closed"])}>
           <div className="bonus-level__idk">
             <div className="bonus-level__inner">

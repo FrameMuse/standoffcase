@@ -19,7 +19,7 @@ class Price extends ComplicatedString {
   }
   public static convertAndFormat(number: number, currency = true) {
     const options = {
-      style: 'currency',
+      style: "currency",
       currency: currency ? Price.currency.name : undefined,
       minimumFractionDigits: 0,
       maximumFractionDigits: 2

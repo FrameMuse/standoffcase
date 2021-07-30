@@ -3,11 +3,11 @@
 ** Full License is in the root directory
 */
 
-import Input from "./Input";
+import Input from "./Input"
 // SCSS
 import "../../../assets/scss/components/price-from-to.scss"
-import { useEffect, useState } from "react";
-import useTranslation from "resources/hooks/useTranslation";
+import { useEffect, useState } from "react"
+import useTranslation from "resources/hooks/useTranslation"
 
 interface PriceFromToProps {
   to?: string | number

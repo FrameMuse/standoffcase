@@ -3,10 +3,10 @@
 ** Full License is in the root directory
 */
 
-import { useState } from "react";
-import useTranslation from "resources/hooks/useTranslation";
-import Button from "../UI/Button";
-import Input from "../UI/Input";
+import { useState } from "react"
+import useTranslation from "resources/hooks/useTranslation"
+import Button from "../UI/Button"
+import Input from "../UI/Input"
 
 function ChatSendForm({ onSubmit }: { onSubmit: (message: string) => void }) {
   const [message, setMessage] = useState("")
@@ -23,7 +23,7 @@ function ChatSendForm({ onSubmit }: { onSubmit: (message: string) => void }) {
       />
       <Button className="chat-send__submit" onClick={() => (onSubmit(message), setMessage(""))}>{ticketTrans.submit}</Button>
     </div>
-  );
+  )
 }
 
 export default ChatSendForm

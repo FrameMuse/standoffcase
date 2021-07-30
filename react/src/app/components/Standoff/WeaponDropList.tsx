@@ -3,8 +3,8 @@
 ** Full License is in the root directory
 */
 
-import { WeaponDropProps } from "../../../resources/interfaces/weapon";
-import Weapon, { WeaponProps } from "./Weapon";
+import { WeaponDropProps } from "../../../resources/interfaces/weapon"
+import Weapon, { WeaponProps } from "./Weapon"
 
 interface WeaponDropListProps {
   action?: WeaponProps["action"]
