@@ -93,6 +93,7 @@ export const fetchPaymentCreate = (body: {
   amount: number
   bonus?: number
   promocode?: string | number
+  phone?: number
 }) => ({
   method: "POST",
   endpoint: "/payment/create",

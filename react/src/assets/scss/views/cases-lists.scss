@@ -200,4 +200,7 @@ $case-image-height: var(--case-image-height, 25em);
   // @include font(1.5em, 600) {
   //   // color: color(Blue-2);
   // }
+  @include Mobile {
+    font-size: 50%;
+  }
 }

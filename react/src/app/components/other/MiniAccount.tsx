@@ -18,6 +18,7 @@ import { ClientAPI } from "app/api/client"
 import { fetchGetDemo } from "app/api/actions"
 import WebStore from "resources/stores/store"
 import { addNotify } from "resources/reducers/errors-stack"
+import { classWithModifiers } from "resources/utils"
 
 export function getDemo() {
   ClientAPI
@@ -29,16 +30,23 @@ export function getDemo() {
 }
 
 function MiniAccount(user: User) {
-  const modes = useSelector(state => state.modes)
   const history = useHistory()
   const topbar = useTranslation(trans => trans.header.topbar)
+  const modes = useSelector(state => state.modes)
   const depositEvent = () => modes.demo ? getDemo() : history.push("/payment")
+
+  const balanceModifiers: string[] = []
+  if (modes.demo) {
+    balanceModifiers.push("demo")
+  }
+  balanceModifiers.push("right-coll")
+  balanceModifiers.push("mobile-deposit")
   return (
     <div className="mini-account">
       <div className="mini-account__label" onClick={() => Popup.open(WhatIsBonusPopup)}>
         <div className="mini-account__text"><span>{user.bonus_balance.toLocaleString()}</span> <Icon name="b" /></div>
       </div>
-      <div className="mini-account__label mini-account__label--mobile-deposit mini-account__label--right-coll" onClick={depositEvent}>
+      <div className={classWithModifiers("mini-account__label", balanceModifiers)} onClick={depositEvent}>
         <span className="mini-account__text">{(modes.demo ? user.demo_balance : user.balance).toPrice()}</span>
       </div>
       <Button

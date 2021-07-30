@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "GENERATE_SOURCEMAP=false react-scripts build -- --profile && sh ../build-occupie.sh",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "scss": "node-sass src/assets/scss/ -o src/assets/css/",
@@ -25,6 +25,7 @@
     "react-dom": "^17.0.1",
     "react-fetching-library": "^1.7.5",
     "react-lodash": "^0.1.2",
+    "react-number-format": "^4.6.4",
     "react-redux": "^7.2.2",
     "react-router-dom": "^5.2.0",
     "react-scripts": "^4.0.1",

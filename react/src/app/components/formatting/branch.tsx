@@ -52,7 +52,7 @@ export function BranchHeader({ title, desc, children }: BranchHeader) {
 }
 
 export function BranchSidebar(props: BranchElement) {
-  return <div className="branch__sidebar" {...props} />
+  return <div {...props} className={classAssign(["branch__sidebar", props.className])} />
 }
 
 export function BranchSection({ children, style, flex }: BranchElement & { flex?: string }) {

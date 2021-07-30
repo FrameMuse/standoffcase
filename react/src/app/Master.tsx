@@ -12,6 +12,7 @@ import "assets/scss/components/weapon.scss";
 import "assets/scss/components/case-state.scss";
 import "assets/scss/components/user-stats.scss";
 import "assets/scss/components/bonus-box.scss";
+import "assets/scss/components/errors-stack.scss";
 import "assets/scss/popups/auth.scss";
 import "assets/scss/popups/bonus-single.scss";
 import "assets/scss/popups/withdraw.scss";
@@ -103,7 +104,6 @@ function StandoffCase() {
       <PopupProvider />
       <ErrorsStack />
       <UpdateMetaTags />
-      <ErrorsReveal />
     </Suspense>
   )
 }

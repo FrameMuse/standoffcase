@@ -18,6 +18,7 @@ import Logo, { StandoffLogo } from "../../app/components/UI/Logo"
 import SocialNets from "./SocialNets"
 import { Link } from "react-router-dom"
 import useTranslation from "resources/hooks/useTranslation"
+import OuterLink from "app/components/other/OuterLink"
 
 export default function Footer() {
   const footer = useTranslation(trans => trans.footer)
@@ -56,6 +57,12 @@ export default function Footer() {
           <img src={qiwiImage} alt="pay system logo" className="footer-logos__logo" />
           <img src={yandexImage} alt="pay system logo" className="footer-logos__logo" />
           <img src={webmoneyImage} alt="pay system logo" className="footer-logos__logo" />
+          <a href="//freekassa.ru/">
+            <img src="//www.free-kassa.ru/img/fk_btn/17.png" title="Приём оплаты на сайте картами" />
+          </a>
+          <a href="https://freekassa.ru" target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn.freekassa.ru/banners/small-dark-1.png" title="Прием платежей" />
+          </a>
         </div>
       </section>
       <section>

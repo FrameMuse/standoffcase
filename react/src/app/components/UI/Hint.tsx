@@ -77,7 +77,7 @@ export default function Hint({ x, y, right, bottom, children }: HintProps) {
     return () => {
       clearInterval(interval)
     }
-  }, [hintRef])
+  }, [hintRef, windowWidth])
   return (
     <div className={classWithModifiers("hint", [right && "right"])} style={style} ref={setHintRef}>
       <div className="hint__field">

@@ -4,7 +4,7 @@
   "currency": {
     "name": "usd",
     "symbol": "$",
-    "convertion": 0.01
+    "convertion": 0.0136986301369863
   },
   "head": {
     "title": "StandoffCase.net - Open the best Standoff 2 cases",
@@ -1130,6 +1130,10 @@
     "209": {
       "title": "Vaccine",
       "desc": "A crate celebrating the development of the vaccine!"
+    },
+    "210": {
+      "title": "Empire",
+      "desc": "A box from update 0.16.0 Standoff 2!"
     }
   },
   "bonuses": {

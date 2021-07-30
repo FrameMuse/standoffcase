@@ -7,7 +7,7 @@
 import "../../assets/scss/views/payment.scss"
 // STAFF
 import Branch, { BranchContainer, BranchHeader, BranchSection, BranchSidebar } from "../../app/components/formatting/branch"
-import { Component, Fragment, useState } from "react"
+import { Component, ComponentProps, Fragment, useState } from "react"
 import { classWithModifiers, getBonusImage, scrollIntoView } from "../../resources/utils"
 import Input from "../../app/components/UI/Input"
 import Button from "../../app/components/UI/Button"
@@ -17,11 +17,12 @@ import Translation, { Translate } from "../../app/controllers/Translation"
 import useTranslation from "resources/hooks/useTranslation"
 import { ClientAPI } from "app/api/client"
 import { debounce } from "resources/utils/snippets"
+import NumberFormat from "react-number-format"
 export interface PaySystemProps {
   title?: string
   image: string
   send: {
-    type: "UNITPAY" | "GAMEMONEY" | "QIWI"
+    type: "UNITPAY" | "GAMEMONEY" | "QIWI" | "YOOMONEY" | "FREEKASSAOLD"
     method: string
   }
 }
@@ -30,10 +31,15 @@ interface PaymentState {
   method: PaySystemProps | null
   bonusId: number | null
   promocode: string | number | null
-
+  phone?: number
   sum: number
 }
-class Payment extends Component<{}, PaymentState> {
+class QueryContextComponent<P = {}, S = {}, SS = {}> extends Component<P, S, SS> {
+  static contextType = QueryContext
+  context!: QueryContextResponse<typeof fetchPaymentBonuses>
+}
+// TODO: Refactor EVERYTHING
+class Payment extends QueryContextComponent<{}, PaymentState> {
   trans = Translate(trans => trans.views.payment)
 
   menu = this.trans.menu
@@ -43,7 +49,7 @@ class Payment extends Component<{}, PaymentState> {
       title: this.trans.pages?.method?.methods?.first,
       image: "cards",
       send: {
-        type: "UNITPAY",
+        type: "YOOMONEY",
         method: "card"
       }
     },
@@ -58,7 +64,24 @@ class Payment extends Component<{}, PaymentState> {
     },
 
     {
-      title: this.trans.pages?.method?.methods?.QIWI,
+      title: 'USD',
+      image: "usd",
+      send: {
+        type: "GAMEMONEY",
+        method: "card-usd"
+      }
+    },
+    {
+      title: 'EUR',
+      image: "eur",
+      send: {
+        type: "GAMEMONEY",
+        method: "card-eur"
+      }
+    },
+
+    {
+      // title: this.trans.pages?.method?.methods?.QIWI,
       image: "qiwi",
       send: {
         type: "QIWI",
@@ -69,7 +92,7 @@ class Payment extends Component<{}, PaymentState> {
     {
       image: "yandex_money",
       send: {
-        type: "UNITPAY",
+        type: "YOOMONEY",
         method: "yandex"
       }
     },
@@ -77,42 +100,66 @@ class Payment extends Component<{}, PaymentState> {
     {
       image: "apple_pay",
       send: {
-        type: "UNITPAY",
-        method: "applepay"
+        type: "YOOMONEY",
+        method: "card"
       }
     },
 
-    {
-      image: "samsung_pay",
-      send: {
-        type: "UNITPAY",
-        method: "samsungpay"
-      }
-    },
+    // {
+    //   image: "samsung_pay",
+    //   send: {
+    //     type: "UNITPAY",
+    //     method: "samsungpay"
+    //   }
+    // },
 
     {
-      title: "WMR",
-      image: "webmoney",
-      send: {
-        type: "UNITPAY",
-        method: "webmoneyWmr"
-      }
-    },
-
-    {
-      image: "webmoney",
       title: "WMZ",
+      image: "wmz",
       send: {
-        type: "UNITPAY",
-        method: "webmoney"
+        type: "GAMEMONEY",
+        method: "wmz"
       }
     },
 
     {
-      image: "mobiles",
+      image: "scp_footer",
+      title: "Steam",
       send: {
-        type: "UNITPAY",
-        method: "mc"
+        type: "FREEKASSAOLD",
+        method: "steam"
+      }
+    },
+
+    {
+      image: "mts",
+      send: {
+        type: "YOOMONEY",
+        method: "mobile"
+      }
+    },
+
+    // {
+    //   image: "tele2",
+    //   send: {
+    //     type: "FREEKASSAOLD", // Change
+    //     method: "tele2"
+    //   }
+    // },
+
+    {
+      image: "megafon",
+      send: {
+        type: "FREEKASSAOLD", // Change
+        method: "megafon"
+      }
+    },
+
+    {
+      image: "beeline",
+      send: {
+        type: "FREEKASSAOLD", // Change
+        method: "beeline"
       }
     },
 
@@ -140,13 +187,13 @@ class Payment extends Component<{}, PaymentState> {
       }
     },
 
-    {
-      image: "sberbank",
-      send: {
-        type: "GAMEMONEY",
-        method: "sberbank"
-      }
-    },
+    // {
+    //   image: "sberbank",
+    //   send: {
+    //     type: "GAMEMONEY",
+    //     method: "sberbank"
+    //   }
+    // },
 
     {
       image: "alfa_bank",
@@ -164,9 +211,6 @@ class Payment extends Component<{}, PaymentState> {
     promocode: null,
     sum: window.history?.state?.state?.condition || 100
   }
-
-  static contextType = QueryContext
-  context!: QueryContextResponse<typeof fetchPaymentBonuses>
 
   render() {
     this.trans = Translate(trans => trans.views.payment)
@@ -250,6 +294,13 @@ class Payment extends Component<{}, PaymentState> {
           <h2 className="payment-sum__title">{this.trans.pages?.method?.sum}</h2>
           <Input type="number" color="white" icon={Translation.get().currency.symbol} iconColor="broom" width="5em" defaultValue={this.state.sum} onBlur={onInput} />
         </div>
+        {this.state.method?.send?.method === "mobile" && (
+          <div className="payment-sum">
+            <h2 className="payment-sum__title">{this.trans.pages?.method?.mobile}</h2>
+            <PhoneInput required style={{ width: "15em" }} onChange={(event: any) => this.setState({ phone: event?.currentTarget?.value || null })} />
+            <span className="payment__text" style={{ margin: "1em" }}>(С кодом страны, 7 для России, без 8)</span>
+          </div>
+        )}
         <Bottom>
           {!this.state.method && <Button disabled className="payment-bottom__button">{this.trans.buttons?.chooseMethod}</Button>}
           {this.state.method && <Button className="payment-bottom__button" onClick={this.setPage("bonus")}>{this.trans.buttons?.submit}</Button>}
@@ -369,6 +420,7 @@ class Payment extends Component<{}, PaymentState> {
           amount: this.state.sum,
           bonus: this.state.bonusId || undefined,
           promocode: this.state.promocode || undefined,
+          phone: this.state.phone || undefined
         }))
         .then(({ error, payload }) => {
           if (error || !payload) return
@@ -417,6 +469,57 @@ export function PaySystem({ title, image }: PaySystemProps) {
       {title && <span className="pay-systems__note">{title}</span>}
       <img src={Image.default} alt={title || image} className="pay-systems__image" />
     </>
+  )
+}
+
+const phoneFormats: {
+  [country: number]: string
+} = {
+  7: '+7 (###) ### ##-##',
+  8: '8 (###) ### ##-##',
+  375: '+375-## ### ##-##',
+  380: '+380 (##) ### ##-##',
+  998: '+998-## ### ##-##'
+}
+
+function PhoneInput(props: any) {
+  // function PhoneFormat(value: any) {
+  //   value = String(value).replace(/\D/g, '');
+  //   // Step 1
+  //   let match = /\d{1}/.exec(String(value))
+  //   let removy = Number(match)
+  //   let format = phoneFormats[removy]
+  //   let result = format
+  //   let hasSymbol: any
+  //   // let asd
+  //   // Step 2
+  //   if (!match || !format) {
+  //     match = /\d{3}/.exec(String(value))
+  //     removy = Number(match)
+  //     format = phoneFormats[removy]
+  //     result = format
+  //   }
+  //   // console.log(value, match, format);
+  //   if (!format) {
+  //     result = '+# (###) ### ##-##'
+  //     for (let i = 0; i < value.length; i++) {
+  //       result = result.replace('#', value[i])
+  //     }
+  //   } else {
+  //     for (let i = 0; i < value.length; i++) {
+  //       if (String(match)[i]) continue
+  //       result = result.replace('#', value[i])
+  //     }
+  //   }
+
+  //   props.onChange && props.onChange(value)
+
+  //   return result.replace(/#/g, '_')
+  // }
+  return (
+    <label className="input">
+      <NumberFormat className="input__input" {...props} format={"+# (###) ### ##-##"} />
+    </label>
   )
 }
 
