@@ -8,7 +8,7 @@ import { QueryResponse } from "react-fetching-library"
 import WebStore from "resources/stores/store"
 import { addNotify } from "resources/reducers/errors-stack"
 import { ErrorsStackErrorProps } from "app/components/other/ErrorsStack"
-import { getPaginationData } from "./QueryHelpers"
+import { getPaginationData, removeHostPath } from "./QueryHelpers"
 
 interface QueryPaginationProps {
   children: any
@@ -22,7 +22,7 @@ export const DisplayError = (message: ErrorsStackErrorProps["message"]) => WebSt
 export function QueryPagination(props: QueryPaginationProps) {
   const { payload: currentPayload, modifyPayload } = useContextQuery<Action<Record<string, any>>>()
   const [loading, setLoading] = useState(false)
-  const paginationData = getPaginationData(currentPayload)
+  const paginationData = getPaginationData(currentPayload, props.use || "")
 
   if (!paginationData) throw new Error("QueryPaginationError: 'paginationData' is empty")
 
@@ -34,13 +34,15 @@ export function QueryPagination(props: QueryPaginationProps) {
   }
 
   async function loadMore() {
-    if (!paginationData?.next_page_url || isAtLastPage) return
+    console.log(paginationData)
+
+    if (!paginationData?.next_page_url || isAtLastPage()) return
 
     setLoading(true)
 
     const response = await ClientAPI.query<any>({
       method: "GET",
-      endpoint: paginationData.next_page_url,
+      endpoint: removeHostPath(paginationData.next_page_url) || "eperror",
     })
 
     if (response.error) DisplayError("Error while loading more")
@@ -55,7 +57,7 @@ export function QueryPagination(props: QueryPaginationProps) {
       return {
         ...currentPayload,
         [props.use]: {
-          ...currentPayload[props.use],
+          ...payload[props.use],
           data: [
             ...currentPayload[props.use]["data"],
             ...payload[props.use]["data"]
