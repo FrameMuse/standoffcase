@@ -58,7 +58,7 @@ class ContractBox extends Component<ContractBoxProps> {
     return (
       <div className="contract-box-list">
         {this.props.weaponList.map((weapon, index) => (
-          <div className="contract-box-list__weapon">
+          <div className="contract-box-list__weapon" key={"contract_weapon_" + index}>
             <img src={getWeaponImage(weapon.item.id)} alt="weapon" className="contract-box-list__weapon-image" key={"weapon_" + index} />
             <div className="contract-box-hint">
               <div className="contract-box-hint__text">{weapon.item.name} - {weapon.item.subname}</div>

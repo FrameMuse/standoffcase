@@ -10,7 +10,7 @@ export function Memo<T>(fn: T & Function) {
     if (cache.has(props)) {
       return cache.get(props)
     } else {
-      const result = fn.apply(null, arguments)
+      const result = fn(...args)
       cache.set(props, result)
       return result
     }

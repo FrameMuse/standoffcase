@@ -82,7 +82,7 @@ function PlayersListContainer(props: PlayerListProps) {
   return (
     <div onScroll={onScroll} className="player-lest">
       {payload.list.map((player, index) => (
-        <div>
+        <div key={"player_" + index}>
           <img src={player.user.photo} className="player-lest__player" key={"avatar_" + index} alt="avatar" />
           <Link className="ghost" to={"/profile/" + player.user.id} onClick={() => Popup.resolveAll()} />
         </div>

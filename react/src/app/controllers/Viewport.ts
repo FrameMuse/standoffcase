@@ -10,7 +10,7 @@ class Viewport {
   public static onUpdateCallback = (querykey: string, queryValue: number) => { }
   public static listen(listenQueries: Record<string, string>) {
     for (const query in listenQueries) {
-      if (listenQueries.hasOwnProperty(query)) {
+      if (Object.hasOwnProperty.call(listenQueries, query)) {
 
         const querykey = listenQueries[query]
         const queryValue = Number(query.match(/: (?<width>[0-9]+)/)?.groups?.width)

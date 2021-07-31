@@ -119,7 +119,7 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
     const { current: button } = buttonRef
 
 
-    return new Promise<void>(async (resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       if (!button) {
         return
         // return reject("Button is null")
@@ -153,7 +153,7 @@ function useButtonAction<A = React.MouseEvent<HTMLButtonElement, MouseEvent>>(bu
         })
       }
       // Run callback
-      await callback.call(event, finish, form)
+      callback.call(event, finish, form)
     })
   }
 

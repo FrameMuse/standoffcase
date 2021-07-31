@@ -25,12 +25,12 @@ export default function RaritySelector<T = WeaponRarity | undefined>({ onSelect,
       choice={choice}
       onSelect={choice => choice && onSelect(choice.props.rarity)}
       options={[
-        <Option>
+        <Option key="default_option">
           <RarityCircle />
           {rarityTranslation.any}
         </Option>,
-        ...rarities.map(rarity => (
-          <Option rarity={rarity}>
+        ...rarities.map((rarity, index) => (
+          <Option rarity={rarity} key={"option_" + index}>
             <RarityCircle color={rarity} />
             {rarityTranslation[rarity]}
           </Option>

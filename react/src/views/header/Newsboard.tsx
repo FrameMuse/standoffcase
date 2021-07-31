@@ -85,6 +85,7 @@ function ParseContent(haystack: string) {
   let result: any[] = []
   let match: {
     0: string
+    index: number
     groups: {
       title: string
       link: string
@@ -100,7 +101,7 @@ function ParseContent(haystack: string) {
     result = [
       ...result,
       firstPiece,
-      <Link to={link}>{title}</Link>
+      <Link to={link} key={"match_link_" + match.index}>{title}</Link>
     ]
 
     text = secondPiece

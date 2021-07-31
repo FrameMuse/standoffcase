@@ -72,14 +72,13 @@
         "@typescript-eslint/ban-ts-comment": "off",
         "@typescript-eslint/no-empty-interface": "off",
         /* Project Special */
-        "@typescript-eslint/prefer-type": "warning",
-        "react/no-children-prop": "warning",
-        "react/display-name": "warning",
-        "@typescript-eslint/no-var-requires": "warning",
-        "@typescript-eslint/no-empty-function": "warning",
-        "@typescript-eslint/ban-types": "warning",
-        "@typescript-eslint/no-namespace": "warning",
-        "no-empty": "warning",
-        "react/prop-types": "warning",
+        "react/no-children-prop": "warn",
+        "react/display-name": "warn",
+        "@typescript-eslint/no-var-requires": "warn",
+        "@typescript-eslint/no-empty-function": "warn",
+        "@typescript-eslint/ban-types": "warn",
+        "@typescript-eslint/no-namespace": "warn",
+        "no-empty": "warn",
+        "react/prop-types": "warn",
     }
 }
