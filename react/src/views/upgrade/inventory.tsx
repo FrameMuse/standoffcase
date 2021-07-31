@@ -4,7 +4,8 @@
 */
 
 import AuthRequired from "app/components/other/AuthRequired"
-import { QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import { QueryPagination } from "app/features/Query/QueryPagination"
 import RaritySelector from "app/components/Standoff/RaritySelector"
 import DisplayButton from "app/components/UI/DisplayButton"
 import { useEffect, useState } from "react"
@@ -137,9 +138,9 @@ function Upgrades({ setChance }: { setChance: React.Dispatch<React.SetStateActio
           </div>
         )}
         {!loading && payload && (
-          <QueryPaggination use="items">
+          <QueryPagination use="items">
             <WeaponList exept={[weapon?.id || 0, (drop?.item?.id || 0)]} action={[trans.inventory?.action || "", setUpgradeWeapon]} items={payload.items.data} />
-          </QueryPaggination>
+          </QueryPagination>
         )}
       </BranchContainer>
     </BranchSection>

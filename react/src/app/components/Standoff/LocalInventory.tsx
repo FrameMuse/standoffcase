@@ -6,11 +6,11 @@
 import { WeaponDropProps } from "../../../resources/interfaces/weapon"
 import { WeaponProps } from "./Weapon"
 import Weapon from "./Weapon"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import WebStore from "resources/stores/store"
-import { useSelector } from "react-redux"
 import Empty from "../other/Empty"
-import { QueryPaggination, useContextQuery } from "../other/MutuableQuery"
+import { useContextQuery } from "../other/MutuableQuery"
+import { QueryPagination } from "app/features/Query/QueryPagination"
 import { getUserInventory } from "app/api/actions"
 
 interface InventoryContainerProps {
@@ -21,7 +21,7 @@ interface InventoryContainerProps {
 }
 
 /**
- * Must be in the context
+ * Must be in a query context
  * @param param0 
  * @returns 
  */
@@ -42,12 +42,12 @@ export function InventoryContainer({ exept, filter, maxHeight, action }: Invento
   }
 
   return (
-    <QueryPaggination use="items">
+    <QueryPagination use="items">
       <div className="weapons-container" style={{ height: maxHeight, overflow: "auto" }}>
         {drops.map(drop => (filter?.(drop) ?? true) && !exept?.includes(drop.id) && (
           <Weapon {...drop} action={action} key={"drop_key_" + drop.id} />
         ))}
       </div>
-    </QueryPaggination>
+    </QueryPagination>
   )
 }

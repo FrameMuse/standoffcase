@@ -4,16 +4,13 @@
 */
 
 import { getActionT } from "app/api/actions"
-import { Action, ClientAPI } from "app/api/client"
+import { Action } from "app/api/client"
 import { createContext, useContext, useEffect, useMemo, useState } from "react"
 import { QueryResponse, useMutation, UseQueryResponse } from "react-fetching-library"
 import { DefaultReducers } from "react-redux"
-import { PaginationType } from "resources/interfaces/Object"
 import useMutableQuery, { QueryPayload } from "../../../resources/hooks/useCacheQuery"
-import Button from "../UI/Button"
 import AuthRequired from "./AuthRequired"
 import ContentTransition from "./ContentTransition"
-import Empty from "./Empty"
 import Error from "./Error"
 import Loader from "./Loader"
 
@@ -145,109 +142,6 @@ export function QueryCunsumer<A extends Action = any, U = never>(props: { childr
 }
 
 
-interface QueryPagginationProps {
-  children: any
-  use?: string
-  empty?: string
-  emptyLink?: string
-}
-
-export function QueryPaggination(props: QueryPagginationProps) {
-  const [loading, setLoading] = useState(false)
-  const { payload, modifyPayload } = useContextQuery<Action<any>>()
-  const [paginationData, setPaginationData] = useState<{
-    nextPageUrl: string | null
-    lastPageUrl: string | null
-  }>(getPaginationURLs(payload))
-  const { nextPageUrl, lastPageUrl } = paginationData
-  const isLastPage = Boolean((lastPageUrl && (nextPageUrl === null)) || (nextPageUrl === lastPageUrl))
-
-  useEffect(() => updatePaginationData(payload), [getPaginationData(payload)?.last_page_url])
-
-  function removeHostPath(url?: string | null) {
-    return url?.replace(process.env.REACT_APP_SITE_API_URL || "", "") || null
-  }
-
-  function getPaginationData(payload: any): PaginationType | null {
-    return props.use ? payload[props.use] : payload
-  }
-
-  function getPaginationURLs(payload: any) {
-    const paginationData = getPaginationData(payload)
-
-    const nextPageUrl = removeHostPath(paginationData?.next_page_url)
-    const lastPageUrl = removeHostPath(paginationData?.last_page_url)
-
-    return {
-      nextPageUrl,
-      lastPageUrl
-    }
-  }
-
-  function updatePaginationData(pl: any) {
-    setPaginationData(getPaginationURLs(pl))
-  }
-
-  function loadMore() {
-    if (!nextPageUrl || isLastPage) return
-    setLoading(true)
-
-    ClientAPI
-      .query<any>({
-        method: "GET",
-        endpoint: nextPageUrl
-      })
-      .then(({ error, payload: newPayload }) => {
-        setLoading(false)
-        if (error || !newPayload) return
-        if (props.use) {
-          updatePaginationData(newPayload)
-          modifyPayload({
-            ...payload,
-            [props.use]: {
-              ...payload[props.use],
-              data: [
-                ...payload[props.use]["data"],
-                ...newPayload[props.use]["data"]
-              ]
-            }
-          })
-        } else {
-          modifyPayload({
-            ...payload,
-            data: [
-              ...payload.data,
-              ...newPayload.data
-            ]
-          })
-        }
-      })
-
-  }
-
-  const IS_EMPTY = !(props.use ? payload?.[props.use]?.data : payload?.data)?.length
-  if (!IS_EMPTY && isLastPage) return props.children
-
-  return (
-    <div className="paggination" style={{ display: "grid" }}>
-      {props.children}
-      <br />
-      <br />
-      <br />
-      <br />
-      {IS_EMPTY ? <Empty link={props.emptyLink} children={props.empty} /> : (
-        <Button
-          color={loading ? "blue" : "yellow"}
-          disabled={loading}
-          onClick={loadMore}
-          className="paggination__button"
-        >
-          {(loading ? "Загружаем..." : "Загрузить ещё")}
-        </Button>
-      )}
-    </div>
-  )
-}
 export function useContextQuery<A extends Action = any, U = never>() {
   const response = useContext(QueryContext) as QueryContextResponse<A, U>
   return response

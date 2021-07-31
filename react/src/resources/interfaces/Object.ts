@@ -13,7 +13,7 @@ export interface FormCollection<E = {}> extends HTMLFormElement {
   elements: E & HTMLFormControlsCollection
 }
 
-export interface PaginationType<D extends RegularObject = {}> {
+export interface PaginationType<D = any> {
   current_page: number
   data: D
   first_page_url: string

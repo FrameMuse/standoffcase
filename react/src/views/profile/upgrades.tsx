@@ -8,7 +8,8 @@ import useTranslation from "resources/hooks/useTranslation"
 import { inter } from "resources/utils"
 import { fetchUpgrades } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
-import MutuableQuery, { QueryPaggination } from "../../app/components/other/MutuableQuery"
+import MutuableQuery from "../../app/components/other/MutuableQuery"
+import { QueryPagination } from "../../app/features/Query/QueryPagination"
 import UpgradeBox from "../../app/components/Standoff/UpgradeBox"
 import Button from "../../app/components/UI/Button"
 import Skeleton from "../../app/skeletons/skeleton"
@@ -26,13 +27,13 @@ export default function Upgrades() {
             <Button padding="1.75em 3em" onClick={() => BrowserHistory.push("/upgrade")}>{trans.getMore}</Button>
           </BranchHeader>
           <BranchContainer>
-            <QueryPaggination empty={emptyBlock.toUpgrades} emptyLink="/upgrade">
+            <QueryPagination empty={emptyBlock.toUpgrades} emptyLink="/upgrade">
               <div className="upgrades-container">
                 {payload.data.map((upgrade, index) => (
                   <UpgradeBox key={"upgrade_" + index} {...upgrade} />
                 ))}
               </div>
-            </QueryPaggination>
+            </QueryPagination>
           </BranchContainer>
         </BranchSection>
       )}

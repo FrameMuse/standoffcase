@@ -8,7 +8,8 @@ import { useHistory } from "react-router-dom"
 import useTranslation from "resources/hooks/useTranslation"
 import { fetchBattles, getUserStats } from "../../app/api/actions"
 import { BranchContainer, BranchHeader, BranchSection } from "../../app/components/formatting/branch"
-import MutuableQuery, { QueryCunsumer, QueryPaggination } from "../../app/components/other/MutuableQuery"
+import MutuableQuery, { QueryCunsumer } from "../../app/components/other/MutuableQuery"
+import { QueryPagination } from "../../app/features/Query/QueryPagination"
 import BattleBox from "../../app/components/Standoff/BattleBox"
 import Button from "../../app/components/UI/Button"
 import Skeleton from "../../app/skeletons/skeleton"
@@ -39,13 +40,13 @@ export default function Battles() {
       <MutuableQuery action={fetchBattles(user.id)}>
         {({ payload }) => (
           <BranchContainer>
-            <QueryPaggination empty={trans.toBattles} emptyLink="/battles">
+            <QueryPagination empty={trans.toBattles} emptyLink="/battles">
               <div className="battles-container">
                 {payload.data.map((battle, index) => (
                   <BattleBox key={"battle_" + index} {...battle} />
                 ))}
               </div>
-            </QueryPaggination>
+            </QueryPagination>
           </BranchContainer>
         )}
       </MutuableQuery>

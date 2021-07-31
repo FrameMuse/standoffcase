@@ -3,7 +3,8 @@
 ** Full License is in the root directory
 */
 
-import MutuableQuery, { QueryPaggination, useContextQuery } from "app/components/other/MutuableQuery"
+import MutuableQuery, { useContextQuery } from "app/components/other/MutuableQuery"
+import { QueryPagination } from "app/features/Query/QueryPagination"
 import useTranslation from "resources/hooks/useTranslation"
 import { inter } from "resources/utils"
 import { getUserContracts, getUserStats } from "../../app/api/actions"
@@ -27,13 +28,13 @@ export default function Contracts({ user }: { user: User }) {
       <BranchContainer>
         <MutuableQuery action={getUserContracts(user.id)}>
           {({ payload }) => (
-            <QueryPaggination empty={emptyBlock.toContracts} emptyLink="/contract">
+            <QueryPagination empty={emptyBlock.toContracts} emptyLink="/contract">
               <div className="contract-container">
                 {payload.data.map((contract, index) => (
                   <ContractBox key={"contract_" + index} {...contract} item={contract.win_item} weaponList={contract.item_list} />
                 ))}
               </div>
-            </QueryPaggination>
+            </QueryPagination>
           )}
         </MutuableQuery>
       </BranchContainer>

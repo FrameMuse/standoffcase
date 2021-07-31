@@ -20,7 +20,8 @@ import { WeaponDropProps } from "../../resources/interfaces/weapon"
 import Standoff from "../../app/controllers/Standoff"
 import ProfileDrop, { ProfileDropCallbackType } from "./drop"
 import Popup from "app/controllers/Popup"
-import { QueryCunsumer, QueryPaggination, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import { QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
+import { QueryPagination } from "app/features/Query/QueryPagination"
 import ClientSocket from "app/socket/ClientSocket"
 import ErrorWithdrawCancelledPopup from "app/components/popup/errors/ErrorWithdrawCancelledPopup"
 import { inter } from "resources/utils"
@@ -198,13 +199,13 @@ function InventoryContainer({ differItemsCount }: { differItemsCount: (items: nu
   const drops = payload.items.data
   return (
     <BranchContainer>
-      <QueryPaggination use="items">
+      <QueryPagination use="items">
         <div className="weapons-container">
           {drops.map(drop => (
             <ProfileDrop {...drop} callback={callback} key={"drop_" + drop.id} />
           ))}
         </div>
-      </QueryPaggination>
+      </QueryPagination>
       {/* {drops.length <= 0 && <Empty />} */}
     </BranchContainer>
   )

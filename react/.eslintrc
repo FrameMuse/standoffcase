@@ -1,73 +1,85 @@
 {
-  "settings": {
-      "react": {
-          "createClass": "createReactClass", // Regex for Component Factory to use,
-          // default to "createReactClass"
-          "pragma": "React", // Pragma to use, default to "React"
-          "fragment": "Fragment", // Fragment to use (may be a property of <pragma>), default to "Fragment"
-          "version": "detect",
-          "linkComponents": [
-              // Components used as alternatives to <a> for linking, eg. <Link to={ url } />
-              "Hyperlink",
-              {
-                  "name": "Link",
-                  "linkAttribute": "to"
-              }
-          ]
-      }
-  },
-  "env": {
-      "node": true,
-      "commonjs": true,
-      "browser": true,
-      "es2021": true
-  },
-  "extends": [
-      "eslint:recommended",
-      "plugin:react/recommended",
-      "plugin:@typescript-eslint/recommended"
-  ],
-  "parser": "@typescript-eslint/parser",
-  "parserOptions": {
-      "ecmaFeatures": {
-          "jsx": true
-      },
-      "ecmaVersion": "latest",
-      "sourceType": "module"
-  },
-  "plugins": [
-      "react",
-      "@typescript-eslint"
-  ],
-  "rules": {
-      "indent": [
-          "error",
-          2,
-          {
-              "SwitchCase": 1
-          }
-      ],
-      "linebreak-style": [
-          "error",
-          "unix"
-      ],
-      "quotes": [
-          "error",
-          "double",
-          {
-              "allowTemplateLiterals": true
-          }
-      ],
-      "semi": [
-          "error",
-          "never"
-      ],
-      "no-multi-spaces": [
-          "error"
-      ],
-      // "@typescript-eslint/no-non-null-assertion": "off",
-      // "@typescript-eslint/no-explicit-any": "off",
-      "react/react-in-jsx-scope": "off",
-      "@typescript-eslint/explicit-module-boundary-types": "off"
-  }
+    "settings": {
+        "react": {
+            "createClass": "createReactClass", // Regex for Component Factory to use,
+            // default to "createReactClass"
+            "pragma": "React", // Pragma to use, default to "React"
+            "fragment": "Fragment", // Fragment to use (may be a property of <pragma>), default to "Fragment"
+            "version": "detect",
+            "linkComponents": [
+                // Components used as alternatives to <a> for linking, eg. <Link to={ url } />
+                "Hyperlink",
+                {
+                    "name": "Link",
+                    "linkAttribute": "to"
+                }
+            ]
+        }
+    },
+    "env": {
+        "node": true,
+        "commonjs": true,
+        "browser": true,
+        "es2021": true
+    },
+    "extends": [
+        "eslint:recommended",
+        "plugin:react/recommended",
+        "plugin:@typescript-eslint/recommended"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        "ecmaVersion": "latest",
+        "sourceType": "module"
+    },
+    "plugins": [
+        "react",
+        "@typescript-eslint"
+    ],
+    "rules": {
+        "indent": [
+            "error",
+            2,
+            {
+                "SwitchCase": 1
+            }
+        ],
+        "linebreak-style": [
+            "error",
+            "unix"
+        ],
+        "quotes": [
+            "error",
+            "double",
+            {
+                "allowTemplateLiterals": true
+            }
+        ],
+        "semi": [
+            "error",
+            "never"
+        ],
+        "no-multi-spaces": [
+            "error"
+        ],
+        // "@typescript-eslint/no-non-null-assertion": "off",
+        // "@typescript-eslint/no-explicit-any": "off",
+        "react/react-in-jsx-scope": "off",
+        "@typescript-eslint/explicit-module-boundary-types": "off",
+        "@typescript-eslint/ban-ts-comment": "off",
+        "@typescript-eslint/no-empty-interface": "off",
+        /* Project Special */
+        "@typescript-eslint/prefer-type": "warning",
+        "react/no-children-prop": "warning",
+        "react/display-name": "warning",
+        "@typescript-eslint/no-var-requires": "warning",
+        "@typescript-eslint/no-empty-function": "warning",
+        "@typescript-eslint/ban-types": "warning",
+        "@typescript-eslint/no-namespace": "warning",
+        "no-empty": "warning",
+        "react/prop-types": "warning",
+    }
 }
