@@ -5,21 +5,21 @@
 
 // Images
 // Staff
-import Button from "../../app/components/UI/Button"
-import ButtonTool from "../../app/components/UI/ButtonTool"
-import { ClientAPI } from "../../app/api/client"
-import { getActionT, getCasePage, openCase } from "../../app/api/actions"
-import { WeaponDropProps, WeaponItemProps } from "../../resources/interfaces/weapon"
-import shuffleArray from "../../resources/utils/shufle"
-import { classWithModifiers, getCaseImage } from "../../resources/utils"
-import { GetCasePageRequest } from "../../app/api/requests"
-import Error, { ErrorObject } from "../../app/components/other/Error"
+import Button from "app/components/UI/Button"
+import ButtonTool from "app/components/UI/ButtonTool"
+import { ClientAPI } from "app/api/client"
+import { getActionT, getCasePage, openCase } from "app/api/actions"
+import { WeaponDropProps, WeaponItemProps } from "resources/interfaces/weapon"
+import shuffleArray from "resources/utils/shufle"
+import { classWithModifiers, getCaseImage } from "resources/utils"
+import { GetCasePageRequest } from "app/api/requests"
+import Error, { ErrorObject } from "app/components/other/Error"
 import CaseScrolling from "./CaseScrolling"
 import { connect } from "react-redux"
-import { User } from "../../resources/interfaces/user"
+import { User } from "resources/interfaces/user"
 import { CaseStateFulfilled, CaseStateLimitation, CaseStateCondition } from "./CaseState"
-import SelectorPoints from "../../app/components/UI/SelectorPoints"
-import Loader from "../../app/components/other/Loader"
+import SelectorPoints from "app/components/UI/SelectorPoints"
+import Loader from "app/components/other/Loader"
 import Game from "app/components/Standoff/Game"
 import { Translate } from "app/controllers/Translation"
 import WebStore from "resources/stores/store"
@@ -76,10 +76,11 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     if (this.state.drops.length <= 0) {
       return null
     }
+
     return this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
   }
 
-  get isFree() {
+  get isPriceLess() {
     if (this.payload.case.price <= 0) {
       return true
     }
@@ -106,6 +107,10 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return false
   }
 
+  /**
+   * This means no payment is needed
+   * Case is supposed to display that it is free to open
+   */
   get isExempted() {
     if (this.payload.case.free_count > 0) {
       return true
@@ -118,7 +123,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     this.props.setMultiplier(this.state.multiplier)
 
     if (this.props.demo) {
-      if (this.isFree || this.isBonus) {
+      if (this.isPriceLess || this.isBonus) {
         BrowserHistory.replace("/")
       }
     }
@@ -148,7 +153,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   wait(callback?: () => void) {
-    if (this.isFree || this.isExempted) {
+    if (this.isPriceLess || this.isExempted) {
       this.context.query()
     }
 
@@ -257,6 +262,10 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   get cost() {
+    if (this.payload.case.free) {
+      return 0
+    }
+
     const price = this.payload.case.price
     const freeCount = this.payload.case.free_count
     const multiplier = this.state.multiplier
@@ -356,12 +365,12 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
         </div>
         <div className="case-page-preview__buttons">
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{this.trans.buttons?.open}</ButtonTool>
-          {this.cost > 0 && (
+          {this.cost > 0 && !this.isExempted && (
             <Button color={this.props.demo ? "orange" : "green"} className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }}>{Case.payForBonus ? this.cost + " B" : this.cost.toPrice()}</Button>
           )}
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{this.trans.buttons?.openFast}</ButtonTool>
         </div>
-        {Case.price > 0 && (
+        {!this.isPriceLess && (
           <div className="case-page__multiple">
             <em>{this.trans.multipleText}</em>
             <SelectorPoints

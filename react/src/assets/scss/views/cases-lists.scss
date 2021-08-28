@@ -85,6 +85,10 @@ $case-image-height: var(--case-image-height, 25em);
     }
   }
 
+  &--border {
+    border: 3px solid color("Green-1");
+  }
+
   // &--bonus:hover {
   //   background: unset;
   // }
@@ -197,6 +201,7 @@ $case-image-height: var(--case-image-height, 25em);
 .case-preview__timer {
   margin-top: 1rem;
   font-size: 75%;
+
   // @include font(1.5em, 600) {
   //   // color: color(Blue-2);
   // }

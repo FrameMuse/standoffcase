@@ -4,17 +4,17 @@
 */
 
 // SCSS
-import "../../assets/scss/views/case.scss"
+import "assets/scss/views/case.scss"
 // STAFF
-import { Article } from "../../app/components/formatting/article"
-import { ViewProps } from "../../resources/interfaces/router"
+import { Article } from "app/components/formatting/article"
+import { ViewProps } from "resources/interfaces/router"
 import CaseContainer from "./CaseContainer"
 import Inventory from "./inventory"
-import { getCasePage } from "../../app/api/actions"
-import useTranslation from "../../resources/hooks/useTranslation"
-import { QueryCunsumer, QueryProvider, useContextQuery } from "../../app/components/other/MutuableQuery"
+import { getCasePage } from "app/api/actions"
+import useTranslation from "resources/hooks/useTranslation"
+import { QueryCunsumer, QueryProvider, useContextQuery } from "app/components/other/MutuableQuery"
 import { createElement, useEffect, useState } from "react"
-import { classWithModifiers } from "../../resources/utils"
+import { classWithModifiers } from "resources/utils"
 import FrequentQuestions from "views/support/FrequentQuestions"
 import { useSelector } from "react-redux"
 import { TemperateCashback } from "./CaseState"
