@@ -398,18 +398,26 @@ class Battle extends PureComponent<BattleProps, BattleState> {
 
   renderOwner() {
     if (this.state.ownerDrop) {
-      const item = this.state.ownerDrop.item
-      const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
+      return (
+        <CaseScrolling
+          drops={[this.state.ownerDrop]}
+          weaponsToScroll={this.props.items}
+          onScrollingEnd={() => this.finish()}
+        />
+      )
     }
 
     return <Error message="Неизвестная ошибка: 66" />
   }
   renderOpponent() {
     if (this.state.opponentDrop) {
-      const item = this.state.opponentDrop.item
-      const items = this.getScrollingItems(item)
-      return <CaseScrolling currentDropIndex={items.indexOf(item)} onScrollingEnd={() => this.finish()} scrollWeapons={[items]} />
+      return (
+        <CaseScrolling
+          drops={[this.state.opponentDrop]}
+          weaponsToScroll={this.props.items}
+          onScrollingEnd={() => this.finish()}
+        />
+      )
     }
 
     return <Error message="Неизвестная ошибка: 67" />

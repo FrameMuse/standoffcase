@@ -9,7 +9,6 @@ import { useSelector } from "react-redux"
 import { Link } from "react-router-dom"
 import useTranslation from "resources/hooks/useTranslation"
 import { BonusAccessPoint } from "routes/origin"
-import Hint from "app/components/UI/Hint"
 import { CasePreviewProps } from "resources/interfaces/case"
 import { classWithModifiers, getCaseImage } from "resources/utils"
 

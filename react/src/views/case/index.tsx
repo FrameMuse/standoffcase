@@ -80,6 +80,11 @@ export default (props: ViewProps<{ caseId: number, isBonus?: boolean }>) => {
   )
 }
 
+function CaseBonusLevel() {
+  const { payload } = useContextQuery<ReturnType<typeof getCasePage>>()
+  return <BonusLevel type="case" />
+}
+
 function ConditionsUpdater() {
   const user = useSelector(state => state.user)
   const { payload, modifyPayload } = useContextQuery<ReturnType<typeof getCasePage>>()

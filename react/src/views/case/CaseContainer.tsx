@@ -3,14 +3,12 @@
 ** Full License is in the root directory
 */
 
-// Images
 // Staff
 import Button from "app/components/UI/Button"
 import ButtonTool from "app/components/UI/ButtonTool"
 import { ClientAPI } from "app/api/client"
 import { getActionT, getCasePage, openCase } from "app/api/actions"
 import { WeaponDropProps, WeaponItemProps } from "resources/interfaces/weapon"
-import shuffleArray from "resources/utils/shufle"
 import { classWithModifiers, getCaseImage } from "resources/utils"
 import { GetCasePageRequest } from "app/api/requests"
 import Error, { ErrorObject } from "app/components/other/Error"
@@ -30,6 +28,7 @@ import { UseQueryResponse } from "react-fetching-library"
 import { addNotify } from "resources/reducers/errors-stack"
 import { updateUserInfo } from "resources/reducers/user"
 import { UnAuthException, LimitException, InSufficientBalanceException } from "./CaseExceptions"
+import { getTotalDropsPrice } from "./CaseHelpers"
 
 type CaseContainerStatus = "waiting" | "running" | "finished"
 
@@ -68,36 +67,44 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
   static contextType = QueryContext
   context!: UseQueryResponse<getActionT<ReturnType<typeof getCasePage>>>
-  get payload() {
+  getPayload() {
     return this.context.payload as GetCasePageRequest
   }
+  case = this.getPayload().case
 
-  get totalDropsPrice() {
-    if (this.state.drops.length <= 0) {
-      return null
-    }
-
-    return this.state.drops.reduce((result, drop) => result + drop.item.price, 0)
-  }
-
-  get isPriceLess() {
-    if (this.payload.case.price <= 0) {
+  isPriceLess() {
+    if (this.case.price <= 0) {
       return true
     }
 
     return false
   }
 
-  get isBonus() {
-    if (this.payload.case.payForBonus) {
+  /**
+   * Means this case has price but it's exempted
+   */
+  isGottenForFree() {
+    if (this.case.free != null) {
+      return true
+    }
+
+    if (this.case.free_count > 0) {
       return true
     }
 
     return false
   }
 
-  get isSuperBonus() {
-    const caseId = this.payload.case.id
+  isBonus() {
+    if (this.case.payForBonus) {
+      return true
+    }
+
+    return false
+  }
+
+  isSuperBonus() {
+    const caseId = this.case.id
     const bonusCase = this.props.user.bonusCase
 
     if (bonusCase?.enabled && (caseId === bonusCase.case_id)) {
@@ -107,14 +114,11 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return false
   }
 
-  /**
-   * This means no payment is needed
-   * Case is supposed to display that it is free to open
-   */
-  get isExempted() {
-    if (this.payload.case.free_count > 0) {
-      return true
-    }
+  isLimitExceeded() {
+    const { limit } = this.case
+
+    if (!limit) return null
+    if (limit.value >= limit.limit) return true
 
     return false
   }
@@ -123,7 +127,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     this.props.setMultiplier(this.state.multiplier)
 
     if (this.props.demo) {
-      if (this.isPriceLess || this.isBonus) {
+      if (this.isPriceLess() || this.isBonus()) {
         BrowserHistory.replace("/")
       }
     }
@@ -147,13 +151,13 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
   increaseBalanceIfDemo() {
     if (this.props.demo) {
-      const price = this.totalDropsPrice
-      price && this.differDemoBalance(+price)
+      const price = getTotalDropsPrice(this.state.drops)
+      price && this.differDemoBalance(price)
     }
   }
 
   wait(callback?: () => void) {
-    if (this.isPriceLess || this.isExempted) {
+    if (this.isPriceLess || this.isGottenForFree()) {
       this.context.query()
     }
 
@@ -196,7 +200,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     const clearLoadingTimer = () => clearTimeout(loadingTimeout)
 
     ClientAPI
-      .query(openCase(this.payload.case.id, this.state.multiplier, fast, this.props.demo, this.payload.case.price <= 0))
+      .query(openCase(this.case.id, this.state.multiplier, fast, this.props.demo, this.case.price <= 0))
       .then(({ error, payload }) => {
         if (error || !payload) {
           this.setState({ error: payload?.error })
@@ -206,8 +210,6 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
         this.setState({
           drops: [...payload.items], // Here drops are items cuz backer is a dude
-          scrollWeapons: this.getScrollItems(payload.items),
-          // currentDropIndex: (scrollWeapons.length / 2) + 1,
         })
 
         clearLoadingTimer()
@@ -217,7 +219,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   render() {
-    const { case: Case } = this.payload
+    const { case: Case } = this.getPayload()
 
     if (this.state.error) {
       return (
@@ -239,7 +241,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
       <div className="case-page">
         {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.Conditions!.length > 0 && Case.Conditions!.every(condition => condition.data.done) && (
+            {Case.Conditions?.length != null && Case.Conditions.every(condition => condition.data.done) && (
               <CaseStateFulfilled />
             )}
             {Case.Conditions?.map(condition => !condition.data.done && (
@@ -261,34 +263,13 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     )
   }
 
-  get cost() {
-    if (this.payload.case.free) {
-      return 0
-    }
-
-    const price = this.payload.case.price
-    const freeCount = this.payload.case.free_count
-    const multiplier = this.state.multiplier
-
-    return price * (multiplier - freeCount)
-  }
-
-  get islimitExceeded() {
-    const { limit } = this.payload.case
-
-    if (!limit) return null
-    if (limit.value >= limit.limit) return true
-
-    return false
-  }
-
   get multiplierOptions() {
     return [1, 2, 3, 4, 5]
   }
 
-  get balance() {
+  getUserBalance() {
     const { user, demo } = this.props
-    const { payForBonus } = this.payload.case
+    const { payForBonus } = this.case
 
     if (demo) {
       return user.demo_balance
@@ -301,17 +282,23 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return user.balance
   }
 
+  get cost() {
+    const price = this.case.price
+    const freeCount = this.case.free_count
+
+    return price * (this.state.multiplier - freeCount)
+  }
+
   Exceptions() {
     const { user } = this.props
 
     if (!user.authed) return <UnAuthException />
-    if (this.isExempted) return null
 
-    if (this.payload.case.time > 0) {
+    if (this.case.time > 0) {
       return <LimitException />
     }
 
-    if (this.balance < this.cost) {
+    if (this.getUserBalance() < this.cost) {
       return <InSufficientBalanceException cost={this.cost} />
     }
 
@@ -319,13 +306,12 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   shouldLockPreview() {
-    const Case = this.payload.case
+    if (this.getUserBalance() < this.cost) return true
+    if (this.isGottenForFree()) return false
+    if (this.isLimitExceeded()) return true
 
-    if (this.islimitExceeded) return true
-    if (this.balance < this.cost) return true
-
-    if (Case.time > 0 && !Case.free_count) return true
-    if (Case.Conditions?.some(condition => !condition.data.done)) {
+    if (this.case.time > 0 && !this.case.free_count) return true
+    if (this.case.Conditions?.some(condition => !condition.data.done)) {
       return true
     }
 
@@ -336,7 +322,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
   renderPreview() {
     const { user } = this.props
-    const Case = this.payload.case
+    const Case = this.case
     const { loading } = this.state
 
     const modifiers: string[] = []
@@ -356,7 +342,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     return (
       <div className="case-page-preview">
         <div className="case-page-preview__preview">
-          <img src={getCaseImage(this.payload.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
+          <img src={getCaseImage(this.case.id)} alt="case" className={classWithModifiers("case-page-preview__image", modifiers)} />
           {modifiers.includes("locked") && (
             <div className="case-page-lock">
               <span className="case-page-lock__icon icon" />
@@ -365,12 +351,12 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
         </div>
         <div className="case-page-preview__buttons">
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress="Enter" onClick={() => this.open()}>{this.trans.buttons?.open}</ButtonTool>
-          {this.cost > 0 && !this.isExempted && (
+          {this.cost > 0 && !this.isGottenForFree() && (
             <Button color={this.props.demo ? "orange" : "green"} className="case-page-preview__price" style={{ width: (Case.price * this.multiplierOptions.slice(-1)[0]).toPrice().length * 2 + "ch" }}>{Case.payForBonus ? this.cost + " B" : this.cost.toPrice()}</Button>
           )}
           <ButtonTool disabled={loading || modifiers.includes("locked")} padding="1.25em" color="yellow" keyPress={["f", "а"]} onClick={() => this.open(true)}>{this.trans.buttons?.openFast}</ButtonTool>
         </div>
-        {!this.isPriceLess && (
+        {!this.isPriceLess() && (
           <div className="case-page__multiple">
             <em>{this.trans.multipleText}</em>
             <SelectorPoints
@@ -384,26 +370,13 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
     )
   }
 
-  // Scrolling
-
-  shufflePrizeItems(item: WeaponItemProps) {
-    const items: WeaponItemProps[] = []
-
-    if (this.payload.items) {
-      while (items.length <= 50) {
-        items.push(...shuffleArray([...this.payload.items]))
-      }
-      items.splice(this.state.currentDropIndex, 0, item)
-    }
-
-    return items
-  }
-  getScrollItems(items: WeaponDropProps[]) {
-    return items.map(item => this.shufflePrizeItems(item.item))
-  }
   renderScrolling() {
     return (
-      <CaseScrolling onScrollingEnd={() => this.finish()} {...this.payload} {...this.state} />
+      <CaseScrolling
+        drops={this.state.drops}
+        weaponsToScroll={this.getPayload().items}
+        onScrollingEnd={() => this.finish()}
+      />
     )
   }
 
@@ -427,13 +400,13 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
   }
   onExit = () => {
-    if (this.isSuperBonus) {
+    if (this.isSuperBonus()) {
       return BrowserHistory.push("/")
     }
     this.wait()
   }
   onSellDrop = (id: number) => {
-    if (this.isSuperBonus) {
+    if (this.isSuperBonus()) {
       return BrowserHistory.push("/")
     }
     this.sellDrop(id)

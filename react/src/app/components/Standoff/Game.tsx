@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-namespace */
 /*
 ** StandoffCase  Copyright (C) 2020  sunaiclub
 ** Full License is in the root directory
@@ -5,7 +6,7 @@
 
 // Images
 import { ReactComponent as SVGArrow } from "assets/svg/arrow.svg"
-import TriangleSVG from "../../../assets/svg/triangle"
+import TriangleSVG from "assets/svg/triangle"
 // STAFF
 import { PureComponent as ReactComponent, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
@@ -18,7 +19,7 @@ import BrowserHistory from "resources/stores/BrowserHistory"
 import useTranslation from "resources/hooks/useTranslation"
 import Standoff from "app/controllers/Standoff"
 import { trianglesCount } from "./Weapon"
-import SoundController, { SoundName } from "app/controllers/SoundController"
+import { SoundName } from "app/controllers/SoundController"
 import WebStore from "resources/stores/store"
 import ClientSocket from "app/socket/ClientSocket"
 
