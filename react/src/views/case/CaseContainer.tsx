@@ -68,9 +68,13 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   static contextType = QueryContext
   context!: UseQueryResponse<getActionT<ReturnType<typeof getCasePage>>>
   getPayload() {
+    console.log(this.context)
+
     return this.context.payload as GetCasePageRequest
   }
-  case = this.getPayload().case
+  get case() {
+    return this.getPayload().case
+  }
 
   isPriceLess() {
     if (this.case.price <= 0) {
@@ -81,8 +85,8 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   }
 
   /**
-   * Means this case has price but it's exempted
-   */
+ * Means this case has price but it's exempted
+ */
   isGottenForFree() {
     if (this.case.free != null) {
       return true
