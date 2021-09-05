@@ -100,7 +100,7 @@ export function QueryProvider(props: { unsuspend?: boolean; action: Action; init
   useEffect(() => modifyPayload(response.payload), [response.payload])
   useEffect(() => {
     if (props.initFetch ?? true) {
-      response.mutate({})
+      response.mutate({ })
     }
   }, [])
   useEffect(() => {
@@ -111,7 +111,7 @@ export function QueryProvider(props: { unsuspend?: boolean; action: Action; init
   const contextValue = {
     ...response,
     modifyPayload,
-    query: () => response.mutate({}),
+    query: () => response.mutate({ }),
     mutate: (action?: Action) => response.mutate(action),
     payload
   }
