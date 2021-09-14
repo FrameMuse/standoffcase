@@ -11,43 +11,40 @@ import ARKPNG from "assets/images/mobile-app/AKR.png"
 import ButterflyPNG from "assets/images/mobile-app/butterfly.png"
 import GlovesPNG from "assets/images/mobile-app/gloves.png"
 import IPhonePNG from "assets/images/mobile-app/iphone.png"
-import AppstorePNG from "assets/images/mobile-app/appstore.png"
+import GooglePlayPNG from "assets/images/mobile-app/google_play.png"
+import AppstorePNG from "assets/images/mobile-app/app_store.png"
 import CardsSmoothPNG from "assets/images/mobile-app/cards_smooth.png"
 import { StandoffLogo } from "app/components/UI/Logo"
 
 export default (props: ViewProps) => {
   return (
     <div className="mobile-app">
-      <div className="background">
+      <div className="mobile-app__logo">
+        <StandoffLogo />
+      </div>
+      <div className="mobile-app__description">
+        <p>Standoff 2 Case Simulator - это приложение симулятора кейсов от популярного сайта StandoffCase по открытию настоящих кейсов из игры Standoff 2!</p>
+        <p>Хочешь открывать кейсы бесплатно и сразиться с другими игроками в топе лучших по окупаемости?</p>
+        <p>Тогда устанавливай приложение через Google Play!</p>
+      </div>
+      <div className="mobile-app-preview">
+        <img src={IPhonePNG} width="600" className="mobile-app-preview__iphone" />
 
-        <p className="oncenter">
-          <StandoffLogo />
-        </p>
-        <div><span className="fontcolor">
-          <p>Standoff 2 Case Simulator - это приложение симулятора кейсов от популярного сайта StandoffCase по открытию настоящих кейсов из игры Standoff 2!</p>
-          <p>Хочешь открывать кейсы бесплатно и сразиться с другими игроками в топе лучших по окупаемости?</p>
-          <p>Тогда устанавливай приложение через Google Play!</p>
-        </span></div>
+        <img src={ButterflyPNG} className="mobile-app-preview__butterfly" />
+        <img src={GlovesPNG} className="mobile-app-preview__gloves" />
+        <img src={ARKPNG} className="mobile-app-preview__AKR" />
+        <img src={CardsSmoothPNG} className="mobile-app-preview__blured" />
 
+      </div>
+      <div className="mobile-app__links">
         <div>
-
-          <div className="layer1">
-            <img src={IPhonePNG} width="600" className="onpagecenter" />
-          </div>
-
-          <div>
-            <img src={ButterflyPNG} className="smallimages butterfly" />
-            <img src={GlovesPNG} className="smallimages gloves" />
-            <img src={ARKPNG} className="AKR" />
-            <img src={CardsSmoothPNG} className="blured" />
-          </div>
-
-          <div>
-            <img src={AppstorePNG} className="appstore" />
-          </div>
-
+          <img src={GooglePlayPNG} alt="google play" className="mobile-app__google-play" />
+          <a href="https://play.google.com/store/apps/details?id=ru.standoff2.casesimulator" className="ghost"></a>
         </div>
-
+        {/* <div>
+          <img src={AppstorePNG} alt="app store" className="mobile-app__app-store" />
+          <a href="#pukpuk" className="ghost"></a>
+        </div> */}
       </div>
     </div>
   )

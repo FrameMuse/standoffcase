@@ -3,60 +3,11 @@
 ** Full License is in the root directory
 */
 
-.oncenter {
-  text-align: center;
+.mobile-app__logo {
+  display: flex;
 }
 
-.oncenterlogo {
-  text-align: center;
-  margin-top: 80px;
-}
-
-.onpagecenter {
-  position: relative;
-  text-align: center;
-  margin-top: 80px;
-  z-index: 1;
-}
-
-.smallimages {
-  z-index: 0;
-}
-
-.gloves {
-  position: absolute;
-  left: 500px;
-  top: 420px
-}
-
-.butterfly {
-  position: absolute;
-  right: 620px;
-  top: 370px
-}
-
-.AKR {
-  position: absolute;
-  z-index: 1;
-  left: 790px;
-  top: 565px
-}
-
-.blured {
-  position: absolute;
-  z-index: 0;
-  left: 365px;
-  top: 290px
-}
-
-.appstore {
-  position: absolute;
-  z-index: 0;
-  left: 800px;
-  top: 850px
-}
-
-.fontcolor {
+.mobile-app__description {
   /* font-weight: bold; */
   line-height: 0.75;
   color: rgb(255, 255, 255);
@@ -64,8 +15,47 @@
   font-size: 120%;
 }
 
-.layer1 {
-  /* position: relative; Относительное позиционирование */
+.mobile-app-preview {
   height: 200px;
-  /* Высота блока */
+}
+
+.mobile-app-preview__iphone {
+  position: relative;
+  text-align: center;
+  margin-top: 80px;
+  z-index: 1;
+}
+
+.mobile-app-preview__butterfly {
+  position: absolute;
+  right: 620px;
+  top: 370px
+}
+
+.mobile-app-preview__gloves {
+  position: absolute;
+  left: 500px;
+  top: 420px
+}
+
+.mobile-app-preview__AKR {
+  position: absolute;
+  z-index: 1;
+  left: 790px;
+  top: 565px
+}
+
+.mobile-app-preview__blured {
+  position: absolute;
+  z-index: 0;
+  left: 365px;
+  top: 290px
+}
+
+.mobile-app__links {
+  display: flex;
+}
+
+.mobile-app__google-play {
+  width: 10em;
 }
