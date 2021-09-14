@@ -1,0 +1,71 @@
+/*
+** StandoffCase  Copyright (C) 2020  sunaiclub
+** Full License is in the root directory
+*/
+
+.oncenter {
+  text-align: center;
+}
+
+.oncenterlogo {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.onpagecenter {
+  position: relative;
+  text-align: center;
+  margin-top: 80px;
+  z-index: 1;
+}
+
+.smallimages {
+  z-index: 0;
+}
+
+.gloves {
+  position: absolute;
+  left: 500px;
+  top: 420px
+}
+
+.butterfly {
+  position: absolute;
+  right: 620px;
+  top: 370px
+}
+
+.AKR {
+  position: absolute;
+  z-index: 1;
+  left: 790px;
+  top: 565px
+}
+
+.blured {
+  position: absolute;
+  z-index: 0;
+  left: 365px;
+  top: 290px
+}
+
+.appstore {
+  position: absolute;
+  z-index: 0;
+  left: 800px;
+  top: 850px
+}
+
+.fontcolor {
+  /* font-weight: bold; */
+  line-height: 0.75;
+  color: rgb(255, 255, 255);
+  /* Цвет символа */
+  font-size: 120%;
+}
+
+.layer1 {
+  /* position: relative; Относительное позиционирование */
+  height: 200px;
+  /* Высота блока */
+}

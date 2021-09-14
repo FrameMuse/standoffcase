@@ -4,7 +4,6 @@
 */
 
 import { SocketActions } from "app/socket/ClientSocket"
-import { LiveFeedElementProps } from "../../views/header/live_feed"
 
 type Action = { type: "LIVE", payload: typeof initState }
 
@@ -19,8 +18,8 @@ export default (state = initState, action: Action) => {
     case "LIVE":
       return {
         ...state,
-        TopliveList: [...action.payload.TopliveList, ...state.TopliveList].slice(0, 20),
-        liveList: [...action.payload.liveList, ...state.liveList].slice(0, 20),
+        TopliveList: [...action.payload.TopliveList, ...state.TopliveList].filter(el => el.user_id !== 1887).slice(0, 20),
+        liveList: [...action.payload.liveList, ...state.liveList].filter(el => el.user_id !== 1887).slice(0, 20),
       }
 
     default:

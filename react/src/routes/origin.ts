@@ -27,6 +27,8 @@ Route.path("/battles", view("battles"), ["ExactPath", "DemoExclude"])
 Route.path("/privacy", view("privacy"))
 Route.path("/terms-contacts", view("terms-contacts"))
 
+Route.path("/mobile-app", view("mobile-app"))
+
 if (process.env.NODE_ENV === "development") {
   Route.path("/paleta", view("paleta"))
   Route.path("/errors", view("errors"))
