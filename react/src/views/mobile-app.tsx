@@ -39,7 +39,7 @@ export default (props: ViewProps) => {
       <div className="mobile-app__links">
         <div>
           <img src={GooglePlayPNG} alt="google play" className="mobile-app__google-play" />
-          <a href="https://play.google.com/store/apps/details?id=ru.standoff2.casesimulator" className="ghost"></a>
+          <a href="https://play.google.com/store/apps/details?id=ru.standoff2.casesimulator" className="ghost" target="_blank" rel="noopener noreferrer" />
         </div>
         {/* <div>
           <img src={AppstorePNG} alt="app store" className="mobile-app__app-store" />

@@ -3,59 +3,65 @@
 ** Full License is in the root directory
 */
 
+@import "../shared";
+
+.mobile-app {
+  display: grid;
+  justify-content: center;
+  margin: 2.5em 0;
+}
+
 .mobile-app__logo {
   display: flex;
+  justify-content: center;
+  margin-bottom: 3.5em;
 }
 
 .mobile-app__description {
-  /* font-weight: bold; */
-  line-height: 0.75;
-  color: rgb(255, 255, 255);
-  /* Цвет символа */
-  font-size: 120%;
+  @include font(1.35rem, 500, 1.5);
+  text-align: center;
 }
 
 .mobile-app-preview {
-  height: 200px;
+  display: grid;
+  justify-content: center;
+  margin-top: 10em;
 }
 
 .mobile-app-preview__iphone {
-  position: relative;
-  text-align: center;
-  margin-top: 80px;
   z-index: 1;
 }
 
 .mobile-app-preview__butterfly {
   position: absolute;
-  right: 620px;
-  top: 370px
+  top: 0.75em;
+  right: 23.5em;
 }
 
 .mobile-app-preview__gloves {
   position: absolute;
-  left: 500px;
-  top: 420px
+  top: 6em;
+  left: 10.5em;
 }
 
 .mobile-app-preview__AKR {
   position: absolute;
+  top: 18em;
+  left: 34.5em;
   z-index: 1;
-  left: 790px;
-  top: 565px
 }
 
 .mobile-app-preview__blured {
   position: absolute;
-  z-index: 0;
-  left: 365px;
-  top: 290px
+  top: -6em;
+  left: 0em;
 }
 
 .mobile-app__links {
   display: flex;
+  justify-content: center;
 }
 
 .mobile-app__google-play {
-  width: 10em;
+  width: 15em;
 }
