@@ -68,8 +68,6 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
   static contextType = QueryContext
   context!: UseQueryResponse<getActionT<ReturnType<typeof getCasePage>>>
   getPayload() {
-    console.log(this.context)
-
     return this.context.payload as GetCasePageRequest
   }
   get case() {
