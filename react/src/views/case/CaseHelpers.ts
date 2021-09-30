@@ -19,7 +19,7 @@ const MAX_ITEMS_AMOUNT = 50
 export function shuffleWeaponItems(items: WeaponItemProps[]) {
   const shuffledItems: WeaponItemProps[] = []
   while (shuffledItems.length <= MAX_ITEMS_AMOUNT) {
-    shuffledItems.push(...shuffleArray(items).slice(0, MAX_ITEMS_AMOUNT))
+    shuffledItems.push(...shuffleArray(items.slice(0, MAX_ITEMS_AMOUNT - (shuffledItems.length - 1))))
   }
   return shuffledItems
 }
