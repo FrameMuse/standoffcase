@@ -47,7 +47,7 @@ export default function Enhancments() {
     history.listen((location) => {
       if (!location) return null
       if (location.pathname !== prevLocation?.pathname) {
-        if (location.pathname.search("profile/") < 0) {
+        Viewport.resetContent()
           window.scrollTo(0, 0)
         }
       }

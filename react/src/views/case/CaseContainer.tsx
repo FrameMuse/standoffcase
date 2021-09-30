@@ -29,6 +29,7 @@ import { addNotify } from "resources/reducers/errors-stack"
 import { updateUserInfo } from "resources/reducers/user"
 import { UnAuthException, LimitException, InSufficientBalanceException } from "./CaseExceptions"
 import { getTotalDropsPrice } from "./CaseHelpers"
+import Viewport from "app/controllers/Viewport"
 
 type CaseContainerStatus = "waiting" | "running" | "finished"
 
@@ -176,6 +177,8 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
 
   async run(callback?: () => void) {
     await SoundController.play("cases", true)
+    // Zooming on ios may cause crushes
+    Viewport.disableZooming()
 
     this.setState({
       status: "running",

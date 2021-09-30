@@ -3,10 +3,13 @@
 ** Full License is in the root directory
 */
 
-import { updateMediaQueries } from "../../resources/reducers/viewport"
-import WebStore from "../../resources/stores/store"
+import { updateMediaQueries } from "resources/reducers/viewport"
+import WebStore from "resources/stores/store"
 
 class Viewport {
+  public static instance = document.getElementById("viewport") as HTMLMetaElement
+  public static defaultContent = this.instance.content
+
   public static onUpdateCallback = (querykey: string, queryValue: number) => { }
   public static listen(listenQueries: Record<string, string>) {
     for (const query in listenQueries) {
@@ -41,6 +44,13 @@ class Viewport {
         }
       }
     }
+  }
+
+  public static disableZooming() {
+    this.instance.content = this.defaultContent + ", maximum-scale=1.0, user-scalable=no"
+  }
+  public static resetContent() {
+    this.instance.content = this.defaultContent
   }
 }
 
