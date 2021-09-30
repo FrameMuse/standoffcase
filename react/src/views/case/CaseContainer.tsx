@@ -246,7 +246,7 @@ class CaseContainer extends Game.Component<CaseContainerProps, CaseContainerStat
       <div className="case-page">
         {this.state.status === "waiting" && !this.props.demo && (
           <div className="case-page__sidebar case-page__sidebar--left">
-            {Case.Conditions?.length != null && Case.Conditions.every(condition => condition.data.done) && (
+            {Case.Conditions.length > 0 && Case.Conditions.every(condition => condition.data.done) && (
               <CaseStateFulfilled />
             )}
             {Case.Conditions?.map(condition => !condition.data.done && (

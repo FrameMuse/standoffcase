@@ -20,7 +20,7 @@ export interface CaseOpenState {
 
   free: { count: number } | null
   limit: CaseStateLimitProps | null
-  Conditions: CaseStateConditionProps[] | null
+  Conditions: CaseStateConditionProps[]
 }
 
 export interface CaseStateLimitProps {
