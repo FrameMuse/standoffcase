@@ -29,32 +29,30 @@ export default function Enhancments() {
   let prevLocation: any
 
   useEffect(() => {
-    // Viewport
-    Viewport.onUpdateCallback = function (key, value) {
-      const viewport = document.getElementById("viewport") as HTMLMetaElement
+    // Viewport.onUpdateCallback = function (key, value) {
 
-      if (viewport) {
-        // viewport.content = `width=${value}, initial-scale=1.0, minimum-scale=1, maximum-scale=3, shrink-to-fit=no`
-      }
-    }
-    Viewport.listen({
-      "(min-width: 1260px)": "desktop",
-      "(max-width: 1260px) and (min-width: 600px)": "tablet",
-      "(max-width: 560px)": "mobile"
-    })
+    //   if (viewport) {
+    //     // viewport.content = `width=${value}, initial-scale=1.0, minimum-scale=1, maximum-scale=3, shrink-to-fit=no`
+    //   }
+    // }
+    // Viewport.listen({
+    //   "(min-width: 1260px)": "desktop",
+    //   "(max-width: 1260px) and (min-width: 600px)": "tablet",
+    //   "(max-width: 560px)": "mobile"
+    // })
 
 
     history.listen((location) => {
       if (!location) return null
       if (location.pathname !== prevLocation?.pathname) {
         Viewport.resetContent()
+        if (!location.pathname.startsWith("/profile")) {
           window.scrollTo(0, 0)
         }
       }
 
       prevLocation = location
     })
-    return () => { }
   }, [])
   // NULL
   return null
