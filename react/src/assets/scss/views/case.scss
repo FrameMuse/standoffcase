@@ -190,6 +190,12 @@ $case-open-gap: 1.5em;
     box-shadow: 0 0 1em 0.1em color(Broom);
     z-index: 1;
   }
+
+  & .weapon__rarity {
+    @include Mobile {
+      visibility: hidden;
+    }
+  }
 }
 
 .case-page-scroll__section {
