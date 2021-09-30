@@ -15,7 +15,10 @@ export function getTotalDropsPrice(drops: WeaponDropProps[]) {
 }
 
 // Scrolling
-const MAX_ITEMS_AMOUNT = 50
+const ITEMS_AMOUNT_ASPECT = 1920 / 50 // 1920 - Tested width, 50 - Tested amount of items
+const LOCAL_ITEMS_AMOUNT = Math.round((window.innerWidth || window.outerWidth) / ITEMS_AMOUNT_ASPECT) || 25
+const MAX_ITEMS_AMOUNT = LOCAL_ITEMS_AMOUNT <= 25 ? 25 : LOCAL_ITEMS_AMOUNT
+// console.log(ITEMS_AMOUNT_ASPECT, LOCAL_ITEMS_AMOUNT, MAX_ITEMS_AMOUNT)
 export function shuffleWeaponItems(items: WeaponItemProps[]) {
   const shuffledItems: WeaponItemProps[] = []
   while (shuffledItems.length <= MAX_ITEMS_AMOUNT) {

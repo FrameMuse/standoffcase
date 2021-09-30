@@ -199,15 +199,17 @@ $case-open-gap: 1.5em;
 }
 
 .case-page-scroll__section {
-  @include Perfomance(null);
+  perspective: 1000px;
 }
 
 .case-page-scroll__inner {
   display: flex;
   // animation: CaseScroll 15s 250ms cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
   transition: transform 15s 250ms cubic-bezier(0.165, 0.84, 0.44, 1);
-  @include Perfomance("transform");
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
   transform: translateX(calc(var(--weapon-scroll-x) * -1));
+  transform: translate3d(calc(var(--weapon-scroll-x) * -1), 0, 0);
   user-select: none;
   pointer-events: none;
 
