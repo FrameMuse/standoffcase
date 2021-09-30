@@ -8,7 +8,7 @@ import WebStore from "resources/stores/store"
 
 class Viewport {
   public static instance = document.getElementById("viewport") as HTMLMetaElement
-  public static defaultContent = this.instance.content
+  public static defaultContent = Viewport.instance.content
 
   public static onUpdateCallback = (querykey: string, queryValue: number) => { }
   public static listen(listenQueries: Record<string, string>) {
