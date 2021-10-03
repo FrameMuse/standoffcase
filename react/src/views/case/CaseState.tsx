@@ -4,19 +4,17 @@
 */
 
 // SCSS
-import "../../assets/scss/components/case-state.scss"
+import "assets/scss/components/case-state.scss"
 // STAFF
 import { Fragment, memo, useEffect, useState } from "react"
-import { classAssign, classWithModifiers, inter, scrollIntoView } from "../../resources/utils"
-import Button from "../../app/components/UI/Button"
-import { CaseStateConditionProps, CaseOpenState } from "../../resources/interfaces/case"
-import useTranslation from "../../resources/hooks/useTranslation"
+import { classAssign, classWithModifiers, scrollIntoView } from "resources/utils"
+import Button from "app/components/UI/Button"
+import { CaseStateConditionProps, CaseOpenState } from "resources/interfaces/case"
+import useTranslation from "resources/hooks/useTranslation"
 import { useSelector } from "react-redux"
 import { useHistory } from "react-router"
 import Popup from "app/controllers/Popup"
 import LevelDescPopup from "app/components/popup/common/LevelDescPopup"
-import AuthRequired from "app/components/other/AuthRequired"
-import AuthPopup from "app/components/popup/common/AuthPopup"
 
 function CaseStateTemplateExp({ children, title, icon }: { children: any; title: any; icon: string }) {
   const user = useSelector(state => state.user)
@@ -36,13 +34,23 @@ function CaseStateTemplateExp({ children, title, icon }: { children: any; title:
 
 const CaseStateTemplate = memo(CaseStateTemplateExp)
 
-export function CaseProgressBar({ forceProgress, to, values, toPrice }: { toPrice?: boolean; forceProgress?: number; to?: boolean; values: [number, number] }) {
-  const progress = forceProgress ?? (values[0] / values[1])
+interface CaseProgressBarProps {
+  toPrice?: boolean
+  forceProgress?: number
+  to?: boolean
+  values: [number, number]
+}
+
+export function CaseProgressBar(props: CaseProgressBarProps) {
+  const entries = props.values.map(value => props.toPrice ? value.toPrice() : value)
+  const progress = props.forceProgress ?? (props.values[0] / props.values[1])
   const formation = useTranslation(trans => trans.general.formation)
   return (
     <div className="case-progress-bar">
       <div className="case-progress-bar__line" style={{ "--progress": progress }} />
-      <div className="case-progress-bar__counter">{(toPrice ? values[0].toPrice() : values[0])} {to ? formation.to : formation.among} {(toPrice ? values[1].toPrice() : values[1])}</div>
+      <div className="case-progress-bar__counter">
+        {entries[0]} {props.to ? formation.to : formation.among} {entries[1]}
+      </div>
     </div>
   )
 }

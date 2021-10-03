@@ -84,5 +84,7 @@
 }
 
 .case-progress-bar__counter {
-  @include font(1.25em, 600)
+  @include font(1.25em, 600) {
+    white-space: nowrap;
+  }
 }
